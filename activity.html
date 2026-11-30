@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="assets/optimized/logo_favicon.png">
   <title>活动详情 | DSG 数创时代</title>
-  <link rel="stylesheet" href="assets/styles.css?v=20261119u">
-  <link rel="stylesheet" href="assets/dsg-2026.css?v=20261130c">
+  <link rel="stylesheet" href="assets/styles.css?v=de69343e404c">
+  <link rel="stylesheet" href="assets/dsg-2026.css?v=de69343e404c">
   <script defer src="assets/alpine.min.js"></script>
-  <script src="assets/embedded-data.js?v=01dc0c8e724a"></script>
+  <script src="assets/embedded-data.js?v=de69343e404c"></script>
   <script src="assets/theme.js?v=20261119a"></script>
-  <script src="assets/site.js?v=01dc0c8e724a"></script>
-  <script src="assets/blocks.js?v=20261123c"></script>
+  <script src="assets/site.js?v=de69343e404c"></script>
+  <script src="assets/blocks.js?v=de69343e404c"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
 <!-- seo:begin 由 tools/build.py 生成，勿手动修改 -->
   <meta name="description" content="查看单场 DSG 活动的议程、嘉宾、地点、规模与报名方式。">
@@ -87,7 +87,7 @@
              中栏 活动海报（整张，不裁）
              右栏 活动照片（竖排）
              原来右侧那条黑色「活动信息」卡已删掉。 -->
-        <div class="dt-cols">
+        <div class="dt-cols" :class="{ 'has-recap': hasRecap(currentEvent) }">
 
           <div class="dt-main">
             <div class="dt-block">
@@ -158,10 +158,13 @@
             </template>
             <div class="dt-cta">
               <button class="btn gold full" @click="openRegistration(currentEvent)" x-text="eventPhaseLabel(currentEvent) === '已结束' ? '预约同类活动' : (currentEvent.type === 'elite' ? '申请席位' : '报名参会')"></button>
+              <!-- 2026-11-30：已结束场次有回顾正文时，给一个直达锚点。
+                   这类页面读者是被公众号推文引过来的，第一诉求是看回顾，不是看报名表。 -->
+              <a class="dt-recap-jump" href="#recap" x-show="hasRecap(currentEvent)">看活动回顾 ↓</a>
             </div>
           </aside>
 
-          <aside class="dt-side dt-side-photos">
+          <aside class="dt-side dt-side-photos" x-show="!hasRecap(currentEvent)">
             <div class="dt-h"><h2>活动照片</h2></div>
             <div class="dt-photo-stack" x-show="photoWall(currentEvent).length">
               <template x-for="p in photoWall(currentEvent)" :key="p">
@@ -171,6 +174,89 @@
             <div class="dt-poster-empty" x-show="!photoWall(currentEvent).length">本场照片整理中</div>
           </aside>
         </div>
+      </div>
+    </section>
+
+    <!-- 2026-11-30：活动回顾（已结束场次）。
+         这一块是给「点开就是看内容」的读者准备的，结构照公众号推文来：
+         大会概况 → 分章节（标杆案例 / 实战训练营）→ 大会总结与共识。
+         内容全部来自 content/events.json 的 recap 字段，后台「活动回顾」直接填，
+         前台不写死任何一场的文案；没有 recap 的场次整块不显示。 -->
+    <section class="section compact dt-recap" id="recap" x-show="hasRecap(currentEvent)" x-cloak>
+      <div class="container rc-wrap">
+        <div class="rc-head">
+          <span class="eyebrow">Recap</span>
+          <h2>活动回顾</h2>
+        </div>
+
+        <template x-if="currentEvent.recap && (currentEvent.recap.lead || []).length">
+          <div class="rc-lead">
+            <template x-for="(p, i) in currentEvent.recap.lead" :key="'lead' + i">
+              <p x-text="p"></p>
+            </template>
+          </div>
+        </template>
+
+        <template x-for="(ch, ci) in (currentEvent.recap && currentEvent.recap.chapters) || []" :key="'ch' + ci">
+          <div class="rc-chapter">
+            <div class="rc-ch-head"><h3 x-text="ch.title"></h3></div>
+
+            <template x-if="(ch.lead || []).length">
+              <div class="rc-lead rc-ch-lead">
+                <template x-for="(p, i) in ch.lead" :key="'cl' + i"><p x-text="p"></p></template>
+              </div>
+            </template>
+
+            <template x-for="(it, ii) in (ch.items || [])" :key="'it' + ii">
+              <article class="rc-item">
+                <div class="rc-it-head">
+                  <span class="rc-it-no" x-text="it.no || String(ii + 1).padStart(2, '0')"></span>
+                  <div class="rc-it-who">
+                    <strong x-text="it.name"></strong>
+                    <span x-text="recapWho(it)"></span>
+                  </div>
+                  <p class="rc-it-talk" x-show="it.talk" x-text="it.talk"></p>
+                </div>
+                <div class="rc-it-body">
+                  <div class="rc-it-paras">
+                    <template x-for="(p, pi) in (it.paras || [])" :key="'p' + pi"><p x-text="p"></p></template>
+                  </div>
+                  <div class="rc-figs" x-show="(it.photos || []).length">
+                    <div class="rc-strip">
+                      <template x-for="(ph, phi) in (it.photos || [])" :key="'ph' + phi">
+                        <a :href="ph" target="_blank" rel="noopener"><img :src="ph" loading="lazy" :alt="(it.name || '活动') + ' 现场照片 ' + (phi + 1)"></a>
+                      </template>
+                    </div>
+                    <span class="rc-fig-hint" x-show="(it.photos || []).length > 1" x-text="'左右滑动 · 共 ' + (it.photos || []).length + ' 张'"></span>
+                  </div>
+                </div>
+              </article>
+            </template>
+
+            <p class="rc-ch-note" x-show="ch.note" x-text="ch.note"></p>
+          </div>
+        </template>
+
+        <template x-if="currentEvent.recap && currentEvent.recap.summary">
+          <div class="rc-summary">
+            <div class="rc-ch-head"><h3 x-text="currentEvent.recap.summary.title || '大会总结'"></h3></div>
+            <div class="rc-lead">
+              <template x-for="(p, i) in (currentEvent.recap.summary.paras || [])" :key="'sp' + i"><p x-text="p"></p></template>
+            </div>
+            <ol class="rc-points" x-show="(currentEvent.recap.summary.points || []).length">
+              <template x-for="(pt, i) in (currentEvent.recap.summary.points || [])" :key="'pt' + i">
+                <li><span class="rc-pt-no" x-text="String(i + 1).padStart(2, '0')"></span><span x-text="pt"></span></li>
+              </template>
+            </ol>
+            <div class="rc-figs rc-figs-wide" x-show="(currentEvent.recap.summary.photos || []).length">
+              <div class="rc-strip rc-strip-wide">
+                <template x-for="(ph, i) in (currentEvent.recap.summary.photos || [])" :key="'sph' + i">
+                  <a :href="ph" target="_blank" rel="noopener"><img :src="ph" loading="lazy" :alt="'活动总结照片 ' + (i + 1)"></a>
+                </template>
+              </div>
+            </div>
+          </div>
+        </template>
       </div>
     </section>
 
@@ -199,7 +285,7 @@
         <p class="form-message full" x-show="formState.message" x-text="formState.message"></p>
       </form></div></div>
 <script src="assets/dsg-sync.js?v=20260917-eventsync"></script>
-  <script src="assets/nav-blocks.js?v=20261125b" defer></script>
+  <script src="assets/nav-blocks.js?v=de69343e404c" defer></script>
 
   <!-- 2026-11-25：返回箭头由本页自带脚本决定，不再依赖 site.js 版本。
        原因：旧详情页被缓存后，箭头写死 events.html，从任何入口点进来都掉回「全部活动」。

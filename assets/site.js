@@ -11,7 +11,7 @@
   "use strict";
 
   // 缓存版本号：内容更新时同步修改，用于绕过浏览器与 CDN 缓存
-  var CONTENT_VERSION = "01dc0c8e724a";
+  var CONTENT_VERSION = "de69343e404c";
 
   var CONTENT_FILES = {
     events: "events",
@@ -867,6 +867,50 @@
         return isEn ? (sp + (sp === 1 ? " speaker" : " speakers")) : sp + " 位分享嘉宾";
       },
       photoWall(event) { return (event && event.gallery) || []; },
+      /* 2026-11-30：活动回顾（已结束场次）。
+         原来详情页只有「报名期」那一套字段（时间/流程/嘉宾/海报/照片），
+         一场会开完之后最该看的正文（大会概况、案例拆解、训练营、总结共识）
+         在数据里根本没有地方放，只能常年挂着报名页。
+         这里给出一套跟公众号推文一一对应的结构，后台「活动回顾」按同样的层级填写：
+           recap.lead[]                     大会概况，一段一条
+           recap.chapters[].title           章节名（标杆案例拆解 / AI实战训练营 / …）
+           recap.chapters[].lead[]          章节导语（可空）
+           recap.chapters[].items[]         章节里的条目
+             { no, name, org, role, talk, paras[], photos[] }
+           recap.summary { title, paras[], points[], photos[] }
+         全部字段可缺，缺了就不渲染——不写死任何一场的内容。 */
+      recapOf(event) {
+        var r = (event && event.recap) || null;
+        /* 后台的「在详情页显示」开关写的是 recap.enabled=false：
+           关掉只是不显示，内容仍留在数据里，改回来不用重填。 */
+        if (!r || r.enabled === false) return { lead: [], chapters: [], summary: null };
+        return {
+          lead: Array.isArray(r.lead) ? r.lead : [],
+          chapters: Array.isArray(r.chapters) ? r.chapters : [],
+          summary: r.summary || null
+        };
+      },
+      /** 有没有可显示的回顾内容：用来决定要不要出这一块、要不要收起右侧照片栏 */
+      hasRecap(event) {
+        var r = this.recapOf(event);
+        if (r.lead.length) return true;
+        var items = 0;
+        r.chapters.forEach(function (c) { items += ((c && c.items) || []).length; });
+        if (items) return true;
+        if (r.summary) {
+          return ((r.summary.paras || []).length + (r.summary.points || []).length) > 0;
+        }
+        return false;
+      },
+      /** 章节条目上的小标题行：公司 · 职务，空值不留分隔符 */
+      recapWho(item) {
+        if (!item) return "";
+        return [item.org, item.role].filter(Boolean).join(" · ");
+      },
+      /** 回顾里的图组：过滤空路径，避免渲染出破图 */
+      recapPhotos(list) {
+        return (Array.isArray(list) ? list : []).filter(Boolean);
+      },
       /** 2026-11-25 详情页三栏：整张活动海报（案例集锦原图，不裁切，点开看大图） */
       posterOf(event) { return (event && event.poster) || ""; },
       /** 首屏主视觉：从海报顶部裁出的横版/方版 KV，专供 banner 用 */

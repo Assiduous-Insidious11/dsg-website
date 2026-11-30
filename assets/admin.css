@@ -997,3 +997,45 @@ textarea { min-height: 112px; resize: vertical; }
   /* 平板宽度下四张数字卡单列太浪费，两列刚好 */
   .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ============================================================
+   2026-11-30 会议管理 · 活动回顾编辑器
+   一屏里要装「概况 + 多章节 + 每章多条 + 总结」，全部摊平会滚到看不见头，
+   所以用 fieldset 把每一章和每一个条目收成卡片，标题栏常驻。
+   ============================================================ */
+.recap-box {
+  margin: 6px 0 10px; padding: 16px 18px 4px;
+  border: 1px solid #dfe3ec; border-left: 3px solid #c9a86a;
+  border-radius: 8px; background: #fbfaf7;
+}
+/* 标题和开关不许互相挤：编辑栏只有 590 宽，开关文字原来被压成一行两个字竖着排 */
+.recap-box-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.recap-box-head b { font-size: 14px; flex: 1 1 60%; }
+.recap-box-head .inline {
+  display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto;
+  font-size: 13px; font-weight: 400; white-space: nowrap;
+}
+.recap-tip { margin: 8px 0 16px; font-size: 12.5px; line-height: 1.8; color: #6b7488; }
+.recap-tip b { color: #2b3444; }
+.recap-inner { display: block; }
+.recap-inner > label.full { display: block; margin-bottom: 16px; }
+
+.recap-ch {
+  margin: 14px 0 16px; padding: 14px 16px 10px;
+  border: 1px solid #e3e7ef; border-radius: 8px; background: #fff;
+}
+.recap-ch > legend {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 8px; font-size: 12.5px; color: #6b7488;
+}
+.recap-legend { font-weight: 600; color: #2b3444; letter-spacing: .02em; }
+
+.recap-it {
+  margin: 12px 0; padding: 12px 14px 2px;
+  border: 1px dashed #dbe0ea; border-radius: 6px; background: #fafbfd;
+}
+.recap-it-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.recap-it-bar .recap-legend { font-size: 12.5px; }
+
+.recap-grid { margin-bottom: 8px; }
+.recap-actions { display: flex; gap: 10px; margin: 10px 0 12px; }

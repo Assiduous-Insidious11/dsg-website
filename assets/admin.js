@@ -287,7 +287,9 @@ function dsgAdmin() {
     },
     async fetchJson(url) {
       try {
-        const response = await fetch(`${url}?v=20260906-content1`, { cache: "no-store" });
+        // 版本参数跟着内容戳走（原来写死 20260906-content1，看着像旧文件）
+        const stamp = window.DSG_DATA_STAMP || "20260906-content1";
+        const response = await fetch(`${url}?v=${stamp}`, { cache: "no-store" });
         if (!response.ok) throw new Error(`Failed to load ${url}`);
         return await response.json();
       } catch (err) {
@@ -1203,6 +1205,80 @@ function dsgAdmin() {
         const p = line.split("|").map((x) => x.trim());
         return { time: p[0] || "", text: p[1] || p[0] || "", note: p[2] || "", head: false };
       }).filter((a) => a.text);
+    },
+
+    /* ===== 2026-11-30 活动回顾（已结束场次的正文档）=====
+       以前详情页只有「报名期」字段，会开完之后公众号推文里的
+       大会概况、案例拆解、训练营、总结共识在页面上没有位置，
+       只能一直挂着报名信息。这里按推文结构给一套可编辑的层级：
+         章节 chapters[] → 条目 items[] → 段落 paras[] / 图组 photos[]
+       编辑方式统一「一行一段 / 一行一个路径」，因为运营是从公众号整段复制过来的，
+       富文本反而会把排版搞乱。前台 activity.html 的 #recap 读的就是这份数据。 */
+    emptyRecapItem() {
+      return { no: "", name: "", org: "", role: "", talk: "", paras: [], photos: [] };
+    },
+    emptyRecap() {
+      return {
+        enabled: true,
+        lead: [],
+        note: "",
+        chapters: [{ title: "", lead: [], items: [this.emptyRecapItem()], note: "" }],
+        summary: { title: "大会总结", paras: [], points: [], photos: [] }
+      };
+    },
+    /* 启用/停用：停用只是关显示，内容留在草稿里，改回来不用重填 */
+    toggleRecap(ev) {
+      if (!ev) return;
+      if (!ev.recap) ev.recap = this.emptyRecap();
+      ev.recap.enabled = !(ev.recap.enabled !== false);
+    },
+    /* 一行一段 ↔ 数组 */
+    linesOf(list) {
+      return (Array.isArray(list) ? list : []).join("\n");
+    },
+    setLines(obj, key, text) {
+      if (!obj) return;
+      obj[key] = String(text || "").split("\n").map((x) => x.trim()).filter(Boolean);
+    },
+    addChapter() {
+      const ev = this.selected.events;
+      if (!ev) return;
+      if (!ev.recap) ev.recap = this.emptyRecap();
+      ev.recap.chapters.push({ title: "", lead: [], items: [this.emptyRecapItem()], note: "" });
+    },
+    removeChapter(i) {
+      const ev = this.selected.events;
+      if (!ev || !ev.recap) return;
+      if (!confirm("删除这一章及其下所有条目？")) return;
+      ev.recap.chapters.splice(i, 1);
+    },
+    addRecapItem(ch) {
+      if (!ch) return;
+      if (!Array.isArray(ch.items)) ch.items = [];
+      ch.items.push(this.emptyRecapItem());
+    },
+    removeRecapItem(ch, i) {
+      if (!ch || !Array.isArray(ch.items)) return;
+      ch.items.splice(i, 1);
+    },
+    /* 上下移动：文章的先后顺序就是这里的先后顺序 */
+    moveInList(list, i, dir) {
+      if (!Array.isArray(list)) return;
+      const j = i + dir;
+      if (j < 0 || j >= list.length) return;
+      const tmp = list[i];
+      list[i] = list[j];
+      list[j] = tmp;
+    },
+    /* 从本场已上传的现场照里一键填入，省得运营手打一串 assets 路径 */
+    useGalleryPhotos(it) {
+      const ev = this.selected.events;
+      if (!ev || !it) return;
+      const pool = (ev.gallery || []).filter(Boolean);
+      if (!pool.length) { alert("这场还没有上传现场照片，先在下面「现场照片」里上传。"); return; }
+      const cur = Array.isArray(it.photos) ? it.photos.slice() : [];
+      pool.forEach((p) => { if (cur.indexOf(p) === -1) cur.push(p); });
+      it.photos = cur;
     },
 
     newEvent() {

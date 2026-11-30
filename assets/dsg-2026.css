@@ -3447,3 +3447,117 @@ html[lang="en"] .program-hero p {
   #calendar .section-head{margin-bottom:20px}
   #calendar .filters{margin-bottom:16px}
 }
+
+/* =====================================================================
+   活动详情 · 活动回顾（2026-11-30）
+
+   解决的问题：详情页原来只有「报名期」那一套（时间 / 流程 / 嘉宾 / 海报 / 照片），
+   一场会开完之后，公众号推文里的大会概况、案例拆解、训练营、总结共识
+   在页面上没有任何位置，页面只能永远停在报名状态。
+   这一块给已结束场次一个真正的正文区，结构与推文一一对应：
+       概况 → 章节（含条目：编号/姓名/公司职务/分享题目/正文/图组）→ 总结与共识
+   宽度单独收到 1080，正文行长控制在 40 字左右，长文才读得下去。
+   ===================================================================== */
+
+/* 有回顾时右侧照片栏收起（图组已经在正文各节里），三栏变两栏，中间给正文让位 */
+.dt-cols.has-recap { grid-template-columns: minmax(0, 1fr) minmax(280px, 320px); }
+.dt-recap-jump {
+  display: inline-block; margin-top: 12px; font-size: 13px; color: var(--gold);
+  border-bottom: 1px solid rgba(201, 168, 106, .45); padding-bottom: 2px;
+}
+.dt-recap-jump:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* 左线跟着 .section → .container 的默认两层走（1440 下 = 136..1304），
+   与上面三栏完全同线。这里千万不要再给 .container 设 max-width：
+   一旦收窄，margin:auto 会把它整体居中，左边缘就从 136 飘到 244。 */
+.dt-recap { padding-top: clamp(28px, 3.2vw, 52px); }
+.rc-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+.rc-head h2 { margin: 0; font-size: var(--fs-h2); }
+
+/* 正文段落：统一行高与段距，两端对齐（中文长段对齐后右边缘才齐） */
+/* 正文限宽：中文在 16px 下超过 45 字一行就开始串行，长文必须收窄 */
+.rc-lead { margin-top: 22px; max-width: 720px; }
+.rc-it-paras { max-width: 720px; }
+/* 全站 p 有一条 max-width:544px 的正文限宽（1440 下约 34 字，适合卡片刻文案）。
+   文章正文 720 刚好 45 字，要放开它，否则外层收到 720、里面仍然只有 544，
+   右边空出一大块白。 */
+.rc-lead p, .rc-it-paras p, .rc-summary p { max-width: none; }
+.rc-lead p,
+.rc-it-paras p,
+.rc-summary p {
+  margin: 0 0 18px; font-size: 16px; line-height: 1.95; color: var(--ink);
+  text-align: justify; text-justify: inter-ideograph;
+}
+.rc-lead p:last-child, .rc-it-paras p:last-child, .rc-summary p:last-child { margin-bottom: 0; }
+
+/* 章节标题：粗横线压住，和上面的报信息区断开 */
+.rc-chapter { margin-top: clamp(40px, 4.5vw, 64px); }
+.rc-ch-head {
+  display: flex; align-items: baseline; gap: 14px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--ink);
+}
+/* 章节号去掉：推文里「PART 01/02」是章节内的条目编号，章节本身没有编号，
+   两套数字并排（章节 02、条目 01）读者分不清层级，编号只留给条目。 */
+.rc-ch-no { font-size: 11px; letter-spacing: .18em; color: var(--gold); font-variant-numeric: tabular-nums; }
+.rc-ch-head h3 { margin: 0; font-size: calc(var(--fs-h3) * 1.2); }
+.rc-ch-lead { margin-top: 18px; }
+.rc-ch-note { margin: 22px 0 0; font-size: 15px; line-height: 1.9; color: var(--ink); }
+
+/* 条目：编号贴左，姓名职务一行，分享题目另起一行缩进对齐 */
+.rc-item { padding: 34px 0 36px; border-bottom: 1px solid var(--line); }
+.rc-item:last-of-type { border-bottom: 0; padding-bottom: 8px; }
+.rc-it-head { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 6px 16px; align-items: baseline; margin-bottom: 22px; }
+.rc-it-no { font-size: 12px; letter-spacing: .12em; color: var(--gold); font-variant-numeric: tabular-nums; }
+.rc-it-who strong { display: block; font-size: 19px; letter-spacing: .01em; }
+.rc-it-who span { display: block; margin-top: 5px; font-size: 13px; color: var(--muted); }
+.rc-it-talk { grid-column: 2; margin: 10px 0 0; font-size: 15px; font-weight: 600; line-height: 1.6; }
+
+/* 左文右图：文字一栏，图组一栏；窄屏上下叠 */
+/* 照片顶对齐文字，不要居中。
+   居中会让「题目」和正文之间被撑出一个空洞（照片 255 高、正文只有两行时最明显），
+   读起来像排版坏了。顶对齐时多余留白只落在图的下方，视觉上就是照片比文字长，正常。 */
+.rc-it-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: clamp(24px, 3vw, 44px); align-items: start; }
+
+/* 图组容器 + 「左右滑动」提示：一张时不提示，多张时告诉读者还能划 */
+.rc-figs { position: relative; }
+.rc-fig-hint { display: block; margin-top: 8px; font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+.rc-figs-wide { margin-top: 24px; }
+
+/* 图组：横向滑动（对应推文的「左右滑动查看更多」），不用 JS */
+.rc-strip {
+  display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory;
+  border-radius: 4px; scrollbar-width: thin;
+}
+.rc-strip > a { flex: 0 0 100%; scroll-snap-align: start; }
+.rc-strip img {
+  display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 4px; background: #efece6;
+}
+.rc-strip-wide > a { flex: 0 0 calc((100% - 16px) / 3); }
+
+/* 总结：段落 + 编号共识 + 图组 */
+.rc-summary { margin-top: clamp(40px, 4.5vw, 64px); }
+.rc-points { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 0; }
+.rc-points li {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px;
+  padding: 15px 0; border-top: 1px solid var(--line);
+}
+.rc-points li:last-child { border-bottom: 1px solid var(--line); }
+.rc-pt-no { font-size: 12px; color: var(--gold); padding-top: 3px; font-variant-numeric: tabular-nums; }
+.rc-points li > span:last-child { font-size: 15px; line-height: 1.8; }
+
+@media (max-width: 1080px) {
+  .dt-cols.has-recap { grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); }
+  .rc-it-body { grid-template-columns: 1fr; gap: 22px; }
+  .rc-strip-wide > a { flex: 0 0 calc((100% - 8px) / 2); }
+}
+@media (max-width: 760px) {
+  .dt-cols.has-recap { grid-template-columns: 1fr; }
+  .rc-lead p, .rc-it-paras p, .rc-summary p { font-size: 15.5px; line-height: 1.9; }
+  .rc-it-head { grid-template-columns: 36px minmax(0, 1fr); }
+  .rc-strip img { aspect-ratio: 3 / 2; }
+  .rc-strip-wide > a { flex: 0 0 100%; }
+}
+
+/* 「看活动回顾 ↓」锚点跳转时，固定导航 72px 会压住标题，留出 96px */
+#recap { scroll-margin-top: 96px; }
