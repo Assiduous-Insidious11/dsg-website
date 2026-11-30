@@ -7,14 +7,14 @@
   <title>DSG 管理后台</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="DSG 官网内容管理后台，仅限授权人员使用。">
-  <link rel="stylesheet" href="assets/admin.css?v=20261126e">
+  <link rel="stylesheet" href="assets/admin.css?v=20261126g">
   <script defer src="assets/alpine.min.js"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
   <script src="assets/embedded-data.js?v=20261120d"></script>
   <script src="assets/theme.js?v=20261119a"></script>
-  <script src="assets/admin.js?v=20261126i"></script>
+  <script src="assets/admin.js?v=20261126k"></script>
 </head>
-<body x-data="dsgAdmin()" x-init="init()">
+<body x-data="dsgAdmin()" x-init="init()" :class="{'nav-open': navOpen}">
   <template x-if="!session.active">
     <main class="login-shell">
       <section class="login-panel">
@@ -49,9 +49,9 @@
           <div><strong>管理后台</strong><span x-text="currentRole.name"></span></div>
         </div>
         <nav>
-          <button :class="{active: activeModule==='dashboard'}" @click="activeModule='dashboard'">总览</button>
+          <button :class="{active: activeModule==='dashboard'}" @click="activeModule='dashboard'; navOpen=false">总览</button>
           <template x-for="m in navModules" :key="m.id">
-            <button :class="{active: activeModule===m.id}" @click="activeModule=m.id">
+            <button :class="{active: activeModule===m.id}" @click="activeModule=m.id; navOpen=false">
               <span x-text="m.label"></span>
             </button>
           </template>
@@ -62,7 +62,14 @@
         </div>
       </aside>
 
+      <div class="nav-backdrop" x-show="navOpen" @click="navOpen=false"></div>
+
       <main class="workspace">
+        <!-- 窄屏专用：侧栏收成抽屉，这里给一个开关（桌面端不显示） -->
+        <button type="button" class="nav-toggle" @click="navOpen = !navOpen"
+                :aria-expanded="navOpen ? 'true' : 'false'" aria-label="打开菜单">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>菜单
+        </button>
         <header class="topbar">
           <div>
             <span class="eyebrow">DSG Content Operations</span>
@@ -222,8 +229,10 @@
                         <div class="nav-child" :class="{off: !child.visible}">
                           <input :value="child.label" @change="child.label = $event.target.value; persistNav('修改二级菜单文字')" placeholder="二级菜单文字">
                           <input :value="child.href" @change="child.href = $event.target.value; persistNav('修改二级菜单跳转')" placeholder="events-city.html">
-                          <button type="button" class="mini" @click="child.visible = !child.visible; persistNav('切换二级菜单显示')" x-text="child.visible ? '显示中' : '已隐藏'"></button>
-                          <button type="button" class="mini danger" @click="navRemove(child, true, item)">删除</button>
+                          <div class="nav-child-actions">
+                            <button type="button" class="mini" @click="child.visible = !child.visible; persistNav('切换二级菜单显示')" x-text="child.visible ? '显示中' : '已隐藏'"></button>
+                            <button type="button" class="mini danger" @click="navRemove(child, true, item)">删除</button>
+                          </div>
                         </div>
                       </template>
                     </div>
@@ -283,6 +292,9 @@
               <div class="panel-head metric-head">
                 <h2>首页数字带（5 格）</h2>
                 <button class="secondary mini" type="button" @click="siteReset()">恢复线上</button>
+              </div>
+              <div class="metric-head-row" aria-hidden="true">
+                <span>名称</span><span>数值</span><span>单位</span><span>显示文字（可留空）</span>
               </div>
               <template x-for="(m, i) in homeMetrics" :key="i">
                 <div class="metric-row">
@@ -733,6 +745,12 @@
             <button class="primary">保存会议草稿</button>
           </form>
           </template>
+          <div class="editor-panel empty-panel" x-show="!selected.events">
+            <div>
+              <b>还没选会议</b>
+              <p>从左边点任意一场，右边会列出它的全部字段：时间地点、嘉宾名单、活动流程、参会企业、海报与发布状态。想新建就点左上角「新增会议」。</p>
+            </div>
+          </div>
         </section>
 
         <section x-show="activeModule==='ai'" class="manager-layout">
@@ -762,6 +780,12 @@
             <button class="primary">保存 AI 案例草稿</button>
           </form>
           </template>
+          <div class="editor-panel empty-panel" x-show="!selected.ai">
+            <div>
+              <b>还没选案例</b>
+              <p>从左边点一个案例，右边编辑它的行业、业务痛点、解决方案与业务价值。新增点左上角「新增案例」。</p>
+            </div>
+          </div>
         </section>
 
         <section x-show="activeModule==='insights'" class="manager-layout">
@@ -788,6 +812,12 @@
             <button class="primary">保存洞察草稿</button>
           </form>
           </template>
+          <div class="editor-panel empty-panel" x-show="!selected.insights">
+            <div>
+              <b>还没选文章</b>
+              <p>从左边点一篇，右边改标题、类型、日期与摘要。新增点左上角「新增洞察」。</p>
+            </div>
+          </div>
         </section>
 
         <!-- 权限管理：只有超级管理员进得来（见 admin.js 的 can()），其他角色连入口都不显示 -->
@@ -842,6 +872,12 @@
             <button class="primary" :disabled="selected.role.locked">保存权限配置</button>
           </form>
           </template>
+          <div class="editor-panel empty-panel" x-show="!selected.role">
+            <div>
+              <b>还没选角色</b>
+              <p>从左边点一个角色，右边勾选它能进哪些模块。上面那张矩阵是全部角色的授权总览，一眼能看出谁管哪块。</p>
+            </div>
+          </div>
         </section>
 
         <!-- 线索管理：受限数据，仅授权角色可见，导出需留痕 -->

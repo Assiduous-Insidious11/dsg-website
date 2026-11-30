@@ -276,18 +276,6 @@
       "p": "Small tables, dinner, case dismantling and peer questioning — the core experience that sets this programme apart from a conference."
     }
   },
-  "events-calendar": {
-    "s1": {
-      "eye": "Calendar",
-      "h1": "Twelve boxes for the year, the whole DSG schedule in view.",
-      "p": "Switch by year, one box per month. Each box holds that month's sessions and categories; open it to see dates, themes, industries and cities, then go through to the individual event."
-    },
-    "s2": {
-      "p": "Open a month to see every session in it",
-      "a": "Details",
-      "h4": "Highlights"
-    }
-  },
   "event-detail": {
     "s1": {
       "span": "Theme"

@@ -6,7 +6,7 @@
  *      → localStorage 发布队列（后台"发布到前台"后立即覆盖，实现跨页面同步）
  *   2. 渲染统一：在页面 <div data-dsg-sync></div> 处渲染
  *      【活动日历（月历）+ 近期活动列表】；没有挂载点的页面自动在 footer 前插入。
- *   3. 事件统一：所有"活动详情/报名"链接指向同一个 events-calendar.html / event-detail.html，
+ *   3. 事件统一：所有"活动详情/报名"链接指向同一个 event-detail.html，日历统一指向 events.html#calendar，
  *      与日历页完全一致。
  * 依赖：Alpine.js（x-data 由各页面 site.js 提供，本组件只做数据同步与渲染补强）。
  */
@@ -126,7 +126,7 @@
       html += '<div class="sync-head"><div><span class="meta">' + (isEn ? "Upcoming" : "近期安排") + '</span>';
       html += '<h2>' + (isEn ? "Events Calendar" : "活动日历") + '</h2>';
       html += '<p class="muted">' + (isEn ? "Browse upcoming events and reserve your seat." : "查看近期活动安排，可直接报名参加。") + '</p></div>';
-      html += '<a class="btn secondary" href="' + (isEn ? "events-calendar-en.html" : "events-calendar.html") + '">' + (isEn ? "Full Calendar" : "完整日历") + '</a></div>';
+      html += '<a class="btn secondary" href="' + (isEn ? "events-en.html#calendar" : "events.html#calendar") + '">' + (isEn ? "Full Calendar" : "完整日历") + '</a></div>';
       html += '<div class="sync-grid">';
       // 月历
       html += '<div class="sync-calendar month-calendar"><div class="month-toolbar"><div><h3>' + escapeHtml(monthTitle) + '</h3></div></div>';

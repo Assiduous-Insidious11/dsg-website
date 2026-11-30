@@ -1482,7 +1482,7 @@
       var cat = p.get("cat") || "";
       var m = p.get("m") || "";
       var map = {
-        home: "index", events: "events", calendar: "events-calendar",
+        home: "index", events: "events", calendar: "events",
         summits: "events-summits", city: "events-city", elite: "events-elite-talks",
         insights: "insights", ai: "supply-chain-ai", about: "about", contact: "contact"
       };
@@ -1490,9 +1490,11 @@
       if (base === "index") target = file("index");
       else if (base === "events") {
         var q = [];
-        if (cat) q.push("cat=" + encodeURIComponent(cat));
-        else if (m) q.push("m=" + encodeURIComponent(m));
-        target = file("events") + (q.length ? "?" + q.join("&") : "");
+        if (from !== "calendar") {
+          if (cat) q.push("cat=" + encodeURIComponent(cat));
+          else if (m) q.push("m=" + encodeURIComponent(m));
+        }
+        target = file("events") + (from === "calendar" ? "#calendar" : (q.length ? "?" + q.join("&") : ""));
       } else if (base) target = file(base);
     }
 

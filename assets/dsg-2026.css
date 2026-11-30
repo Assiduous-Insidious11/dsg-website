@@ -3236,3 +3236,214 @@ html[lang="en"] .program-hero p {
 @media (max-width: 760px) {
   .program-hero .program-visual.dt-hero-visual > img.dt-hero-kv { height: 360px; padding: 6px; }
 }
+
+/* ============================================================
+   2026-11-27：首屏背景从「旋涡图案」改为真实会议照片
+   · 图：assets/photos/hero/hero-salon-1824.webp（2026-11-27 南京站沙龙合影）
+   · 仍然读 --hero-bg，后台「外观设置 → 首屏背景图」换路径即换图，两页同时生效
+   · 桌面端：满幅 cover + 左侧渐深蒙版（原来靠右侧留白避开图案，照片没有留白，
+     所以改用蒙版压暗，白字才压得住）
+   · 手机端：维持「图带在上、文字在下」，3:2 与这张图 1.51 几乎同比例，不裁人
+   · 要退回旋涡：删掉本段即可，原有规则一条没动
+   ============================================================ */
+:root {
+  --hero-photo: url("photos/hero/hero-salon-1824.webp?v=20261127a");
+}
+
+@media (min-width: 901px) {
+  .hero::before {
+    background-image: var(--hero-bg, var(--hero-photo));
+    background-size: cover;
+    background-position: center 68%;
+    background-repeat: no-repeat;
+  }
+  /* 左侧压暗到近乎纯色，往右逐渐透出照片；右侧留 10% 微暗压住高光 */
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(13, 24, 45, .98) 0%,
+      rgba(13, 24, 45, .96) 30%,
+      rgba(13, 24, 45, .86) 44%,
+      rgba(13, 24, 45, .52) 60%,
+      rgba(13, 24, 45, .16) 78%,
+      rgba(13, 24, 45, .26) 100%
+    );
+  }
+
+  html[lang="zh-CN"] .ev-banner-bg {
+    background-image: var(--hero-bg, var(--hero-photo));
+    background-size: cover;
+    background-position: center 68%;
+    background-repeat: no-repeat;
+  }
+  html[lang="zh-CN"] .ev-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(13, 24, 45, .98) 0%,
+      rgba(13, 24, 45, .96) 30%,
+      rgba(13, 24, 45, .86) 44%,
+      rgba(13, 24, 45, .52) 60%,
+      rgba(13, 24, 45, .16) 78%,
+      rgba(13, 24, 45, .26) 100%
+    );
+  }
+}
+
+@media (max-width: 900px) {
+  /* 图带：3:2 与素材 1.51 基本同比例，居中即可，不裁掉两侧的人 */
+  .hero::before {
+    background-image: var(--hero-bg, var(--hero-photo));
+    background-size: cover;
+    background-position: center 42%;
+  }
+}
+
+/* ============================================================
+   2026-11-30 活动页首屏 v3：分屏（左文右图）+ 整宽数字带
+   依据 11-25 评审会：真实会议照片、图不能太大、焦点应落在数字上、
+   标题去标点、数字逐条跳上来并涨数。旧 .ev-banner 保留未删（已无引用）。
+   ============================================================ */
+.evh{position:relative;background:#0d182d;color:#fff;overflow:hidden}
+.evh .container{
+  display:block;
+  padding-top:clamp(40px,4.4vw,70px);
+  padding-bottom:clamp(32px,3.6vw,54px);
+}
+.evh-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.66fr);
+  gap:clamp(28px,4vw,58px);
+  align-items:center;
+}
+.evh-copy{min-width:0}
+.evh-copy .eyebrow{
+  display:inline-block;margin:0 0 clamp(12px,1.4vw,20px);
+  font-size:clamp(12px,1.05vw,15px);font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;color:#c9a86a;
+}
+.evh-copy h1{
+  margin:0;
+  font-size:clamp(28px,3.1vw,46px);line-height:1.26;font-weight:500;color:#fff;
+  /* 2026-11-30：标题按「汉字网格」逐列对齐，不是只把两端拉齐。
+     两行必须落在同一套格子上：汉字每字占 1em，DSG + 左右各 0.5em 合计 3em，
+     于是第二行 构建(2) + 3 + 的活动生态(5) = 10em，与第一行 10 个汉字严丝合缝，
+     「到」对「的」、「闭门深」对「活动生」逐列重合。
+     所以 letter-spacing 必须是 0——任何负值都会让两行累计误差不同，格子越走越偏；
+     也不能用 justify——它会在字间插空隙，直接破坏格子。 */
+  letter-spacing:0;
+  width:fit-content;
+  max-width:min(15em,100%);
+  text-align:left;
+}
+/* DSG 定宽 2em（= 两个汉字宽），左右各留半个字宽的间距，合计正好 3 字。
+   数据层写 {{DSG}} 就会渲染成这个 .nw，改文案也不用动结构。 */
+.evh-copy h1 .nw{
+  display:inline-block;
+  width:2em;
+  margin:0 .5em;
+  text-align:center;
+  letter-spacing:0;
+  vertical-align:baseline;
+}
+.evh-lead{
+  margin:clamp(14px,1.5vw,20px) 0 0;
+  max-width:36em;
+  font-size:clamp(14px,1.02vw,16px);line-height:1.75;
+  color:rgba(255,255,255,.7);
+}
+.evh-fig{
+  margin:0;position:relative;overflow:hidden;border-radius:14px;
+  aspect-ratio:4/3;background:#0b0d10;
+  box-shadow:0 18px 44px rgba(0,0,0,.34);
+}
+.evh-fig img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.evh-band{
+  /* 五格不按等分列，改按内容宽度 + 两端对齐：
+     等分列时每格左对齐，末格右边会空出一截，五格之间的空隙看着不匀；
+     改 max-content + space-between 后，首格贴左、末格贴右，四道空隙相等。
+     手机端由下方 @media 改回两列等分，这里不影响。 */
+  display:grid;grid-template-columns:repeat(5,max-content);
+  justify-content:space-between;
+  gap:clamp(12px,1.8vw,30px);
+  margin-top:clamp(30px,3.4vw,52px);
+  padding-top:clamp(20px,2.2vw,30px);
+  border-top:1px solid rgba(201,168,106,.34);
+}
+.evh-stat{display:flex;flex-direction:column;gap:7px;min-width:0}
+.evh-num{
+  display:block;
+  font-size:clamp(28px,3.3vw,48px);line-height:1.02;font-weight:500;
+  letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:#fff;
+}
+.evh-num .u{font-size:.34em;font-weight:400;margin-left:6px;color:rgba(255,255,255,.58);letter-spacing:0}
+.evh-lab{font-size:clamp(12px,.92vw,14px);line-height:1.4;color:rgba(255,255,255,.66);letter-spacing:.01em}
+
+/* 入场：默认全部可见；只有脚本确认支持动效时，才由 .evh-ready 把初始态压成透明 */
+.evh-band.evh-ready .evh-stat{opacity:0;transform:translateY(18px)}
+.evh-band.evh-ready .evh-stat.in{
+  opacity:1;transform:none;
+  transition:opacity .5s ease,transform .62s cubic-bezier(.22,.61,.36,1);
+}
+
+@media (max-width:900px){
+  .evh-grid{grid-template-columns:1fr;gap:24px}
+  .evh-copy h1{font-size:clamp(24px,6.4vw,32px);max-width:100%}
+  .evh-lead{font-size:14px;max-width:none}
+  .evh-lead .br-ev{display:none}
+  .evh-fig{aspect-ratio:16/10;border-radius:10px}
+  .evh-band{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:18px 14px;margin-top:26px;padding-top:20px}
+  .evh-num{font-size:24px}
+}
+@media (max-width:420px){
+  .evh-band{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .evh-num{font-size:22px}
+}
+
+/* ============================================================
+   2026-11-30 活动页左右边界对齐（改的是首屏，不是日历区）
+
+   量出来的事实：全站正文左边缘在 136（导航 logo、首页/洞察页标题都在 136），
+   因为 .section 先按 min(--site-max, 100%-144px) 收一次、内部 .container
+   再补 64px 内边距；而首屏 .evh 直接挂在 .container 上，只收了一次，
+   左边缘落在 100 —— 比全站多出 36px，右边缘同样多出 36px。
+   所以首屏比下面「活动日历」宽出去一圈，两块的左右两条线都对不上。
+
+   做法：给首屏的 .container 补上 .section 那层宽度约束，
+   内容回到 136–1304，与导航、与下面的标题/筛选/日历卡片、与全站其他页同线。
+   只影响 .evh 这一块，不动 .container / .section 全局规则。
+   ============================================================ */
+.evh > .container,
+.ev-banner > .container{
+  /* 只加最大宽度，不改 width（仍是 .container 的 --page-w + 64px 内边距）：
+     窄屏时 1296 把内容压到 136–1304，与 .section 一致；
+     大屏时 --page-w 只有 1368，max-width 不再生效，内容 340–1580，也与 .section 一致。
+     英文版 events-en.html 还在用旧的 .ev-banner 首屏，同一条规则一并加上，
+     免得两边首屏和下面的活动日历错开不同的距离。 */
+  max-width: min(var(--site-max), calc(100% - (var(--site-pad) * 2)));
+}
+
+/* 竖向节奏：标题 → 筛选 40，筛选 → 日历 24，区块上下各 48（都是 8 的倍数） */
+#calendar.section{
+  padding-top:clamp(32px,3.2vw,48px);
+  padding-bottom:clamp(32px,3.2vw,48px);
+}
+#calendar .section-head{margin-bottom:clamp(24px,2.8vw,40px)}
+#calendar .filters{margin-bottom:24px}
+/* 眉标金线到文字 10px，文字到标题 6px：两级紧一档，不再像断成两行 */
+#calendar .eyebrow::before{margin-bottom:10px}
+#calendar .section-head h2{margin-top:6px}
+
+@media (max-width:920px){
+  #calendar .section-head{margin-bottom:20px}
+  #calendar .filters{margin-bottom:16px}
+}

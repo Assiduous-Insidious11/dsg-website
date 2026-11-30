@@ -3,12 +3,25 @@
   "updatedAt": "2026-11-25",
   "navStyle": "text",
   "navStyleOptions": [
-    { "value": "text", "label": "文字菜单（当前线上）" },
-    { "value": "button", "label": "按钮式菜单" }
+    {
+      "value": "text",
+      "label": "文字菜单（当前线上）"
+    },
+    {
+      "value": "button",
+      "label": "按钮式菜单"
+    }
   ],
   "showLangSwitch": true,
-  "langSwitch": { "label": "EN", "href": "index-en.html" },
-  "cta": { "label": "预约咨询", "href": "contact.html", "visible": true },
+  "langSwitch": {
+    "label": "EN",
+    "href": "index-en.html"
+  },
+  "cta": {
+    "label": "预约咨询",
+    "href": "contact.html",
+    "visible": true
+  },
   "items": [
     {
       "id": "home",
@@ -23,10 +36,30 @@
       "href": "events.html",
       "visible": true,
       "children": [
-        { "id": "events-calendar", "label": "活动日历", "href": "events-calendar.html", "visible": true },
-        { "id": "events-summits", "label": "年度峰会", "href": "events-summits.html", "visible": true },
-        { "id": "events-city", "label": "城市沙龙", "href": "events-city.html", "visible": true },
-        { "id": "events-elite-talks", "label": "精英六人谈", "href": "events-elite-talks.html", "visible": true }
+        {
+          "id": "events-calendar",
+          "label": "活动日历",
+          "href": "events.html#calendar",
+          "visible": true
+        },
+        {
+          "id": "events-summits",
+          "label": "年度峰会",
+          "href": "events-summits.html",
+          "visible": true
+        },
+        {
+          "id": "events-city",
+          "label": "城市沙龙",
+          "href": "events-city.html",
+          "visible": true
+        },
+        {
+          "id": "events-elite-talks",
+          "label": "精英六人谈",
+          "href": "events-elite-talks.html",
+          "visible": true
+        }
       ]
     },
     {

@@ -77,6 +77,8 @@ function dsgAdmin() {
     // 换电脑、换人各登各的，后台不再绑定某一台机器。
     ghLogin: "",
     loginOpen: false,
+    // 手机 / 窄屏（≤980px）侧栏默认收起，点「菜单」展开成抽屉，选完自动关
+    navOpen: false,
     tokenInput: "",
     tokenBusy: false,
     loginError: "",
@@ -1469,7 +1471,7 @@ function dsgAdmin() {
       home: "首页", about: "关于我们", consult: "轻咨询", contact: "联系我们",
       insights: "行业洞察", privacy: "隐私条款", "supply-chain-ai": "供应链AI创新专区",
       events: "活动中心", "events-summits": "年度峰会", "events-city": "城市沙龙",
-      "events-elite-talks": "精英六人谈", "events-calendar": "活动日历", "event-detail": "活动详情"
+      "events-elite-talks": "精英六人谈", "event-detail": "活动详情"
     },
     BLOCK_KIND: {
       h1: "主标题", h2: "标题", h3: "小标题", h4: "小标题", p: "正文",

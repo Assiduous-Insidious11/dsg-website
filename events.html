@@ -5,7 +5,7 @@
   <link rel="icon" type="image/png" href="assets/optimized/logo_favicon.png">
   <title>活动中心 | DSG 数创时代</title>
   <link rel="stylesheet" href="assets/styles.css?v=20261119u">
-  <link rel="stylesheet" href="assets/dsg-2026.css?v=20261126a">
+  <link rel="stylesheet" href="assets/dsg-2026.css?v=20261130c">
   <script defer src="assets/alpine.min.js"></script>
   <script src="assets/embedded-data.js?v=20261125n"></script>
   <script src="assets/theme.js?v=20261119a"></script>
@@ -33,50 +33,52 @@
 <!-- seo:end -->
 </head>
 <body x-data="dsgApp('events')" x-init="applyCatFromUrl()" class="page-events">
-  <header class="site-header"><nav class="nav"><a class="brand" href="index.html"><img src="assets/optimized/logo_full.webp" alt="DSG"></a><div class="nav-links"><a href="index.html">首页</a><div class="nav-item"><a class="active" href="events.html?v=20261119s">活动</a><div class="dropdown"><a href="events-calendar.html">活动日历</a><a href="events-summits.html">年度峰会</a><a href="events-city.html">城市沙龙</a><a href="events-elite-talks.html">精英六人谈</a></div></div><a href="supply-chain-ai.html">供应链AI创新专区</a><a href="insights.html">行业洞察</a><a href="about.html">关于 DSG</a><a href="contact.html">联系我们</a></div><button class="nav-burger" type="button" aria-label="展开菜单" aria-expanded="false"><span></span><span></span><span></span></button><a class="nav-cta" href="contact.html">预约咨询</a><a class="lang-toggle" href="events-en.html">EN</a></nav></header>
+  <header class="site-header"><nav class="nav"><a class="brand" href="index.html"><img src="assets/optimized/logo_full.webp" alt="DSG"></a><div class="nav-links"><a href="index.html">首页</a><div class="nav-item"><a class="active" href="events.html?v=20261119s">活动</a><div class="dropdown"><a href="events.html#calendar">活动日历</a><a href="events-summits.html">年度峰会</a><a href="events-city.html">城市沙龙</a><a href="events-elite-talks.html">精英六人谈</a></div></div><a href="supply-chain-ai.html">供应链AI创新专区</a><a href="insights.html">行业洞察</a><a href="about.html">关于 DSG</a><a href="contact.html">联系我们</a></div><button class="nav-burger" type="button" aria-label="展开菜单" aria-expanded="false"><span></span><span></span><span></span></button><a class="nav-cta" href="contact.html">预约咨询</a><a class="lang-toggle" href="events-en.html">EN</a></nav></header>
   <main>
-    <!-- 活动页首屏（2026-11-18 评审）：
-         只留一整幅现场横幅，标题用白色大字直接压在图上，不再单独排一行副文；
-         banner 下面的三枚分类 pill 一并去掉，手机打开一屏就能看见日历。 -->
-    <section class="ev-banner" data-block="events-banner">
-      <div class="ev-banner-bg" role="img" aria-label="DSG 活动生态"></div>
-      <div class="ev-banner-inner">
-        <span class="eyebrow" data-bind="events.s1.eye">Events</span>
-        <h1 data-bind="events.s1.h1" data-bind-br="br-title">从年度峰会到闭门深聊，<br class="br-title">构建 DSG 的活动生态。</h1>
-        <p class="ev-lead" data-bind="events.s1.lead" data-bind-br="br-ev">活动中心按照三层结构组织：年度峰会负责品牌势能，<br class="br-ev">城市沙龙负责区域转化，精英六人谈负责高密度交流。</p>
-        <!-- 数字带（2026-11-20）：原为 banner 下方独立一屏（.ev-stats），
-             按用户要求移入首屏、压在文字下方；原来的独立 section 已删，避免同一组数字出现两次。
-             五项数据仍读 site.json 的 homeMetrics，页面不写死数值。
-             左边界与上方文字同一条竖线，右侧对称内收，五格等分不换行。 -->
-        <div class="st-band ev-hero-band" data-block="events-band">
-          <!-- 首屏兜底数字（2026-11-23）：原来这五格完全由脚本生成，数据文件没到之前这块是空的，
-               首屏要空 0.5~4 秒。现在按当前对外口径先写进 HTML，进来立刻可见；
-               数据一到由下面的模板接管，两边口径一致。改数字仍以 content/site.json 为准，
-               这里同步一份同值兜底即可。 -->
-          <div class="st-item" x-show="!homeMetrics.length">
-            <span class="st-num"><span>120</span><em class="u">场</em></span>
-            <span class="st-lab">产业活动</span>
+    <!-- 活动页首屏（2026-11-30 定版，依据 11-25 评审会）：
+         分屏——左栏文字，右栏一张真实会议照片（不满铺、不压字）；
+         标题去掉逗号句号；五格数字带整宽排在最下，进入视口时逐个上浮并涨数。
+         旧「整幅照片压字」的 .ev-banner 已停用，样式留在 dsg-2026.css 末尾备查。 -->
+    <section class="evh" data-block="events-banner">
+      <div class="container">
+        <div class="evh-grid">
+          <div class="evh-copy">
+            <span class="eyebrow" data-bind="events.s1.eye">Events</span>
+            <h1 data-bind="events.s1.h1" data-bind-br="br-title">从年度峰会到闭门深聊<br class="br-title">构建<span class="nw">DSG</span>的活动生态</h1>
+            <p class="evh-lead" data-bind="events.s1.lead" data-bind-br="br-ev">活动中心按照三层结构组织：年度峰会负责品牌势能，<br class="br-ev">城市沙龙负责区域转化，精英六人谈负责高密度交流。</p>
           </div>
-          <div class="st-item" x-show="!homeMetrics.length">
-            <span class="st-num"><span>10000+</span><em class="u">人次</em></span>
-            <span class="st-lab">企业高管</span>
+          <figure class="evh-fig">
+            <img src="assets/photos/EVT-2026-CITY-SH-1113/p02.webp" width="900" height="675"
+                 alt="DSG 城市沙龙闭门圆桌现场：二十余位企业决策者围坐讨论" fetchpriority="high">
+          </figure>
+        </div>
+        <!-- 数字带（2026-11-30 定版）：整宽排在首屏最下，进入视口时五格逐个上浮、数值从 0 涨到目标。
+             数据仍读 content/site.json 的 homeMetrics；下面五格是同口径兜底，避免数据未到时首屏空着。 -->
+        <div class="evh-band" data-block="events-band">
+          <div class="evh-stat" x-show="!homeMetrics.length">
+            <span class="evh-num"><span class="v">120</span><em class="u">场</em></span>
+            <span class="evh-lab">产业活动</span>
           </div>
-          <div class="st-item" x-show="!homeMetrics.length">
-            <span class="st-num"><span>5000</span><em class="u">家</em></span>
-            <span class="st-lab">参会企业</span>
+          <div class="evh-stat" x-show="!homeMetrics.length">
+            <span class="evh-num"><span class="v">10000+</span><em class="u">人次</em></span>
+            <span class="evh-lab">企业高管</span>
           </div>
-          <div class="st-item" x-show="!homeMetrics.length">
-            <span class="st-num"><span>113</span><em class="u">场</em></span>
-            <span class="st-lab">精英六人谈</span>
+          <div class="evh-stat" x-show="!homeMetrics.length">
+            <span class="evh-num"><span class="v">5000</span><em class="u">家</em></span>
+            <span class="evh-lab">参会企业</span>
           </div>
-          <div class="st-item" x-show="!homeMetrics.length">
-            <span class="st-num"><span>720</span><em class="u">位</em></span>
-            <span class="st-lab">分享嘉宾</span>
+          <div class="evh-stat" x-show="!homeMetrics.length">
+            <span class="evh-num"><span class="v">113</span><em class="u">场</em></span>
+            <span class="evh-lab">精英六人谈</span>
+          </div>
+          <div class="evh-stat" x-show="!homeMetrics.length">
+            <span class="evh-num"><span class="v">720</span><em class="u">位</em></span>
+            <span class="evh-lab">分享嘉宾</span>
           </div>
           <template x-for="item in homeMetrics" :key="item.label">
-            <div class="st-item">
-              <span class="st-num"><span x-text="metricText(item.metric)"></span><em class="u" x-text="item.unit"></em></span>
-              <span class="st-lab" x-text="item.label"></span>
+            <div class="evh-stat">
+              <span class="evh-num"><span class="v" x-text="metricText(item.metric)"></span><em class="u" x-text="item.unit"></em></span>
+              <span class="evh-lab" x-text="item.label"></span>
             </div>
           </template>
         </div>
@@ -85,12 +87,14 @@
 
     <section class="section compact" id="calendar" data-block="events-calendar">
       <div class="container">
-        <!-- 2026-11-25：这一块（CALENDAR / 活动日历 / 四个筛选按钮）任何视图下都常显，
-             且标题永久固定为「活动日历」。筛选只改下面的分类小标题，不改这里——
-             否则顶部会出现「年度峰会」紧接一行「年度峰会」，同一个词说两遍。 -->
+        <!-- 2026-11-30：全站只保留这一个日历。「一年 12 格」那页已删除，
+             导航里的「活动日历」统一指向 #calendar。
+             大标题用「活动日历」（与导航同名），第一个筛选用「全部活动」（视图名），
+             两者不重名，标题与筛选不会连着说同一个词。
+             眉标按用户要求用 Event Calendar（英文眉标 + 中文标题的做法）。 -->
         <div class="section-head">
           <div>
-            <span class="eyebrow">Calendar</span>
+            <span class="eyebrow">Event Calendar</span>
             <h2>活动日历</h2>
           </div>
         </div>
@@ -104,7 +108,7 @@
           <button class="filter" :class="{active: typeFilter === 'elite'}" @click="typeFilter = 'elite'">精英六人谈</button>
         </div>
 
-        <!-- 全部活动：月历。按系统日历的排法——周一起第一列，含前后月补格，
+        <!-- 活动日历：月历。按系统日历的排法——周一起第一列，含前后月补格，
              右上角直接选年选月，不再用「2026/2025/2024」三个并列页签。 -->
         <div class="syscal" x-show="typeFilter === 'all'">
           <div class="syscal-bar">
@@ -223,7 +227,7 @@
       </div>
     </section>
   </main>
-  <footer class="footer"><div class="footer-inner"><div>DSG 活动中心</div><div><a href="events-calendar.html">活动日历</a><a href="contact.html">联系我们</a></div><div class="footer-legal">© 2026 数创时代 DSG 保留所有权利 · <a href="privacy.html">隐私条款</a>
+  <footer class="footer"><div class="footer-inner"><div>DSG 活动中心</div><div><a href="events.html#calendar">活动日历</a><a href="contact.html">联系我们</a></div><div class="footer-legal">© 2026 数创时代 DSG 保留所有权利 · <a href="privacy.html">隐私条款</a>
 <!-- 备案号占位：取得 ICP 备案号后，把下面整行替换为
      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">沪ICP备XXXXXXXX号</a> -->
 </div>
@@ -264,5 +268,68 @@
       </form></div></div>
 <script src="assets/dsg-sync.js?v=20260917-eventsync"></script>
   <script src="assets/nav-blocks.js?v=20261125b" defer></script>
+<script>
+/* 首屏数字带入场（2026-11-30）：滚到这一格时五格依次上浮，数字从 0 涨到目标值，只播一次。
+   · 不支持 IntersectionObserver 或用户开了「减少动态效果」→ 不加隐藏态，直接显示终值；
+   · 数据若由 Alpine 后渲染（x-for），MutationObserver 会把新出现的格子补上动画。 */
+(function () {
+  var band = document.querySelector('.evh-band');
+  if (!band || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  function parse(raw) {
+    var m = raw.match(/^([\d,]+)(.*)$/);
+    if (!m) return null;
+    return { n: parseInt(m[1].replace(/,/g, ''), 10), comma: m[1].indexOf(',') > -1, tail: m[2] || '' };
+  }
+  function fmt(info, n) { return (info.comma ? n.toLocaleString('en-US') : String(n)) + info.tail; }
+
+  function animate(el, delay) {
+    if (el.dataset.played) return;
+    el.dataset.played = '1';
+    setTimeout(function () {
+      el.classList.add('in');
+      var v = el.querySelector('.v');
+      if (!v) return;
+      var info = parse((v.textContent || '').trim());
+      if (!info || !info.n) return;
+      var dur = 900, t0 = 0;
+      function frame(now) {
+        if (!t0) t0 = now;
+        var p = Math.min(1, (now - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        v.textContent = (p < 1) ? fmt(info, Math.round(info.n * e)) : fmt(info, info.n);
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+      /* 兜底：标签页被切到后台时 rAF 会暂停，靠定时器把最终值钉死，避免停在半路。 */
+      setTimeout(function () { v.textContent = fmt(info, info.n); }, dur + 150);
+    }, delay);
+  }
+
+  function collect() {
+    var items = [].slice.call(band.querySelectorAll('.evh-stat')).filter(function (el) {
+      return el.offsetParent !== null && !el.dataset.played;
+    });
+    items.forEach(function (el, i) { animate(el, i * 120); });
+  }
+
+  band.classList.add('evh-ready');
+  var armed = false;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      armed = true;
+      io.disconnect();
+      collect();
+      if ('MutationObserver' in window) {
+        new MutationObserver(function () { if (armed) collect(); })
+          .observe(band, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+      }
+    });
+  }, { threshold: 0.25 });
+  io.observe(band);
+})();
+</script>
 </body>
 </html>

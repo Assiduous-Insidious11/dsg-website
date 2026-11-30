@@ -345,6 +345,25 @@ textarea { min-height: 112px; resize: vertical; }
   align-items: start;
 }
 .tool-panel, .editor-panel { padding: 20px; }
+/* 2026-11-26：没选中条目时右侧原来是一片全白（模板没渲染，格子空着），
+   看着像页面坏了。给一个说得清的占位，告诉人下一步该点哪里。 */
+.empty-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  border: 1px dashed var(--line);
+  background: #fbfbfa;
+  text-align: center;
+}
+.empty-panel b { display: block; font-size: 15px; margin-bottom: 8px; }
+.empty-panel p {
+  margin: 0;
+  max-width: 34em;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
 .panel-head {
   display: flex;
   align-items: center;
@@ -448,13 +467,73 @@ textarea { min-height: 112px; resize: vertical; }
   color: var(--muted);
   font-weight: 600;
 }
+/* ===== 2026-11-26 窄屏抽屉开关（桌面端不出现） ===== */
+.nav-toggle {
+  display: none;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 13px;
+}
+.nav-toggle-bars,
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  display: block;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.nav-toggle-bars { position: relative; }
+.nav-toggle-bars::before,
+.nav-toggle-bars::after { content: ""; position: absolute; left: 0; }
+.nav-toggle-bars::before { top: -5px; }
+.nav-toggle-bars::after { top: 5px; }
+.nav-backdrop { display: none; }
+
 @media (max-width: 980px) {
   .login-panel, .admin-shell, .manager-layout, .permissions-layout, .dashboard-grid {
     grid-template-columns: 1fr;
   }
+  /* 2026-11-26：以前侧栏在窄屏照样整块铺开，手机打开只能看到 12 个菜单，
+     内容区被挤到第二屏以下。现在收成抽屉，默认不占位，点「菜单」才出来。 */
   .sidebar {
+    display: none;
     position: static;
     height: auto;
+  }
+  .nav-open .sidebar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 82vw;
+    max-width: 320px;
+    height: 100vh;
+    z-index: 60;
+    padding: 16px 18px;
+    overflow-y: auto;
+    box-shadow: 0 18px 48px rgba(0,0,0,.45);
+  }
+  .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(12,15,17,.48);
+  }
+  .nav-toggle {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
   .sidebar nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -471,6 +550,7 @@ textarea { min-height: 112px; resize: vertical; }
   .login-panel > div, .login-form { padding: 24px; }
   .login-panel h1 { font-size: 34px; }
   .sidebar nav, .form-grid, .filters { grid-template-columns: 1fr; }
+  .topbar h1 { font-size: 26px; }
 }
 
 /* 线索管理模块（v20260906） */
@@ -759,7 +839,22 @@ textarea { min-height: 112px; resize: vertical; }
 .nav-editor { display: grid; gap: 8px; }
 .nav-row { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 8px 10px; }
 .nav-row.off { background: #faf9f5; border-style: dashed; opacity: .72; }
-.nav-row-main { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr) auto; gap: 6px; align-items: center; }
+/* 2026-11-26：原来「菜单文字 + 跳转 + 4 个按钮」挤一行，输入框只剩 ~95px，
+   「供应链AI创新专区」被硬切成「供应链AI创新」。改成两行：上行两个输入框各占一半，
+   按钮独占下一行右对齐。 */
+.nav-row-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+}
+.nav-row-actions {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  gap: 4px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
 .nav-row input, .nav-child input {
   width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff;
 }
@@ -767,7 +862,14 @@ textarea { min-height: 112px; resize: vertical; }
 .nav-href { font-size: 12px; color: var(--muted); font-family: ui-monospace, Menlo, Consolas, monospace; }
 .nav-row-actions { display: inline-flex; gap: 4px; }
 .nav-children { display: grid; gap: 4px; margin: 8px 0 0 14px; padding-left: 10px; border-left: 2px solid var(--line); }
-.nav-child { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto auto; gap: 4px; align-items: center; }
+/* 二级菜单同理：原来 4 列挤一行，events-calendar.html 被切成 events-calendar.l */
+.nav-child { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; align-items: center; }
+.nav-child-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
 .nav-child.off { opacity: .55; }
 
 .mini {
@@ -861,3 +963,37 @@ textarea { min-height: 112px; resize: vertical; }
 .metric-row { display: grid; grid-template-columns: 1.1fr .9fr .6fr 1fr; gap: 4px; margin-bottom: 6px; }
 .metric-row input { padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; }
 .metric-row small { grid-column: 1 / -1; font-size: 10px; color: var(--muted); line-height: 1.4; }
+/* 4 个输入框原来没有列名，只能靠猜哪个是数值、哪个是单位 */
+.metric-head-row {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr .6fr 1fr;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.metric-head-row span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===== 2026-11-26 窄屏顶栏修正 =====
+   文件末尾的 .topbar{flex-wrap:wrap;align-items:center} 会盖掉上面 980px 断点，
+   结果手机端标题被居中、按钮散成三行。这里在最后重新压一遍。 */
+@media (max-width: 980px) {
+  .topbar { align-items: stretch; }
+  .topbar > div:first-child { text-align: left; }
+  .top-actions { width: 100%; }
+}
+@media (max-width: 620px) {
+  .top-actions { gap: 8px; }
+  .top-actions .primary { flex: 1 1 100%; }
+  .top-actions .save-state { display: none; }
+}
+@media (min-width: 621px) and (max-width: 980px) {
+  /* 平板宽度下四张数字卡单列太浪费，两列刚好 */
+  .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

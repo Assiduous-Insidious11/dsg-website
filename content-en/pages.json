@@ -95,25 +95,6 @@
     "layoutOwner": "engineering"
   },
   {
-    "id": "PAGE-EVENTS-CALENDAR",
-    "zhUrl": "events-calendar.html",
-    "enUrl": "events-calendar-en.html",
-    "title": "Events Calendar",
-    "language": "en-US",
-    "translationStatus": "translated",
-    "seo": {
-      "title": "Events Calendar | DSG Digital Service Group",
-      "description": "Browse the full DSG event schedule by month with a calendar view for quick discovery, and complete your registration on the detail page.",
-      "keywords": [
-        "DSG",
-        "Digital Service Group",
-        "Events Calendar"
-      ]
-    },
-    "editableRegions": [],
-    "layoutOwner": "engineering"
-  },
-  {
     "id": "PAGE-EVENT-DETAIL",
     "zhUrl": "event-detail.html",
     "enUrl": "event-detail-en.html",

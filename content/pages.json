@@ -95,25 +95,6 @@
     "layoutOwner": "engineering"
   },
   {
-    "id": "PAGE-EVENTS-CALENDAR",
-    "zhUrl": "events-calendar.html",
-    "enUrl": "events-calendar-en.html",
-    "title": "活动日历",
-    "language": "zh-CN",
-    "translationStatus": "static",
-    "seo": {
-      "title": "活动日历 | DSG 数创时代",
-      "description": "按月份查看 DSG 全量活动排期，月历视图快速发现，详情页完成报名决策。",
-      "keywords": [
-        "DSG",
-        "数创时代",
-        "活动日历"
-      ]
-    },
-    "editableRegions": [],
-    "layoutOwner": "engineering"
-  },
-  {
     "id": "PAGE-EVENT-DETAIL",
     "zhUrl": "event-detail.html",
     "enUrl": "event-detail-en.html",

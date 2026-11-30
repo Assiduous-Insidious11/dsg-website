@@ -50,8 +50,8 @@
         {
           "label": "活动日历",
           "labelEn": "Events Calendar",
-          "zhUrl": "events-calendar.html",
-          "enUrl": "events-calendar-en.html"
+          "zhUrl": "events.html#calendar",
+          "enUrl": "events-en.html#calendar"
         },
         {
           "label": "年度峰会",
