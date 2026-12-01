@@ -11,7 +11,7 @@
   "use strict";
 
   // 缓存版本号：内容更新时同步修改，用于绕过浏览器与 CDN 缓存
-  var CONTENT_VERSION = "4a6baf5fef02";
+  var CONTENT_VERSION = "a9f7a60bf784";
 
   var CONTENT_FILES = {
     events: "events",
@@ -110,6 +110,22 @@
     }
   };
 
+  /* 轻提示：收藏、复制链接这类动作给一句反馈。
+     没有它，点了按钮界面毫无变化，用户会以为没生效。 */
+  global.__dsgToast = function (msg) {
+    if (!msg) return;
+    var el = global.document.querySelector(".dsg-toast");
+    if (!el) {
+      el = global.document.createElement("div");
+      el.className = "dsg-toast";
+      global.document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    global.requestAnimationFrame(function () { el.classList.add("is-on"); });
+    global.clearTimeout(el.__t);
+    el.__t = global.setTimeout(function () { el.classList.remove("is-on"); }, 2600);
+  };
+
   global.dsgApp = function dsgApp(page) {
     /* 站点基础数据先取内嵌快照（2026-11-23）：
        assets/embedded-data.js 里有一份构建时生成的同源 site 快照，
@@ -148,6 +164,13 @@
       page: page,
       menuOpen: false,
       typeFilter: "all",
+      // 活动条目点图放大：只存一个地址，空串即关闭
+      zoomSrc: "",
+      // 收藏：读本地，按活动 id 存；换设备不同步（没有账号体系，不做假承诺）
+      favs: (function () {
+        try { return JSON.parse(global.localStorage.getItem("dsg-favs-v1") || "{}") || {}; }
+        catch (e) { return {}; }
+      })(),
       selectedEvent: null,
       dayPanel: null,
       selectedVideo: null,
@@ -1319,6 +1342,120 @@
         var ended = (event.date || "") < chinaToday;
         return isEn ? (ended ? "Archived" : "Upcoming") : (ended ? "已结束" : "未开始");
       },
+
+      /* ------------------------------------------------------------------
+       * 活动条目（2026-12-01 改版，左图右文统一卡片）
+       * 结构固定在 events.html，内容全部来自数据层，后台可改：
+       *   cardImage     左图（缺省回落到主图）—— 只给卡片用，不动详情页 heroImage
+       *   titleLines    标题分行，一行一句；没有就按破折号自动断
+       *   ctaLabel      报名按钮文字，缺省「立即报名」
+       * ---------------------------------------------------------------- */
+      cardEvents() {
+        if (this.typeFilter === "summit") return this.eventsOfCategorySorted("summit");
+        return this.recentRows(this.typeFilter, 6);
+      },
+      cardImage(event) {
+        // 优先用后台为卡片单独指定的主KV（cardImage）。
+        var own = String((event && event.cardImage) || "").trim();
+        if (own) return own;
+        // 城市沙龙里还没给KV的场次（北京站、深圳站）先拿主图顶上，避免整块空着看着像坏了；
+        // 峰会 / 精英六人谈按 2026-12-01 要求「先留图位，等新指令」，这里保持空位。
+        var type = String((event && (event.type || event.category)) || "");
+        if (type === "city") return String((event && (event.heroImage || event.image)) || "").trim();
+        return "";
+      },
+      /** 标题分行：优先用后台写好的 titleLines；否则在「——」「·」处断一次，最多两行 */
+      cardTitleLines(event) {
+        var lines = (event && Array.isArray(event.titleLines)) ? event.titleLines.filter(function (x) {
+          return x != null && String(x).trim() !== "";
+        }) : [];
+        if (lines.length) return lines.map(function (x) { return String(x).trim(); });
+        var t = String((event && event.title) || "").trim();
+        if (!t) return [""];
+        var cut = t.split(/——|--/);
+        if (cut.length >= 2 && cut[0].trim() && cut.slice(1).join("").trim()) {
+          return [cut[0].trim(), cut.slice(1).join("——").trim()];
+        }
+        return [t];
+      },
+      /** 日期 + 时段：2026-11-13 13:30-16:30（只有日期就只显示日期） */
+      cardWhen(event) {
+        var d = String((event && event.date) || "").trim();
+        // time 字段历史上混进过日期（"10月30日（周五） 14:00-17:00"），
+        // 这里先剥掉日期与周几，只留时段，避免「2026-10-30 10月30日（周五）14:00」这种重复。
+        var raw = String((event && event.time) || "").trim();
+        var stripped = raw
+          .replace(/^\s*\d{4}[-./]\d{1,2}[-./]\d{1,2}\s*/, "")
+          .replace(/^\s*\d{1,2}月\d{1,2}日?\s*/, "")
+          .replace(/^\s*[（(]\s*周[一二三四五六日天]\s*[)）]\s*/, "");
+        var hasClock = /\d{1,2}:\d{2}/.test(stripped);
+        // 时段统一成「13:30 - 17:00」，跟版式模板一致
+        var t = hasClock ? stripped.replace(/\s*[-–~～]\s*/g, " - ").replace(/\s+/g, " ").trim() : "";
+        if (!d) return hasClock ? t : raw;
+        if (t) return d + " " + t;
+        // 没有具体钟点：两天以上的场次显示成「2026-08-20 至 08-21」，别把 8月20-21日 硬拼在日期后面
+        var range = raw.match(/^\s*\d{1,2}月(\d{1,2})\s*[-–~～]\s*(\d{1,2})日?/);
+        if (range && d.length === 10 && Number(range[1]) === Number(d.slice(8, 10))) {
+          return d + " 至 " + d.slice(0, 8) + ("0" + range[2]).slice(-2);
+        }
+        return d;
+      },
+      /** 地点：城市 + 楼/酒店；两者相同就只写一次，不出现「上海 · 上海」 */
+      cardWhere(event) {
+        var city = String((event && event.city) || "").trim();
+        var venue = String((event && event.venue) || "").trim();
+        if (!venue) return city;
+        if (!city) return venue;
+        if (venue.indexOf(city) === 0) {
+          var rest = venue.slice(city.length).replace(/^[·\-—\s]+/, "").trim();
+          return rest ? city + " · " + rest : city;
+        }
+        if (venue === city) return city;
+        return city + " · " + venue;
+      },
+      isEventEnded(event) {
+        return String((event && event.date) || "") < chinaToday;
+      },
+      ctaLabelOf(event) {
+        var v = String((event && event.ctaLabel) || "").trim();
+        if (v) return v;
+        var isEn = (document.documentElement.lang || "").toLowerCase() === "en";
+        return isEn ? "Register" : "立即报名";
+      },
+      isFav(event) {
+        return !!(event && this.favs && this.favs[event.id]);
+      },
+      toggleFav(event) {
+        if (!event || !event.id) return;
+        var next = Object.assign({}, this.favs || {});
+        if (next[event.id]) delete next[event.id];
+        else next[event.id] = 1;
+        this.favs = next;
+        try { global.localStorage.setItem("dsg-favs-v1", JSON.stringify(next)); } catch (e) { /* 隐私模式忽略 */ }
+      },
+      /** 分享到微信：网页拿不到微信原生分享面板，能做的是把详情链接放进剪贴板，并给出下一步 */
+      shareWechat(event) {
+        var url = global.location.origin + global.location.pathname.replace(/[^/]*$/, "") + this.eventDetailUrl(event);
+        function done(ok) {
+          global.__dsgToast && global.__dsgToast(ok ? "链接已复制，打开微信粘贴给对方即可" : "复制失败，请手动复制地址栏链接");
+        }
+        if (global.navigator && global.navigator.clipboard && global.navigator.clipboard.writeText) {
+          global.navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
+        } else {
+          var ta = global.document.createElement("textarea");
+          ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+          global.document.body.appendChild(ta); ta.select();
+          var ok = false;
+          try { ok = global.document.execCommand("copy"); } catch (e) { ok = false; }
+          global.document.body.removeChild(ta);
+          done(ok);
+        }
+      },
+      zoomImage(src) {
+        if (!src) return;
+        this.zoomSrc = src;
+      },
+      closeZoom() { this.zoomSrc = ""; },
 
       /** 规模文案：只显示有口径的数字，pending 返回空串 */
       scaleText(event) {

@@ -1343,6 +1343,9 @@ function dsgAdmin() {
         },
         heroImage: "assets/module-city-v2.png",
         image: "assets/module-city-v2.png",
+        cardImage: "",   // 活动条目左侧主KV，留空则城市沙龙回落到主图
+        titleLines: [],  // 标题分行，一行一句
+        ctaLabel: "",    // 报名按钮文字，留空=立即报名
         summary: "请填写活动摘要。",
         tags: ["城市沙龙"],
         agenda: ["主题分享", "案例拆解", "圆桌交流"],
@@ -1491,6 +1494,9 @@ function dsgAdmin() {
             event.gallery = (event.gallery || []).concat([path]);
           } else if (kind === "poster") {
             event.poster = path;
+          } else if (kind === "card") {
+            // 只换卡片左图，不动详情页主图
+            event.cardImage = path;
           } else {
             event.image = path;
             event.heroImage = path;

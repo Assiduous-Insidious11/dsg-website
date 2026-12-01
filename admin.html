@@ -7,12 +7,12 @@
   <title>DSG 管理后台</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="DSG 官网内容管理后台，仅限授权人员使用。">
-  <link rel="stylesheet" href="assets/admin.css?v=4a6baf5fef02">
+  <link rel="stylesheet" href="assets/admin.css?v=a9f7a60bf784">
   <script defer src="assets/alpine.min.js"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
-  <script src="assets/embedded-data.js?v=4a6baf5fef02"></script>
+  <script src="assets/embedded-data.js?v=a9f7a60bf784"></script>
   <script src="assets/theme.js?v=20261119a"></script>
-  <script src="assets/admin.js?v=4a6baf5fef02"></script>
+  <script src="assets/admin.js?v=a9f7a60bf784"></script>
 </head>
 <body x-data="dsgAdmin()" x-init="init()" :class="{'nav-open': navOpen}">
   <template x-if="!session.active">
@@ -731,7 +731,12 @@
               <label>核对人<input x-model="selected.events.scale.expected.provenance.verifiedBy"></label>
               <label>核对日期<input type="date" x-model="selected.events.scale.expected.provenance.verifiedOn"></label>
               <label>批准人<input x-model="selected.events.approvedBy"></label>
-              <label class="full">主图（16:9 横图）<input x-model="selected.events.image" placeholder="assets/photos/…"><button type="button" class="secondary upload-btn" @click="pickImage('hero')">上传主图</button></label>
+              <label class="full">主图（16:9 横图，详情页用）<input x-model="selected.events.image" placeholder="assets/photos/…"><button type="button" class="secondary upload-btn" @click="pickImage('hero')">上传主图</button></label>
+              <!-- 2026-12-01 活动条目改版：卡片左图单独一张（主KV），
+                   不跟详情页主图混用——KV 换图时详情页的首图不受影响。 -->
+              <label class="full">卡片主KV（活动条目左侧那张，建议 16:9）<input x-model="selected.events.cardImage" placeholder="assets/photos/EVT-xxx/kv.webp"><button type="button" class="secondary upload-btn" @click="pickImage('card')">上传KV</button></label>
+              <label class="full">标题分行（一行一句，前台按这个断句排）<textarea rows="2" :value="linesOf(selected.events.titleLines)" @input="setLines(selected.events, 'titleLines', $event.target.value)" placeholder="智造·韧行&#10;2026 DSG 外企制造业 AI 落地与数字化突围沙龙"></textarea></label>
+              <label>报名按钮文字<input x-model="selected.events.ctaLabel" placeholder="留空=立即报名"></label>
               <label class="full">现场照片（每行一个路径）<textarea rows="3" :value="joinList(selected.events.gallery)" @input="selected.events.gallery = splitList($event.target.value)" placeholder="assets/photos/EVT-xxx/01.webp"></textarea><button type="button" class="secondary upload-btn" @click="pickImage('gallery')">上传现场照</button></label>
               <label class="full">活动海报（整张竖版，详情页中栏）<input x-model="selected.events.poster" placeholder="assets/photos/EVT-xxx/poster.webp"><button type="button" class="secondary upload-btn" @click="pickImage('poster')">上传海报</button></label>
               <label>嘉宾栏标题<input x-model="selected.events.docGuestTitle" placeholder="演讲嘉宾 / 在邀·拟邀嘉宾 / 参会嘉宾"></label>
