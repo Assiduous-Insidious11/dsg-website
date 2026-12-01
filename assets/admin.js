@@ -759,6 +759,9 @@ function dsgAdmin() {
         pageBlocksEn: this.blocks.dataEn || null,
         navigation: this.nav.data || null,
         blocks: this.cfg.data || null,
+        // 2026-12-01：外观设置（字号档位、颜色、圆角）以前只能靠「导出 theme.json 手动覆盖」，
+        // 点了发布其实没把它带上，等于后台能拖但线上不认。现在随包一起发。
+        theme: this.theme.draft || null,
         site: this.siteData || null,
         fieldPolicy: this.fieldPolicy || null,
         ops: this.pendingOps(),
@@ -926,6 +929,7 @@ function dsgAdmin() {
         ["content-en/page-blocks.json", payload.pageBlocksEn],
         ["content/navigation.json", payload.navigation],
         ["content/blocks.json", payload.blocks],
+        ["content/theme.json", payload.theme],
         ["content/site.json", payload.site]
       ].filter((f) => f[1]);
     },
