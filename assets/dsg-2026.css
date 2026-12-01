@@ -3598,8 +3598,21 @@ html[lang="en"] .program-hero p {
 .ev2-media { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #eef0f3; cursor: zoom-in; box-shadow: inset 0 0 0 1px rgba(16, 24, 40, .06); }
 .ev2-media.is-empty { cursor: default; background: #f7f8fa; border: 1px dashed #dfe3e8; }
 .ev2-media-in { position: absolute; inset: 0; display: block; overflow: hidden; }
-.ev2-media-bg { display: none; }
-.ev2-media img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+/* 2026-12-01：主 KV 严禁裁切。
+   画框仍是 16:9，但原图改成 contain ——整张 KV 一个像素都不切，
+   KV 比画框窄，两侧空出来的地方用同一张图放大模糊后铺底，
+   看上去是画面自己的延伸，不会出现平色竖带，也不会露出半截标题。 */
+.ev2-media-bg {
+  display: block;
+  position: absolute;
+  inset: -12%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(26px) saturate(1.06) brightness(.94);
+  transform: scale(1.04);
+}
+.ev2-media img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
 .ev2:hover .ev2-media img { transform: scale(1.015); }
 .ev2-media-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; color: #9aa3ad; text-align: center; font-size: 12.5px; line-height: 1.6; }
 .ev2-media-ph svg { width: 26px; height: 26px; fill: none; stroke: #b6bec7; stroke-width: 1.5; }
@@ -3713,12 +3726,34 @@ a.wx-art:hover { background: #fbfbfb; border-color: #d9d9d9; }
   display: block;
   overflow: hidden;
 }
+.program-hero.kv-full .program-visual.dt-hero-visual {
+  position: relative;
+  isolation: isolate;
+}
+/* 2026-12-01：首屏严禁裁切。
+   后面一层是同一张 KV 放大模糊后的背景（把整屏铺满，不出现黑边），
+   前面一层是完整的原图 contain —— 标题、副标题、主办单位一个不切。 */
+.program-hero.kv-full .dt-hero-bg {
+  position: absolute;
+  inset: -18%;
+  z-index: 0;
+  display: block;
+  background-image: var(--kv-bg, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(64px) saturate(1.12) brightness(1.02);
+  pointer-events: none;
+}
 .program-hero.kv-full .program-visual.dt-hero-visual > img.dt-hero-kv {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   max-width: none;
   max-height: none;
-  object-fit: cover;
+  /* 关键：contain —— 整张图完整放进首屏，绝不裁边 */
+  object-fit: contain;
   object-position: center;
   padding: 0;
   border-radius: 0;
@@ -3730,3 +3765,30 @@ a.wx-art:hover { background: #fbfbfb; border-color: #d9d9d9; }
 @media (max-width: 760px) {
   .program-hero.kv-full { height: calc(100vh - 60px); height: calc(100svh - 60px); min-height: 260px; }
 }
+
+/* ============================================================
+   2026-12-01：日历条目从 <a> 改成 <button>
+   日历现在只负责"指路"——点一下切到这一类并滚到条目区，
+   真正进详情要再点条目。button 需要把浏览器默认样式压掉，
+   否则会多出一圈边框、居中文字、系统字体。
+   ============================================================ */
+button.sc-ev {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  border: 0;
+  border-left: 3px solid var(--gold);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+button.sc-ev.city { border-left-color: var(--teal); }
+button.sc-ev.elite { border-left-color: #6b5bd2; }
+button.sc-ev:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+/* 从日历点进来时，把对应的那张卡片点亮两秒，告诉用户"就是这条" */
+.ev2.is-flash { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold), 0 14px 34px rgba(16, 24, 40, .12); background: #fffdf8; }
+button.day-pop-link { background: transparent; border: 0; padding: 0; text-align: left; font: inherit; cursor: pointer; }
+
+/* 首页日历条目改成链接后，去掉下划线（视觉仍是色块） */
+a.sc-ev, a.sc-ev:hover { text-decoration: none; }

@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="assets/optimized/logo_favicon.png">
   <title>活动详情 | DSG 数创时代</title>
-  <link rel="stylesheet" href="assets/styles.css?v=1720a818e13d">
-  <link rel="stylesheet" href="assets/dsg-2026.css?v=1720a818e13d">
+  <link rel="stylesheet" href="assets/styles.css?v=747bd441e661">
+  <link rel="stylesheet" href="assets/dsg-2026.css?v=747bd441e661">
   <script defer src="assets/alpine.min.js"></script>
-  <script src="assets/embedded-data.js?v=1720a818e13d"></script>
+  <script src="assets/embedded-data.js?v=747bd441e661"></script>
   <script src="assets/theme.js?v=20261119a"></script>
-  <script src="assets/site.js?v=1720a818e13d"></script>
-  <script src="assets/blocks.js?v=1720a818e13d"></script>
+  <script src="assets/site.js?v=747bd441e661"></script>
+  <script src="assets/blocks.js?v=747bd441e661"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
 <!-- seo:begin 由 tools/build.py 生成，勿手动修改 -->
   <meta name="description" content="查看单场 DSG 活动的议程、嘉宾、地点、规模与报名方式。">
@@ -56,7 +56,10 @@
             </template>
           </div>
         </div>
-        <div class="program-visual dt-hero-visual">
+        <div class="program-visual dt-hero-visual" :style="kvBgVar()">
+          <!-- 2026-12-01：首屏背景层。真实元素而不是伪元素——伪元素在部分浏览器上
+               带 filter + file:// 图片时不绘制，改用 div 最稳。 -->
+          <span class="dt-hero-bg" aria-hidden="true"></span>
           <!-- 2026-11-25：首屏主视觉改用该场活动的正式海报（案例集锦里那张），
                不再用现场照——现场照带场地灯光、摄像机和侧屏，裁不干净。 -->
           <!-- 有裁好的横版/方版 KV 就用它；没有则退回整张海报 -->
@@ -285,7 +288,7 @@
         <p class="form-message full" x-show="formState.message" x-text="formState.message"></p>
       </form></div></div>
 <script src="assets/dsg-sync.js?v=20260917-eventsync"></script>
-  <script src="assets/nav-blocks.js?v=1720a818e13d" defer></script>
+  <script src="assets/nav-blocks.js?v=747bd441e661" defer></script>
 
   <!-- 2026-11-25：返回箭头由本页自带脚本决定，不再依赖 site.js 版本。
        原因：旧详情页被缓存后，箭头写死 events.html，从任何入口点进来都掉回「全部活动」。

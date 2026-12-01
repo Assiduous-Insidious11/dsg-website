@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="assets/optimized/logo_favicon.png">
   <title>DSG 数创时代 | 活动生态、行业洞察与供应链AI</title>
-  <link rel="stylesheet" href="assets/styles.css?v=1720a818e13d">
-  <link rel="stylesheet" href="assets/dsg-2026.css?v=1720a818e13d">
+  <link rel="stylesheet" href="assets/styles.css?v=747bd441e661">
+  <link rel="stylesheet" href="assets/dsg-2026.css?v=747bd441e661">
   <script defer src="assets/alpine.min.js"></script>
   
-  <script src="assets/embedded-data.js?v=1720a818e13d"></script>
+  <script src="assets/embedded-data.js?v=747bd441e661"></script>
   <script src="assets/theme.js?v=20261119d"></script>
-  <script src="assets/site.js?v=1720a818e13d"></script>
-  <script src="assets/blocks.js?v=1720a818e13d"></script>
+  <script src="assets/site.js?v=747bd441e661"></script>
+  <script src="assets/blocks.js?v=747bd441e661"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
 <!-- seo:begin 由 tools/build.py 生成，勿手动修改 -->
   <meta name="description" content="DSG 数创时代以年度峰会、城市沙龙和私董会连接产业决策者，并通过供应链 AI 创新专区帮助企业把技术转化为增长能力。">
@@ -144,9 +144,11 @@
                   <!-- 2026-11-25：首页日历改成只读。数据仍与活动页同一份 events.json（同月同步），
                        但这里的日期条目不给链接、不弹详情——要看去活动页点。 -->
                   <template x-for="e in cell.events.slice(0, 2)" :key="e.id">
-                    <span class="sc-ev readonly" :class="e.category" :title="e.title">
+                    <!-- 2026-12-01：首页日历可点了，但落点是活动页对应的分类条目，
+                         不是直接进详情——跟活动页日历同一套规矩。 -->
+                    <a class="sc-ev" :class="e.category" :href="calendarCardUrl(e)" :title="e.title">
                       <span x-text="e.title"></span>
-                    </span>
+                    </a>
                   </template>
                   <span class="sc-more" x-show="cell.events.length > 2" x-text="'+' + (cell.events.length - 2)"></span>
                 </div>
@@ -211,6 +213,6 @@
     </div>
   </div>
 <script src="assets/dsg-sync.js?v=20260917-eventsync"></script>
-  <script src="assets/nav-blocks.js?v=1720a818e13d" defer></script>
+  <script src="assets/nav-blocks.js?v=747bd441e661" defer></script>
 </body>
 </html>

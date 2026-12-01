@@ -11,7 +11,7 @@
   "use strict";
 
   // 缓存版本号：内容更新时同步修改，用于绕过浏览器与 CDN 缓存
-  var CONTENT_VERSION = "1720a818e13d";
+  var CONTENT_VERSION = "747bd441e661";
 
   var CONTENT_FILES = {
     events: "events",
@@ -182,6 +182,11 @@
 
       async init() {
         await this.loadContent();
+        /* 2026-12-01：把 ?cat= 落成实际的分类筛选。
+           原来 applyCatFromUrl() 只定义没调用，从年度峰会/城市沙龙/精英六人谈点进详情后
+           按返回箭头回来，typeFilter 永远是 all，一律掉回「全部活动」的日历视图。
+           这里补上调用，返回才能停在原来那一类的条目上。 */
+        if (this.page === "events" || this.page === "calendar") this.applyCatFromUrl();
         /* 首页「报名参会」直接跳到详情页并带 #register：
            落地即拉起报名弹层，省掉在详情页再找一次按钮。
            只在带 id 的详情页响应，避免首页 / 活动页被误触发。 */
@@ -936,6 +941,20 @@
       posterOf(event) { return (event && event.poster) || ""; },
       /** 首屏主视觉：从海报顶部裁出的横版/方版 KV，专供 banner 用 */
       kvOf(event) { return (event && event.kvImage) || ""; },
+      /**
+       * 详情页首屏的背景图变量（2026-12-01）。
+       * 首屏改成「整张 KV 完整居中 + 身后铺一层同一张图的模糊放大版」，
+       * 模糊层要用的图片地址通过 CSS 变量传给样式，避免再写一套内联背景。
+       */
+      kvBgVar() {
+        var u = this.kvOf(this.currentEvent) || this.posterOf(this.currentEvent) || "";
+        if (!u) return "";
+        /* 必须转成绝对地址：CSS 变量里的 url() 是相对「声明它的样式表」解析的，
+           写相对路径会被算成 assets/assets/... 而 404，首屏背景就变纯黑。 */
+        var abs = u;
+        try { abs = new URL(u, global.location.href).href; } catch (err) { /* 保持原样 */ }
+        return "--kv-bg:url('" + String(abs).replace(/'/g, "%27") + "')";
+      },
       /** 2026-11-25 详情页三栏：嘉宾名单，文本原样来自案例集锦 */
       guestsOf(event) { return (event && event.docGuests) || []; },
       /** 2026-11-25 活动流程：优先用案例集锦里那份真实流程，没有再退回 agendaDetail */
@@ -1353,6 +1372,46 @@
         // 2026-12-01：城市沙龙按需求只展示最近 5 场（其余场次仍在活动日历/分类页里）
         if (this.typeFilter === "city") return this.recentRows("city", 5);
         return this.recentRows(this.typeFilter, 6);
+      },
+      /**
+       * 日历里点一场活动：不直接进详情，先落到这一类的条目区。
+       * 2026-12-01 按需求改：日历只负责"指路"，真正进详情必须再点一次条目。
+       *   · typeFilter 切到该活动所属的类型（峰会是 summit、城市沙龙是 city…）
+       *   · 滚到条目区，并把对应的那张卡片高亮两秒
+       *   · 该场不在当前展示的几场里（比如城市沙龙只放最近 5 场）时，
+       *     仍然把用户带到这一类的条目区，不把他扔回日历
+       */
+      openCardFromCalendar(e) {
+        var key = String((e && (e.type || e.category)) || "");
+        if (["summit", "city", "elite"].indexOf(key) !== -1) {
+          this.typeFilter = key;
+        }
+        var self = this;
+        var id = e && e.id;
+        this.$nextTick(function () {
+          var box = document.querySelector(".ev-cat-view");
+          if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+          self.flashCard(id);
+        });
+      },
+      /** 点亮某一类里的某张卡片，告诉用户"刚才点的就是这条" */
+      flashCard(id) {
+        if (!id) return;
+        var el = document.querySelector('.ev2[data-id="' + String(id).replace(/"/g, "") + '"]');
+        if (!el) return;
+        el.classList.add("is-flash");
+        global.setTimeout(function () { el.classList.remove("is-flash"); }, 2400);
+      },
+      /**
+       * 首页日历里点一场活动 → 去活动页的对应分类条目，而不是直接进详情。
+       * 2026-12-01：和活动页日历保持同一套逻辑（先到条目，再点才进详情）。
+       */
+      calendarCardUrl(e) {
+        var isEn = (document.documentElement.lang || "").toLowerCase() === "en";
+        var page = isEn ? "events-en.html" : "events.html";
+        var key = String((e && (e.type || e.category)) || "");
+        if (["summit", "city", "elite"].indexOf(key) === -1) return page;
+        return page + "?cat=" + encodeURIComponent(key);
       },
       /**
        * 详情页首屏是否「只放主KV、铺满整屏」。
