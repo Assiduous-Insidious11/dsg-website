@@ -159,7 +159,6 @@
                条目里只剩「报名 / 已结束」和「分享至微信」。 -->
           <!-- 2026-12-01 第四次改（本机预览，暂不上线）：
                每个类型各自一条左右轮播，一条一屏，手动翻（箭头 / 拖动 / 触屏滑动）。
-               实现放在 assets/local-carousel.css + .js，删掉文件末尾那两行引用即恢复原样。 -->
           <div class="ev2-carousel" data-ev2-carousel>
           <div class="ev2-list">
             <template x-for="(e, ei) in cardEvents()" :key="e.id">
@@ -385,8 +384,6 @@
 })();
 </script>
 <!-- ↓↓↓ 本机预览专用：活动条目左右轮播。上线前删掉这两行即可恢复成上下排列。 ↓↓↓ -->
-<link rel="stylesheet" href="assets/local-carousel.css">
-<script defer src="assets/local-carousel.js"></script>
 <!-- ↑↑↑ 本机预览专用 ↑↑↑ -->
 </body>
 </html>
