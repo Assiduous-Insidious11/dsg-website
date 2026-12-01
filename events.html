@@ -4,13 +4,13 @@
   <meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="assets/optimized/logo_favicon.png">
   <title>活动中心 | DSG 数创时代</title>
-  <link rel="stylesheet" href="assets/styles.css?v=747bd441e661">
-  <link rel="stylesheet" href="assets/dsg-2026.css?v=747bd441e661">
+  <link rel="stylesheet" href="assets/styles.css?v=a11df4d64b3f">
+  <link rel="stylesheet" href="assets/dsg-2026.css?v=a11df4d64b3f">
   <script defer src="assets/alpine.min.js"></script>
-  <script src="assets/embedded-data.js?v=747bd441e661"></script>
+  <script src="assets/embedded-data.js?v=a11df4d64b3f"></script>
   <script src="assets/theme.js?v=20261119a"></script>
-  <script src="assets/site.js?v=747bd441e661"></script>
-  <script src="assets/blocks.js?v=747bd441e661"></script>
+  <script src="assets/site.js?v=a11df4d64b3f"></script>
+  <script src="assets/blocks.js?v=a11df4d64b3f"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
 <!-- seo:begin 由 tools/build.py 生成，勿手动修改 -->
   <meta name="description" content="DSG 活动中心汇总年度峰会、城市沙龙与精英六人谈，可按活动层级、城市和日期筛选，并直达报名与申请席位。">
@@ -102,10 +102,10 @@
         <!-- 筛选：全部活动 / 年度峰会 / 城市沙龙 / 精英六人谈，右侧带场次数。
              点哪一个就只显示哪一类，类型内容不再在下面层层堆叠。 -->
         <div class="filters ev-filters">
-          <button class="filter" :class="{active: typeFilter === 'all'}" @click="typeFilter = 'all'">全部活动</button>
-          <button class="filter" :class="{active: typeFilter === 'summit'}" @click="typeFilter = 'summit'">年度峰会</button>
-          <button class="filter" :class="{active: typeFilter === 'city'}" @click="typeFilter = 'city'">城市沙龙</button>
-          <button class="filter" :class="{active: typeFilter === 'elite'}" @click="typeFilter = 'elite'">精英六人谈</button>
+          <button class="filter" :class="{active: typeFilter === 'all'}" @click="setTypeFilter('all')">全部活动</button>
+          <button class="filter" :class="{active: typeFilter === 'summit'}" @click="setTypeFilter('summit')">年度峰会</button>
+          <button class="filter" :class="{active: typeFilter === 'city'}" @click="setTypeFilter('city')">城市沙龙</button>
+          <button class="filter" :class="{active: typeFilter === 'elite'}" @click="setTypeFilter('elite')">精英六人谈</button>
         </div>
 
         <!-- 活动日历：月历。按系统日历的排法——周一起第一列，含前后月补格，
@@ -324,7 +324,7 @@
         <p class="form-message full" x-show="formState.message" x-text="formState.message"></p>
       </form></div></div>
 <script src="assets/dsg-sync.js?v=20260917-eventsync"></script>
-  <script src="assets/nav-blocks.js?v=747bd441e661" defer></script>
+  <script src="assets/nav-blocks.js?v=a11df4d64b3f" defer></script>
 <script>
 /* 首屏数字带入场（2026-11-30）：滚到这一格时五格依次上浮，数字从 0 涨到目标值，只播一次。
    · 不支持 IntersectionObserver 或用户开了「减少动态效果」→ 不加隐藏态，直接显示终值；

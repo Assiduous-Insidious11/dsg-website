@@ -3590,30 +3590,15 @@ html[lang="en"] .program-hero p {
 .ev2-media img { transition: transform .35s ease; }
 .ev2:active { transform: translateY(1px); }
 
-/* 左图：画框固定 16:9，用的是一张已经做成 16:9 的卡片图（kv-card.webp）——
-   中间是原始主视觉（不裁不拉），两侧是把原画镜像后虚化出来的延续。
-   这样图片和画框严丝合缝，既不裁字、也不拉变形、也不留平色竖带。
-   2026-12-01 第二次改：上一版把镜像延展直接压进 kv.webp（平色、有接缝），
-   kv.webp 已还原成原始画面留给详情页，卡片改吃 kv-card.webp。 */
-.ev2-media { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #eef0f3; cursor: zoom-in; box-shadow: inset 0 0 0 1px rgba(16, 24, 40, .06); }
-.ev2-media.is-empty { cursor: default; background: #f7f8fa; border: 1px dashed #dfe3e8; }
-.ev2-media-in { position: absolute; inset: 0; display: block; overflow: hidden; }
-/* 2026-12-01：主 KV 严禁裁切。
-   画框仍是 16:9，但原图改成 contain ——整张 KV 一个像素都不切，
-   KV 比画框窄，两侧空出来的地方用同一张图放大模糊后铺底，
-   看上去是画面自己的延伸，不会出现平色竖带，也不会露出半截标题。 */
-.ev2-media-bg {
-  display: block;
-  position: absolute;
-  inset: -12%;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  filter: blur(26px) saturate(1.06) brightness(.94);
-  transform: scale(1.04);
-}
-.ev2-media img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
-.ev2:hover .ev2-media img { transform: scale(1.015); }
+/* 2026-12-02：图片按自身比例完整显示，不裁、不拼、不延伸。
+   前两种做法都翻车：cover 会切掉标题和底部主办单位；
+   contain + 模糊铺底 / 镜像延伸，中间和两边一眼能看出是两块拼的。
+   现在干脆让画框服从图片：图多高，画框就多高，一个像素都不动。 */
+.ev2-media { position: relative; border-radius: 12px; overflow: hidden; background: #eef0f3; cursor: zoom-in; box-shadow: inset 0 0 0 1px rgba(16, 24, 40, .06); }
+.ev2-media.is-empty { aspect-ratio: 16 / 9; cursor: default; background: #f7f8fa; border: 1px dashed #dfe3e8; }
+.ev2-media-in { position: relative; display: block; }
+.ev2-media-bg { display: none; }
+.ev2-media img { width: 100%; height: auto; display: block; }
 .ev2-media-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; color: #9aa3ad; text-align: center; font-size: 12.5px; line-height: 1.6; }
 .ev2-media-ph svg { width: 26px; height: 26px; fill: none; stroke: #b6bec7; stroke-width: 1.5; }
 .ev2-media-ph b { color: #7d8791; font-weight: 600; font-size: 13px; }
@@ -3697,10 +3682,14 @@ a.wx-art:hover { background: #fbfbfb; border-color: #d9d9d9; }
      正好是 KV 自带的安全边距，logo 与底部主办单位都不会被切到
    · 精英六人谈不加 .kv-full，保持原来的图文双栏
    ============================================================ */
+/* 2026-12-02：首屏高度跟随主 KV 本身。
+   「撑满整屏 + 一个像素都不裁」在 KV 不是 16:9 时是互斥的：
+   要么切掉上下/左右，要么两侧留空或补一块假的延伸（怎么补都能看出是拼的）。
+   这里选择第三条路——宽度铺满、高度按 KV 原比例长，
+   整张海报完整呈现，没有裁切、没有拼接、也没有留白。 */
 .program-hero.kv-full {
-  height: calc(100vh - 73px);
-  height: calc(100svh - 73px);
-  min-height: 380px;
+  height: auto;
+  min-height: 0;
   padding: 0;
   margin: 0;
   background: #0b0b0d;
@@ -3710,14 +3699,14 @@ a.wx-art:hover { background: #fbfbfb; border-color: #d9d9d9; }
   display: block;
   width: 100%;
   max-width: none;
-  height: 100%;
+  height: auto;
   padding: 0;
   margin: 0;
 }
 .program-hero.kv-full .dt-hero-copy { display: none !important; }
 .program-hero.kv-full .program-visual.dt-hero-visual {
   width: 100%;
-  height: 100%;
+  height: auto;
   max-height: none;
   margin: 0;
   padding: 0;
@@ -3730,21 +3719,10 @@ a.wx-art:hover { background: #fbfbfb; border-color: #d9d9d9; }
   position: relative;
   isolation: isolate;
 }
-/* 2026-12-01：首屏严禁裁切。
-   后面一层是同一张 KV 放大模糊后的背景（把整屏铺满，不出现黑边），
-   前面一层是完整的原图 contain —— 标题、副标题、主办单位一个不切。 */
-.program-hero.kv-full .dt-hero-bg {
-  position: absolute;
-  inset: -18%;
-  z-index: 0;
-  display: block;
-  background-image: var(--kv-bg, none);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  filter: blur(64px) saturate(1.12) brightness(1.02);
-  pointer-events: none;
-}
+/* 2026-12-02：首屏只放一张完整的主 KV。
+   不裁、不铺底、不做任何延伸——整张图完整置于首屏中间，
+   两侧是首屏自己的暗场背景，不存在"中间一块、两边一块"的拼缝。 */
+.program-hero.kv-full .dt-hero-bg { display: none; }
 .program-hero.kv-full .program-visual.dt-hero-visual > img.dt-hero-kv {
   position: relative;
   z-index: 1;
@@ -3752,8 +3730,9 @@ a.wx-art:hover { background: #fbfbfb; border-color: #d9d9d9; }
   height: 100%;
   max-width: none;
   max-height: none;
-  /* 关键：contain —— 整张图完整放进首屏，绝不裁边 */
-  object-fit: contain;
+  /* 高度跟着图走，宽度铺满 —— 一个像素都不裁，也不留边 */
+  height: auto;
+  object-fit: initial;
   object-position: center;
   padding: 0;
   border-radius: 0;
@@ -3763,7 +3742,7 @@ a.wx-art:hover { background: #fbfbfb; border-color: #d9d9d9; }
   display: block;
 }
 @media (max-width: 760px) {
-  .program-hero.kv-full { height: calc(100vh - 60px); height: calc(100svh - 60px); min-height: 260px; }
+  .program-hero.kv-full { height: auto; min-height: 0; }
 }
 
 /* ============================================================

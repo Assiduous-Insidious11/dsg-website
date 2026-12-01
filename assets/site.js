@@ -11,7 +11,7 @@
   "use strict";
 
   // 缓存版本号：内容更新时同步修改，用于绕过浏览器与 CDN 缓存
-  var CONTENT_VERSION = "747bd441e661";
+  var CONTENT_VERSION = "a11df4d64b3f";
 
   var CONTENT_FILES = {
     events: "events",
@@ -771,8 +771,7 @@
         var qs = String((global.location && global.location.search) || "");
         var match = qs.match(/[?&]cat=([a-z]+)/);
         var key = match ? match[1] : "";
-        if (["summit", "city", "elite"].indexOf(key) !== -1) this.typeFilter = key;
-        /* 2026-11-25：从详情页返回时，把当时看的月份一起还原。
+        if (["summit", "city", "elite"].indexOf(key) !== -1) this.typeFilter = key;        /* 2026-11-25：从详情页返回时，把当时看的月份一起还原。
            原来返回只会落在"全部活动"的当月，用户翻到 8 月点进去，回来却跳到 11 月。 */
         var mm = qs.match(/[?&]m=(\d{4})-(\d{1,2})/);
         if (mm && !key) {
@@ -780,6 +779,18 @@
         }
         /* 2026-11-25：不再强行滚到日历顶部。返回位置交给 site.js 按来路还原，
            否则用户从列表第 6 条点进去，回来会被顶到区块最上面。 */
+      },
+      /* 2026-12-02：切分类要同步进地址栏。
+         原来筛选只是改内存里的 typeFilter，地址栏一直是 events.html，
+         点进详情再按浏览器后退，回来的 URL 里没有分类，只能落回「全部活动 + 日历」。 */
+      setTypeFilter(key) {
+        this.typeFilter = key || "all";
+        try {
+          var u = new URL(global.location.href);
+          if (key && key !== "all") u.searchParams.set("cat", key);
+          else u.searchParams.delete("cat");
+          global.history.replaceState(null, "", u.toString());
+        } catch (err) { /* 隐私模式忽略 */ }
       },
       monthShortLabel(month) {
         var isEn = (document.documentElement.lang || "").toLowerCase() === "en";
@@ -1716,9 +1727,22 @@
     if (isDetail) return;
     var a = e.target && e.target.closest ? e.target.closest('a[href*="activity"], a[href*="event-detail"]') : null;
     if (!a) return;
+    /* 2026-12-02：分类是纯前端状态，不进地址栏，所以浏览器后退时只能看到
+       "全部活动 + 日历"。点进详情前先把它写进当前历史条目的 URL，
+       后退回来才是原来那一类的条目列表。 */
+    var url = global.location.pathname + global.location.search;
+    try {
+      var card = a.closest(".ev2, .ev-row, [data-cat]");
+      var m = card ? String(card.className || "").match(/ev2-(summit|city|elite)/) : null;
+      var cat = m ? m[1] : (card && card.getAttribute ? card.getAttribute("data-cat") : "");
+      if (cat && !/[?&]cat=/.test(url)) {
+        url += (url.indexOf("?") === -1 ? "?" : "&") + "cat=" + cat;
+        global.history.replaceState(null, "", url + (global.location.hash || ""));
+      }
+    } catch (err) { /* 隐私模式忽略 */ }
     try {
       global.sessionStorage.setItem(BACK, JSON.stringify({
-        url: global.location.pathname + global.location.search,
+        url: url,
         y: global.pageYOffset || 0,
         t: Date.now()
       }));
