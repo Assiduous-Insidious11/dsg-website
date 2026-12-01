@@ -7134,7 +7134,8 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-SUP/kv.webp"
+    "kvImage": "assets/photos/EVT-2026-SUP/kv.webp",
+    "cardImage": "assets/photos/EVT-2026-SUP/kv-card.webp"
   },
   {
     "id": "EVT-2026-ELITE-37",
@@ -9896,7 +9897,8 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-FIN/kv.webp"
+    "kvImage": "assets/photos/EVT-2026-FIN/kv.webp",
+    "cardImage": "assets/photos/EVT-2026-FIN/kv-card.webp"
   },
   {
     "id": "EVT-2026-CITY-CQ-0828",

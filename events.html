@@ -4,13 +4,13 @@
   <meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="assets/optimized/logo_favicon.png">
   <title>活动中心 | DSG 数创时代</title>
-  <link rel="stylesheet" href="assets/styles.css?v=0ea376edfbbe">
-  <link rel="stylesheet" href="assets/dsg-2026.css?v=0ea376edfbbe">
+  <link rel="stylesheet" href="assets/styles.css?v=bd6278b13876">
+  <link rel="stylesheet" href="assets/dsg-2026.css?v=bd6278b13876">
   <script defer src="assets/alpine.min.js"></script>
-  <script src="assets/embedded-data.js?v=0ea376edfbbe"></script>
+  <script src="assets/embedded-data.js?v=bd6278b13876"></script>
   <script src="assets/theme.js?v=20261119a"></script>
-  <script src="assets/site.js?v=0ea376edfbbe"></script>
-  <script src="assets/blocks.js?v=0ea376edfbbe"></script>
+  <script src="assets/site.js?v=bd6278b13876"></script>
+  <script src="assets/blocks.js?v=bd6278b13876"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
 <!-- seo:begin 由 tools/build.py 生成，勿手动修改 -->
   <meta name="description" content="DSG 活动中心汇总年度峰会、城市沙龙与精英六人谈，可按活动层级、城市和日期筛选，并直达报名与申请席位。">
@@ -150,13 +150,10 @@
           </div>
         </div>
 
-        <!-- 单类视图：点击筛选后只显示这一类。标题只留「类型名 + 场次数」，下面不再挂说明小字。 -->
+        <!-- 单类视图：点击筛选后只显示这一类。
+             2026-12-01 第五次改：上面那排按钮已经写着「年度峰会 / 城市沙龙 / 精英六人谈」，
+             这里再挂一遍同名大标题属于重复，整块标题去掉，直接从卡片开始。 -->
         <div class="cat-block ev-cat-view" x-show="typeFilter !== 'all'" x-cloak>
-          <div class="cat-head">
-            <div class="cat-title">
-              <h2 x-text="activeCategory ? activeCategory.label : ''"></h2>
-            </div>
-          </div>
 
           <!-- 2026-12-01 第二次改：收藏整套去掉（按钮、筛选、计数、本地存储都不留），
                条目里只剩「报名 / 已结束」和「分享至微信」。 -->
@@ -323,7 +320,7 @@
         <p class="form-message full" x-show="formState.message" x-text="formState.message"></p>
       </form></div></div>
 <script src="assets/dsg-sync.js?v=20260917-eventsync"></script>
-  <script src="assets/nav-blocks.js?v=0ea376edfbbe" defer></script>
+  <script src="assets/nav-blocks.js?v=bd6278b13876" defer></script>
 <script>
 /* 首屏数字带入场（2026-11-30）：滚到这一格时五格依次上浮，数字从 0 涨到目标值，只播一次。
    · 不支持 IntersectionObserver 或用户开了「减少动态效果」→ 不加隐藏态，直接显示终值；

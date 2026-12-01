@@ -1777,7 +1777,9 @@ button.sc-more:hover { color: var(--gold); text-decoration: underline; }
 .caly-row-actions .btn { padding: 7px 13px; font-size: 13px; white-space: nowrap; }
 
 /* ---------- 单类视图：紧接筛选按钮，不再叠加一层顶部留白与分隔线 ---------- */
-.ev-cat-view { padding-top: 0; border-top: 0; }
+/* 2026-12-01：分类名的大标题已删除（与上面那排按钮重复），这里补一点上间距，
+   否则卡片会贴着按钮。 */
+.ev-cat-view { padding-top: 22px; border-top: 0; }
 
 /* ---------- 窄屏 ---------- */
 /* 手机上格子放不下文字，把活动压成圆点，行列仍然对齐 */
