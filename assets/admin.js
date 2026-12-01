@@ -1346,6 +1346,10 @@ function dsgAdmin() {
         cardImage: "",   // 活动条目左侧主KV，留空则城市沙龙回落到主图
         titleLines: [],  // 标题分行，一行一句
         ctaLabel: "",    // 报名按钮文字，留空=立即报名
+        // 转发到微信：只认公众号已发布的推文。wechatUrl 为空时前台不出现分享按钮
+        wechatUrl: "",
+        wechatTitle: "",
+        wechatCover: "",
         summary: "请填写活动摘要。",
         tags: ["城市沙龙"],
         agenda: ["主题分享", "案例拆解", "圆桌交流"],
@@ -1497,6 +1501,9 @@ function dsgAdmin() {
           } else if (kind === "card") {
             // 只换卡片左图，不动详情页主图
             event.cardImage = path;
+          } else if (kind === "wechat") {
+            // 推文封面只给转发面板用，不影响卡片和详情页
+            event.wechatCover = path;
           } else {
             event.image = path;
             event.heroImage = path;

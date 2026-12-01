@@ -3588,12 +3588,17 @@ html[lang="en"] .program-hero p {
 .ev2-media img { transition: transform .35s ease; }
 .ev2:active { transform: translateY(1px); }
 
-/* 左图：contain 保证整张不被裁；背后铺同一张图的模糊放大版，填掉比例不一致留下的空档 */
-.ev2-media { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #eef0f3; cursor: zoom-in; }
+/* 左图：画框固定 16:9，用的是一张已经做成 16:9 的卡片图（kv-card.webp）——
+   中间是原始主视觉（不裁不拉），两侧是把原画镜像后虚化出来的延续。
+   这样图片和画框严丝合缝，既不裁字、也不拉变形、也不留平色竖带。
+   2026-12-01 第二次改：上一版把镜像延展直接压进 kv.webp（平色、有接缝），
+   kv.webp 已还原成原始画面留给详情页，卡片改吃 kv-card.webp。 */
+.ev2-media { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #eef0f3; cursor: zoom-in; box-shadow: inset 0 0 0 1px rgba(16, 24, 40, .06); }
 .ev2-media.is-empty { cursor: default; background: #f7f8fa; border: 1px dashed #dfe3e8; }
-.ev2-media-in { position: absolute; inset: 0; display: block; }
+.ev2-media-in { position: absolute; inset: 0; display: block; overflow: hidden; }
 .ev2-media-bg { display: none; }
-.ev2-media img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ev2-media img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.ev2:hover .ev2-media img { transform: scale(1.015); }
 .ev2-media-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; color: #9aa3ad; text-align: center; font-size: 12.5px; line-height: 1.6; }
 .ev2-media-ph svg { width: 26px; height: 26px; fill: none; stroke: #b6bec7; stroke-width: 1.5; }
 .ev2-media-ph b { color: #7d8791; font-weight: 600; font-size: 13px; }
@@ -3613,11 +3618,6 @@ html[lang="en"] .program-hero p {
 .ev2-btn.is-ended { background: #eceef1; color: #8b939c; border-color: #e3e6ea; cursor: not-allowed; }
 .ev2-btn.is-primary { background: #c9a86a; color: #fff; cursor: pointer; font-weight: 600; }
 .ev2-btn.is-primary:hover { background: #b8934f; }
-.ev2-fav { height: 42px; padding: 0 20px; border-radius: 999px; display: inline-flex; align-items: center; gap: 7px; border: 1px solid #d7dce2; background: #fff; color: #4b5563; font-size: 14px; cursor: pointer; transition: border-color .18s, color .18s, background .18s; }
-.ev2-fav svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
-.ev2-fav:hover { border-color: #b9c0c8; color: #111; }
-.ev2-fav.is-on { border-color: #c9a86a; color: #a8853f; background: rgba(201, 168, 106, .1); }
-.ev2-fav.is-on svg { fill: currentColor; }
 .ev2-share { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #8b939c; }
 .ev2-eye { width: 16px; height: 16px; fill: none; stroke: #a2abb5; stroke-width: 1.6; }
 .ev2-wx { width: 30px; height: 30px; border: 0; border-radius: 9px; background: #e9f6ec; display: grid; place-items: center; cursor: pointer; }
@@ -3636,33 +3636,29 @@ html[lang="en"] .program-hero p {
   .ev2-share { margin-left: 0; }
 }
 
-/* 轻提示（收藏/复制链接） */
+/* 轻提示（复制链接） */
 .dsg-toast { position: fixed; left: 50%; bottom: 42px; transform: translate(-50%, 12px); background: rgba(17, 20, 24, .92); color: #fff; font-size: 13.5px; line-height: 1.5; padding: 10px 18px; border-radius: 999px; z-index: 200; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; max-width: 82vw; }
 .dsg-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
-/* 我的收藏：筛选行里多出来的一颗，带心形和数字 */
-.filter-fav { display: inline-flex; align-items: center; gap: 6px; }
-.filter-fav svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; }
-.filter-fav.active svg { fill: currentColor; }
-.filter-fav b { font-weight: 600; opacity: .75; }
-.ev2-empty { color: #8b939c; font-size: 14px; line-height: 1.7; padding: 26px 0 8px; }
-
-/* 转发面板：先让你看到微信里长什么样，再复制 */
+/* 转发面板（2026-12-01 第二次做）：不再打印任何网址，直接摆出
+   「公众号推文条目」本身——标题 + 来源 + 封面，点它就进微信看这篇推文。
+   面板底色做成微信聊天窗口的灰，条目像一条已经发出去的消息。 */
 .share-pop { display: flex; align-items: center; justify-content: center; padding: 24px; }
-.share-panel { width: min(560px, 94vw); background: #fff; border-radius: 18px; padding: 24px 24px 20px; box-shadow: 0 30px 80px rgba(0, 0, 0, .28); }
+.share-panel { width: min(520px, 94vw); background: #fff; border-radius: 18px; padding: 22px 22px 18px; box-shadow: 0 30px 80px rgba(0, 0, 0, .28); }
 .share-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .share-head h2 { margin: 4px 0 0; font-size: 19px; line-height: 1.4; letter-spacing: 0; }
-.share-tip { margin: 14px 0 14px; font-size: 13px; line-height: 1.7; color: #6b7280; }
-.share-card { background: #f7f7f8; border-radius: 10px; padding: 14px 14px 10px; }
-.share-card-txt h3 { margin: 0 0 6px; font-size: 15.5px; line-height: 1.5; font-weight: 600; letter-spacing: 0; color: #111; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.share-card-txt p { margin: 0; font-size: 13px; line-height: 1.65; color: #8a8f96; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: none; }
-.share-card-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-top: 12px; background: #e9eaec; }
-.share-card-src { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; color: #9aa0a6; }
-.share-card-src i { width: 13px; height: 13px; border-radius: 3px; background: #c9a86a; display: inline-block; }
-.share-act { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-.share-copied { margin: 14px 0 0; font-size: 13px; line-height: 1.6; color: #2f8f4e; }
-.share-url { margin: 12px 0 0; font-size: 11.5px; line-height: 1.6; color: #b0b6bd; word-break: break-all; max-width: none; }
+.share-tip { margin: 10px 0 12px; font-size: 13px; line-height: 1.7; color: #6b7280; }
+.wx-chat { background: #ededed; border-radius: 10px; padding: 14px 12px; display: flex; justify-content: flex-end; }
+.wx-art { width: 100%; max-width: 400px; display: grid; grid-template-columns: minmax(0, 1fr) 62px; gap: 12px; align-items: stretch; padding: 12px; background: #fff; border: 1px solid #e8e8e8; border-radius: 6px; text-decoration: none; transition: background .16s, border-color .16s; }
+a.wx-art:hover { background: #fbfbfb; border-color: #d9d9d9; }
+.wx-art-txt { display: flex; flex-direction: column; min-width: 0; }
+.wx-art-title { margin: 0; font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: 0; color: #191919; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.wx-art-src { margin-top: auto; padding-top: 8px; display: flex; align-items: center; gap: 5px; font-size: 12px; line-height: 1.4; color: #9b9b9b; }
+.wx-art-src i { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, #d9bc86, #b8934f); flex: 0 0 auto; }
+.wx-art-cover { width: 62px; height: 62px; object-fit: cover; border-radius: 4px; background: #f2f3f5; display: block; }
+.share-act { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.share-copied { margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: #2f8f4e; }
 @media (max-width: 560px) {
-  .share-panel { padding: 20px 16px 16px; }
+  .share-panel { padding: 18px 14px 14px; }
   .share-act .btn { flex: 1 1 100%; }
 }
