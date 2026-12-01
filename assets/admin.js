@@ -69,7 +69,7 @@ function dsgAdmin() {
     filters: { events: "", ai: "", insights: "", leads: "" },
     eventTypeFilter: "all",
     // —— 发布通道（local / github / readonly）——
-    publish: { mode: "unknown", busy: false, commit: "", at: "", repo: "Assiduous-Insidious11/dsg-website", branch: "main", server: null, error: "" },
+    publish: { mode: "unknown", busy: false, commit: "", at: "", repo: "Assiduous-Insidious11/dsg-website", branch: "main", server: null, serverDown: false, error: "" },
     // 令牌状态："" 未检测 / valid 有效 / invalid 401 无效 / denied 403 无权限 / offline 网络不通
     tokenState: "",
     ghToken: "",
@@ -344,6 +344,14 @@ function dsgAdmin() {
     //   github   线上后台 + GitHub 令牌：直接调 Contents API 改仓库，适合不在本机时用
     //   readonly 线上只读（既没有本机服务、也没有令牌）：只能改草稿，不会上线
     async detectChannel() {
+      // 双击本地文件打开的（file://）：既没有本机服务，也没有同源 API，发布一定不可能。
+      // 以前会落到"没登录"，把人引去贴令牌；这里直接说清楚该从哪儿打开。
+      if (location.protocol === "file:") {
+        this.publish.mode = "readonly";
+        this.publish.serverDown = true;
+        this.saveState = "这是双击打开的本地文件，发布要从 http://127.0.0.1:8899/admin.html 打开";
+        return;
+      }
       // 先按地址给个初值：线上公开地址默认"只读"，本机地址等探测结果，
       // 免得状态标在探测完成前一直显示"检测中"。
       const isLocalHost = /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
@@ -384,6 +392,16 @@ function dsgAdmin() {
           }
         }
       } catch (err) { /* 线上没有这个接口，正常 */ }
+      /* 2026-12-01：本机地址连不上服务，跟"没登录 GitHub"是两件完全不同的事。
+         以前两者都落到 readonly，点发布就弹「粘贴 GitHub 令牌」，
+         可真实原因只是那个发文件的小服务没在跑——人被引导去弄令牌，
+         自然以为后台坏了、在耍他。这里把两者分开说清楚。 */
+      this.publish.serverDown = true;
+      if (!this.ghToken) {
+        this.publish.mode = "readonly";
+        this.saveState = "本机后台服务没启动：双击「启动后台.bat」后刷新本页";
+        return;
+      }
       if (this.publish.mode === "unknown") {
         // 本机地址但后台服务没起来：同样先验令牌，别亮一个假的「可发布」
         if (this.ghToken) {
@@ -397,6 +415,8 @@ function dsgAdmin() {
     get publishModeLabel() {
       const base = { local: "本机直连（可发布）", github: "GitHub 账号（可发布）", readonly: "未登录（只读草稿）", unknown: "检测中…" }[this.publish.mode] || "检测中…";
       if (this.publish.mode === "github" && this.tokenState === "valid") return "GitHub 账号（已登录）";
+      // 服务没起来时别写「未登录」——那会让人以为要去登录，其实只要把服务开起来
+      if (this.publish.serverDown && !this.ghToken) return "本机服务未启动";
       return base;
     },
     /** 令牌还能用多久：能看见，就不用等到哪天突然 401 才开始查 */
@@ -771,6 +791,19 @@ function dsgAdmin() {
         }
         if (this.publish.mode === "local") return await this.publishLocal(payload);
         if (this.publish.mode === "github") return await this.publishGithub(payload);
+        // 本机地址 + 服务没起来：直接告诉他去开服务，不要把令牌登录框推到脸上
+        if (this.publish.serverDown && !this.ghToken) {
+          this.saveState = "发布没走成：本机后台服务没启动";
+          this.publish.error = location.protocol === "file:"
+            ? "你现在是双击打开的本机文件（地址栏以 file:// 开头），这种方式没有发布能力，改的只是草稿。\n\n"
+              + "处置：双击工程根目录的「启动后台.bat」，它会自动打开 http://127.0.0.1:8899/admin.html ，"
+              + "在那个页面里改、点发布才是真的写文件并上线。"
+            : "本机后台服务没启动，改动只在草稿里，线上没有任何变化。\n\n"
+              + "这不是没登录 GitHub —— 是那个负责写文件、推送上线的本机服务没在跑（127.0.0.1:8899 没响应）。\n\n"
+              + "处置：双击工程根目录的「启动后台.bat」，看到黑色窗口里写着「上线通道：正常」就别关它，"
+              + "再刷新本页，顶栏会变成「本机直连（可发布）」。";
+          return;
+        }
         this.saveState = "还没有登录发布账号";
         this.loginOpen = true;
         // 令牌坏了的话，保留上面那句具体原因，别用泛泛的「未登录」盖掉
