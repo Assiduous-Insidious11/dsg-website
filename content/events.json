@@ -7134,8 +7134,7 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-SUP/kv.webp",
-    "cardImage": "assets/photos/EVT-2026-SUP/kv-card.webp"
+    "kvImage": "assets/photos/EVT-2026-SUP/kv.webp"
   },
   {
     "id": "EVT-2026-ELITE-37",
@@ -7696,6 +7695,188 @@
     ]
   },
   {
+    "id": "EVT-2026-CITY-GZ-0424",
+    "urlName": "gz-qixin-2026",
+    "title": "启信慧眼·韧性供应链主题沙龙（广州站）",
+    "type": "city",
+    "typeLabel": "城市沙龙",
+    "businessLine": "全球供应链城市站",
+    "eyebrow": "城市沙龙",
+    "edition": null,
+    "organizerRole": "联合主办",
+    "organizerOrgId": "ORG-DSG",
+    "coOrganizers": [
+      "ORG-QIXIN"
+    ],
+    "status": "已结束",
+    "registrationOpen": false,
+    "date": "2026-04-24",
+    "dateText": "4.24",
+    "time": "13:30-17:00",
+    "city": "广州",
+    "venue": "广州",
+    "scale": {
+      "expected": {
+        "value": 50,
+        "status": "estimated",
+        "note": "案例集锦：活动规模50人",
+        "provenance": {
+          "sourceFile": "数创时代DSG-案例集锦",
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      },
+      "registered": {
+        "value": null,
+        "status": "pending",
+        "note": "",
+        "provenance": {
+          "sourceFile": null,
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      },
+      "checkedIn": {
+        "value": null,
+        "status": "pending",
+        "note": "",
+        "provenance": {
+          "sourceFile": null,
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      },
+      "onlineViews": {
+        "value": null,
+        "status": "pending",
+        "note": "",
+        "provenance": {
+          "sourceFile": null,
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      },
+      "reach": {
+        "value": null,
+        "status": "pending",
+        "note": "",
+        "provenance": {
+          "sourceFile": null,
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      }
+    },
+    "heroImage": "assets/photos/EVT-2026-CITY-GZ-0424/p01.webp",
+    "summary": "AI 驱动风险决策：从“全链路提效”到“全维度洞察”。主旨演讲+百亿医药龙头企业供应链风控升级案例分享+采购寻源与准入尽调实战工坊。",
+    "agenda": [
+      "主旨演讲",
+      "案例分享：百亿医药龙头企业的供应链风控升级之路",
+      "实战工坊",
+      "采购寻源",
+      "准入尽调"
+    ],
+    "tags": [
+      "城市沙龙",
+      "供应链风控",
+      "广州"
+    ],
+    "speakerIds": [
+      "SPK-0003",
+      "SPK-0014",
+      "SPK-0063"
+    ],
+    "organizationIds": [
+      "ORG-QIXIN"
+    ],
+    "language": "zh-CN",
+    "translationStatus": "missing",
+    "publishStatus": "published",
+    "contentQuality": "edited",
+    "approvedBy": null,
+    "seo": {
+      "title": "启信慧眼·韧性供应链主题沙龙 广州站 | DSG",
+      "description": "AI驱动风险决策，供应链风控实战工坊。",
+      "keywords": [
+        "供应链",
+        "风控",
+        "广州"
+      ]
+    },
+    "agendaDetail": [
+      {
+        "time": "",
+        "text": "主旨演讲"
+      },
+      {
+        "time": "",
+        "text": "案例分享：百亿医药龙头企业的供应链风控升级之路"
+      },
+      {
+        "time": "",
+        "text": "实战工坊"
+      },
+      {
+        "time": "",
+        "text": "采购寻源"
+      },
+      {
+        "time": "",
+        "text": "准入尽调"
+      }
+    ],
+    "theme": "Al驱动风险决策:从\"全链路提效\"到\"全维度洞察\"-启信慧眼·韧性供应链主题沙龙·广州站",
+    "audience": "50人",
+    "category": "city",
+    "categoryLabel": "城市沙龙",
+    "kvStyle": "teal",
+    "topics": [],
+    "attendees": [],
+    "heroIsPhoto": false,
+    "gallery": [
+      "assets/photos/EVT-2026-CITY-GZ-0424/p01.webp",
+      "assets/photos/EVT-2026-CITY-GZ-0424/p02.webp",
+      "assets/photos/EVT-2026-CITY-GZ-0424/p03.webp"
+    ],
+    "photoCount": 3,
+    "hasRealPhoto": true,
+    "heroIsPoster": true,
+    "poster": "assets/photos/EVT-2026-CITY-GZ-0424/poster.webp",
+    "docAgenda": [
+      {
+        "time": "",
+        "text": "主旨演讲",
+        "head": false,
+        "note": ""
+      },
+      {
+        "time": "",
+        "text": "案例分享：百亿医药龙头企业的供应链风控升级之路",
+        "head": false,
+        "note": ""
+      },
+      {
+        "time": "",
+        "text": "实战工坊：",
+        "head": false,
+        "note": ""
+      },
+      {
+        "time": "",
+        "text": "采购寻源",
+        "head": false,
+        "note": ""
+      },
+      {
+        "time": "",
+        "text": "准入尽调",
+        "head": false,
+        "note": ""
+      }
+    ],
+    "kvImage": "assets/photos/EVT-2026-CITY-GZ-0424/kv.webp"
+  },
+  {
     "id": "EVT-2026-ELITE-39",
     "urlName": "evt-2026-elite-39",
     "title": "AI+医药大健康：跨国药企AI研发与合规破局",
@@ -8223,6 +8404,346 @@
     ]
   },
   {
+    "id": "EVT-2026-CITY-SZ-0521",
+    "urlName": "sz-data-smart-2026",
+    "title": "数据驱动·智采未来——2026 DSG 全球供应链创新论坛（深圳站）",
+    "type": "city",
+    "typeLabel": "城市沙龙",
+    "businessLine": "全球供应链城市站",
+    "eyebrow": "城市沙龙",
+    "edition": null,
+    "organizerRole": "主办",
+    "organizerOrgId": "ORG-DSG",
+    "coOrganizers": [],
+    "status": "已结束",
+    "registrationOpen": false,
+    "date": "2026-05-21",
+    "dateText": "5.21",
+    "time": "13:00-16:30",
+    "city": "深圳",
+    "venue": "深圳",
+    "scale": {
+      "expected": {
+        "value": 50,
+        "status": "estimated",
+        "note": "案例集锦：活动规模50人",
+        "provenance": {
+          "sourceFile": "数创时代DSG-案例集锦",
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      },
+      "registered": {
+        "value": null,
+        "status": "pending",
+        "note": "",
+        "provenance": {
+          "sourceFile": null,
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      },
+      "checkedIn": {
+        "value": null,
+        "status": "pending",
+        "note": "",
+        "provenance": {
+          "sourceFile": null,
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      },
+      "onlineViews": {
+        "value": null,
+        "status": "pending",
+        "note": "",
+        "provenance": {
+          "sourceFile": null,
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      },
+      "reach": {
+        "value": null,
+        "status": "pending",
+        "note": "",
+        "provenance": {
+          "sourceFile": null,
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      }
+    },
+    "heroImage": "assets/photos/EVT-2026-CITY-SZ-0521/p01.webp",
+    "summary": "数据驱动下的客户增长与全球风险管理。海辰储能、中兴通讯、邓白氏等企业高管围绕数据驱动采购、出海风险管理展开分享。",
+    "agenda": [
+      "破冰暖场",
+      "主旨演讲：3位特邀企业高管展开主题分享"
+    ],
+    "tags": [
+      "城市沙龙",
+      "供应链",
+      "深圳"
+    ],
+    "speakerIds": [
+      "SPK-0004",
+      "SPK-0031",
+      "SPK-0062",
+      "SPK-0063"
+    ],
+    "organizationIds": [
+      "ORG-HICHANGE",
+      "ORG-ZTE",
+      "ORG-DNB"
+    ],
+    "language": "zh-CN",
+    "translationStatus": "missing",
+    "publishStatus": "published",
+    "contentQuality": "edited",
+    "approvedBy": null,
+    "seo": {
+      "title": "数据驱动·智采未来 深圳站 | DSG",
+      "description": "数据驱动客户增长与全球风险管理。",
+      "keywords": [
+        "采购",
+        "数据",
+        "深圳"
+      ]
+    },
+    "agendaDetail": [
+      {
+        "time": "",
+        "text": "破冰暖场"
+      },
+      {
+        "time": "",
+        "text": "主旨演讲：3位特邀企业高管展开主题分享"
+      }
+    ],
+    "theme": "数据驱动·智采未来2026DSG全球供应链创新论坛-深圳站-数据驱动下的客户增长与全球风险管理",
+    "audience": "50人",
+    "category": "city",
+    "categoryLabel": "城市沙龙",
+    "kvStyle": "teal",
+    "topics": [],
+    "attendees": [],
+    "heroIsPhoto": false,
+    "gallery": [
+      "assets/photos/EVT-2026-CITY-SZ-0521/p01.webp",
+      "assets/photos/EVT-2026-CITY-SZ-0521/p02.webp",
+      "assets/photos/EVT-2026-CITY-SZ-0521/p03.webp",
+      "assets/photos/EVT-2026-CITY-SZ-0521/p04.webp"
+    ],
+    "photoCount": 4,
+    "hasRealPhoto": true,
+    "heroIsPoster": true,
+    "docGuests": [
+      "海辰储能 AI研究院院长",
+      "中兴通讯 供应链总监",
+      "邓白氏 专家",
+      "广生胶囊 供应链负责人"
+    ],
+    "docGuestTitle": "演讲嘉宾",
+    "poster": "assets/photos/EVT-2026-CITY-SZ-0521/poster.webp",
+    "docAgenda": [
+      {
+        "time": "",
+        "text": "破冰暖场",
+        "head": false,
+        "note": ""
+      },
+      {
+        "time": "",
+        "text": "主旨演讲：3位特邀企业高管展开主题分享",
+        "head": false,
+        "note": ""
+      }
+    ],
+    "kvImage": "assets/photos/EVT-2026-CITY-SZ-0521/kv.webp"
+  },
+  {
+    "id": "EVT-2026-CITY-SH-0526",
+    "urlName": "sh-qixin-2026",
+    "title": "启信慧眼·韧性供应链主题沙龙（上海站）",
+    "type": "city",
+    "typeLabel": "城市沙龙",
+    "businessLine": "全球供应链城市站",
+    "eyebrow": "城市沙龙",
+    "edition": null,
+    "organizerRole": "联合主办",
+    "organizerOrgId": "ORG-DSG",
+    "coOrganizers": [
+      "ORG-QIXIN"
+    ],
+    "status": "已结束",
+    "registrationOpen": false,
+    "date": "2026-05-26",
+    "dateText": "5.26",
+    "time": "13:30-17:00",
+    "city": "上海",
+    "venue": "上海",
+    "scale": {
+      "expected": {
+        "value": 50,
+        "status": "estimated",
+        "note": "案例集锦：活动规模50人",
+        "provenance": {
+          "sourceFile": "数创时代DSG-案例集锦",
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      },
+      "registered": {
+        "value": null,
+        "status": "pending",
+        "note": "",
+        "provenance": {
+          "sourceFile": null,
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      },
+      "checkedIn": {
+        "value": null,
+        "status": "pending",
+        "note": "",
+        "provenance": {
+          "sourceFile": null,
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      },
+      "onlineViews": {
+        "value": null,
+        "status": "pending",
+        "note": "",
+        "provenance": {
+          "sourceFile": null,
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      },
+      "reach": {
+        "value": null,
+        "status": "pending",
+        "note": "",
+        "provenance": {
+          "sourceFile": null,
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      }
+    },
+    "heroImage": "assets/photos/EVT-2026-CITY-SH-0526/p01.webp",
+    "summary": "AI 驱动风险决策：从“全链路提效”到“全维度洞察”。主旨演讲+百亿医药龙头企业供应链风控升级案例分享+采购寻源与准入尽调实战工坊。",
+    "agenda": [
+      "主旨演讲",
+      "案例分享：百亿医药龙头企业的供应链风控升级之路",
+      "实战工坊",
+      "采购寻源",
+      "准入尽调"
+    ],
+    "tags": [
+      "城市沙龙",
+      "供应链风控",
+      "上海"
+    ],
+    "speakerIds": [
+      "SPK-0003",
+      "SPK-0014",
+      "SPK-0063"
+    ],
+    "organizationIds": [
+      "ORG-QIXIN"
+    ],
+    "language": "zh-CN",
+    "translationStatus": "missing",
+    "publishStatus": "published",
+    "contentQuality": "edited",
+    "approvedBy": null,
+    "seo": {
+      "title": "启信慧眼·韧性供应链主题沙龙 上海站 | DSG",
+      "description": "AI驱动风险决策，供应链风控实战工坊。",
+      "keywords": [
+        "供应链",
+        "风控",
+        "上海"
+      ]
+    },
+    "agendaDetail": [
+      {
+        "time": "",
+        "text": "主旨演讲"
+      },
+      {
+        "time": "",
+        "text": "案例分享：百亿医药龙头企业的供应链风控升级之路"
+      },
+      {
+        "time": "",
+        "text": "实战工坊"
+      },
+      {
+        "time": "",
+        "text": "采购寻源"
+      },
+      {
+        "time": "",
+        "text": "准入尽调"
+      }
+    ],
+    "theme": "Al驱动风险决策:从\"全链路提效\"到\"全维度洞察\"-启信慧眼·韧性供应链主题沙龙·广州站",
+    "audience": "50人",
+    "category": "city",
+    "categoryLabel": "城市沙龙",
+    "kvStyle": "teal",
+    "topics": [],
+    "attendees": [],
+    "heroIsPhoto": false,
+    "gallery": [
+      "assets/photos/EVT-2026-CITY-SH-0526/p01.webp",
+      "assets/photos/EVT-2026-CITY-SH-0526/p02.webp",
+      "assets/photos/EVT-2026-CITY-SH-0526/p03.webp"
+    ],
+    "photoCount": 3,
+    "hasRealPhoto": true,
+    "heroIsPoster": true,
+    "poster": "assets/photos/EVT-2026-CITY-SH-0526/poster.webp",
+    "docAgenda": [
+      {
+        "time": "",
+        "text": "主旨演讲",
+        "head": false,
+        "note": ""
+      },
+      {
+        "time": "",
+        "text": "案例分享：百亿医药龙头企业的供应链风控升级之路",
+        "head": false,
+        "note": ""
+      },
+      {
+        "time": "",
+        "text": "实战工坊：",
+        "head": false,
+        "note": ""
+      },
+      {
+        "time": "",
+        "text": "采购寻源",
+        "head": false,
+        "note": ""
+      },
+      {
+        "time": "",
+        "text": "准入尽调",
+        "head": false,
+        "note": ""
+      }
+    ],
+    "kvImage": "assets/photos/EVT-2026-CITY-SH-0526/kv.webp"
+  },
+  {
     "id": "EVT-2026-CITY-HZ-0626",
     "urlName": "hz-data-smart-2026",
     "title": "数据驱动·智采未来——2026 DSG 全球供应链创新论坛（杭州站）",
@@ -8379,15 +8900,7 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-CITY-HZ-0626/kv.webp",
-    "cardImage": "assets/photos/EVT-2026-CITY-HZ-0626/kv-card.webp",
-    "titleLines": [
-      "数据驱动 · 智采未来",
-      "2026 DSG 全球供应链创新论坛（杭州站）"
-    ],
-    "wechatUrl": "https://mp.weixin.qq.com/s?__biz=MzkwNjQ4NDM4Ng==&mid=2247495598&idx=1&sn=e1a42c709e145eac1d8a17a8271e3364",
-    "wechatTitle": "顺利收官！DSG 全球供应链创新论坛-杭州站回顾：数智技术重构企业采购与出海新生态",
-    "wechatCover": "assets/photos/EVT-2026-CITY-HZ-0626/kv-card.webp"
+    "kvImage": "assets/photos/EVT-2026-CITY-HZ-0626/kv.webp"
   },
   {
     "id": "EVT-2026-ELITE-41",
@@ -9897,8 +10410,7 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-FIN/kv.webp",
-    "cardImage": "assets/photos/EVT-2026-FIN/kv-card.webp"
+    "kvImage": "assets/photos/EVT-2026-FIN/kv.webp"
   },
   {
     "id": "EVT-2026-CITY-CQ-0828",
@@ -10064,15 +10576,7 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-CITY-CQ-0828/kv.webp",
-    "cardImage": "assets/photos/EVT-2026-CITY-CQ-0828/kv-card.webp",
-    "titleLines": [
-      "AI Agent 开启供应链「主动风控」时代",
-      "制造业专场 · 重庆站"
-    ],
-    "wechatUrl": "",
-    "wechatTitle": "",
-    "wechatCover": ""
+    "kvImage": "assets/photos/EVT-2026-CITY-CQ-0828/kv.webp"
   },
   {
     "id": "EVT-2026-ELITE-45",
@@ -11288,15 +11792,7 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-CITY-CQ-1023/kv.webp",
-    "cardImage": "assets/photos/EVT-2026-CITY-CQ-1023/kv-card.webp",
-    "titleLines": [
-      "降本为纲 · 智能为刃",
-      "AI 落地驱动采购价值重构（重庆站）"
-    ],
-    "wechatUrl": "https://mp.weixin.qq.com/s?__biz=MzkwNjQ4NDM4Ng==&mid=2247496431&idx=1&sn=6dc7906eb2d1224cb73fc8256587d00b",
-    "wechatTitle": "AI到底如何在制造业发挥价值？重庆这场大会给出了答案｜DSG 全球供应链创新大会圆满落幕",
-    "wechatCover": "assets/photos/EVT-2026-CITY-CQ-1023/kv-card.webp"
+    "kvImage": "assets/photos/EVT-2026-CITY-CQ-1023/kv.webp"
   },
   {
     "id": "EVT-2026-ELITE-48",
@@ -11801,15 +12297,7 @@
           "assets/photos/EVT-2026-CITY-SH-1113/p04.webp"
         ]
       }
-    },
-    "cardImage": "assets/photos/EVT-2026-CITY-SH-1113/kv-card.webp",
-    "titleLines": [
-      "智造·韧行",
-      "2026 DSG 外企制造业 AI 落地与数字化突围沙龙"
-    ],
-    "wechatUrl": "https://mp.weixin.qq.com/s?__biz=MzkwNjQ4NDM4Ng==&mid=2247496550&idx=1&sn=fb4f18c2677f468f760910945bbc4921",
-    "wechatTitle": "外企制造做 AI，为什么总卡在落地这一步？这场闭门沙龙一次聊透了",
-    "wechatCover": "assets/photos/EVT-2026-CITY-SH-1113/kv-card.webp"
+    }
   },
   {
     "id": "EVT-2026-CITY-BJ-1124",
@@ -11936,14 +12424,6 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-CITY-BJ-1124/kv.webp",
-    "cardImage": "assets/photos/EVT-2026-CITY-BJ-1124/kv-card.webp",
-    "titleLines": [
-      "AI 数据安全",
-      "2026 DSG 全球供应链城市站（北京站）"
-    ],
-    "wechatUrl": "",
-    "wechatTitle": "",
-    "wechatCover": ""
+    "kvImage": "assets/photos/EVT-2026-CITY-BJ-1124/kv.webp"
   }
 ]
