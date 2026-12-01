@@ -199,6 +199,15 @@ function dsgAdmin() {
         if (noteRaw === "0") this.policyNote = false;
       } catch (err) { /* 忽略 */ }
       await this.detectChannel();
+      // 2026-12-01：本机通道直接进，不再要求输密码。
+      // 理由：本机 127.0.0.1 上这个服务本来就没有外部访客，登录框只是拦自己；
+      // 而浏览器一清缓存 / 换个端口（origin 变了）会话就丢，表现就是「用着用着要重新登录」。
+      // 线上通道（github / readonly）保持原样，仍然要令牌才能发布。
+      if (this.publish.mode === "local" && !(this.session && this.session.active)) {
+        this.session = { active: true, roleId: "super-admin" };
+        this.loginRole = "super-admin";
+        try { localStorage.setItem("dsg-admin-session-v1", JSON.stringify(this.session)); } catch (e) { /* ignore */ }
+      }
       // 已登录着的人：顺手把共享稿库那份对上来（换设备接着改靠的就是这一步）
       if (this.publish.mode === "github") await this.pullSharedDraft();
       // 本机后台：把服务端那份共享草稿对上来（谁的时间新用谁的）

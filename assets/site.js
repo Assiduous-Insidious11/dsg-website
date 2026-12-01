@@ -11,7 +11,7 @@
   "use strict";
 
   // 缓存版本号：内容更新时同步修改，用于绕过浏览器与 CDN 缓存
-  var CONTENT_VERSION = "bd6278b13876";
+  var CONTENT_VERSION = "599f4f64d2a2";
 
   var CONTENT_FILES = {
     events: "events",
