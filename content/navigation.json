@@ -12,7 +12,7 @@
       "label": "按钮式菜单"
     }
   ],
-  "showLangSwitch": true,
+  "showLangSwitch": false,
   "langSwitch": {
     "label": "EN",
     "href": "index-en.html"
