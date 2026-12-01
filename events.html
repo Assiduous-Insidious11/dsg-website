@@ -175,7 +175,7 @@
             还没有收藏。在活动条目里点「收藏」，这里就会出现。
           </p>
           <div class="ev2-list">
-            <template x-for="e in cardEvents()" :key="e.id">
+            <template x-for="(e, ei) in cardEvents()" :key="e.id">
               <article class="ev2" :class="'ev2-' + e.type">
                 <!-- 整卡可点：点条目任意位置（图片、按钮、分享除外）都进详情，
                      和点标题同一个去处；hover 时整块一起变。 -->
@@ -188,7 +188,7 @@
                   <template x-if="cardImage(e)">
                     <span class="ev2-media-in">
                       <i class="ev2-media-bg" :style="'background-image:url(' + cardImage(e) + ')'"></i>
-                      <img :src="cardImage(e)" :alt="cardTitleLines(e).join(' ')" loading="lazy">
+                      <img :src="cardImage(e)" :alt="cardTitleLines(e).join(' ')" :loading="ei < 3 ? 'eager' : 'lazy'" :fetchpriority="ei < 2 ? 'high' : 'auto'">
                     </span>
                   </template>
                   <template x-if="!cardImage(e)">
