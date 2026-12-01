@@ -3604,25 +3604,35 @@ html[lang="en"] .program-hero p {
 .ev2-media-ph b { color: #7d8791; font-weight: 600; font-size: 13px; }
 
 .ev2-body { display: flex; flex-direction: column; min-width: 0; padding: 4px 2px 2px; }
-.ev2-title { margin: 0; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; font-weight: 700; letter-spacing: 0; }
+.ev2-title { margin: 0; font-size: calc(clamp(19px, 1.7vw, 24px) * var(--t-card-title, 1)); line-height: 1.45; font-weight: 700; letter-spacing: 0; }
 .ev2-title a { color: var(--ink); text-decoration: none; }
 .ev2-title a:hover { color: var(--gold); }
 .ev2-ln { display: block; }
 
 .ev2-facts { display: grid; gap: 9px; margin-top: clamp(18px, 2.2vw, 30px); }
-.ev2-fact { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.5; color: #4b5563; }
-.ev2-ic { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: #a2abb5; stroke-width: 1.6; }
+/* 信息行统一深色字（原来是灰蓝 #4b5563，看着发虚） */
+.ev2-fact { display: flex; align-items: center; gap: 8px; font-size: calc(14.5px * var(--t-card-text, 1)); line-height: 1.5; color: #1a1d21; }
+.ev2-ic { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: #7f8891; stroke-width: 1.6; }
 
 .ev2-act { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: auto; padding-top: clamp(20px, 2.4vw, 32px); }
-.ev2-btn { height: 42px; padding: 0 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 14.5px; line-height: 1; border: 1px solid transparent; white-space: nowrap; }
-.ev2-btn.is-ended { background: #eceef1; color: #8b939c; border-color: #e3e6ea; cursor: not-allowed; }
+.ev2-btn { height: 44px; padding: 0 30px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: calc(15px * var(--t-card-btn, 1)); line-height: 1; border: 1px solid transparent; white-space: nowrap; }
+/* 2026-12-01 第三次改：已结束按钮从「浅灰底灰字」改成实心灰底白字（对着用户给的参考站改的），
+   灰底浅一档会看不清字，所以取 #90969d，白字对比够用、整体仍是"已结束"的中性灰。 */
+.ev2-btn.is-ended { background: #8a9098; color: #fff; border-color: #8a9098; cursor: default; font-weight: 500; }
 .ev2-btn.is-primary { background: #c9a86a; color: #fff; cursor: pointer; font-weight: 600; }
 .ev2-btn.is-primary:hover { background: #b8934f; }
-.ev2-share { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #8b939c; }
-.ev2-eye { width: 16px; height: 16px; fill: none; stroke: #a2abb5; stroke-width: 1.6; }
-.ev2-wx { width: 30px; height: 30px; border: 0; border-radius: 9px; background: #e9f6ec; display: grid; place-items: center; cursor: pointer; }
-.ev2-wx svg { width: 17px; height: 17px; fill: #22a45d; }
-.ev2-wx:hover { background: #d8efdd; }
+
+/* 分享：眼睛 + 文字 + 微信图标本来分三段，现在是一个整体链接——
+   整块可点、鼠标变手、悬停一起变色、两个图标同时放大。
+   放大是因为原来 13px 太小，用户看不清那是什么。 */
+.ev2-share { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; font: inherit; font-size: calc(15.5px * var(--t-card-share, 1)); line-height: 1; color: #1a1d21; cursor: pointer; transition: color .18s ease; }
+.ev2-eye { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: #7f8891; stroke-width: 1.6; transition: transform .18s ease, stroke .18s ease; }
+.ev2-wx { width: 36px; height: 36px; border-radius: 11px; background: #e9f6ec; display: grid; place-items: center; transition: transform .18s ease, background .18s ease; }
+.ev2-wx svg { width: 20px; height: 20px; fill: #22a45d; }
+.ev2-share:hover, .ev2-share:focus-visible { color: var(--gold); }
+.ev2-share:hover .ev2-eye, .ev2-share:focus-visible .ev2-eye { stroke: var(--gold); transform: scale(1.14); }
+.ev2-share:hover .ev2-wx, .ev2-share:focus-visible .ev2-wx { background: #d6eedd; transform: scale(1.12); }
+.ev2-share:active .ev2-wx { transform: scale(1.02); }
 
 /* 点图放大 */
 .ev2-zoom { position: fixed; inset: 0; z-index: 140; background: rgba(12, 14, 16, .88); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
@@ -3630,10 +3640,11 @@ html[lang="en"] .program-hero p {
 
 @media (max-width: 900px) {
   .ev2 { grid-template-columns: minmax(0, 1fr); padding: 14px; gap: 16px; }
-  .ev2-title { font-size: 19px; }
+  .ev2-title { font-size: calc(19px * var(--t-card-title, 1)); }
   .ev2-facts { margin-top: 14px; }
   .ev2-act { padding-top: 16px; gap: 10px; }
-  .ev2-share { margin-left: 0; }
+  /* 手机上按钮和分享会各占一行：分享仍然靠右，不跟按钮挤在一起 */
+  .ev2-share { margin-left: auto; }
 }
 
 /* 轻提示（复制链接） */

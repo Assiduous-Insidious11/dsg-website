@@ -697,6 +697,24 @@ textarea { min-height: 112px; resize: vertical; }
   font-size: 12px;
   color: #98a0a8;
 }
+/* 活动条目缩样：字号直接吃 theme.js 写到 <html> 上的 --t-card-* 倍率，
+   拖上面那四个滑杆这里当场变，不用来回切前台核对。 */
+.cp-card {
+  margin-top: 16px;
+  padding: 14px 16px 15px;
+  border: 1px solid #e6eaee;
+  border-radius: 10px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.cp-title { font-size: calc(18px * var(--t-card-title, 1)); line-height: 1.45; font-weight: 700; color: #111315; letter-spacing: 0; }
+.cp-fact { font-size: calc(13px * var(--t-card-text, 1)); line-height: 1.5; color: #1a1d21; }
+.cp-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 5px; }
+.cp-btn { background: #90969d; color: #fff; border-radius: 999px; padding: 9px 22px; font-size: calc(13px * var(--t-card-btn, 1)); line-height: 1; white-space: nowrap; }
+.cp-share { display: inline-flex; align-items: center; gap: 8px; color: #1a1d21; font-size: calc(12.5px * var(--t-card-share, 1)); line-height: 1; white-space: nowrap; }
+.cp-wx { width: 26px; height: 26px; border-radius: 8px; background: #e9f6ec; color: #22a45d; display: grid; place-items: center; font-size: 11px; font-style: normal; }
 .btn-open-front {
   display: inline-block;
   margin-top: 16px;

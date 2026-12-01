@@ -14,7 +14,14 @@
   "use strict";
 
   var DEFAULT = {
-    scale: { hero: 1, display: 1, h2: 1, h3: 1, sectionY: 1, sectionYSm: 1 },
+    /* 2026-12-01：新增 cardTitle / cardText / cardBtn / cardShare 四个档位。
+       背景：活动条目的字号原来写死在 dsg-2026.css 里，后台三个字号档位只管
+       首屏标题和区块标题，怎么拖都不动卡片，用户去后台找不到地方调。
+       现在把这四处也接成倍率，默认 1 = 与现在的样子完全一致。 */
+    scale: {
+      hero: 1, display: 1, h2: 1, h3: 1, sectionY: 1, sectionYSm: 1,
+      cardTitle: 1, cardText: 1, cardBtn: 1, cardShare: 1
+    },
     layout: { pageMax: 1240, gutterMin: 20, gutterVw: 5, gutterMax: 64 },
     shape: { radius: 8 },
     image: { heroBg: "" },
@@ -61,7 +68,9 @@
     // 字号与纵向节奏：纯倍率
     [
       ["hero", "--t-hero"], ["display", "--t-display"], ["h2", "--t-h2"],
-      ["h3", "--t-h3"], ["sectionY", "--t-sec"], ["sectionYSm", "--t-sec-sm"]
+      ["h3", "--t-h3"], ["sectionY", "--t-sec"], ["sectionYSm", "--t-sec-sm"],
+      ["cardTitle", "--t-card-title"], ["cardText", "--t-card-text"],
+      ["cardBtn", "--t-card-btn"], ["cardShare", "--t-card-share"]
     ].forEach(function (pair) {
       var v = scaleOf(cfg, pair[0]);
       set(pair[1], String(v), Math.abs(v - DEFAULT.scale[pair[0]]) < 1e-6);

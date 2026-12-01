@@ -1824,6 +1824,11 @@ function dsgAdmin() {
       if (!d.color.ink) d.color.ink = "#111315";
       if (!d.color.muted) d.color.muted = "#6a7178";
       if (!d.color.gold) d.color.gold = "#b8924a";
+      // 2026-12-01 新增的卡片字号档位：旧草稿里没有这四个键，不补的话滑杆是空的
+      ["cardTitle", "cardText", "cardBtn", "cardShare"].forEach((k) => {
+        const v = Number(d.scale[k]);
+        d.scale[k] = isFinite(v) && v > 0 ? v : 1;
+      });
     },
     applyTheme(persist = true) {
       if (!this.theme.draft || !window.DSGTheme) return;

@@ -6,7 +6,11 @@
     "h2": 1,
     "h3": 1,
     "sectionY": 1,
-    "sectionYSm": 1
+    "sectionYSm": 1,
+    "cardTitle": 1,
+    "cardText": 1,
+    "cardBtn": 1,
+    "cardShare": 1
   },
   "layout": {
     "pageMax": 1240,
