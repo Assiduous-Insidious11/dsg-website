@@ -8409,164 +8409,6 @@
     ]
   },
   {
-    "id": "EVT-2026-CITY-SZ-0521",
-    "urlName": "sz-data-smart-2026",
-    "title": "数据驱动·智采未来——2026 DSG 全球供应链创新论坛（深圳站）",
-    "type": "city",
-    "typeLabel": "城市沙龙",
-    "businessLine": "全球供应链城市站",
-    "eyebrow": "城市沙龙",
-    "edition": null,
-    "organizerRole": "主办",
-    "organizerOrgId": "ORG-DSG",
-    "coOrganizers": [],
-    "status": "已结束",
-    "registrationOpen": false,
-    "date": "2026-05-21",
-    "dateText": "5.21",
-    "time": "13:00-16:30",
-    "city": "深圳",
-    "venue": "深圳",
-    "scale": {
-      "expected": {
-        "value": 50,
-        "status": "estimated",
-        "note": "案例集锦：活动规模50人",
-        "provenance": {
-          "sourceFile": "数创时代DSG-案例集锦",
-          "verifiedBy": null,
-          "verifiedOn": null
-        }
-      },
-      "registered": {
-        "value": null,
-        "status": "pending",
-        "note": "",
-        "provenance": {
-          "sourceFile": null,
-          "verifiedBy": null,
-          "verifiedOn": null
-        }
-      },
-      "checkedIn": {
-        "value": null,
-        "status": "pending",
-        "note": "",
-        "provenance": {
-          "sourceFile": null,
-          "verifiedBy": null,
-          "verifiedOn": null
-        }
-      },
-      "onlineViews": {
-        "value": null,
-        "status": "pending",
-        "note": "",
-        "provenance": {
-          "sourceFile": null,
-          "verifiedBy": null,
-          "verifiedOn": null
-        }
-      },
-      "reach": {
-        "value": null,
-        "status": "pending",
-        "note": "",
-        "provenance": {
-          "sourceFile": null,
-          "verifiedBy": null,
-          "verifiedOn": null
-        }
-      }
-    },
-    "heroImage": "assets/photos/EVT-2026-CITY-SZ-0521/p01.webp",
-    "summary": "数据驱动下的客户增长与全球风险管理。海辰储能、中兴通讯、邓白氏等企业高管围绕数据驱动采购、出海风险管理展开分享。",
-    "agenda": [
-      "破冰暖场",
-      "主旨演讲：3位特邀企业高管展开主题分享"
-    ],
-    "tags": [
-      "城市沙龙",
-      "供应链",
-      "深圳"
-    ],
-    "speakerIds": [
-      "SPK-0004",
-      "SPK-0031",
-      "SPK-0062",
-      "SPK-0063"
-    ],
-    "organizationIds": [
-      "ORG-HICHANGE",
-      "ORG-ZTE",
-      "ORG-DNB"
-    ],
-    "language": "zh-CN",
-    "translationStatus": "missing",
-    "publishStatus": "published",
-    "contentQuality": "edited",
-    "approvedBy": null,
-    "seo": {
-      "title": "数据驱动·智采未来 深圳站 | DSG",
-      "description": "数据驱动客户增长与全球风险管理。",
-      "keywords": [
-        "采购",
-        "数据",
-        "深圳"
-      ]
-    },
-    "agendaDetail": [
-      {
-        "time": "",
-        "text": "破冰暖场"
-      },
-      {
-        "time": "",
-        "text": "主旨演讲：3位特邀企业高管展开主题分享"
-      }
-    ],
-    "theme": "数据驱动·智采未来2026DSG全球供应链创新论坛-深圳站-数据驱动下的客户增长与全球风险管理",
-    "audience": "50人",
-    "category": "city",
-    "categoryLabel": "城市沙龙",
-    "kvStyle": "teal",
-    "topics": [],
-    "attendees": [],
-    "heroIsPhoto": false,
-    "gallery": [
-      "assets/photos/EVT-2026-CITY-SZ-0521/p01.webp",
-      "assets/photos/EVT-2026-CITY-SZ-0521/p02.webp",
-      "assets/photos/EVT-2026-CITY-SZ-0521/p03.webp",
-      "assets/photos/EVT-2026-CITY-SZ-0521/p04.webp"
-    ],
-    "photoCount": 4,
-    "hasRealPhoto": true,
-    "heroIsPoster": true,
-    "docGuests": [
-      "海辰储能 AI研究院院长",
-      "中兴通讯 供应链总监",
-      "邓白氏 专家",
-      "广生胶囊 供应链负责人"
-    ],
-    "docGuestTitle": "演讲嘉宾",
-    "poster": "assets/photos/EVT-2026-CITY-SZ-0521/poster.webp",
-    "docAgenda": [
-      {
-        "time": "",
-        "text": "破冰暖场",
-        "head": false,
-        "note": ""
-      },
-      {
-        "time": "",
-        "text": "主旨演讲：3位特邀企业高管展开主题分享",
-        "head": false,
-        "note": ""
-      }
-    ],
-    "kvImage": "assets/photos/EVT-2026-CITY-SZ-0521/kv.webp"
-  },
-  {
     "id": "EVT-2026-CITY-HZ-0626",
     "urlName": "hz-data-smart-2026",
     "title": "数据驱动·智采未来——2026 DSG 全球供应链创新论坛（杭州站）",
@@ -12267,6 +12109,11 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-CITY-BJ-1124/kv.webp"
+    "kvImage": "assets/photos/EVT-2026-CITY-BJ-1124/kv.webp",
+    "cardImage": "assets/photos/EVT-2026-CITY-BJ-1124/kv.webp",
+    "titleLines": [
+      "AI 数据安全",
+      "2026 DSG 全球供应链城市站（北京站）"
+    ]
   }
 ]

@@ -11,7 +11,7 @@
   "use strict";
 
   // 缓存版本号：内容更新时同步修改，用于绕过浏览器与 CDN 缓存
-  var CONTENT_VERSION = "a9f7a60bf784";
+  var CONTENT_VERSION = "2586eb6ea733";
 
   var CONTENT_FILES = {
     events: "events",
@@ -166,6 +166,10 @@
       typeFilter: "all",
       // 活动条目点图放大：只存一个地址，空串即关闭
       zoomSrc: "",
+      // 分享面板：当前要转发的活动（空=面板关闭），复制后的提示语
+      shareEvent: null,
+      shareCopied: "",
+      shareNative: false,
       // 收藏：读本地，按活动 id 存；换设备不同步（没有账号体系，不做假承诺）
       favs: (function () {
         try { return JSON.parse(global.localStorage.getItem("dsg-favs-v1") || "{}") || {}; }
@@ -1351,8 +1355,19 @@
        *   ctaLabel      报名按钮文字，缺省「立即报名」
        * ---------------------------------------------------------------- */
       cardEvents() {
+        // 「我的收藏」：跨类型，按日期由新到旧
+        if (this.typeFilter === "fav") {
+          var self = this;
+          return (this.events || []).filter(function (e) { return self.isFav(e); })
+            .slice().sort(function (a, b) { return (a.date || "") > (b.date || "") ? -1 : 1; });
+        }
         if (this.typeFilter === "summit") return this.eventsOfCategorySorted("summit");
         return this.recentRows(this.typeFilter, 6);
+      },
+      get favCount() {
+        var self = this, n = 0;
+        (this.events || []).forEach(function (e) { if (self.isFav(e)) n += 1; });
+        return n;
       },
       cardImage(event) {
         // 优先用后台为卡片单独指定的主KV（cardImage）。
@@ -1434,22 +1449,62 @@
         try { global.localStorage.setItem("dsg-favs-v1", JSON.stringify(next)); } catch (e) { /* 隐私模式忽略 */ }
       },
       /** 分享到微信：网页拿不到微信原生分享面板，能做的是把详情链接放进剪贴板，并给出下一步 */
-      shareWechat(event) {
-        var url = global.location.origin + global.location.pathname.replace(/[^/]*$/, "") + this.eventDetailUrl(event);
-        function done(ok) {
-          global.__dsgToast && global.__dsgToast(ok ? "链接已复制，打开微信粘贴给对方即可" : "复制失败，请手动复制地址栏链接");
+      /* ------------------------------------------------------------------
+       * 分享（2026-12-01 改）
+       * 以前复制的是 activity.html?id=…&from=events&cat=city&back=… 这种
+       * 带一堆跟踪参数的长地址，转出去既不像话，微信也认不出内容。
+       * 现在给的是 /e/<活动ID>.html —— 一个带 og 标题/摘要/封面 的静态页，
+       * 微信抓到的就是「封面 + 标题 + 摘要 + 来源」的卡片，点开再跳详情。
+       * ---------------------------------------------------------------- */
+      shareUrlOf(event) {
+        if (!event || !event.id) return "";
+        var dir = global.location.pathname.replace(/[^/]*$/, "");
+        return global.location.origin + dir + "e/" + encodeURIComponent(event.id) + ".html";
+      },
+      shareTextOf(event) {
+        var title = this.cardTitleLines(event).join(" ");
+        var tail = [this.cardWhen(event), this.cardWhere(event)].filter(Boolean).join(" · ");
+        return title + (tail ? "\n" + tail : "");
+      },
+      openShare(event) {
+        if (!event) return;
+        this.shareEvent = event;
+        this.shareCopied = "";
+        this.shareNative = !!(global.navigator && global.navigator.share);
+      },
+      closeShare() { this.shareEvent = null; this.shareCopied = ""; },
+      copyShare() {
+        var e = this.shareEvent;
+        if (!e) return;
+        var self = this;
+        var txt = this.shareTextOf(e) + "\n" + this.shareUrlOf(e);
+        var ok = false;
+        var ta = global.document.createElement("textarea");
+        ta.value = txt; ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+        global.document.body.appendChild(ta); ta.select();
+        try { ok = global.document.execCommand("copy"); } catch (err) { ok = false; }
+        global.document.body.removeChild(ta);
+        if (!ok && global.navigator && global.navigator.clipboard) {
+          global.navigator.clipboard.writeText(txt).then(function () {
+            self.shareCopied = "已复制，去微信粘贴即可（自动展开成卡片）";
+          }, function () {
+            self.shareCopied = "复制失败，请手动选中下面的文字";
+          });
+          return;
         }
-        if (global.navigator && global.navigator.clipboard && global.navigator.clipboard.writeText) {
-          global.navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
-        } else {
-          var ta = global.document.createElement("textarea");
-          ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
-          global.document.body.appendChild(ta); ta.select();
-          var ok = false;
-          try { ok = global.document.execCommand("copy"); } catch (e) { ok = false; }
-          global.document.body.removeChild(ta);
-          done(ok);
+        this.shareCopied = ok ? "已复制，去微信粘贴即可（自动展开成卡片）" : "复制失败，请手动选中下面的文字";
+      },
+      /* 手机上直接调系统分享面板（能选微信）；不支持就退回复制 */
+      nativeShare() {
+        var e = this.shareEvent;
+        if (!e) return;
+        var self = this;
+        var data = { title: this.cardTitleLines(e).join(" "), text: this.shareTextOf(e), url: this.shareUrlOf(e) };
+        if (global.navigator && global.navigator.share) {
+          global.navigator.share(data).then(function () { self.closeShare(); }, function () { /* 用户取消 */ });
+          return;
         }
+        this.copyShare();
       },
       zoomImage(src) {
         if (!src) return;
