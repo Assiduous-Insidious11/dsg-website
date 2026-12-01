@@ -11,7 +11,7 @@
   "use strict";
 
   // 缓存版本号：内容更新时同步修改，用于绕过浏览器与 CDN 缓存
-  var CONTENT_VERSION = "5e973b5f3968";
+  var CONTENT_VERSION = "93042d0f35c6";
 
   var CONTENT_FILES = {
     events: "events",
@@ -1430,17 +1430,30 @@
         return isEn ? "Register" : "立即报名";
       },
       /* ------------------------------------------------------------------
-       * 转发到微信（2026-12-01 第二次改）
-       * 转出去的东西必须是「公众号已经发出去的推文」本身，不是本站地址。
-       * 所以数据层只认这三个字段：
-       *   wechatUrl    公众号推文链接（mp.weixin.qq.com/...），没有就不显示分享按钮
-       *   wechatTitle  推文标题，留空用活动标题
-       *   wechatCover  推文封面，留空用卡片 KV
-       * 面板里只出现「标题 + 公众号 + 封面」这一条目，点它直接开微信推文；
-       * 全程不打印任何本站网址。
+       * 转发到微信（2026-12-01 第三次改）
+       * 规则：所有条目一律有「分享至微信」，不分类型、不分场次。
+       * 去处分两种，按数据自动判断，后台粘上链接即切换，前端不用改：
+       *   1) 有公众号推文（wechatUrl）→ 直接指向那篇推文，微信里就是原文卡片；
+       *   2) 推文还没发（活动刚结束、回顾未出）→ 落到站内转发页 e/<活动ID>.html，
+       *      该页 head 里带 og:标题/摘要/封面，微信里照样展开成卡片，点开是详情。
+       * 面板里永不以文字形式打印网址，只给可点的卡片条目。
        * ---------------------------------------------------------------- */
       wechatUrlOf(event) {
         return String((event && event.wechatUrl) || "").trim();
+      },
+      /** 站内转发页：带 og 标签的静态页，供还没有公众号原文的场次兜底 */
+      sharePageOf(event) {
+        if (!event || !event.id) return "";
+        var dir = global.location.pathname.replace(/[^/]*$/, "");
+        return global.location.origin + dir + "e/" + encodeURIComponent(event.id) + ".html";
+      },
+      /** 点「分享至微信」实际打开哪个地址：优先公众号原文，没有就站内转发页 */
+      shareTargetOf(event) {
+        return this.wechatUrlOf(event) || this.sharePageOf(event);
+      },
+      /** 这篇回顾是否已经发在公众号上（决定面板文案与按钮措辞） */
+      hasArticle(event) {
+        return !!this.wechatUrlOf(event);
       },
       wechatTitleOf(event) {
         var t = String((event && event.wechatTitle) || "").trim();
@@ -1452,15 +1465,16 @@
         return this.cardImage(event);
       },
       openShare(event) {
-        if (!event || !this.wechatUrlOf(event)) return;
+        if (!event) return;
         this.shareEvent = event;
         this.shareCopied = "";
       },
       closeShare() { this.shareEvent = null; this.shareCopied = ""; },
       copyShare() {
         var e = this.shareEvent;
-        var url = e ? this.wechatUrlOf(e) : "";
+        var url = e ? this.shareTargetOf(e) : "";
         if (!url) return;
+        var official = this.hasArticle(e);
         var self = this;
         var ta = global.document.createElement("textarea");
         ta.value = url; ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
@@ -1470,13 +1484,16 @@
         global.document.body.removeChild(ta);
         if (!ok && global.navigator && global.navigator.clipboard) {
           global.navigator.clipboard.writeText(url).then(function () {
-            self.shareCopied = "推文链接已复制，到微信里粘贴就能转发";
+            self.shareCopied = official ? "推文链接已复制，到微信里粘贴就能转发"
+                                        : "活动链接已复制，到微信里粘贴会展开成卡片";
           }, function () {
-            self.shareCopied = "复制失败，请直接点上面的推文条目";
+            self.shareCopied = "复制失败，请直接点上面的卡片";
           });
           return;
         }
-        this.shareCopied = ok ? "推文链接已复制，到微信里粘贴就能转发" : "复制失败，请直接点上面的推文条目";
+        this.shareCopied = ok ? (official ? "推文链接已复制，到微信里粘贴就能转发"
+                                          : "活动链接已复制，到微信里粘贴会展开成卡片")
+                              : "复制失败，请直接点上面的卡片";
       },
       zoomImage(src) {
         if (!src) return;
