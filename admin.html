@@ -7,12 +7,12 @@
   <title>DSG 管理后台</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="DSG 官网内容管理后台，仅限授权人员使用。">
-  <link rel="stylesheet" href="assets/admin.css?v=d0e157a1175b">
+  <link rel="stylesheet" href="assets/admin.css?v=1720a818e13d">
   <script defer src="assets/alpine.min.js"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
-  <script src="assets/embedded-data.js?v=d0e157a1175b"></script>
+  <script src="assets/embedded-data.js?v=1720a818e13d"></script>
   <script src="assets/theme.js?v=20261119a"></script>
-  <script src="assets/admin.js?v=d0e157a1175b"></script>
+  <script src="assets/admin.js?v=1720a818e13d"></script>
 </head>
 <body x-data="dsgAdmin()" x-init="init()" :class="{'nav-open': navOpen}">
   <template x-if="!session.active">
@@ -569,6 +569,59 @@
         </section>
 
         <section x-show="activeModule==='appearance'" class="manager-layout">
+          <!-- 2026-12-01：活动条目轮播（三类分别设置）。
+               仅本机预览生效：上线包不引用 local-carousel.js，线上仍是原来的上下排列。 -->
+          <div class="tool-panel" x-show="carousel.draft">
+            <div class="panel-head">
+              <h2>活动条目轮播</h2>
+              <span class="hint">只影响本机预览的活动条目区；上线版本不启用轮播</span>
+            </div>
+            <template x-for="cat in [{k:'summit',n:'年度峰会'},{k:'city',n:'城市沙龙'},{k:'elite',n:'精英六人谈'}]" :key="cat.k">
+              <div class="carousel-cat">
+                <h3 x-text="cat.n"></h3>
+                <div class="form-grid">
+                  <label>
+                    轮播
+                    <span class="sw"><input type="checkbox" x-model="carousel.draft[cat.k].enabled" @change="saveCarousel()"> 启用</span>
+                    <b x-text="carousel.draft[cat.k].enabled ? '滚动展示' : '静态堆叠'"></b>
+                  </label>
+                  <label>
+                    方式
+                    <select x-model="carousel.draft[cat.k].mode" @change="saveCarousel()">
+                      <option value="auto">自动轮播</option>
+                      <option value="manual">仅手动翻页</option>
+                    </select>
+                    <b x-text="carousel.draft[cat.k].mode === 'auto' ? '自动 + 手动' : '手动'"></b>
+                  </label>
+                  <label>
+                    方向
+                    <select x-model="carousel.draft[cat.k].axis" @change="saveCarousel()">
+                      <option value="x">横向（按钮在左右）</option>
+                      <option value="y">纵向（按钮在上下）</option>
+                    </select>
+                    <b x-text="carousel.draft[cat.k].axis === 'x' ? '左右' : '上下'"></b>
+                  </label>
+                  <label>
+                    单次滚动数量
+                    <input type="number" min="1" max="6" step="1"
+                           x-model.number="carousel.draft[cat.k].step" @change="saveCarousel()">
+                    <b x-text="carousel.draft[cat.k].step + ' 个'"></b>
+                  </label>
+                  <label>
+                    自动间隔
+                    <input type="range" min="1" max="10" step="1"
+                           x-model.number="carousel.draft[cat.k].interval" @input="saveCarousel()">
+                    <b x-text="carousel.draft[cat.k].interval + ' 秒'"></b>
+                  </label>
+                  <label>
+                    循环
+                    <span class="sw"><input type="checkbox" x-model="carousel.draft[cat.k].loop" @change="saveCarousel()"> 首尾相接</span>
+                    <b x-text="carousel.draft[cat.k].loop ? '可循环' : '到头停住'"></b>
+                  </label>
+                </div>
+              </div>
+            </template>
+          </div>
           <div class="tool-panel">
             <div class="panel-head"><h2>版式令牌</h2></div>
             <div class="form-grid" x-show="theme.draft">

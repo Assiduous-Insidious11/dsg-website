@@ -63,6 +63,8 @@ function dsgAdmin() {
     requirements: null,
     fieldPolicy: null,
     theme: { data: null, draft: null, dirty: false },
+    // 活动条目轮播（2026-12-01）：三类各自一条配置，只在私域预览生效，上线包不引用轮播脚本
+    carousel: { data: null, draft: null, dirty: false },
     // 可编辑范围表：「说明」这一栏默认显示，可一键收起（记在本机浏览器）
     policyNote: true,
     selected: { events: null, ai: null, insights: null, role: null },
@@ -185,6 +187,7 @@ function dsgAdmin() {
       await this.loadBlocks();
       await this.loadManifest();
       await this.loadTheme();
+      await this.loadCarousel();
       await this.loadNav();
       await this.loadBlocksCfg();
       await this.loadSite();
@@ -771,6 +774,7 @@ function dsgAdmin() {
         // 2026-12-01：外观设置（字号档位、颜色、圆角）以前只能靠「导出 theme.json 手动覆盖」，
         // 点了发布其实没把它带上，等于后台能拖但线上不认。现在随包一起发。
         theme: this.theme.draft || null,
+        carousel: this.carousel.draft || null,
         site: this.siteData || null,
         fieldPolicy: this.fieldPolicy || null,
         ops: this.pendingOps(),
@@ -939,6 +943,7 @@ function dsgAdmin() {
         ["content/navigation.json", payload.navigation],
         ["content/blocks.json", payload.blocks],
         ["content/theme.json", payload.theme],
+        ["content/carousel.json", payload.carousel],
         ["content/site.json", payload.site]
       ].filter((f) => f[1]);
     },
@@ -1801,6 +1806,48 @@ function dsgAdmin() {
       this.saveState = en
         ? "已导出英文内容，改名为 page-blocks.json 覆盖 content-en/ 后即生效"
         : "已导出中文内容，覆盖 content/page-blocks.json 后即生效";
+    },
+
+    // ================= 活动条目轮播（仅私域预览生效） =================
+    // 三类（峰会 / 城市沙龙 / 六人谈）各一条配置：是否轮播、自动还是手动、横向还是纵向、
+    // 一次滚几张、间隔几秒、到头是否循环。写进 content/carousel.json。
+    carouselDefaults() {
+      const one = { enabled: true, mode: "auto", axis: "x", step: 1, interval: 5, loop: true };
+      return { summit: Object.assign({}, one), city: Object.assign({}, one), elite: Object.assign({}, one) };
+    },
+    async loadCarousel() {
+      let data = null;
+      try {
+        if (location.protocol === "http:" || location.protocol === "https:") {
+          const res = await fetch("content/carousel.json", { cache: "no-store" });
+          if (res.ok) data = await res.json();
+        }
+      } catch (err) { /* ignore */ }
+      if (!data && window.DSG_EMBEDDED) data = window.DSG_EMBEDDED.carousel || null;
+      this.carousel.data = data || this.carouselDefaults();
+      const saved = this.readJson("dsg-admin-carousel-v1", null);
+      this.carousel.draft = this.clone(saved || this.carousel.data);
+      this.normalizeCarouselDraft();
+    },
+    normalizeCarouselDraft() {
+      const base = { enabled: true, mode: "auto", axis: "x", step: 1, interval: 5, loop: true };
+      const d = this.carousel.draft || {};
+      ["summit", "city", "elite"].forEach(function (k) {
+        d[k] = Object.assign({}, base, d[k] || {});
+      });
+      this.carousel.draft = d;
+    },
+    saveCarousel() {
+      this.carousel.dirty = true;
+      try { localStorage.setItem("dsg-admin-carousel-v1", JSON.stringify(this.carousel.draft)); } catch (err) { /* ignore */ }
+      this.saveState = "轮播设置已改，点「发布」后随内容一起生效";
+    },
+    resetCarousel() {
+      this.carousel.draft = this.clone(this.carousel.data || this.carouselDefaults());
+      this.normalizeCarouselDraft();
+      try { localStorage.removeItem("dsg-admin-carousel-v1"); } catch (err) { /* ignore */ }
+      this.carousel.dirty = false;
+      this.saveState = "轮播设置已还原为已发布的版本";
     },
 
     // ================= 外观设置 =================

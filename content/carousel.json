@@ -1,0 +1,26 @@
+{
+  "summit": {
+    "enabled": true,
+    "mode": "auto",
+    "axis": "x",
+    "step": 1,
+    "interval": 5,
+    "loop": true
+  },
+  "city": {
+    "enabled": true,
+    "mode": "auto",
+    "axis": "x",
+    "step": 1,
+    "interval": 5,
+    "loop": true
+  },
+  "elite": {
+    "enabled": true,
+    "mode": "auto",
+    "axis": "x",
+    "step": 1,
+    "interval": 5,
+    "loop": true
+  }
+}

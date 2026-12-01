@@ -1057,3 +1057,10 @@ textarea { min-height: 112px; resize: vertical; }
 
 .recap-grid { margin-bottom: 8px; }
 .recap-actions { display: flex; gap: 10px; margin: 10px 0 12px; }
+
+/* 2026-12-01：活动条目轮播设置（三类分组） */
+.carousel-cat { border-top: 1px solid var(--line, #e6e2d9); padding-top: 14px; margin-top: 14px; }
+.carousel-cat:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+.carousel-cat h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; }
+.carousel-cat .sw { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.carousel-cat .sw input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: #b08b4f; }

@@ -11,7 +11,7 @@
   "use strict";
 
   // 缓存版本号：内容更新时同步修改，用于绕过浏览器与 CDN 缓存
-  var CONTENT_VERSION = "d0e157a1175b";
+  var CONTENT_VERSION = "1720a818e13d";
 
   var CONTENT_FILES = {
     events: "events",
@@ -1350,7 +1350,19 @@
        * ---------------------------------------------------------------- */
       cardEvents() {
         if (this.typeFilter === "summit") return this.eventsOfCategorySorted("summit");
+        // 2026-12-01：城市沙龙按需求只展示最近 5 场（其余场次仍在活动日历/分类页里）
+        if (this.typeFilter === "city") return this.recentRows("city", 5);
         return this.recentRows(this.typeFilter, 6);
+      },
+      /**
+       * 详情页首屏是否「只放主KV、铺满整屏」。
+       * 2026-12-01：只针对年度峰会与城市沙龙；精英六人谈保持原来的图文双栏。
+       * 没有 KV 的场次也不启用，避免出现一块空黑屏。
+       */
+      isKvFull(event) {
+        var t = String((event && (event.type || event.category)) || "");
+        if (t !== "summit" && t !== "city") return false;
+        return !!this.kvOf(event);
       },
       cardImage(event) {
         // 优先用后台为卡片单独指定的主KV（cardImage）。

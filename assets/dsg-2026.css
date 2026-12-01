@@ -3675,3 +3675,58 @@ a.wx-art:hover { background: #fbfbfb; border-color: #d9d9d9; }
   .share-panel { padding: 18px 14px 14px; }
   .share-act .btn { flex: 1 1 100%; }
 }
+
+/* ============================================================
+   2026-12-01：年度峰会 / 城市沙龙 详情页首屏
+   —— 只放主KV，从导航下沿一直铺到屏幕底边。
+   · 高度 = 视口高度 - 导航（73px），不出滚动条、不留白边
+   · object-fit: cover：1920×1080 屏上 KV 原图 16:9，上下各裁约 36px，
+     正好是 KV 自带的安全边距，logo 与底部主办单位都不会被切到
+   · 精英六人谈不加 .kv-full，保持原来的图文双栏
+   ============================================================ */
+.program-hero.kv-full {
+  height: calc(100vh - 73px);
+  height: calc(100svh - 73px);
+  min-height: 380px;
+  padding: 0;
+  margin: 0;
+  background: #0b0b0d;
+  overflow: hidden;
+}
+.program-hero.kv-full > .container {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+}
+.program-hero.kv-full .dt-hero-copy { display: none !important; }
+.program-hero.kv-full .program-visual.dt-hero-visual {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: #0b0b0d;
+  display: block;
+  overflow: hidden;
+}
+.program-hero.kv-full .program-visual.dt-hero-visual > img.dt-hero-kv {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  margin: 0;
+  display: block;
+}
+@media (max-width: 760px) {
+  .program-hero.kv-full { height: calc(100vh - 60px); height: calc(100svh - 60px); min-height: 260px; }
+}
