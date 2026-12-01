@@ -3586,8 +3586,11 @@ html[lang="en"] .program-hero p {
 .ev2-act { position: relative; z-index: 3; }
 .ev2:hover, .ev2:focus-within { border-color: #c9a86a; background: #fffdf8; box-shadow: 0 14px 34px rgba(16, 24, 40, .10); }
 .ev2:hover .ev2-title a { color: var(--gold); }
-.ev2:hover .ev2-media img { transform: scale(1.015); }
-.ev2-media img { transition: transform .35s ease; }
+/* 2026-12-02：hover 不再放大图片。
+   transform: scale 会把图片边缘切掉几个像素，跟"严禁裁剪"冲突，
+   改成轻微提亮，反馈还在，画面一个像素都不动。 */
+.ev2:hover .ev2-media img { filter: brightness(1.03); }
+.ev2-media img { transition: filter .35s ease; }
 .ev2:active { transform: translateY(1px); }
 
 /* 2026-12-02：图片按自身比例完整显示，不裁、不拼、不延伸。
