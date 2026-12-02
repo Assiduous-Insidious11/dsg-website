@@ -11,7 +11,7 @@
   "use strict";
 
   // 缓存版本号：内容更新时同步修改，用于绕过浏览器与 CDN 缓存
-  var CONTENT_VERSION = "35e7f5b8c5a9";
+  var CONTENT_VERSION = "66e0c3bcc713";
 
   var CONTENT_FILES = {
     events: "events",
@@ -920,16 +920,20 @@
         var r = (event && event.recap) || null;
         /* 后台的「在详情页显示」开关写的是 recap.enabled=false：
            关掉只是不显示，内容仍留在数据里，改回来不用重填。 */
-        if (!r || r.enabled === false) return { lead: [], chapters: [], summary: null };
+        if (!r || r.enabled === false) return { lead: [], chapters: [], summary: null, blocks: [] };
         return {
           lead: Array.isArray(r.lead) ? r.lead : [],
           chapters: Array.isArray(r.chapters) ? r.chapters : [],
-          summary: r.summary || null
+          summary: r.summary || null,
+          /* 2026-12-02：公众号版式的正文块序列（h/p/img/gallery/hr）。
+             有它就走流式排版，没有就退回老的「章节 + 嘉宾条目」结构。 */
+          blocks: Array.isArray(r.blocks) ? r.blocks : []
         };
       },
       /** 有没有可显示的回顾内容：用来决定要不要出这一块、要不要收起右侧照片栏 */
       hasRecap(event) {
         var r = this.recapOf(event);
+        if (r.blocks.length) return true;
         if (r.lead.length) return true;
         var items = 0;
         r.chapters.forEach(function (c) { items += ((c && c.items) || []).length; });

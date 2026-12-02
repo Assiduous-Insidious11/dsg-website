@@ -3537,6 +3537,30 @@ html[lang="en"] .program-hero p {
 }
 .rc-strip-wide > a { flex: 0 0 calc((100% - 16px) / 3); }
 
+/* ── 2026-12-02 公众号版式正文（recap.blocks）────────────────────────
+   照推文的阅读节奏排：单栏 720px、段落 16px/1.95 两端对齐、
+   小标题加粗顶格、段落间留白、配图整幅按原比例显示（不裁、不缩放成方框）、
+   图注居中 13px 灰字、分隔线细灰。 */
+.rc-flow { margin-top: 22px; max-width: 720px; }
+.rc-fb { margin: 0 0 18px; }
+.rc-fb:last-child { margin-bottom: 0; }
+.rc-fp {
+  margin: 0; max-width: none; font-size: 16px; line-height: 1.95;
+  color: var(--ink); text-align: justify; text-justify: inter-ideograph;
+}
+.rc-fh {
+  margin: 34px 0 14px; font-size: 20px; line-height: 1.5;
+  font-weight: 700; letter-spacing: .01em;
+}
+.rc-fb:first-child .rc-fh { margin-top: 0; }
+.rc-fhr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+.rc-flow .rc-fig { margin: 20px 0 24px; }
+.rc-flow .rc-fig img { width: 100%; height: auto; border-radius: 6px; display: block; }
+.rc-flow figcaption { margin-top: 8px; font-size: 13px; line-height: 1.7; color: var(--muted); text-align: center; }
+/* 横滑图组在图里也是整张看，不裁成 4:3 */
+.rc-flow .rc-strip > a { flex: 0 0 100%; }
+.rc-flow .rc-strip img { aspect-ratio: auto; object-fit: contain; background: #f4f5f7; }
+
 /* 总结：段落 + 编号共识 + 图组 */
 .rc-summary { margin-top: clamp(40px, 4.5vw, 64px); }
 .rc-points { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 0; }

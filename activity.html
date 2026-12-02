@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="assets/optimized/logo_favicon.png">
   <title>活动详情 | DSG 数创时代</title>
-  <link rel="stylesheet" href="assets/styles.css?v=35e7f5b8c5a9">
-  <link rel="stylesheet" href="assets/dsg-2026.css?v=35e7f5b8c5a9">
+  <link rel="stylesheet" href="assets/styles.css?v=66e0c3bcc713">
+  <link rel="stylesheet" href="assets/dsg-2026.css?v=66e0c3bcc713">
   <script defer src="assets/alpine.min.js"></script>
-  <script src="assets/embedded-data.js?v=35e7f5b8c5a9"></script>
-  <script src="assets/theme.js?v=35e7f5b8c5a9"></script>
-  <script src="assets/site.js?v=35e7f5b8c5a9"></script>
-  <script src="assets/blocks.js?v=35e7f5b8c5a9"></script>
+  <script src="assets/embedded-data.js?v=66e0c3bcc713"></script>
+  <script src="assets/theme.js?v=66e0c3bcc713"></script>
+  <script src="assets/site.js?v=66e0c3bcc713"></script>
+  <script src="assets/blocks.js?v=66e0c3bcc713"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
 <!-- seo:begin 由 tools/build.py 生成，勿手动修改 -->
   <meta name="description" content="查看单场 DSG 活动的议程、嘉宾、地点、规模与报名方式。">
@@ -192,6 +192,40 @@
           <h2>活动回顾</h2>
         </div>
 
+        <!-- 2026-12-02：公众号版式正文。
+             数据在 content/recap/<活动ID>.json，由 tools/fetch_wechat.py 从推文抓下来，
+             块序列原样照公众号：题图 → 导语 → 分隔线 → 小标题 → 段落 → 图/横滑图组。
+             有 blocks 就整段用它，下面老的「章节 + 嘉宾条目」结构自动让位。 -->
+        <template x-if="recapOf(currentEvent).blocks.length">
+          <div class="rc-flow">
+            <template x-for="(b, bi) in recapOf(currentEvent).blocks" :key="'fb' + bi">
+              <div class="rc-fb" :class="'rc-fb-' + b.type">
+                <template x-if="b.type === 'h'"><h3 class="rc-fh" x-text="b.text"></h3></template>
+                <template x-if="b.type === 'p'"><p class="rc-fp" x-text="b.text"></p></template>
+                <template x-if="b.type === 'hr'"><hr class="rc-fhr"></template>
+                <template x-if="b.type === 'img'">
+                  <figure class="rc-fig">
+                    <a :href="b.src" target="_blank" rel="noopener"><img :src="b.src" :alt="b.caption || '活动回顾配图'" loading="lazy"></a>
+                    <figcaption x-show="b.caption" x-text="b.caption"></figcaption>
+                  </figure>
+                </template>
+                <template x-if="b.type === 'gallery'">
+                  <div class="rc-figs rc-figs-wide">
+                    <div class="rc-strip rc-strip-wide">
+                      <template x-for="(ph, pi) in (b.images || [])" :key="'fg' + pi">
+                        <a :href="ph" target="_blank" rel="noopener"><img :src="ph" :alt="'活动回顾现场图 ' + (pi + 1)" loading="lazy"></a>
+                      </template>
+                    </div>
+                    <span class="rc-fig-hint" x-show="(b.images || []).length > 1" x-text="'左右滑动 · 共 ' + (b.images || []).length + ' 张'"></span>
+                  </div>
+                </template>
+              </div>
+            </template>
+          </div>
+        </template>
+
+        <div x-show="!recapOf(currentEvent).blocks.length">
+
         <template x-if="currentEvent.recap && (currentEvent.recap.lead || []).length">
           <div class="rc-lead">
             <template x-for="(p, i) in currentEvent.recap.lead" :key="'lead' + i">
@@ -260,6 +294,7 @@
             </div>
           </div>
         </template>
+        </div>
       </div>
     </section>
 
@@ -288,7 +323,7 @@
         <p class="form-message full" x-show="formState.message" x-text="formState.message"></p>
       </form></div></div>
 <script src="assets/dsg-sync.js?v=20260917-eventsync"></script>
-  <script src="assets/nav-blocks.js?v=35e7f5b8c5a9" defer></script>
+  <script src="assets/nav-blocks.js?v=66e0c3bcc713" defer></script>
 
   <!-- 2026-11-25：返回箭头由本页自带脚本决定，不再依赖 site.js 版本。
        原因：旧详情页被缓存后，箭头写死 events.html，从任何入口点进来都掉回「全部活动」。
