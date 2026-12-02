@@ -1889,6 +1889,13 @@ function dsgAdmin() {
         const v = Number(d.scale[k]);
         d.scale[k] = isFinite(v) && v > 0 ? v : 1;
       });
+      // 2026-12-02：分享按钮显隐开关。旧草稿里没有 share 这一组，
+      // 不补的话下拉框是空的；历史值可能是布尔，这里统一成 on/off。
+      d.share = d.share || {};
+      ["all", "summit", "city", "elite"].forEach((k) => {
+        const v = d.share[k];
+        d.share[k] = (v === false || v === "off") ? "off" : "on";
+      });
     },
     applyTheme(persist = true) {
       if (!this.theme.draft || !window.DSGTheme) return;

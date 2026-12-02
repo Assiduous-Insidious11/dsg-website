@@ -3646,6 +3646,15 @@ html[lang="en"] .program-hero p {
 .ev2-share:hover .ev2-wx, .ev2-share:focus-visible .ev2-wx { background: #d6eedd; transform: scale(1.12); }
 .ev2-share:active .ev2-wx { transform: scale(1.02); }
 
+/* 2026-12-02：分享按钮显隐 —— 由后台「外观 → 活动条目分享按钮」控制。
+   theme.js 把配置写成 <html data-share-all / data-share-summit|city|elite="on|off">，
+   这里用属性选择器隐藏。放 CSS 而不是 x-show，是为了首屏加载时不会先闪出来再消失。 */
+html[data-share-all="off"] .ev2-share,
+html[data-share-all="off"] .ev2-act .ev2-share,
+html[data-share-summit="off"] .ev2[data-type="summit"] .ev2-share,
+html[data-share-city="off"] .ev2[data-type="city"] .ev2-share,
+html[data-share-elite="off"] .ev2[data-type="elite"] .ev2-share { display: none !important; }
+
 /* 点图放大 */
 .ev2-zoom { position: fixed; inset: 0; z-index: 140; background: rgba(12, 14, 16, .88); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
 .ev2-zoom img { max-width: 94vw; max-height: 90vh; object-fit: contain; border-radius: 10px; box-shadow: 0 24px 60px rgba(0, 0, 0, .5); }

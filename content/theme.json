@@ -24,6 +24,13 @@
   "image": {
     "heroBg": ""
   },
+  "share": {
+    "_comment": "活动条目右下角「分享至：微信」按钮的显隐。all=off 一刀切全部隐藏；下面三类各自独立控制。on=显示，off=隐藏。",
+    "all": "off",
+    "summit": "on",
+    "city": "on",
+    "elite": "on"
+  },
   "color": {
     "ink": "#111315",
     "ink2": "#1d2328",

@@ -7,12 +7,12 @@
   <title>DSG 管理后台</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="DSG 官网内容管理后台，仅限授权人员使用。">
-  <link rel="stylesheet" href="assets/admin.css?v=d82be22c3e43">
+  <link rel="stylesheet" href="assets/admin.css?v=c5f0a1f044ff">
   <script defer src="assets/alpine.min.js"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
-  <script src="assets/embedded-data.js?v=d82be22c3e43"></script>
-  <script src="assets/theme.js?v=20261119a"></script>
-  <script src="assets/admin.js?v=d82be22c3e43"></script>
+  <script src="assets/embedded-data.js?v=c5f0a1f044ff"></script>
+  <script src="assets/theme.js?v=20261202share"></script>
+  <script src="assets/admin.js?v=c5f0a1f044ff"></script>
 </head>
 <body x-data="dsgAdmin()" x-init="init()" :class="{'nav-open': navOpen}">
   <template x-if="!session.active">
@@ -735,6 +735,38 @@
                 强调色（蓝）
                 <input type="color" x-model="theme.draft.color.blue" @input="applyTheme()">
                 <b x-text="theme.draft.color.blue"></b>
+              </label>
+              <label>
+                活动条目「分享至：微信」按钮
+                <select x-model="theme.draft.share.all" @change="applyTheme()">
+                  <option value="on">显示</option>
+                  <option value="off">全部隐藏</option>
+                </select>
+                <b x-text="theme.draft.share.all === 'off' ? '三类全部隐藏' : '按下面分类'"></b>
+              </label>
+              <label>
+                年度峰会条目
+                <select x-model="theme.draft.share.summit" @change="applyTheme()">
+                  <option value="on">显示</option>
+                  <option value="off">隐藏</option>
+                </select>
+                <b x-text="theme.draft.share.summit === 'off' ? '已隐藏' : '显示'"></b>
+              </label>
+              <label>
+                城市沙龙条目
+                <select x-model="theme.draft.share.city" @change="applyTheme()">
+                  <option value="on">显示</option>
+                  <option value="off">隐藏</option>
+                </select>
+                <b x-text="theme.draft.share.city === 'off' ? '已隐藏' : '显示'"></b>
+              </label>
+              <label>
+                精英六人谈条目
+                <select x-model="theme.draft.share.elite" @change="applyTheme()">
+                  <option value="on">显示</option>
+                  <option value="off">隐藏</option>
+                </select>
+                <b x-text="theme.draft.share.elite === 'off' ? '已隐藏' : '显示'"></b>
               </label>
             </div>
           </div>

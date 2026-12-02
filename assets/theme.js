@@ -25,6 +25,11 @@
     layout: { pageMax: 1240, gutterMin: 20, gutterVw: 5, gutterMax: 64 },
     shape: { radius: 8 },
     image: { heroBg: "" },
+    /* 2026-12-02：活动条目「分享至：微信」按钮的显隐开关。
+       all 是一刀切（false = 全部隐藏），下面三类各自独立。
+       写成 <html data-share-*>，由样式表隐藏，不依赖 Alpine 状态，
+       首屏不会先闪出来再消失。 */
+    share: { all: "on", summit: "on", city: "on", elite: "on" },
     color: {
       ink: "#111315", ink2: "#1d2328", muted: "#6a7178", line: "#dfe4e8",
       paper: "#f7f6f1", gold: "#b8924a", teal: "#00c0b0", blue: "#1070f8",
@@ -111,6 +116,14 @@
     }
 
     global.DSG_THEME = cfg;
+
+    // 分享按钮显隐：写成 <html> 上的属性，样式表按属性选择器隐藏
+    var share = cfg.share || {};
+    root.setAttribute("data-share-all", String(share.all) === "off" ? "off" : "on");
+    ["summit", "city", "elite"].forEach(function (k) {
+      root.setAttribute("data-share-" + k, String(share[k]) === "off" ? "off" : "on");
+    });
+
     document.dispatchEvent(new CustomEvent("dsg:theme", { detail: cfg }));
   }
 
