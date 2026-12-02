@@ -3805,7 +3805,7 @@
     "dateText": "2.6",
     "time": "14:00–18:00+Dinner",
     "city": "Hangzhou",
-    "venue": "Hangzhou·Friends (e-commerce)",
+    "venue": "Hangzhou",
     "scale": {
       "expected": {
         "value": 30,
@@ -3915,7 +3915,7 @@
     "dateText": "3.6",
     "time": "14:00–18:00",
     "city": "Shanghai",
-    "venue": "Shanghai·Joyson Safety Systems",
+    "venue": "Shanghai",
     "scale": {
       "expected": {
         "value": 30,
@@ -4027,7 +4027,7 @@
     "dateText": "3.27",
     "time": "Mar27",
     "city": "Shanghai",
-    "venue": "Shanghai·Putuo Baisha Pagoda Juntin Hotel",
+    "venue": "Shanghai",
     "scale": {
       "expected": {
         "value": 200,
@@ -5545,8 +5545,8 @@
     "date": "2026-08-20",
     "dateText": "8.20-21",
     "time": "Aug20–21",
-    "city": "Shanghai",
-    "venue": "Shanghai·Suzhou(Day 2 Study Tour)",
+    "city": "Shanghai, Suzhou",
+    "venue": "Shanghai, Suzhou",
     "scale": {
       "expected": {
         "value": 300,

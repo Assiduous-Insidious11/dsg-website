@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSG 官网｜首页与活动页 · 逐板块核对（2026-11-18）</title>
+<style>
+  :root{
+    --ink:#16181d; --ink2:#454a55; --muted:#7a808c; --line:#e3e5ea;
+    --paper:#f6f7f9; --card:#fff; --gold:#a2803c; --red:#c0392b; --green:#1e7a4f; --amber:#a9741a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+  .wrap{max-width:1080px;margin:0 auto;padding:48px 28px 90px}
+  h1{font-size:27px;line-height:1.35;margin:0 0 10px;letter-spacing:.2px}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 6px}
+  .head{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:32px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-top:14px}
+  .legend b{font-weight:600}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .d-red{background:var(--red)} .d-green{background:var(--green)} .d-amber{background:var(--amber)}
+
+  h2.part{font-size:20px;margin:56px 0 8px;padding-left:12px;border-left:4px solid var(--gold)}
+  h2.part span{color:var(--muted);font-size:13px;font-weight:400;margin-left:10px}
+  .partnote{color:var(--ink2);font-size:13.5px;margin:0 0 22px;padding-left:16px}
+
+  .item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px 22px;margin:0 0 26px;}
+  .item-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .item-head h3{font-size:17px;margin:0}
+  .loc{color:var(--muted);font-size:12px;font-family:ui-monospace,Consolas,monospace;margin-left:auto}
+  .tag{font-size:11.5px;padding:2px 9px;border-radius:20px;border:1px solid;letter-spacing:.3px}
+  .t-red{color:var(--red);border-color:#f0c4be;background:#fdf1ef}
+  .t-green{color:var(--green);border-color:#c2e2d3;background:#f0f8f4}
+  .t-amber{color:var(--amber);border-color:#ecdcb6;background:#fdf8ec}
+  figure{margin:14px 0 18px;background:#0f1116;border-radius:8px;overflow:hidden;border:1px solid #22262e}
+  figure img{display:block;width:100%;height:auto}
+  figure.plain{background:#eef0f3;border-color:var(--line)}
+  figcaption{color:#9aa1ad;font-size:11.5px;padding:7px 12px;background:#171a21;border-top:1px solid #22262e;font-family:ui-monospace,Consolas,monospace}
+  figure.plain figcaption{background:#fff;color:var(--muted);border-top:1px solid var(--line)}
+  .quote{border-left:3px solid var(--gold);background:#fbf8f1;padding:12px 16px;margin:0 0 16px;border-radius:0 6px 6px 0}
+  .quote p{margin:0 0 8px;font-size:14px;color:#3a3222}
+  .quote p:last-child{margin-bottom:0}
+  .quote b{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--gold);margin-right:8px;letter-spacing:.3px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.cols{grid-template-columns:1fr}}
+  .box h4{margin:0 0 8px;font-size:13px;letter-spacing:.5px;color:var(--ink2);font-weight:600}
+  .box ul{margin:0;padding-left:18px} .box li{margin:0 0 5px;font-size:14px}
+  .box p{margin:0 0 6px;font-size:14px}
+  .box.fix{background:#f4f7f4;border:1px dashed #cfe0d4;border-radius:8px;padding:12px 14px}
+  .box.fix h4{color:var(--green)}
+  .box.now{background:#fafafb;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#eef0f3;padding:1px 5px;border-radius:4px;color:#3a3f47}
+
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f0f2f5;font-size:12.5px;letter-spacing:.4px;color:var(--ink2);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td.n{color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:12px;white-space:nowrap}
+  .foot{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="head">
+  <h1>首页与活动页 · 逐板块核对</h1>
+  <p class="sub">依据：2026-11-17 15:08–16:08《网站首页与活动板块改版评审会议》录音笔记（郭总＝方案主导人，说话人2＝产品与内容评审，说话人4＝陆姐，说话人1＝改版负责人）</p>
+  <p class="sub">核对对象：<code>https://assiduous-insidious11.github.io/dsg-website/</code>（与本地 <code>D:\数创时代官网修改中版</code> 逐字节一致，v=20261118b）</p>
+  <p class="sub">截图口径：桌面 1440×900、手机 390×844，DPR 2；每块只截该板块，不拼整页</p>
+  <div class="legend">
+    <span><i class="dot d-red"></i><b>要改</b>：会上明确否掉</span>
+    <span><i class="dot d-green"></i><b>已符合</b>：会上要求已做到</span>
+    <span><i class="dot d-amber"></i><b>待你定</b>：会上有两种说法或没定死</span>
+  </div>
+</div>
+
+<h2 class="part">一、首页 <span>index.html · 5 个板块 + 导航</span></h2>
+<p class="partnote">首页的总结论只有一句：<b>「首页就留我的首页，就结束了」（00:29:07）</b>。下面每一块都是拿现在这一版去对这个结论。</p>
+
+<!-- 1 导航 -->
+<article class="item">
+  <div class="item-head"><span class="tag t-red">要改</span><h3>① 顶部导航</h3><span class="loc">index.html:36（events.html 等全站同款）</span></div>
+  <figure><img src="_shots/h-d-00-nav.png" alt="导航"><figcaption>桌面 1440 · 当前一级导航</figcaption></figure>
+  <div class="quote">
+    <p><b>00:10:45</b>说话人1：我把一级栏目调了一下……加了一个轻咨询，把「联系我们」换成了轻咨询。</p>
+    <p><b>00:11:33</b>郭总：我不懂轻咨询加上去的目的是啥？<u>如果加轻咨询，你里面打算放啥？</u>（连问三遍，改版负责人答不出，只答「预约 demo」）</p>
+    <p><b>00:12:50</b>说话人2：他不是个咨询，他是卖产品的嘛。</p>
+    <p><b>00:27:04</b>郭总：<u>你就照我的栏目做不就行了吗？</u></p>
+  </div>
+  <div class="cols">
+    <div class="box now"><h4>现在是什么样</h4>
+      <p>六项：首页 / 活动 / 供应链AI创新专区 / <b>轻咨询</b> / 行业洞察 / 关于 DSG。</p>
+      <p>「联系我们」<b>整项消失</b>，只剩首屏右上角一个「预约咨询」按钮和页脚里一个文字链。</p>
+    </div>
+    <div class="box fix"><h4>要改成什么</h4>
+      <p>删掉「轻咨询」，恢复六项：首页、活动、供应链AI创新专区、行业洞察、关于 DSG、<b>联系我们</b>。</p>
+      <p>「轻咨询」页（consult.html）先留着不入口；行业洞察、关于 DSG 两个位置本来就没动，不要一起动。</p>
+    </div>
+  </div>
+</article>
+
+<!-- 2 首屏 -->
+<article class="item">
+  <div class="item-head"><span class="tag t-red">要改</span><h3>② 首屏 banner（主视觉）</h3><span class="loc">index.html:39–66 · .hero / .hero-actions-4 / .st-band</span></div>
+  <figure><img src="_shots/h-d-01-hero.png" alt="首屏"><figcaption>桌面 1440 · 主视觉 + 四个按钮 + 五格数字</figcaption></figure>
+  <div class="quote">
+    <p><b>00:06:16</b>说话人1：你本来的话就只有这 2 个按钮，下面这些统计数据是没有的。</p>
+    <p><b>00:07:04</b>郭总：你要加的话，你得一个个告诉他这个点进去是什么……<u>如果加这几个数字还不如不加呢。</u></p>
+    <p><b>00:07:12</b>郭总：你看这个数字，啥也没搞，300、400 人、300 人——<u>你自己编不出来。</u></p>
+    <p><b>00:20:06</b>郭总：数字的格式……<u>你后面加这个背景框框的是啥？你直接放数字不好看吗？</u></p>
+    <p><b>00:20:20</b>郭总：这些按钮<u>奇丑无比</u>；00:20:32 土黄色不好看；00:20:36 说话人2：参考一下我们 Logo 的色系。</p>
+    <p><b>00:20:44</b>郭总：<u>上面有个导航栏，你在这再加个导航栏，都是在重复。</u>　00:20:56 说话人2：我也觉得没必要。</p>
+    <p><b>00:19:28</b>说话人2：首页点开，banner 图上面这些就<u>不用在 banner 图里面</u>，这些都不要出现了……这些场次你在下面浏览页能体现就 OK。</p>
+    <p><b>00:21:09</b>郭总：我做事让 AI 去生成这些图，<u>那你改完你这些图得换掉啊，我们没有真实的场景吗？</u></p>
+  </div>
+  <div class="cols">
+    <div class="box now"><h4>现在是什么样</h4>
+      <ul>
+        <li>四个按钮：查看活动日历 / 查看AI案例 / 预约试用 / 进入咨询（金、白、蓝、描边四色）</li>
+        <li>五格数字带：<b>63</b> 场产业活动、<b>400+</b> 位企业高管、<b>300+</b> 家参会企业、<b>53</b> 场精英六人谈、<b>63</b> 位分享嘉宾——每格带一块半透明背景底</li>
+        <li>底图为 <code>module-home-v2.webp</code>：素材型会场图，不是本公司真实现场（郭总会上点名「这些图得换掉」）</li>
+        <li>手机 390 下四个按钮排成 2×2，数字带变 2 列、占 <b>764px 高</b>（近一整屏）</li>
+      </ul>
+    </div>
+    <div class="box fix"><h4>要改成什么</h4>
+      <ul>
+        <li>按钮回到原版 <b>2 个</b>，四个新增入口全删（与顶部导航重复）</li>
+        <li><b>数字带整块从首页撤掉</b>（说话人2 明确「首页这些都不要出现了」），只在活动页浏览区出现</li>
+        <li>底图换真实会场照</li>
+        <li>若日后仍要上数字，口径按会上敲定：<b>120 场 / 1万+ 人次 / 5000 家 / 113 场 / 720 位</b>，<u>不写加号</u>（「数字越具体别人越信」，00:09:03）</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- 3 四卡 -->
+<article class="item">
+  <div class="item-head"><span class="tag t-red">要改</span><h3>③ 业务架构四卡</h3><span class="loc">index.html:67–107 · .business-grid</span></div>
+  <figure><img src="_shots/h-d-02-biz.png" alt="业务架构"><figcaption>桌面 1440 · 标题两行 + 四张卡（含「轻咨询」）</figcaption></figure>
+  <div class="quote">
+    <p><b>00:15:22</b>郭总：第一个「技术鸿沟的跨越者、产业连接修桥人」，这啥东西啊？这个是目录吗？还是什么？……<u>你写清楚它到底是啥呀。</u></p>
+    <p><b>00:15:38</b>郭总：「案例驱动，不做概念陈列」这是什么呀？<u>这是口号吗？</u></p>
+    <p><b>00:16:33</b>郭总：<u>如果是内容，就不应该有 banner；如果是看设计，就不应该有内容。</u></p>
+    <p><b>00:17:56</b>郭总：<u>你要么都写，要么都不写，你的逻辑得是一致的。</u></p>
+    <p><b>00:21:27</b>郭总：我这三个专区，我是在这边来做链接的……<u>手机打开，三个就变成三个竖排的了。</u></p>
+    <p><b>00:29:40</b>郭总：不能随便改内容，<u>内容所有的修改都得跟别人去确认。</u>　00:29:55 说话人1：那我把它改回来。</p>
+  </div>
+  <div class="cols">
+    <div class="box now"><h4>现在是什么样</h4>
+      <ul>
+        <li><b>四张</b>卡：活动生态 / 供应链AI创新专区 / <b>轻咨询</b> / 行业洞察</li>
+        <li>标题被做成两行 h2：「技术鸿沟的跨越者 / 产业连接的修桥人」</li>
+        <li>右侧一句「先进科技不是各个行业的竞争对手……」</li>
+        <li>卡内文案是改版时重写的（不是郭总原稿）</li>
+      </ul>
+    </div>
+    <div class="box fix"><h4>要改成什么</h4>
+      <ul>
+        <li>回到 <b>三张</b>：活动生态 / 行业洞察 / 供应链AI创新专区（郭总原版顺序），删「轻咨询」卡</li>
+        <li>这块只承担一件事——<b>三个专区的入口</b>；不要再混口号式的 h2 与说明句</li>
+        <li>文案逐字回原版（「技术鸿沟的跨越者、产业连接的修桥人」原句在 banner 上，不在这块当标题）</li>
+        <li>手机端三卡竖排（原版行为，需实测确认）</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- 4 近期活动 -->
+<article class="item">
+  <div class="item-head"><span class="tag t-red">要改</span><h3>④ 近期活动</h3><span class="loc">index.html:108–195 · section.surface-dark / .evf-wrap</span></div>
+  <figure><img src="_shots/h-d-03-recent.png" alt="近期活动"><figcaption>桌面 1440 · 主卡 + 次卡横铺 + 一排带场次数的胶囊</figcaption></figure>
+  <div class="quote">
+    <p><b>00:31:25</b>郭总：<u>近期活动放在首页的目的是啥？</u>　说话人1：只是为了让内容更全一些。</p>
+    <p><b>00:31:35</b>郭总：<u>你这个改完了以后，手机版还可以看吗？</u>　说话人1：手机版我没有看过。</p>
+    <p><b>00:31:52</b>郭总：近期活动你要放的话，我建议不要放这么复杂，<u>你就放活动名字就好了</u>。</p>
+    <p><b>00:32:01</b>郭总：或者简单点，<u>就把日历挪过来都可以</u>。</p>
+    <p><b>00:32:09</b>郭总：你近期活动就直接放在日历，别的不用放，<u>反正日历里都是有链接的</u>。</p>
+  </div>
+  <div class="cols">
+    <div class="box now"><h4>现在是什么样子</h4>
+      <ul>
+        <li>主卡：KV 图 + 标签 + 标题 + 时间地点 / 活动规模 / 议程 + 查看详情</li>
+        <li>次卡：横铺一条（现场照 + 标题 + 查看回顾）</li>
+        <li>底部一排胶囊：年度峰会 · 2 场 / 城市沙龙 · 8 场 / 精英六人谈 · 53 场 / 更多活动</li>
+      </ul>
+    </div>
+    <div class="box fix"><h4>要改成什么（二选一，会上给了两条路）</h4>
+      <ul>
+        <li><b>方案 A（简）</b>：只列活动名字，一行一场，去掉图、去掉标签、去掉议程</li>
+        <li><b>方案 B（郭总更倾向）</b>：把活动日历整块挪到首页，<b>别的都不放</b>；日历自带链接，点了就进活动</li>
+        <li>无论哪条，底部那排「X 场」胶囊都删——场次数字与活动页重复</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- 5 AI 案例 -->
+<article class="item">
+  <div class="item-head"><span class="tag t-amber">待你定</span><h3>⑤ AI 案例区（页面最后一块）</h3><span class="loc">index.html:196–212 · .split</span></div>
+  <figure><img src="_shots/h-d-04-ai.png" alt="AI 案例"><figcaption>桌面 1440 · 标题 + 两个按钮 + 右侧 AI 生成图</figcaption></figure>
+  <div class="quote">
+    <p><b>00:15:38</b>郭总：「案例驱动，不做概念陈列」这是什么呀？<u>这是口号吗？</u></p>
+    <p><b>00:21:09</b>郭总：<u>这些图得换掉，我们没有真实的场景吗？</u></p>
+    <p><b>00:22:40–00:23:13</b>郭总：创新的这个，我原来是给他们看 demo 和案例，那时候产品没出来；<u>现在产品出来了，页面里就应该变成真实的产品——DSG AI 排产小助手</u>，然后在这边提交，可以预约看 demo。</p>
+  </div>
+  <div class="cols">
+    <div class="box now"><h4>现在是什么样</h4>
+      <p>标题「案例驱动，不做空泛概念陈列」+ 一句说明 + 「查看 AI 案例 / 预约 Demo」两个按钮 + 右侧配图 <code>module-supply-ai-v2.webp</code>——这张是典型的生成式渲染图（人物与手势可辨），不是真实会议现场。</p>
+    </div>
+    <div class="box fix"><h4>要改成什么</h4>
+      <ul>
+        <li>图换真实场景照（这张一眼能看出是渲染的）</li>
+        <li>文案回原版，不要口号式标题</li>
+        <li>落点改成真实产品「<b>DSG AI 排产小助手</b>」+ 预约 Demo 入口（产品名要不要上首页，会上没定死，需要你拍）</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- 6 手机端 -->
+<article class="item">
+  <div class="item-head"><span class="tag t-red">要改</span><h3>⑥ 首页手机端（单独拉出来看）</h3><span class="loc">390×844 实测 · .nav / .st-band</span></div>
+  <figure class="plain"><img src="_shots/h-m-00-nav.png" alt="手机导航"><figcaption>手机 390 · 导航栏：六项挤成一行，「关于 DSG」被切在屏幕外</figcaption></figure>
+  <figure class="plain" style="margin-top:14px"><img src="_shots/h-m-01-hero.png" alt="手机首屏"><figcaption>手机 390 · 首屏：4 按钮 2×2，数字带占掉近一整屏</figcaption></figure>
+  <div class="quote">
+    <p><b>00:31:35</b>郭总：<u>你这个改完了以后，手机版还可以看吗？</u>　00:31:38 说话人1：<u>手机版我没有看过。</u></p>
+    <p><b>00:31:42</b>郭总：我的版面是肯定手机和电脑都可以看的，我不知道你这个改完手机上能不能看。</p>
+  </div>
+  <div class="cols">
+    <div class="box now"><h4>实测结果（不是我猜的）</h4>
+      <ul>
+        <li>导航内容宽 <code>373px</code>，容器只有 <code>350px</code> → 溢出 23px，「关于 DSG」半截在屏外，且没有汉堡菜单</li>
+        <li>首屏高 764px，其中数字带 339px，等于打开先看一整屏数字</li>
+        <li>整页高 4723px，横向无溢出（<code>scrollWidth = 390</code>）</li>
+      </ul>
+    </div>
+    <div class="box fix"><h4>要改成什么</h4>
+      <ul>
+        <li>手机端导航收成「菜单」按钮，六项进抽屉；或压成可横滑的一条，不允许截字</li>
+        <li>数字带撤掉后，首屏高度自然回到一屏内</li>
+        <li>三卡必须竖排（原版行为）</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<h2 class="part">二、活动页 <span>events.html · 6 个板块</span></h2>
+<p class="partnote">活动页的总结论：<b>「你就照我的版面去做这个页面，日历上面活动」（00:36:26）＋「只放最近 6 场，取消搜索与分页」（00:41:51 / 00:58:37）</b>。</p>
+
+<!-- 1 banner -->
+<article class="item">
+  <div class="item-head"><span class="tag t-red">要改</span><h3>⑦ 活动页首屏 banner</h3><span class="loc">events.html:36–50 · section.ev-hero</span></div>
+  <figure><img src="_shots/e-d-01-banner.png" alt="活动页banner"><figcaption>桌面 1440 · 左文右图，标题单独一行在深色区</figcaption></figure>
+  <div class="quote">
+    <p><b>00:32:44</b>郭总：这个<u>要改排版，但不要再换内容</u>，你先出一版再说。</p>
+    <p><b>00:37:06</b>郭总：把上面的那个也不要单独放，<u>就直接用白色的字大一点写在这个 banner 上面</u>。</p>
+    <p><b>00:37:17</b>郭总：你想象你是一个访问网站的人，打开一看一个 banner 往下看，然后一堆东西……<u>如果你是手机的话，可能翻了三屏才能看到你的日历</u>，这肯定不是我想看到的。</p>
+  </div>
+  <div class="cols">
+    <div class="box now"><h4>现在是什么样</h4>
+      <ul>
+        <li>左边独立一列：eyebrow + H1「从一场峰会 · 到一桌深谈」+ 一句说明 + 三个带场次的胶囊</li>
+        <li>右边一张图，图与文字分家，标题不在图上</li>
+        <li>手机端实测：日历顶部在 <code>y=1811px</code>，等于 <b>2.15 屏</b>才看到日历</li>
+      </ul>
+    </div>
+    <div class="box fix"><h4>要改成什么</h4>
+      <ul>
+        <li>标题用<b>白色大字直接压在 banner 图上</b>，取消「单独一行」的标题区</li>
+        <li>三个带场次的胶囊从 banner 里撤掉</li>
+        <li>只改排版，<b>文字内容一个字都不换</b></li>
+        <li>目标：手机一屏半内见到日历</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- 2 数字带+三卡 -->
+<article class="item">
+  <div class="item-head"><span class="tag t-red">要改</span><h3>⑧ 数字带 + 三张分类卡</h3><span class="loc">events.html:52–79 · .st-band / .ev-cats</span></div>
+  <figure><img src="_shots/e-d-02-stats-cats.png" alt="数字带与三卡"><figcaption>桌面 1440 · 第一行数字带，第二行 01/02/03 三张分类卡</figcaption></figure>
+  <div class="quote">
+    <p><b>00:36:34</b>郭总：<u>太宽了，这个缩小很多，要缩小一点，这太多了。</u></p>
+    <p><b>00:36:40</b>郭总：<u>还有第二行需要吗？</u>　00:36:42 说话人2：这个对啊，这就不要了吧。</p>
+    <p><b>00:36:50</b>说话人2：<u>你上面不是写了产业活动吗？</u>……再说一下也没有必要吧。</p>
+    <p><b>00:36:59</b>说话人1：那相当于这一块，下面那三个全部直接去掉了？　<b>00:37:06</b>郭总：<u>是的。</u></p>
+    <p><b>00:19:44</b>说话人2：这些场次<u>你在下面浏览页能体现就 OK 了</u>（指活动页保留数字）。</p>
+  </div>
+  <div class="cols">
+    <div class="box now"><h4>现在是什么样</h4>
+      <ul>
+        <li>数字带：63 / 400+ / 300+ / 53 / 63（与首页同一组，口径不对）</li>
+        <li>三张卡：01 年度峰会 2 场、02 城市沙龙 8 场、03 精英六人谈 53 场，各带一句描述和「最近一场 2026.08.20 · 上海」</li>
+      </ul>
+    </div>
+    <div class="box fix"><h4>要改成什么</h4>
+      <ul>
+        <li><b>三张分类卡整块删掉</b>（与数字带信息重复）</li>
+        <li>数字带<b>保留</b>（这是全站唯一该出现数字的地方），但要：① 按新口径 120 / 1万+ / 5000 / 113 / 720；② 整体收窄、降低压迫感</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- 3 日历 -->
+<article class="item">
+  <div class="item-head"><span class="tag t-green">已符合</span><span class="tag t-amber">细节要修</span><h3>⑨ 活动日历（全部活动）</h3><span class="loc">events.html:81–141 · #calendar / .syscal</span></div>
+  <figure class="plain"><img src="_shots/e-d-03-calendar.png" alt="日历"><figcaption>桌面 1440 · 月历 + 年月下拉 + 前后翻月</figcaption></figure>
+  <div class="quote">
+    <p><b>00:43:15</b>陆姐：已结束的、待开始的都会放在这里面，对吧？点一下是不是就跳到对应的活动里？　说话人1：现在就可以跳。✔</p>
+    <p><b>00:43:44</b>陆姐：日期那个你说的可以自由选月份的，已经改好了，在右上角。</p>
+    <p><b>00:43:53</b>郭总：其实<u>没谁会去调那个</u>……除了竞争对手。　<b>00:44:18</b>说话人2：如果是<u>一整面的日历，无所谓了</u>，那就放。</p>
+    <p><b>00:59:12</b>说话人1：日历还要不要再加个搜索框？　<b>00:59:21</b>说话人2：<u>不用了，让他自己去看吧。</u></p>
+  </div>
+  <div class="cols">
+    <div class="box now"><h4>现在是什么样</h4>
+      <ul>
+        <li>整面月历、周一开头、含前后月补格、今天高亮、点活动直接进详情 ✔</li>
+        <li>右上角年/月下拉 + 前后翻月 ✔（会上同意保留）</li>
+        <li>问题：格子里的活动标题<u>被格线切掉下缘</u>（13 日、24 日两场），文字压线</li>
+        <li>桌面端日历顶部在 <code>y=1016px</code>，一屏后才见到</li>
+      </ul>
+    </div>
+    <div class="box fix"><h4>要改成什么</h4>
+      <ul>
+        <li>选月功能<b>保留</b>，不加搜索框</li>
+        <li>修格子高度：每条活动标题整行可见，最多 2 条 + 「+N」</li>
+        <li>前面那块删干净后，日历要能上提到一屏内</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- 4 年度峰会 -->
+<article class="item">
+  <div class="item-head"><span class="tag t-red">要改</span><h3>⑩ 年度峰会</h3><span class="loc">events.html:142–202 · .cat-cards.two</span></div>
+  <figure><img src="_shots/e-d-04-summit.png" alt="年度峰会"><figcaption>桌面 1440 · 两张并排卡（金融领袖峰会 / 供应链高峰论坛）</figcaption></figure>
+  <div class="quote">
+    <p><b>00:39:52</b>郭总：<u>放多少场不重要，重要的是你要让 Kimi 怎么去维护这个东西，它应该是自动出来的，不是你手工建的。</u></p>
+    <p><b>00:40:05</b>郭总：<u>你不能按 Kimi 以后也写程序啊。</u></p>
+    <p><b>00:45:35</b>郭总：这个设计<u>有点丑</u>。</p>
+    <p><b>00:45:39</b>说话人2：你这个用现场图……<u>图其实很奇怪，我觉得直接用 KV 会不会好一点？不要用那什么空场</u>，就两个活动的 KV 嘛，简洁大气一点。</p>
+    <p><b>00:46:27</b>说话人2：<u>这应该是 16:9 的</u>，你去找找，肯定有 16:9 的。　<b>00:46:21</b>郭总：每个屏幕尺寸不一样，你这边得稍微调整。</p>
+  </div>
+  <div class="cols">
+    <div class="box now"><h4>现在是什么样</h4>
+      <ul>
+        <li>两张卡：第四届 DSG 金融领袖峰会 / 第三届 DSG 全球供应链创新与可持续发展高峰论坛</li>
+        <li>两张卡配图都是<b>现场照</b>，左卡是空场（整排空椅子），右卡是门厅人群</li>
+        <li>配图比例约 1180×586，接近 2:1，<b>不是 16:9</b></li>
+        <li>字段：日期 · 城市 · 人数 / 标题 / 议程（DAY1、DAY2）/ 嘉宾人数 / 适用人群 / 查看详情</li>
+      </ul>
+    </div>
+    <div class="box fix"><h4>要改成什么</h4>
+      <ul>
+        <li>配图统一换 <b>16:9 KV 主视觉</b>，不许再用空场照</li>
+        <li>卡片必须由 <code>content/events.json</code> 自动生成，Kimi 只填字段、不手工排版（这是郭总真正在问的）</li>
+        <li>视觉再收敛：现在两张卡信息量与字号都偏重，「有点丑」这条要一起处理</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- 5 城市沙龙 -->
+<article class="item">
+  <div class="item-head"><span class="tag t-red">要改</span><h3>⑪ 城市沙龙</h3><span class="loc">events.html:203–258 · .ev-browser / .ev-search / .ev-pager</span></div>
+  <figure class="plain"><img src="_shots/e-d-05-city.png" alt="城市沙龙"><figcaption>桌面 1440 · 搜索框 + 8 条两栏列表 + 分页条</figcaption></figure>
+  <div class="quote">
+    <p><b>00:49:37</b>郭总：<u>我不建议，我甚至都不让他们搜索</u>。城市沙龙<u>就列出来最近的 5 场、6 场就够了</u>，他详细点就去那个日历里面去点，<u>我不希望竞争对手太容易拷贝我</u>。</p>
+    <p><b>00:49:55</b>郭总：以后越来越多了，他搜索——<u>你想谁会用这个功能？</u>谁会去搜索这家公司办过什么活动啊？</p>
+    <p><b>00:57:32</b>说话人2：（搜索框）可以，删掉吧。　00:59:29 说话人2：后面就先一个个改吧。</p>
+  </div>
+  <div class="cols">
+    <div class="box now"><h4>现在是什么样</h4>
+      <ul>
+        <li>上方关键词搜索框（占位文字：搜索城市或主题关键词）</li>
+        <li>8 条记录分两栏，每行：日期 / 城市 / 标题</li>
+        <li>底部分页：20 条/页下拉 + 「第 1 页 / 共 1 页」跳转框</li>
+        <li>8 场总量下，分页只有 1 页——控件本身是空的</li>
+      </ul>
+    </div>
+    <div class="box fix"><h4>要改成什么</h4>
+      <ul>
+        <li><b>删搜索框、删分页、删每页条数、删跳转框</b></li>
+        <li>只列<b>最近 6 场</b>，按时间倒序，一行一场</li>
+        <li>想看历史 → 回上面的日历点</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- 6 精英六人谈 -->
+<article class="item">
+  <div class="item-head"><span class="tag t-red">要改</span><h3>⑫ 精英六人谈</h3><span class="loc">events.html:203–258（同一套 .ev-list，k === 'elite'）</span></div>
+  <figure class="plain"><img src="_shots/e-d-06-elite.png" alt="精英六人谈"><figcaption>桌面 1440 · 53 场、两栏、每行以「第 N 期」开头、3 页</figcaption></figure>
+  <div class="quote">
+    <p><b>00:41:32</b>说话人2：<u>期数他怎么知道期数是什么？</u>应该就是说城市、行业、人群等关键信息。</p>
+    <p><b>00:58:03</b>郭总：就像新闻一样，你不可能有个公司把所有的新闻全都展示，肯定是<u>展示最新的 5 条 6 条，剩下的单独再找</u>。</p>
+    <p><b>00:58:09</b>郭总：这些<u>不要放在这边全列出来</u>……你上来讲有 100 场，我在距离我能看到是 100 场吗？你数字对得起吗？<u>如果你对不起，你就只放最新的。</u></p>
+    <p><b>00:58:29</b>郭总：<u>不要放第几期</u>，就放最新的，比如说几月几号的哪一场。　00:58:35 说话人2：就按时间。</p>
+    <p><b>00:58:37</b>郭总：<u>放最近的 6 场就够了</u>，每个活动都是放最近的 6 场，<b>大活动单算</b>。　00:58:49：他要想看细节、历史都办过哪些，去日历里查。</p>
+  </div>
+  <div class="cols">
+    <div class="box now"><h4>现在是什么样</h4>
+      <ul>
+        <li>53 场全列，两栏，共 3 页</li>
+        <li>每行第一列是<b>「第 48 期」</b>这样的期号，后接日期、城市、标题</li>
+        <li>同样带搜索框 + 分页 + 跳转</li>
+        <li>数据本身还有错：第 48 期 10.30、第 46 期 9.18、第 45 期 9.22（日期与期号不单调）；第 42 期出现两次</li>
+      </ul>
+    </div>
+    <div class="box fix"><h4>要改成什么</h4>
+      <ul>
+        <li><b>首列去掉期号</b>，改「日期 / 城市 / 标题」，按时间倒序</li>
+        <li><b>只放最近 6 场</b>，大活动单算</li>
+        <li>删搜索、删分页；历史去日历看</li>
+        <li>顺手修数据：重复的第 42 期、日期倒置的第 45/46 期</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<h2 class="part">三、活动详情页 <span>event-detail.html · 3 个板块（会上占了近 10 分钟）</span></h2>
+<p class="partnote">详情页的总结论：<b>「一张中版海报的信息就够，两屏以内」（00:51:14 / 00:52:17）＋「参会嘉宾只放公司名与职级，不放人名和头像」（00:54:48）</b>。</p>
+
+<!-- 详情 1 -->
+<article class="item">
+  <div class="item-head"><span class="tag t-red">要改</span><h3>⑬ 详情页首屏与右侧信息卡</h3><span class="loc">event-detail.html:38 起 · .program-hero / .detail-side</span></div>
+  <figure class="plain"><img src="_shots/d-07-detail-hero.png" alt="详情页首屏"><figcaption>桌面 1440 · 首屏</figcaption></figure>
+  <figure class="plain" style="margin-top:12px"><img src="_shots/d-09-detail-side.png" alt="详情侧栏"><figcaption>右侧信息卡：日期 8.20–8.21，紧接「时间 8月20–21日」，同一信息写两遍；底部「预约同类活动」</figcaption></figure>
+  <div class="quote">
+    <p><b>00:47:11</b>郭总：<u>详情肯定不是这样</u>。你看看飞书里面我们怎么去做活动详情的，把那个里面的内容给包括进来。</p>
+    <p><b>00:48:26</b>说话人1：类别跟飞书上的保持一致。　郭总：<u>我没说你做的不对</u>，我只是说你要参考飞书里的内容。</p>
+    <p><b>00:51:14</b>说话人2：<u>我感觉篇幅太长了</u>……至少两屏看完，结束了一个活动。　00:51:28：往下拉太多了，就一场活动页面。</p>
+    <p><b>00:51:32</b>陆姐：<u>你上面已经有一个「预约同类活动」了，下面怎么又有「预约同类活动」？</u>　00:51:39 说话人1：这个是对，这个是重复的。</p>
+  </div>
+  <div class="cols">
+    <div class="box now"><h4>现在是什么样</h4>
+      <ul>
+        <li>整页实测高 <code>3207px</code> @900 视口 = <b>约 3.5 屏</b>，超出「两屏以内」</li>
+        <li>侧栏「日期 8.20–8.21」与「时间 8月20–21日」两行重复</li>
+        <li>侧栏已有「预约同类活动」，底部区块又有一个（重复 CTA）</li>
+      </ul>
+    </div>
+    <div class="box fix"><h4>要改成什么</h4>
+      <ul>
+        <li>整页压到 <b>2 屏内</b>：一张中版海报的信息量（主题 / 议程 / 时间 / 演讲嘉宾）+ 现场照片 + 参会嘉宾</li>
+        <li>合并日期与时间两行</li>
+        <li>两个「预约同类活动」删一个（建议留侧栏，删底部整块）</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- 详情 2 -->
+<article class="item">
+  <div class="item-head"><span class="tag t-red">要改</span><h3>⑭ 详情页正文四个栏目</h3><span class="loc">event-detail.html:72–178 · .detail-main / .dt-band ×4</span></div>
+  <figure class="plain"><img src="_shots/d-08-detail-body.png" alt="详情正文"><figcaption>桌面 1440 · 01 活动议程 / 02 适用人群与交流价值 / 03 分享嘉宾（真名 + 首字头像）/ 04 主办与合作伙伴</figcaption></figure>
+  <div class="quote">
+    <p><b>00:52:17</b>说话人2：一张中版海报里面的内容，在这里体现起来就可以了——活动的主题、议程、演讲嘉宾、时间点都在这；<u>最多就参会嘉宾……两批撑死了</u>。你这个这么多，<u>没人看的呀</u>。</p>
+    <p><b>00:53:01</b>说话人2：然后<u>主办与合作伙伴都不用放</u>。　00:53:09：肯定都是我们主办的呀，有什么好说的？合作伙伴我也不想让他知道。</p>
+    <p><b>00:54:36</b>说话人2：我觉得还<u>加拍点活动照片</u>，比如现场照片。</p>
+    <p><b>00:54:42</b>说话人2：参会嘉宾……<u>公司名跟职级肯定是可以的，但不要放人家人名，人名肯定是不可以的</u>。　00:55:12：头像也（指的是海报能出现的就能对外）。</p>
+    <p><b>00:54:27</b>说话人2：能不能对外这事，<u>就直接看中版海报</u>——海报里能出现的就能对外。</p>
+  </div>
+  <div class="cols">
+    <div class="box now"><h4>现在是什么样</h4>
+      <ul>
+        <li>01 活动议程 ✔（DAY1 / DAY2 两行）</li>
+        <li>02 适用人群与交流价值 ✔（标签：金融峰会 / 千人大会 / 上海）</li>
+        <li>03 <b>分享嘉宾</b>：9 位，<b>真人姓名</b>（查晓隽、林炳贤、任荣…）+ 首字头像 + 职位·公司</li>
+        <li>04 <b>主办与合作伙伴</b>：主办·DSG + 金融峰会联合主办·上海农村商业银行</li>
+      </ul>
+    </div>
+    <div class="box fix"><h4>要改成什么</h4>
+      <ul>
+        <li><b>删掉 04 主办与合作伙伴</b>整块（合作伙伴 logo 统一进一面墙，不按场次放）</li>
+        <li>03 改成<b>只写「公司 + 职级」</b>：去掉人名、去掉头像；能否对外以中版海报为准</li>
+        <li>栏目类别跟飞书文档对齐，先做<b>一个内容填满的样例</b></li>
+        <li>控制篇幅：宁可少两栏，不要拉到 3 屏半</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- 详情 3 -->
+<article class="item">
+  <div class="item-head"><span class="tag t-green">已符合</span><span class="tag t-red">重复要删</span><h3>⑮ 现场照片 + 页尾 CTA</h3><span class="loc">event-detail.html:179 现场照片 / 188 页尾「希望参与这类活动?」</span></div>
+  <figure class="plain"><img src="_shots/d-12-detail-bottom.png" alt="现场照片"><figcaption>桌面 1440 · 现场照片 7 张 —— 会上要求「加拍点活动照片」，这块已经做了 ✔</figcaption></figure>
+  <figure class="plain" style="margin-top:12px"><img src="_shots/d-13-detail-bottom.png" alt="页尾CTA"><figcaption>页尾「希望参与这类活动? / 预约同类活动」—— 与侧栏重复，就是陆姐指出的那处</figcaption></figure>
+  <div class="quote">
+    <p><b>00:51:32</b>陆姐：你上面已经有一个预约同类活动了，下面怎么又有预约同类活动？　00:51:39 说话人1：这个是对，这个是重复的。</p>
+    <p><b>00:54:36</b>说话人2：我觉得还加拍点活动照片，比如现场照片。</p>
+  </div>
+  <div class="cols">
+    <div class="box now"><h4>现在是什么样</h4>
+      <p>现场照片墙 7 张 ✔；页尾深色横条又给了一个「预约同类活动」，与侧栏那颗按钮功能完全一样。</p>
+    </div>
+    <div class="box fix"><h4>要改成什么</h4>
+      <p>删掉页尾那条重复 CTA（或删侧栏那颗，二选一），保留一处报名入口即可。</p>
+    </div>
+  </div>
+</article>
+
+<h2 class="part">四、汇总：这次要动手的 9 件事</h2>
+<table>
+  <thead><tr><th style="width:34px">#</th><th>改什么</th><th>落点</th><th style="width:86px">状态</th></tr></thead>
+  <tbody>
+    <tr><td class="n">1</td><td>删「轻咨询」导航项，补回「联系我们」</td><td class="n">index.html:36 全站导航</td><td>要改</td></tr>
+    <tr><td class="n">2</td><td>首屏：4 按钮 → 2 按钮；数字带整块撤下；AI 图换真实图</td><td class="n">index.html:39–66</td><td>要改</td></tr>
+    <tr><td class="n">3</td><td>四卡 → 三卡（删轻咨询），文案回原版</td><td class="n">index.html:67–107</td><td>要改</td></tr>
+    <tr><td class="n">4</td><td>近期活动：只留名字 或 换成日历；删底部「X 场」胶囊</td><td class="n">index.html:108–195</td><td>要改（你选 A/B）</td></tr>
+    <tr><td class="n">5</td><td>活动页 banner：白字压图、撤掉单独标题行与场次胶囊</td><td class="n">events.html:36–50</td><td>要改</td></tr>
+    <tr><td class="n">6</td><td>活动页：删三张分类卡；数字带按新口径（120/1万+/5000/113/720）收窄</td><td class="n">events.html:52–79</td><td>要改</td></tr>
+    <tr><td class="n">7</td><td>城市沙龙 / 精英六人谈：删搜索 + 分页 + 跳转，只留最近 6 场，去期号</td><td class="n">events.html:203–258 + site.js</td><td>要改</td></tr>
+    <tr><td class="n">8</td><td>年度峰会：配图换 16:9 KV；卡片全由数据自动生成</td><td class="n">events.html:142–202 / events.json</td><td>要改</td></tr>
+    <tr><td class="n">9</td><td>详情页：删主办与合作伙伴、嘉宾去人名去头像、删重复 CTA、压到两屏内</td><td class="n">event-detail.html:72–192</td><td>要改</td></tr>
+  </tbody>
+</table>
+
+<h2 class="part" style="margin-top:44px">五、会上提到但不属于这两页的（别顺手一起改）</h2>
+<table>
+  <thead><tr><th style="width:34px">#</th><th>内容</th><th>依据</th></tr></thead>
+  <tbody>
+    <tr><td class="n">a</td><td>其余两页（供应链AI创新专区、行业洞察）先放「建设中」，不要花时间填内容</td><td class="n">00:56:45–00:56:53</td></tr>
+    <tr><td class="n">b</td><td>本周只交付首页 + 活动页，尽快让活动页能上线</td><td class="n">00:28:38 / 00:56:53</td></tr>
+    <tr><td class="n">c</td><td>每改完一个板块截图发群，不要一周做完再被整体推翻</td><td class="n">00:59:29–00:59:39</td></tr>
+    <tr><td class="n">d</td><td>报名入口直接挂在活动页，Kimi 以后不再单独做报名链接</td><td class="n">00:24:44–00:24:47</td></tr>
+    <tr><td class="n">e</td><td>合作伙伴 logo 集中一面墙/一个页面展示，不按场次分散</td><td class="n">00:35:12 / 00:53:09</td></tr>
+  </tbody>
+</table>
+
+<p class="foot">截图脚本：<code>_shots/shot_sections.py</code>（Playwright + Edge，按 CSS 选择器逐块截）；量测：<code>_shots/probe.py</code>。本文所有「实测」数值均来自该脚本输出，非估算。</p>
+</div>
+</body>
+</html>

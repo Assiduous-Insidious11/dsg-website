@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSG 官网 · 排版与字体方案 4 选 1</title>
+<style>
+  :root{
+    --ink:#14181b; --ink2:#4a5459; --muted:#8b9499; --line:#e3e0d8;
+    --gold:#a9853f; --ivory:#f7f5f0; --white:#fff;
+    --font-hei: "PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+    --font-song:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--font-hei);
+       -webkit-font-smoothing:antialiased}
+  .wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+  header.top{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+  header.top h1{margin:0 0 10px;font-size:34px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+  header.top p{margin:0;max-width:760px;color:var(--ink2);font-size:15px;line-height:1.8}
+  .note{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--muted)}
+  .note b{color:var(--ink);font-weight:600}
+
+  /* 每个方案的容器：只改变排版变量，颜色与结构保持一致，便于只比"字" */
+  .opt{padding:54px 0 46px;border-bottom:1px solid var(--line)}
+  .opt-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:8px}
+  .tagline{font-size:12px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+  .opt-title{font-size:24px;font-weight:700;margin:6px 0 0}
+  .opt-src{font-size:12.5px;color:var(--muted)}
+  .opt-src a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
+
+  .spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 26px}
+  .spec div{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .spec dt{font-size:11.5px;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+  .spec dd{margin:0;font-size:13.5px;color:var(--ink);line-height:1.55}
+  .verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 26px}
+  .verdict div{font-size:13px;line-height:1.75;color:var(--ink2)}
+  .verdict b{display:block;color:var(--ink);margin-bottom:2px;font-size:12px;letter-spacing:.08em}
+
+  .stage{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:34px 34px 30px}
+  .sec-head{margin-bottom:26px}
+  .eyebrow{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .sec-head h2{margin:8px 0 10px}
+  .sec-head p{margin:0;color:var(--ink2)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;background:var(--white)}
+  .card .meta{color:var(--muted);margin-bottom:10px}
+  .card h3{margin:0 0 14px}
+  .card h3 .sub{display:block;font-weight:500}
+  .facts{margin-bottom:16px}
+  .facts .row{display:grid;grid-template-columns:3em minmax(0,1fr);gap:8px;align-items:baseline}
+  .facts .k{color:#98a2a8}
+  .facts .v{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+  .tags span{background:#eef1f2;color:#4d565c;border-radius:999px;padding:3px 9px;font-size:12px}
+  .acts{display:flex;gap:8px;margin-top:16px}
+  .acts a{flex:1;text-align:center;border:1px solid var(--ink);border-radius:8px;padding:9px 0;font-size:13.5px;text-decoration:none;color:var(--ink)}
+  .acts a.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+
+  /* ---------- 方案 0：现状 ---------- */
+  .o0 .sec-head h2{font-size:40px;line-height:1.2;font-weight:700}
+  .o0 .sec-head p{font-size:15px;line-height:1.7}
+  .o0 .card .meta{font-size:14px}
+  .o0 .card h3{font-size:22px;line-height:1.26;font-weight:700}
+  .o0 .card h3 .sub{font-size:.78em;font-weight:700;margin-top:.2em}
+  .o0 .facts .row{line-height:1.7em}
+  .o0 .facts .k{font-size:12.5px;letter-spacing:.04em}
+  .o0 .facts .k::after{content:"："}
+  .o0 .facts .v{font-size:13.5px}
+
+  /* ---------- 方案 A：中文当代（Ant Design 字阶） ---------- */
+  .oA .sec-head h2{font-size:32px;line-height:1.35;font-weight:600;letter-spacing:0}
+  .oA .sec-head p{font-size:15px;line-height:1.85}
+  .oA .card .meta{font-size:13px;letter-spacing:.02em}
+  .oA .card h3{font-size:20px;line-height:1.5;font-weight:600}
+  .oA .card h3 .sub{font-size:15px;font-weight:400;color:var(--ink2);margin-top:4px;line-height:1.6}
+  .oA .facts .row{line-height:1.85em}
+  .oA .facts .k{font-size:12px;letter-spacing:.06em}
+  .oA .facts .k::after{content:"："}
+  .oA .facts .v{font-size:14px}
+
+  /* ---------- 方案 B：编辑严谨（Carbon 字阶） ---------- */
+  .oB .sec-head h2{font-size:36px;line-height:1.2;font-weight:600;letter-spacing:-.005em}
+  .oB .sec-head p{font-size:16px;line-height:1.5;max-width:620px}
+  .oB .sec-head .eyebrow{letter-spacing:.22em}
+  .oB .card .meta{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .oB .card h3{font-size:20px;line-height:1.4;font-weight:600}
+  .oB .card h3 .sub{font-size:14px;font-weight:400;letter-spacing:.01em;color:var(--ink2);margin-top:4px}
+  .oB .facts .row{line-height:1.75em;border-bottom:1px solid #f0eee8;padding-bottom:4px;margin-bottom:2px}
+  .oB .facts .k{font-size:11.5px;letter-spacing:.12em}
+  .oB .facts .k::after{content:""}
+  .oB .facts .v{font-size:13px}
+
+  /* ---------- 方案 C：营销冲击（Tailwind / Cruip 字阶） ---------- */
+  .oC .sec-head h2{font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+  .oC .sec-head p{font-size:17px;line-height:1.7;max-width:660px}
+  .oC .grid{gap:28px}
+  .oC .card{padding:26px;border-radius:16px}
+  .oC .card .meta{font-size:13px}
+  .oC .card h3{font-size:24px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+  .oC .card h3 .sub{font-size:16px;font-weight:600;color:var(--ink2);margin-top:6px;line-height:1.4}
+  .oC .facts .row{line-height:1.9em}
+  .oC .facts .k{font-size:12px}
+  .oC .facts .k::after{content:"："}
+  .oC .facts .v{font-size:14px}
+
+  /* ---------- 方案 D：峰会宋体（思源宋体 + 思源黑体） ---------- */
+  .oD .sec-head h2{font-family:var(--font-song);font-size:38px;line-height:1.3;font-weight:700;letter-spacing:.01em}
+  .oD .sec-head p{font-size:15px;line-height:1.85}
+  .oD .card .meta{font-size:12.5px;letter-spacing:.06em}
+  .oD .card h3{font-family:var(--font-song);font-size:22px;line-height:1.45;font-weight:700}
+  .oD .card h3 .sub{font-family:var(--font-hei);font-size:14px;font-weight:400;color:var(--ink2);margin-top:6px;line-height:1.65}
+  .oD .facts .row{line-height:1.8em}
+  .oD .facts .k{font-family:var(--font-song);font-size:12.5px;letter-spacing:.05em}
+  .oD .facts .k::after{content:"："}
+  .oD .facts .v{font-size:13.5px}
+  .oD .tags span{background:transparent;border:1px solid var(--line);color:var(--ink2)}
+
+  .pick{margin-top:24px;display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--ink2)}
+  .pick input{width:16px;height:16px}
+  footer{padding:40px 0 70px;color:var(--muted);font-size:13px;line-height:1.8}
+  footer b{color:var(--ink)}
+  @media (max-width:900px){
+    .spec,.verdict{grid-template-columns:1fr 1fr}
+    .grid{grid-template-columns:1fr}
+    .oC .sec-head h2{font-size:34px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>同一组活动卡，四种字号字重方案</h1>
+    <p>下面四块用的是<strong>同一份真实数据、同一套结构</strong>（主题／参会／形式三行、标签、两个按钮），只换字体、字号、行高、字重和间距。你只看"哪一块读起来最像一家办峰会的公司"，选一个，我按它把全站的字阶统一掉。</p>
+    <div class="note">
+      <span>基准区块：首页「近期活动」三张卡</span>
+      <span>字体版权：<b>全部为系统字体或 OFL 开源字体</b>，无商业授权风险</span>
+      <span>参照：<b>Ant Design / IBM Carbon / Tailwind 默认字阶 / 思源宋体</b></span>
+    </div>
+  </header>
+
+  <section class="opt o0">
+    <div class="opt-head">
+      <div>
+        <div class="tagline">BASELINE</div>
+        <h2 class="opt-title">0 · 现状（当前线上）</h2>
+      </div>
+      <div class="opt-src">区块标题 40px／卡片标题 22px／事实行 13.5px，行高 1.26–1.7</div>
+    </div>
+    <div class="verdict">
+      <div><b>问题</b>标题 40px 在中文里偏大，两行就吃掉半屏；22px 卡片标题配 1.26 行高，中文显得挤。</div>
+      <div><b>问题</b>事实行 13.5px 与标签 12px 只差 1.5px，层级几乎看不出来。</div>
+      <div><b>问题</b>行高按西文习惯给，中文长句缺呼吸，读起来"一坨"。</div>
+    </div>
+    <div class="stage"><div class="render" data-opt="o0"></div></div>
+  </section>
+
+  <section class="opt oA">
+    <div class="opt-head">
+      <div>
+        <div class="tagline">OPTION A</div>
+        <h2 class="opt-title">A · 中文当代：字阶照搬 Ant Design</h2>
+      </div>
+      <div class="opt-src">参照 <a href="https://github.com/ant-design/ant-design-landing" target="_blank" rel="noopener">ant-design/ant-design-landing</a>　字阶 12／14／16／20／24／32</div>
+    </div>
+    <div class="spec">
+      <div><dt>区块标题</dt><dd>32px / 600 / 行高 1.35</dd></div>
+      <div><dt>卡片标题</dt><dd>20px / 600 / 行高 1.5</dd></div>
+      <div><dt>事实行</dt><dd>14px / 行高 1.85</dd></div>
+      <div><dt>标签</dt><dd>12px / 字距 .06em</dd></div>
+    </div>
+    <div class="verdict">
+      <div><b>好在哪里</b>中文按 1.5 行高排，长标题不挤；20px 标题在 3 栏卡里刚好，一行放 12–14 字。</div>
+      <div><b>代价</b>冲击力弱，首屏不够"高级"；品牌感要靠图片和留白补。</div>
+      <div><b>贴合度</b>最贴合"一眼看清、别放一堆字"：层级清楚、密度可控。</div>
+    </div>
+    <div class="stage"><div class="render" data-opt="oA"></div></div>
+    <label class="pick"><input type="checkbox" data-pick="A"> 我倾向选 A</label>
+  </section>
+
+  <section class="opt oB">
+    <div class="opt-head">
+      <div>
+        <div class="tagline">OPTION B</div>
+        <h2 class="opt-title">B · 编辑严谨：字阶照搬 IBM Carbon</h2>
+      </div>
+      <div class="opt-src">参照 <a href="https://github.com/carbon-design-system/carbon" target="_blank" rel="noopener">carbon-design-system/carbon</a>　字阶 12／14／16／20／28／36</div>
+    </div>
+    <div class="spec">
+      <div><dt>区块标题</dt><dd>36px / 600 / 行高 1.2</dd></div>
+      <div><dt>卡片标题</dt><dd>20px / 600 / 行高 1.4</dd></div>
+      <div><dt>事实行</dt><dd>13px / 标签 11.5px 大写距</dd></div>
+      <div><dt>辅助</dt><dd>事实行加细分隔线，像表格</dd></div>
+    </div>
+    <div class="verdict">
+      <div><b>好在哪里</b>信息像报表一样整齐，适合"60 场活动、一堆数字"的公司，客户觉得你专业。</div>
+      <div><b>代价</b>偏冷、偏企业软件味；对"高端峰会"的气质感帮助不大。</div>
+      <div><b>贴合度</b>贴合"参会人级别、规模数字"这类结构化信息，但会把活动卡做成数据行。</div>
+    </div>
+    <div class="stage"><div class="render" data-opt="oB"></div></div>
+    <label class="pick"><input type="checkbox" data-pick="B"> 我倾向选 B</label>
+  </section>
+
+  <section class="opt oC">
+    <div class="opt-head">
+      <div>
+        <div class="tagline">OPTION C</div>
+        <h2 class="opt-title">C · 营销冲击：字阶照搬 Tailwind / Cruip</h2>
+      </div>
+      <div class="opt-src">参照 <a href="https://github.com/cruip/tailwind-landing-page-template" target="_blank" rel="noopener">cruip/tailwind-landing-page-template</a>　字阶 12／14／16／24／30／46</div>
+    </div>
+    <div class="spec">
+      <div><dt>区块标题</dt><dd>46px / 700 / 行高 1.1</dd></div>
+      <div><dt>卡片标题</dt><dd>24px / 700 / 行高 1.3</dd></div>
+      <div><dt>正文</dt><dd>17px / 行高 1.7</dd></div>
+      <div><dt>间距</dt><dd>卡间距 28px，内边距 26px</dd></div>
+    </div>
+    <div class="verdict">
+      <div><b>好在哪里</b>第一眼有力量，像国外 SaaS 首页；数字和标题都够大。</div>
+      <div><b>代价</b>这是按英文短标题调的：中文 24px 标题 + 1.3 行高会挤成两行半；46px 中文标题一行只放得下 9 个字。</div>
+      <div><b>贴合度</b>和"标题别太大、按类断句"的会议要求正相反，需要往下压两档才用。</div>
+    </div>
+    <div class="stage"><div class="render" data-opt="oC"></div></div>
+    <label class="pick"><input type="checkbox" data-pick="C"> 我倾向选 C</label>
+  </section>
+
+  <section class="opt oD">
+    <div class="opt-head">
+      <div>
+        <div class="tagline">OPTION D</div>
+        <h2 class="opt-title">D · 峰会宋体：标题思源宋体 + 正文思源黑体</h2>
+      </div>
+      <div class="opt-src">字体 <a href="https://github.com/adobe-fonts/source-han-serif" target="_blank" rel="noopener">adobe-fonts/source-han-serif</a>（OFL 开源，商用免费）</div>
+    </div>
+    <div class="spec">
+      <div><dt>区块标题</dt><dd>38px 宋体 700 / 行高 1.3</dd></div>
+      <div><dt>卡片标题</dt><dd>22px 宋体 700 / 行高 1.45</dd></div>
+      <div><dt>副标题</dt><dd>14px 黑体 400（"暨…"那行）</dd></div>
+      <div><dt>事实行</dt><dd>13.5px / 标签也走宋体</dd></div>
+    </div>
+    <div class="verdict">
+      <div><b>好在哪里</b>宋体自带"论坛、峰会、白皮书"的正统感，和金融领袖峰会的调性对得上；标题两行一重一轻，正好承接"主标题＋暨…"的断句。</div>
+      <div><b>代价</b>宋体在 14px 以下发虚，所以只用于标题；首屏要加载开源字体文件（约 2–4MB，需做子集化）。</div>
+      <div><b>贴合度</b>最贴合"标题大、下面内容小、按类断句"这条会议要求，也最容易做出"不是模板感"。</div>
+    </div>
+    <div class="stage"><div class="render" data-opt="oD"></div></div>
+    <label class="pick"><input type="checkbox" data-pick="D"> 我倾向选 D</label>
+  </section>
+
+  <footer>
+    <p><b>怎么定：</b>四块里挑一块，回我"A / B / C / D"，或者"A 的密度 + D 的宋体标题"这种混搭也行，我按你的选择把全站字阶、行高、卡片结构统一改一遍，并把结果写进《执行计划》相应批次。</p>
+    <p><b>字体版权：</b>系统黑体（苹方／微软雅黑／思源黑体）在操作系统内使用不涉及商用授权；思源宋体为 SIL OFL 授权，可商用、可再分发；全站不用方正、汉仪等需付费的字体。</p>
+  </footer>
+</div>
+
+<script>
+  const EVENTS = [
+    {
+      meta: "城市会议 · 11月13日周五 · 上海",
+      title: "智造·韧行",
+      sub: "——2026 DSG外企制造业AI落地与数字化突围沙龙",
+      facts: [["主题","智造·韧行"],["参会","预计 50 人"],["形式","AI排产在汽车/离散制造工厂的真实效果 / 用AI砍库存 / AI落地数据底座三关"]],
+      tags: ["城市沙龙","制造业","AI落地","上海"]
+    },
+    {
+      meta: "城市会议 · 10月23日周五 · 重庆",
+      title: "降本为纲·智能为刃",
+      sub: "——AI落地驱动采购价值重构（重庆站）",
+      facts: [["主题","降本为纲·智能为刃"],["参会","预计 100 人"],["形式","破冰暖场 / 主旨演讲：特邀企业高管主题分享 / 圆桌交流"]],
+      tags: ["城市沙龙","采购","AI","重庆"]
+    },
+    {
+      meta: "精英六人谈 · 9月22日周二 · 上海",
+      title: "全行业 AI+排产：",
+      sub: "直面排产传导下的全产业链协同难题",
+      facts: [["主题","全行业 AI+排产"],["参会","15 人"],["形式","自我介绍：顺时针轮流 / 抛砖引玉 / 互动交流 / 闭门晚宴"]],
+      tags: ["精英六人谈","排产协同","上海"]
+    }
+  ];
+
+  function card(e){
+    const rows = e.facts.map(([k,v]) =>
+      `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join("");
+    return `<article class="card">
+      <div class="meta">${e.meta}</div>
+      <h3>${e.title}<span class="sub">${e.sub}</span></h3>
+      <div class="facts">${rows}</div>
+      <div class="tags">${e.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+      <div class="acts"><a href="#">查看详情</a><a class="gold" href="#">报名参会</a></div>
+    </article>`;
+  }
+
+  function render(el){
+    el.innerHTML = `
+      <div class="sec-head">
+        <div class="eyebrow">Featured Events</div>
+        <h2>近期活动</h2>
+        <p>参与 DSG 活动，获得全球产业视野，了解前沿技术趋势，并在同业交流与思想碰撞中发现新的增长机会。</p>
+      </div>
+      <div class="grid">${EVENTS.map(card).join("")}</div>`;
+  }
+  document.querySelectorAll(".render").forEach(render);
+</script>
+</body>
+</html>

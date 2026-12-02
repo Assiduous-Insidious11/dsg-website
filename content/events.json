@@ -6436,7 +6436,7 @@
     "dateText": "2.6",
     "time": "14:00-18:00+晚宴",
     "city": "杭州",
-    "venue": "杭州·交个朋友",
+    "venue": "杭州",
     "scale": {
       "expected": {
         "value": 30,
@@ -6709,7 +6709,7 @@
     "dateText": "3.6",
     "time": "14:00-18:00",
     "city": "上海",
-    "venue": "上海·均胜汽车安全",
+    "venue": "上海",
     "scale": {
       "expected": {
         "value": 30,
@@ -6975,7 +6975,7 @@
     "dateText": "3.27",
     "time": "3月27日",
     "city": "上海",
-    "venue": "上海·普陀白厦pagoda君亭酒店",
+    "venue": "上海",
     "scale": {
       "expected": {
         "value": 200,
@@ -10249,8 +10249,8 @@
     "date": "2026-08-20",
     "dateText": "8.20-8.21",
     "time": "8月20-21日",
-    "city": "上海",
-    "venue": "上海·苏州（DAY2游学）",
+    "city": "上海、苏州",
+    "venue": "上海、苏州",
     "scale": {
       "expected": {
         "value": 300,

@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSG 官网 · 修改计划</title>
+<style>
+  :root{
+    --ink:#1b1a17; --ink2:#4a463e; --ink3:#857f72;
+    --paper:#faf9f6; --line:#e4dfd6; --card:#fff;
+    --gold:#a8853f; --goldbg:#fbf6ea;
+    --ok:#2f7a4d; --okbg:#eaf5ee;
+    --wait:#a8741a; --waitbg:#fdf3e0;
+    --bad:#b03a2e; --badbg:#fbeceb;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+    font-size:14.5px; line-height:1.75;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:44px 26px 110px}
+
+  header.top{border-bottom:2px solid var(--ink); padding-bottom:20px}
+  .kicker{font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); font-weight:700}
+  h1{font-size:31px; line-height:1.32; margin:10px 0 8px; letter-spacing:-.01em}
+  .sub{color:var(--ink2); font-size:13.5px; max-width:80ch; margin:0}
+  .meta{display:flex; gap:24px; flex-wrap:wrap; margin-top:14px; font-size:12.5px; color:var(--ink3)}
+  .meta b{color:var(--ink2); font-weight:600}
+
+  #tabs{
+    position:sticky; top:0; z-index:50; margin:0 0 6px; padding:9px 0;
+    display:flex; gap:3px; overflow-x:auto;
+    background:rgba(250,249,246,.97); border-bottom:1px solid var(--line);
+  }
+  #tabs button{
+    appearance:none; border:0; background:transparent; font:inherit;
+    font-size:13px; color:var(--ink2); padding:7px 12px; border-radius:7px;
+    cursor:pointer; white-space:nowrap; line-height:1.3;
+  }
+  #tabs button:hover{background:#f0ece4}
+  #tabs button.on{background:var(--ink); color:#fff; font-weight:600}
+
+  .pg{display:none}
+  .pg.on{display:block}
+
+  h2{font-size:21px; margin:28px 0 4px; letter-spacing:-.005em}
+  h2 .path{font-family:ui-monospace,Consolas,monospace; font-size:11.5px; color:var(--ink3); font-weight:400; margin-left:10px}
+  .lead{font-size:14px; color:var(--ink2); margin:0 0 6px; max-width:82ch}
+  h3.blk{font-size:12px; letter-spacing:.1em; color:var(--gold); font-weight:700; margin:30px 0 6px}
+
+  .tg{display:inline-block; font-size:11px; padding:1px 8px; border-radius:3px; white-space:nowrap; font-weight:600; line-height:1.7}
+  .tg.ok{background:var(--okbg); color:var(--ok)}
+  .tg.wait{background:var(--waitbg); color:var(--wait)}
+  .tg.bad{background:var(--badbg); color:var(--bad)}
+  .legend{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 0}
+
+  table{width:100%; border-collapse:collapse; margin:12px 0 14px; background:var(--card); font-size:13.2px}
+  th{text-align:left; font-size:11.5px; letter-spacing:.06em; color:var(--ink3); font-weight:700; padding:8px 10px; border-bottom:1px solid var(--line); background:#f6f3ee; white-space:nowrap; vertical-align:bottom}
+  td{padding:9px 10px; border-bottom:1px solid #f0ece5; vertical-align:top; line-height:1.65}
+  tr:last-child td{border-bottom:none}
+  td.n{font-family:ui-monospace,Consolas,monospace; font-size:12.5px; color:var(--gold); font-weight:700; white-space:nowrap; text-align:center; width:44px}
+  td.file{font-family:ui-monospace,Consolas,monospace; font-size:11.4px; color:var(--ink2); line-height:1.5; word-break:break-all}
+  td.chk{text-align:center; font-size:15px; color:var(--ink3); width:34px}
+  td.chk.ok{color:var(--ok); font-weight:700}
+  .do{display:block; color:var(--ink2)}
+  .do b{color:var(--ink); font-weight:600}
+  .done{display:block; color:var(--ok); font-size:12.3px; margin-top:3px}
+  .done b{font-weight:700; letter-spacing:.04em}
+  .blk2{display:block; color:var(--bad); font-size:12px; margin-top:3px}
+  .blk2 b{font-weight:700; letter-spacing:.04em}
+
+  .note{background:var(--goldbg); border-left:3px solid var(--gold); padding:13px 17px; margin:16px 0; font-size:13px; color:var(--ink2)}
+  .note b{color:var(--ink)}
+  .warn{background:var(--badbg); border-left:3px solid var(--bad); padding:13px 17px; margin:16px 0; font-size:13px; color:var(--ink2)}
+  .warn b{color:var(--bad)}
+  .gate{background:#f3f6f2; border:1px solid #d8e4d9; border-left:3px solid var(--ok); padding:12px 16px; margin:14px 0 4px; font-size:13px; color:var(--ink2)}
+  .gate b{color:var(--ok); letter-spacing:.06em; font-size:11.5px}
+
+  .kpi{display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 4px}
+  .kpi div{flex:1 1 150px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 15px}
+  .kpi b{display:block; font-size:25px; line-height:1.2; letter-spacing:-.02em}
+  .kpi span{font-size:12px; color:var(--ink3)}
+  .kpi .a b{color:var(--ok)} .kpi .b b{color:var(--bad)} .kpi .c b{color:var(--wait)}
+
+  .flow{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin:14px 0 6px; font-size:12.5px}
+  .flow .n{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:7px 12px; line-height:1.35; white-space:nowrap}
+  .flow .n b{display:block; font-size:11.5px; color:var(--gold); letter-spacing:.06em}
+  .flow .ar{color:var(--ink3)}
+  .flow .n.dec{border-color:#e8cf9b; background:#fdf9ef}
+  .flow .n.end{border-color:#cfe0d2; background:#f4f8f4}
+
+  ul.tight{margin:6px 0 0; padding-left:19px}
+  ul.tight li{margin:4px 0; font-size:13.5px; color:var(--ink2)}
+
+  footer.end{margin-top:52px; padding-top:18px; border-top:1px solid var(--line); font-size:12px; color:var(--ink3)}
+
+  /* 编辑工具条 */
+  #edittools{position:fixed; right:16px; bottom:16px; z-index:9999; display:flex; flex-direction:column; gap:8px; align-items:flex-end}
+  #etStat{font-size:11px; letter-spacing:.05em; color:#fff; background:#8a8480; border-radius:20px; padding:5px 12px; box-shadow:0 2px 10px rgba(0,0,0,.18); white-space:nowrap; cursor:pointer; user-select:none}
+  #etStat.on{background:var(--ok)}
+  #etPanel{background:#1c1c1c; border-radius:11px; overflow:hidden; box-shadow:0 10px 34px rgba(0,0,0,.3); display:flex; flex-direction:column}
+  #etPanel.collapsed{display:none}
+  #etPanel button{appearance:none; border:0; background:transparent; color:#f2efe7; font-family:inherit; font-size:12.5px; line-height:1.2; padding:9px 15px; text-align:left; cursor:pointer; white-space:nowrap}
+  #etPanel button:hover{background:#343434}
+  #etPanel button.primary{color:#f6dfa8; font-weight:600}
+  #etPanel button:disabled{color:#8b8b8b; cursor:default; background:transparent}
+  #etPanel .hr{height:1px; background:#383838}
+  #etPanel .row{display:flex}
+  #etPanel .row button{flex:1; text-align:center; padding:9px 8px}
+  #etPanel .row button + button{border-left:1px solid #383838}
+  #etDepth{font-size:10.5px; color:#8d8d8d; padding:0 15px 7px; letter-spacing:.04em}
+  #doc.editing{caret-color:var(--gold)}
+  #doc.editing td:hover,#doc.editing th:hover,#doc.editing p:hover,#doc.editing h1:hover,
+  #doc.editing h2:hover,#doc.editing h3:hover,#doc.editing li:hover{
+    outline:1px dashed rgba(168,133,63,.6); outline-offset:2px;
+  }
+  .et-toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); background:#1c1c1c; color:#f7f4ec; font-size:13px; line-height:1.5; padding:11px 20px; border-radius:9px; box-shadow:0 8px 28px rgba(0,0,0,.32); z-index:10000; max-width:78vw; text-align:center}
+
+  @media print{
+    body{background:#fff; font-size:10.5pt}
+    .wrap{padding:0; max-width:none}
+    #tabs,#edittools,.et-toast{display:none !important}
+    .pg{display:block !important; break-before:page}
+    tr{break-inside:avoid}
+    h2{break-after:avoid}
+  }
+  @media (max-width:760px){
+    .wrap{padding:26px 14px 70px}
+    h1{font-size:24px}
+    table{font-size:12.4px}
+    td,th{padding:7px 7px}
+    .flow .n{white-space:normal}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="doc">
+
+<header class="top">
+  <div class="kicker">DSG Website · Build Plan</div>
+  <h1>DSG 官网 · 修改计划</h1>
+  <p class="sub">
+    这份文件自己就够用，不用对着别的东西看。里面写的每一条，都是<b>改哪里、怎么改、改完怎么算好、卡在谁那里</b>——
+    一共 58 条，分六批，按先后顺序排好。
+  </p>
+  <div class="meta">
+    <div><b>对照版本</b>　D:\数创时代官网修改中版（60 场活动 / 3 篇文章 / 24 个页面）</div>
+    <div><b>依据</b>　11 月 6 日需求会 + 现有代码逐页核对</div>
+    <div><b>整理</b>　2026-11-09</div>
+  </div>
+  <div class="legend">
+    <span class="tg ok">现在就能动</span>
+    <span class="tg wait">等素材 / 等数据</span>
+    <span class="tg bad">要拍板 / 挡着别人</span>
+  </div>
+</header>
+
+<nav id="tabs" contenteditable="false">
+  <button data-p="p-ov" class="on">怎么看</button>
+  <button data-p="p-sum">总盘</button>
+  <button data-p="p-dec">先定六件事</button>
+  <button data-p="p-1">一 地基</button>
+  <button data-p="p-2">二 首页</button>
+  <button data-p="p-3">三 活动</button>
+  <button data-p="p-4">四 详情</button>
+  <button data-p="p-5">五 其余四页</button>
+  <button data-p="p-6">六 后台上线</button>
+  <button data-p="p-need">要东西</button>
+  <button data-p="p-risk">回滚与底线</button>
+</nav>
+
+<!-- ============ 怎么看 ============ -->
+<section class="pg on" id="p-ov">
+  <h2>怎么看这份文件<span class="path">先花一分钟看这页</span></h2>
+  <p class="lead">这不是问题清单，是施工顺序。区别只有一个：问题清单告诉你哪里不对，这份告诉你<b>先动哪一处、动完怎么算好</b>。</p>
+
+  <table>
+    <tr><th style="width:120px">一页里有什么</th><th>意思</th></tr>
+    <tr><td><b>编号</b></td><td>1 到 58，从头到尾连着。你说「第 23 条」，我直接翻到那一条，不用对别的东西</td></tr>
+    <tr><td><b>改哪里</b></td><td>具体文件。写「12 个中文页」的，就是所有中文页面一起动</td></tr>
+    <tr><td><b>怎么改</b></td><td>具体动作。写着「改数据文件」的，就不是改页面——改错地方，下次生成内容就白改了</td></tr>
+    <tr><td><b>怎么算好</b></td><td>能看见的事实，不是「优化完成」这种话。看不见就算没做</td></tr>
+    <tr><td><b>卡在谁</b></td><td>空的＝没人挡；有字的＝这条现在动不了</td></tr>
+    <tr><td><b>☐</b></td><td>做完打个勾。勾是手打的，文件里不存进度记录</td></tr>
+  </table>
+
+  <h3 class="blk">四个前提，决定了这份计划长什么样</h3>
+  <p class="lead">这四个是我翻代码时核出来的，不是猜的。它们每一条都改变了干活的顺序。</p>
+
+  <table>
+    <tr><th style="width:132px">前提</th><th style="width:40%">实际情况</th><th>所以要先做什么</th></tr>
+    <tr>
+      <td><b>没有版本管理</b></td>
+      <td>这个目录里<b>没有 git</b>，只有一个人工备份 <span class="file">_backup_20261109</span>。改坏了没有「撤销」可点</td>
+      <td>第 1、2 条就是备份和建回退点。不先做这两件，后面任何一步出错都只能靠翻备份</td>
+    </tr>
+    <tr>
+      <td><b>文案不在页面里</b></td>
+      <td>活动存在 <span class="file">content/events.json</span>（<b>60 条</b>），文章在 <span class="file">content/articles.json</span>（<b>3 条</b>），页面是读这些数据渲染出来的</td>
+      <td>改活动名、状态、议程，都要改数据文件，不是改页面 HTML。改完还要重新生成一次</td>
+    </tr>
+    <tr>
+      <td><b>生成脚本会覆盖头信息</b></td>
+      <td><span class="file">tools/build.py</span> 会重写每页的标题、描述区块，还负责生成站点地图</td>
+      <td>想在搜索结果里露脸，得改 <span class="file">content/pages.json</span>，不是改页面里那几行</td>
+    </tr>
+    <tr>
+      <td><b>中英文是两套</b></td>
+      <td>12 个页面 × 中英 = <b>24 个页面文件</b>，数据也有中英两套</td>
+      <td>只改中文，英文站还是旧话。英文放到最后一次性同步，中途不动</td>
+    </tr>
+  </table>
+
+  <div class="note">
+    <b>怎么用：</b>先看「先定六件事」，六个决定不定，后面一半活会返工；再看「总盘」知道批次顺序；
+    真正动手时只看当前那一批的表格，一行一行往下做。每批末尾有个绿色框，那是这批的验收门，过不了不进下一批。
+  </div>
+
+  <div class="warn">
+    <b>一条先说明白：</b>58 条里有 27 条我一个人动不了——缺图、缺数、缺议程、缺人选，或者要你拍板。
+    这些我都标了「卡在谁」，没有一条用「后续优化」糊过去。<b>缺的东西我不会拿假数据填</b>，宁可空着写「待补」。
+  </div>
+</section>
+
+<!-- ============ 总盘 ============ -->
+<section class="pg" id="p-sum">
+  <h2>总盘<span class="path">58 条 → 6 批</span></h2>
+  <p class="lead">同样 58 条，按「现在能不能动手」重新分一次，比按页面分有用，因为它直接告诉你今天能开工几件。</p>
+
+  <div class="kpi">
+    <div class="a"><b>31</b><span>条现在就能动，不等任何人</span></div>
+    <div class="c"><b>19</b><span>条等素材、等数据，给了就能动</span></div>
+    <div class="b"><b>6</b><span>条挂在六个决定上，你定了就解</span></div>
+    <div><b>2</b><span>条不在我手上，要等另一位负责人</span></div>
+  </div>
+
+  <h3 class="blk">顺序为什么这么排</h3>
+  <div class="flow">
+    <div class="n dec"><b>先定</b>六个决定</div><span class="ar">→</span>
+    <div class="n"><b>一 地基</b>7 条</div><span class="ar">→</span>
+    <div class="n"><b>二 首页</b>8 条</div><span class="ar">→</span>
+    <div class="n"><b>三 活动</b>7 条</div><span class="ar">→</span>
+    <div class="n"><b>四 详情</b>9 条</div><span class="ar">→</span>
+    <div class="n"><b>五 其余四页</b>19 条</div><span class="ar">→</span>
+    <div class="n end"><b>六 后台上线</b>8 条</div>
+  </div>
+
+  <table>
+    <tr><th style="width:112px">批次</th><th style="width:92px">体量</th><th>为什么必须在这个位置</th><th style="width:168px">这批的出口</th></tr>
+    <tr><td><b>先定</b></td><td>半天，坐着定</td><td>颜色不定，地基做完后面每页都要返工一次；后台范围不定，上线前才发现 60 场历史活动录不进去</td><td>六个决定有明确结论，写在这一页上</td></tr>
+    <tr><td><b>一 地基</b></td><td>半天</td><td>页脚、导航、配色是全站共用的。地基没稳就改单页，等于在烂地基上铺地板</td><td>12 个中文页页脚一致、导航一致、改一个色值全站变色</td></tr>
+    <tr><td><b>二 首页</b></td><td>1 天</td><td>首页是整站的门面，也是唯一一页客户一定会看的地方</td><td>首屏 3 秒能看懂这家公司做什么、最近一场是什么</td></tr>
+    <tr><td><b>三 活动</b></td><td>2 天</td><td>活动是这站的主体，60 条数据的入口都在这儿；日历要从月历改成年度 12 格，是结构改动，比换文案重</td><td>五类能点、全年一屏看完、点进点出不超过三跳</td></tr>
+    <tr><td><b>四 详情</b></td><td>2 天</td><td>这一页决定客户敢不敢来。现在的问题不是不好看，是<b>信息不够撑起信任</b></td><td>标题不断词、议程有时间点、能看到三届对比</td></tr>
+    <tr><td><b>五 其余四页</b></td><td>2 天</td><td>技术上和前三批不冲突，可以并行；排在后面是因为这 19 条里一半在等素材</td><td>四页里没有空按钮、没有半屏空白、没有「待补」以外的怪字</td></tr>
+    <tr><td><b>六 后台上线</b></td><td>2 天</td><td>必须在所有内容定稿之后，否则录进去的还是旧文案；英文同步也只能最后做</td><td>运营能独立发一场活动；上线检查全过</td></tr>
+  </table>
+
+  <div class="gate">
+    <b>今天就能开工的 6 条</b>　第 1 条备份 · 第 3 条配色收敛 · 第 6 条清掉页面上的内部话 · 第 9 条首屏拆行 · 第 14 条状态收敛 · 第 40 条愿景收小<br>
+    这六条不依赖任何人、也不需要任何决定。你说「开工」，我就按这个顺序动。
+  </div>
+</section>
+
+<!-- ============ 先定六件事 ============ -->
+<section class="pg" id="p-dec">
+  <h2>先定六件事<span class="path">不定这六个，后面一半活会白干</span></h2>
+  <p class="lead">这六条不是流程问题，是方向问题。每条我都给了建议和理由：你觉得行就说「按建议」，不行就在最后一格直接改。</p>
+
+  <table>
+    <tr><th style="width:44px">#</th><th style="width:19%">定什么</th><th style="width:27%">不定会怎样</th><th>建议</th><th style="width:104px">你的结论</th></tr>
+    <tr>
+      <td class="n">1</td>
+      <td><b>颜色动到什么程度</b></td>
+      <td>这是全站唯一一处正面冲突：一边要求样式固定不要动，一边说颜色跟活动主视觉不搭。不定，配色收敛做了也白做，后面每页都要返工</td>
+      <td><b>不动主色，只收两处。</b>① 关于页那个紫色圆点改成墨色或金色——全站就它一个紫，确实是硬伤；② 深蓝只用在活动主视觉和海报里，不进正文区。<br>理由：全站换主色＝24 个页面加全部配图重来，代价远大于收益；而「跟主视觉不搭」这口气，把紫色拿掉就顺了大半</td>
+      <td>　</td>
+    </tr>
+    <tr>
+      <td class="n">2</td>
+      <td><b>版式宽度与下方留白</b></td>
+      <td>现在内容宽度是 <b>1760px</b>，在 1440 的屏上几乎顶满，所以中间显空、两边没呼吸。留白到底是没做完，还是给现场摆桌子留的，也没人确认过</td>
+      <td><b>内容宽度收到 1280–1360，单屏图墙从 1 列改 3 列。</b>只改两个数字加一个网格，不动整站节奏。<br>留白：如果确实是给展位留的，那就不用改，但要在那一块加一句说明，别让它看着像没做完</td>
+      <td>　</td>
+    </tr>
+    <tr>
+      <td class="n">3</td>
+      <td><b>首页主标题用哪句</b></td>
+      <td>现在是公司名加一句口号，客户看完不知道这公司办什么会。这条不定，首页第一条就卡住</td>
+      <td><b>主标题保公司名，副标题直接写业务。</b>不要用「我们不只是活动公司」当主标题——那是内部共识，客户还没到能听懂这句话的信任度。建议写成「办会 + 轻咨询」两件事并排一句，20 字以内</td>
+      <td><b>已由 11-13 会议定案：两句式。</b>「以活动连接产业／以AI重构供应链」，咨询不单独成句（郭总：那句话本身就是咨询）；公司名移到上方标签行。详见第二批返工记录</td>
+    </tr>
+    <tr>
+      <td class="n">4</td>
+      <td><b>后台做多大</b></td>
+      <td>后台「总览」没人说得清要看什么；60 场历史活动怎么进系统也没答案。不定，后台只能做一半，上线后运营还是得找你改</td>
+      <td><b>总览先不做</b>（说不清要看什么＝做了也没人看）；<b>历史活动只灌「已办 + 有海报」的</b>，其余留草稿。<br>理由：后台的价值是「运营能自己发下一场」，不是「把过去 60 场都搬进去」</td>
+      <td>　</td>
+    </tr>
+    <tr>
+      <td class="n">5</td>
+      <td><b>英文版什么时候跟</b></td>
+      <td>24 个页面里一半是英文。中文边改边翻，等于每改一句翻一次，工量翻倍还容易漏</td>
+      <td><b>中文全部定稿后，最后一次性同步</b>（放在第六批）。中途不动英文，也不对外说英文站已更新</td>
+      <td>　</td>
+    </tr>
+    <tr>
+      <td class="n">6</td>
+      <td><b>供应链 AI 和行业洞察归谁管</b></td>
+      <td>这两页在会上没有任何依据，也不该由销售运营定。硬改＝越权，不改＝上线时这两页还是旧的</td>
+      <td><b>这两页的内容一个字不动</b>，只做两件不涉及立场的事：删掉页面上给我们自己看的话、把页头栏目名补上。其余等跟郭总单独对一次</td>
+      <td>　</td>
+    </tr>
+  </table>
+
+  <div class="note">
+    <b>我的判断：</b>这六条里只有第 1 条是真冲突，其余五条其实是<b>没人拍过板</b>。
+    会上没人反对过改标题、改宽度、改日历，只是没人说「就这么定」。这类事不用再开会，你一句话就能定。
+  </div>
+</section>
+
+<!-- ============ 一 地基 ============ -->
+<section class="pg" id="p-1">
+  <h2>第一批 · 地基<span class="path">全站共用的东西，先稳住</span></h2>
+  <p class="lead">这一批改一次全站受益；反过来，这批没稳就动单页，后面每页都要再改一遍。7 条，半天。</p>
+
+  <table>
+    <tr><th>#</th><th style="width:21%">改哪里</th><th>怎么改</th><th style="width:88px">卡在谁</th><th class="chk">☐</th></tr>
+    <tr>
+      <td class="n">1</td>
+      <td class="file">整个目录 → 另存一份带日期的备份</td>
+      <td><span class="do"><b>改</b>：把当前整包压一份，命名带日期，另存到盘上</span>
+          <span class="done"><b>算好</b>：解压后双击首页能正常打开，图片样式都在</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">2</td>
+      <td class="file">根目录（建版本库）</td>
+      <td><span class="do"><b>改</b>：建本地版本库，先存一次现状，之后每批做完存一次</span>
+          <span class="done"><b>算好</b>：随时能退回上一批的状态，不用翻压缩包</span>
+          <span class="blk2"><b>说明</b>：不做也行，那就每批前手动备份。但 58 条没有回退点，迟早要哭一次</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">3</td>
+      <td class="file">assets/styles.css<br>顶部变量区</td>
+      <td><span class="do"><b>改</b>：现有 <b>--ink / --gold / --teal / --blue / --green</b> 五个变量已经在用，把散落的硬编码色值和 <b>--site-max: 1760px</b> 全部收进来，页面里不许再写死颜色</span>
+          <span class="done"><b>算好</b>：改 --gold 一个值，全站主色跟着变，一处不漏</span>
+          <span class="blk2"><b>说明</b>：这条不依赖决定 1。先把「一处能改」的能力做出来，改不改色再定</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">4</td>
+      <td class="file">12 个中文页的页脚<br>（全站 25 个页面含页脚）</td>
+      <td><span class="do"><b>改</b>：页脚现在是「一句口号 + 两个链接 + 一行版权」。改成两栏：左地址、电话、邮箱（能点就拨号、能点就写信），右二维码位</span>
+          <span class="done"><b>算好</b>：随便打开一个中文页，页脚有地址、电话、邮箱，点电话能拨号</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">5</td>
+      <td class="file">13 处备案号占位<br>（12 个中文页 + 404 页）</td>
+      <td><span class="do"><b>改</b>：拿到备案号后替换整行；号没到之前，这一段整段不显示，不留空行</span>
+          <span class="done"><b>算好</b>：页脚出现备案号并能点；没拿到时不出现空白</span></td>
+      <td>等备案号</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">6</td>
+      <td class="file">insights.html<br>supply-chain-ai.html</td>
+      <td><span class="do"><b>改</b>：视频弹窗里现在写着「播放器占位」「正式版可接入…」这类给我们自己看的话。删掉句子，只留播放器容器；再把全站「占位 / 示例 / 演示数据」这类可见文字扫一遍</span>
+          <span class="done"><b>算好</b>：全站搜「占位」，可见文字里一处都没有（代码注释可以留）</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">7</td>
+      <td class="file">12 个中文页的导航<br>+ events.html 分类</td>
+      <td><span class="do"><b>改</b>：导航二级统一成四类（峰会 / 城市沙龙 / 精英六人谈 / 活动日历），和活动页的分类口径一模一样；面包屑跟着改</span>
+          <span class="done"><b>算好</b>：任意页点「活动」能直达四类；分类名两处完全一致，不出现「年度大会」和「峰会」两种叫法</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+  </table>
+
+  <div class="gate">
+    <b>这批的出口</b>　12 个中文页打开后：页脚一致、导航一致、没有内部话；改一个色值全站变色。<b>过不了，不进第二批。</b>
+  </div>
+</section>
+
+<!-- ============ 二 首页 ============ -->
+<section class="pg" id="p-2">
+  <h2>第二批 · 首页<span class="path">index.html / content/site.json / content/events.json</span></h2>
+  <p class="lead">首页只有一个任务：让客户在 3 秒内知道「这家公司办什么会、办到什么级别、下一步找谁」。其余都是为这一条服务。8 条，1 天。</p>
+
+  <table>
+    <tr><th>#</th><th style="width:21%">改哪里</th><th>怎么改</th><th style="width:88px">卡在谁</th><th class="chk">☐</th></tr>
+    <tr>
+      <td class="n">8</td>
+      <td class="file">index.html 首屏标题<br>content/site.json</td>
+      <td><span class="do"><b>改</b>：主标题保公司名，副标题换成一句能回答「做什么」的话（口径按决定 3）</span>
+          <span class="done"><b>算好</b>：把首屏截给一个没听过这公司的人看，他能说出「办行业峰会的，还做咨询」</span></td>
+      <td>决定 3</td><td class="chk ok">✔</td>
+    </tr>
+    <tr>
+      <td class="n">9</td>
+      <td class="file">index.html 首屏正文</td>
+      <td><span class="do"><b>改</b>：现在是一段 95 个字。拆成 3 行，一行一个信息点：办什么会 / 谁来 / 能帮你什么</span>
+          <span class="done"><b>算好</b>：首屏正文不超过 3 行，每行 26 字以内，扫一眼能读完</span></td>
+      <td>　</td><td class="chk ok">✔</td>
+    </tr>
+    <tr>
+      <td class="n">10</td>
+      <td class="file">content/site.json 指标<br>index.html 渲染处</td>
+      <td><span class="do"><b>改</b>：四个数字换成客户真正想看的：办过多少场 / 覆盖多少 500 强 / 决策层占比 / 合作客户数，每个都写清口径和截止时间</span>
+          <span class="done"><b>算好</b>：四个数都能说出出处；页面上不出现「—」或「待补」以外的怪字</span>
+          <span class="blk2"><b>不做</b>：数没到就留空，<b>不许估</b></span></td>
+      <td>等销售给数</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">11</td>
+      <td class="file">index.html 业务卡区<br>content/site.json</td>
+      <td><span class="do"><b>改</b>：加一块「轻咨询」，两条线各一句：MIT 路径 / Power Platform 实施</span>
+          <span class="done"><b>算好</b>：首页出现「咨询」两字，并且有独立入口可点进去</span>
+          <span class="blk2"><b>不做</b>：具体话术不在我这儿，我只做结构位</span></td>
+      <td>决定 6</td><td class="chk ok">✔</td>
+    </tr>
+    <tr>
+      <td class="n">12</td>
+      <td class="file">index.html 近期活动区</td>
+      <td><span class="do"><b>改</b>：三张卡只留一张，其余收进「查看全部活动」</span>
+          <span class="done"><b>算好</b>：首页只出现一张活动卡，而且是时间最近的一场</span></td>
+      <td>　</td><td class="chk ok">✔</td>
+    </tr>
+    <tr>
+      <td class="n">13</td>
+      <td class="file">content/events.json<br>首页取数逻辑</td>
+      <td><span class="do"><b>改</b>：首页取「下一场还没办的活动」，不取「已经办完的」</span>
+          <span class="done"><b>算好</b>：首页那张卡的日期一定在今天之后；没有未来场次时显示「敬请期待」而不是旧场</span></td>
+      <td>　</td><td class="chk ok">✔</td>
+    </tr>
+    <tr>
+      <td class="n">14</td>
+      <td class="file">content/events.json<br>status 字段（34 条）</td>
+      <td><span class="do"><b>改</b>：状态现在有三种取值：<b>已存档 / 已结束 / 报名中</b>。「已存档」是内部说法（<b>34 条</b>），客户看不懂，统一并到「已结束」</span>
+          <span class="done"><b>算好</b>：全站搜「已存档」＝ 0；列表页状态只剩两种</span></td>
+      <td>　</td><td class="chk ok">✔</td>
+    </tr>
+    <tr>
+      <td class="n">15</td>
+      <td class="file">content/events.json 配图<br>assets/ 图片目录</td>
+      <td><span class="do"><b>改</b>：首页那张 AI 生成的活动图，换成真实的峰会现场照</span>
+          <span class="done"><b>算好</b>：首图能看出是真实会场——有人、有背景板、有灯光</span>
+          <span class="blk2"><b>不做</b>：没有照片就先只换这一张，其余等素材，不找图库顶替</span></td>
+      <td>等现场照片</td><td class="chk">☐</td>
+    </tr>
+  </table>
+
+  <div class="gate">
+    <b>这批的出口</b>　首屏 3 秒看懂业务、正文 3 行以内、四个数字有出处、活动卡是未来场、没有「已存档」。<b>五条全过才算完。</b>
+  </div>
+
+  <h3 class="blk">第二批实际执行情况（2026-11-15）</h3>
+  <table>
+    <tr><th style="width:44px">#</th><th style="width:64px">状态</th><th>做了什么</th><th style="width:34%">留下的缺口</th></tr>
+    <tr><td class="n">8</td><td>已完成<br><b>已返工</b></td><td>首版改为「数创时代 DSG ／ 办行业峰会 · 做AI咨询」；<b>11-15 夜按 11-13 会议结论回退为两句式</b>「以活动连接产业／以AI重构供应链」，公司名移到上方标签行，并让两行等宽</td><td>已定案，不再等确认</td></tr>
+    <tr><td class="n">9</td><td>已完成<br><b>已改写</b></td><td>三行按郭总的三大目的重写：①办什么会、谁来 ②所有活动统一发布统一报名 ③用 AI 重构供应链、从一个可预约的排产 Demo 开始</td><td>第三行同时承担「线索入口」，真正的 Demo 落地页还没有</td></tr>
+    <tr><td class="n">10</td><td>未动</td><td>保持原样：只渲染 4 个已核实指标（47 期 / 6 城 / 3 家 / 2 条线），两项 estimated 仍被过滤掉</td><td>缺「办过多少场」「覆盖多少 500 强」「合作客户数」；决策层占比目前是 estimated，按规矩不能上</td></tr>
+    <tr><td class="n">11</td><td>已完成</td><td>业务卡增至第 4 张「轻咨询」，写 MIT 路径与 Power Platform 实施两条服务线，入口指向联系页</td><td>没有独立页面，入口暂落联系页；具体话术待业务给</td></tr>
+    <tr><td class="n">12</td><td>已完成</td><td>活动卡由 3 张改 1 张，下方补「查看全部活动」出口</td><td>无</td></tr>
+    <tr><td class="n">13</td><td>已完成</td><td>新增 nextUpcomingEvent，只取今天之后的最近一场；无未来场次时显示「敬请期待」</td><td>数据里尚无未来场次，首页当前是空态；补上 11-26 与 12-04 两场后自动恢复</td></tr>
+    <tr><td class="n">14</td><td>已完成</td><td>34 条「已存档」并入「已结束」，数据文件与三处展示文案同步</td><td>无</td></tr>
+    <tr><td class="n">15</td><td>未动</td><td>仍用现有活动配图</td><td>等真实现场照；现有 3 张均为设计占位图</td></tr>
+  </table>
+
+  <div class="note">
+    <b>出口自检：五条过了四条。</b>首屏两行标题加三行正文能看懂这家公司做什么；正文三行分别是 25 / 21 / 19 字；活动卡只取未来场，当前因无未来场次显示「敬请期待」；全站已搜不到「已存档」。
+    <b>未过的一条是「四个数字有出处」</b>——计划要求的四个数还没有来源，页面仍只显示已核实的那四项，没有拿估值顶上。
+  </div>
+
+  <div class="warn">
+    <b>执行中发现并顺手修掉的两件事</b>（都不在原清单里，但不修这批过不了）：
+    ① 首页在手机窄屏会被撑宽、正文被右边界切掉——根因是导航里可横向滚动的链接外层 flex 项缺 <span class="file">min-width:0</span>，它的最小内容宽度把整个 body 拉开了。已补这一行，并用 390 / 620 / 1440 三档视口实测，页面横向溢出为 0。
+    ② 首屏标题原先用 <span class="file">&lt;br&gt;</span> 强制断行，窄屏上把「咨询」挤成单字掉行。已改为块级 span：桌面仍是规整两行，手机按块折行，不再出现掉字。
+  </div>
+
+  <h3 class="blk">11-13 会议结论（以此为准，与旧口径冲突的按这里）</h3>
+  <table>
+    <tr><th style="width:22%">事项</th><th>定论</th><th style="width:26%">影响哪几条</th></tr>
+    <tr><td><b>网站三个目的</b></td><td>① 公司宣传；② <b>所有活动与会议的统一入口</b>（发布、报名都收在一处，现在报名是报名、网站是网站）；③ <b>AI 排产产品作为线索获取的入口</b>，当钩子放在首页</td><td>首页全部条目</td></tr>
+    <tr><td><b>首屏口径</b></td><td>保持<b>两句式</b>：以活动连接产业／以AI重构供应链。<b>不单独加「咨询」一句</b>——郭总原话是「利用AI技术帮助企业转化成可落地的增长能力，这不是咨询吗」，再加就成三句、太多</td><td>8（推翻 11-15 首版）</td></tr>
+    <tr><td><b>「隐藏是方法，不是结论」</b></td><td>行业洞察没内容可以先隐掉，但要交的是<b>整站工期计划</b>：多久做完、每个模块多久、是否分步上线。先做活动模块，其余一个个加</td><td>总盘排期</td></tr>
+    <tr><td><b>活动模块验收线</b></td><td>Kimi 拿管理员权限能自己上传活动，<b>上传后日历上就能显示出来</b>，且与现有活动登记界面一致</td><td>第三批</td></tr>
+    <tr><td><b>首页数据</b></td><td>「40 几场、6 场、3 场、2 场」被质疑<b>太少</b>，要求考虑<b>加人次</b>。四个数要能说出出处</td><td>10（仍卡在数据）</td></tr>
+    <tr><td><b>Demo 入口</b></td><td>与郭总单对：demo 视频谁做、放几条、多长、<b>怎么在首页让客户看到入口</b>；案例驱动内容偏长</td><td>新增待办</td></tr>
+    <tr><td><b>汇报节奏</b></td><td>11-16（周一）周会后留 20 分钟；交的东西要<b>带选择题</b>（二选一／三选一），不要只抛问题</td><td>全部</td></tr>
+  </table>
+
+  <h3 class="blk">第二批返工（2026-11-15 夜，按 11-13 录音与排版问题重做）</h3>
+  <table>
+    <tr><th style="width:44px">#</th><th style="width:22%">改哪里</th><th>怎么改的</th><th style="width:30%">为什么</th></tr>
+    <tr><td class="n">A</td><td class="file">index.html 首屏标题</td><td>回退为「以活动连接产业／以AI重构供应链」，两行各 7 字；公司名移到上方金色标签行「数创时代 DSG · Digital Service Group」</td><td>首版擅自把「咨询」加成第三句，与郭总的结论相反</td></tr>
+    <tr><td class="n">B</td><td class="file">index.html 首屏正文</td><td>三行按三大目的重排：办什么会／活动统一入口／AI 重构供应链 + 可预约 Demo</td><td>三行要能一一对应三个目的，不是三段抒情</td></tr>
+    <tr><td class="n">C</td><td class="file">index.html 业务架构标题</td><td>原句「DSG数创时代：跨越技术鸿沟的修桥人」在「跨／越」处断开、两行长短差 156px。改为 8+8 对句：<b>技术鸿沟的跨越者／产业连接的修桥人</b>，两行实测各 418px，差 0px</td><td>原句 890px 宽，任何词边界切分都做不到两行等宽，只有落在「跨／越」这种词中间才对得齐</td></tr>
+    <tr><td class="n">D</td><td class="file">全部 30 处区块头</td><td>原来「左标题 + 右侧小字」两栏、小字右对齐并底对齐，改成一栏：<b>说明紧跟标题下方、同一条左边界</b></td><td>标题一折行，右侧小字就悬在标题下半部，左右两块基线互不相干</td></tr>
+    <tr><td class="n">E</td><td class="file">首页「近期活动」</td><td>去掉右对齐与 <span class="file">&lt;br&gt;</span>，小字在标题下压成<b>一整行</b></td><td>原来右对齐两行，右侧留白比左侧多，视觉上比业务架构那处更失衡</td></tr>
+    <tr><td class="n">F</td><td class="file">字号层级</td><td>首屏主标题 44px 提到 <b>56px</b>；区块标题维持 52px</td><td>原来区块标题比首屏还大，层级是倒的</td></tr>
+    <tr><td class="n">G</td><td class="file">index-en.html</td><td>同步两句式、对句标题、区块头左对齐；活动区补上「只取未来场 + 空态」，与中文版一致</td><td>英文版此前仍用三张卡和旧换行，中英排版不一致</td></tr>
+    <tr><td class="n">H</td><td class="file">窄屏</td><td>360 / 390 下标签行不折行、三行正文改连续段落自然折行；六档视口横向溢出均为 0</td><td>窄屏一行只放 21 字，硬分块会掉出一串两三个字的孤尾</td></tr>
+  </table>
+
+  <div class="warn">
+    <b>要请郭总拍板的一处：</b>业务卡里的第 4 张「轻咨询」与 11-13 的口径存在张力。郭总说<b>首页不要把咨询单独喊成一句口号</b>，但咨询业务本身是存在的（他自己定义成「用 AI 重构供应链」）。我的判断是：<b>口号层不加，业务卡可以留</b>，因为卡片是列举业务、不是喊口号。若他认为卡片也该撤，一句话就删。同理，卡片文案建议锚定「用 AI 重构供应链」，不要泛化成「咨询」。
+  </div>
+
+  <div class="note">
+    <b>首页四个数字的全部出处（供核实）：</b>都来自 <span class="file">content/site.json → homeMetrics</span>，每条带 <span class="file">provenance</span> 字段，来源统一为《数创时代DSG-案例集锦》revision 16248，2026-09-15 由运营部核对。<br>
+    · <b>47 期</b>＝案例集锦里<b>最新一期的编号</b>（第 47 期，2026-09-18 保险科技领航者闭门峰会），不是「累计办过 47 场」；本地活动库有 48 条六人谈记录，量级吻合。<br>
+    · <b>6 城</b>＝案例集锦里出现的城市：上海／杭州／深圳／广州／重庆／北京。<b>但本地活动库里实际是 7 个城市</b>，多出苏州 2 场——这条口径需要你定。<br>
+    · <b>3 家</b>＝走进企业前 3 期（网易／交个朋友／均胜汽车安全），与活动库 3 条完全吻合；<b>2 条线</b>＝全球供应链创新论坛 + 金融领袖峰会，每年各一届。<br>
+    另有两项（覆盖行业 12、C-level 占比 50%）标记为 <b>estimated</b>，按规矩不上页面，所以现在看不到。四个数已经是两个月前的数据。
+  </div>
+</section>
+
+<!-- ============ 三 活动 ============ -->
+<section class="pg" id="p-3">
+  <h2>第三批 · 活动<span class="path">events.html / events.html#calendar / 三个分类页</span></h2>
+  <p class="lead">这批最重的是日历：从「月历」改成「年度 12 格」，是结构改动，不是换皮。其余是分类口径和精选逻辑。7 条，2 天。</p>
+
+  <table>
+    <tr><th>#</th><th style="width:21%">改哪里</th><th>怎么改</th><th style="width:88px">卡在谁</th><th class="chk">☐</th></tr>
+    <tr>
+      <td class="n">16</td>
+      <td class="file">events.html 分类<br>content/events.json type</td>
+      <td><span class="do"><b>改</b>：现在只有三类，补到五类。新增两类的名字需要确认，我先按「行业榜单 / 闭门定制」占位，名字一改就跟着改</span>
+          <span class="done"><b>算好</b>：五类都能点，每类点开至少有一场，没有空分类</span></td>
+      <td>等分类命名</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">17</td>
+      <td class="file">events.html<br>分类 + 行业二级筛选</td>
+      <td><span class="do"><b>改</b>：一级按大会类型，二级按行业（金融 / 制造 / 消费 / 医药…）。60 场活动，两跳必须能定位到那一场</span>
+          <span class="done"><b>算好</b>：找「2025 银行 CIO 峰会」，两次点击内出现在第一屏</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">18</td>
+      <td class="file">events.html#calendar</td>
+      <td><span class="do"><b>改</b>：月历改成<b>年度 12 格</b>，每格写当月场次数，一屏看完全年</span>
+          <span class="done"><b>算好</b>：1440 宽度下 12 格一屏不滚动；每格有可点的反馈</span>
+          <span class="blk2"><b>说明</b>：这条和第 19 条是一套，连着做</span></td>
+      <td>决定 2</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">19</td>
+      <td class="file">events.html#calendar<br>events.html</td>
+      <td><span class="do"><b>改</b>：三级链路打通：年份 → 月份 → 该月活动列表 → 月度海报</span>
+          <span class="done"><b>算好</b>：从年视图点三下能看到那张海报；浏览器后退能一级级退回去</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">20</td>
+      <td class="file">events.html#calendar<br>content/events.json date</td>
+      <td><span class="do"><b>改</b>：年份可切 2024 / 2025 / 2026 / 2027，按日期过滤</span>
+          <span class="done"><b>算好</b>：切 2024 有内容；切 2027 显示「暂无排期」，不是空白也不是报错</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">21</td>
+      <td class="file">events.html#calendar<br>assets/ 海报目录</td>
+      <td><span class="do"><b>改</b>：新增「本月海报」位。运营每月自己出图自己传，不用找人</span>
+          <span class="done"><b>算好</b>：点某个月能看到该月海报，点开可放大</span></td>
+      <td>等海报原图</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">22</td>
+      <td class="file">events-summits.html<br>events-city.html<br>events-elite-talks.html</td>
+      <td><span class="do"><b>改</b>：现在是把 60 场全平铺。改成每类首屏只放 1–2 场精选，其余收进「查看更多」；同时不再要求每场都配 PDF 和照片，没有就只放时间地点</span>
+          <span class="done"><b>算好</b>：每个分类页首屏不超过 2 张卡；随机抽 3 场已办活动，页面都不出现空框</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+  </table>
+
+  <div class="gate">
+    <b>这批的出口</b>　随便进一个分类 → 两跳定位到具体一场 → 从日历按年、按月也能找到它 → 点开有海报。<b>这条路走通，活动这块才算能用。</b>
+  </div>
+</section>
+
+<!-- ============ 四 详情 ============ -->
+<section class="pg" id="p-4">
+  <h2>第四批 · 活动详情<span class="path">event-detail.html / 议程数据 / 嘉宾数据</span></h2>
+  <p class="lead">这一页的问题不是不好看，是<b>内容撑不住信任</b>：议程笼统、嘉宾看不清、往届没有对比。客户看完还是不知道这会把办成什么样。9 条，2 天。</p>
+
+  <table>
+    <tr><th>#</th><th style="width:21%">改哪里</th><th>怎么改</th><th style="width:88px">卡在谁</th><th class="chk">☐</th></tr>
+    <tr>
+      <td class="n">23</td>
+      <td class="file">event-detail.html 标题<br>assets/styles.css 字号</td>
+      <td><span class="do"><b>改</b>：字号太大，标题被切在词中间（例如「供应链 AI 创新」断成两截）。降到自适应字号，并且<b>按语义断行</b>，不按字数断</span>
+          <span class="done"><b>算好</b>：1440 和 768 两个宽度截图，标题都不断在词中间、不出现单字掉行</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">24</td>
+      <td class="file">event-detail.html 概览区</td>
+      <td><span class="do"><b>改</b>：时间地点、规模人群、主题三件事现在堆成一段。拆成三个小块，各有小标题</span>
+          <span class="done"><b>算好</b>：扫一遍能找到「什么时候」「多少人」「讲什么」，不用读完整段</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">25</td>
+      <td class="file">content/events.json 议程</td>
+      <td><span class="do"><b>改</b>：议程现在是笼统的（上午 / 下午）。按真实议程录入：时间点 / 环节 / 讲者</span>
+          <span class="done"><b>算好</b>：议程有具体时间点（如 09:30–10:10），不是「上午」</span>
+          <span class="blk2"><b>不做</b>：议程不编，没有就空着</span></td>
+      <td>等真实议程</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">26</td>
+      <td class="file">assets/styles.css<br>「适用人群」样式</td>
+      <td><span class="do"><b>改</b>：「适用人群」字号比正文还小，等于把最重要的一句藏起来。提到和正文同级或略大</span>
+          <span class="done"><b>算好</b>：并排截图，适用人群字号 ≥ 正文字号</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">27</td>
+      <td class="file">嘉宾数据<br>event-detail.html 嘉宾区</td>
+      <td><span class="do"><b>改</b>：每个嘉宾要有头像、公司、职位；现在头像压得太虚，看不清是谁</span>
+          <span class="done"><b>算好</b>：任取三位嘉宾，能看清脸、读清公司和职位</span></td>
+      <td>等头像</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">28</td>
+      <td class="file">event-detail.html 嘉宾区</td>
+      <td><span class="do"><b>改</b>：补「凭什么请得动人」：往届到场的 500 强名单、决策层占比、历届人数</span>
+          <span class="done"><b>算好</b>：一个没听过这公司的客户，能在这页找到「他们请得动人」的证据</span></td>
+      <td>等素材</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">29</td>
+      <td class="file">event-detail.html<br>企业数据</td>
+      <td><span class="do"><b>改</b>：现在每场活动各自列一遍合作伙伴，同一批 logo 反复出现。合并成一面墙，按行业分组</span>
+          <span class="done"><b>算好</b>：详情页只出现一处 logo 墙，滚动时不再重复</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">30</td>
+      <td class="file">event-detail.html 新增一屏<br>content/events.json 按系列聚合</td>
+      <td><span class="do"><b>改</b>：「现场图片与活动资产」这一屏现在只有一张大图，整屏空着。改成 <b>3–4 届对比</b>：每届一组——在哪办 / 多少人 / 来的是谁 / 级别占比圆图 / 主题 / 形式 / 现场照</span>
+          <span class="done"><b>算好</b>：一屏内能看出三届的差别；占比用圆形图，不用一段文字描述</span></td>
+      <td>等往届数据</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">31</td>
+      <td class="file">event-detail.html 整页</td>
+      <td><span class="do"><b>改</b>：这一页先动结构，不做像素级微调——对齐、间距、图标细节留到后面统一收</span>
+          <span class="done"><b>算好</b>：这批改动里没有纯微调项；改完先看结构对不对，再谈细节</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+  </table>
+
+  <div class="gate">
+    <b>这批的出口</b>　拿出峰会那一页：标题不断词、议程有时间点、嘉宾有头像职位、有一面 logo 墙、有三届对比。<b>五项缺一项，这页就还是「单薄」。</b>
+  </div>
+</section>
+
+<!-- ============ 五 其余四页 ============ -->
+<section class="pg" id="p-5">
+  <h2>第五批 · 其余四页<span class="path">供应链 AI / 行业洞察 / 关于 / 联系</span></h2>
+  <p class="lead">这四页可以跟前三批并行，但里面一半在等素材。归郭总的两页我只做不涉及立场的事——删内部话、补页头，内容一个字不改。19 条，2 天。</p>
+
+  <h3 class="blk">④ 供应链 AI</h3>
+  <table>
+    <tr><th>#</th><th style="width:21%">改哪里</th><th>怎么改</th><th style="width:88px">卡在谁</th><th class="chk">☐</th></tr>
+    <tr>
+      <td class="n">32</td>
+      <td class="file">supply-chain-ai.html</td>
+      <td><span class="do"><b>改</b>：这一页归郭总，本批不动内容，只留一条书面记录</span>
+          <span class="done"><b>算好</b>：页面与现在完全一致；记录在案，日后不出现「谁让你改的」</span></td>
+      <td>郭总</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">33</td>
+      <td class="file">案例数据<br>assets/ 图片</td>
+      <td><span class="do"><b>改</b>：三个案例现在用的是同一张图，各配一张真实截图或场景图</span>
+          <span class="done"><b>算好</b>：三张图不重复，且每张能对应各自的案例</span></td>
+      <td>等图</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">34</td>
+      <td class="file">supply-chain-ai.html 可见文字</td>
+      <td><span class="do"><b>改</b>：页面上写着「后台怎么改」「正式版可接入…」这类给我们自己看的话，从客户页面移走</span>
+          <span class="done"><b>算好</b>：全页找不出「后台」「正式版可」这类字眼</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">35</td>
+      <td class="file">assets/forms.js<br>投递通道配置</td>
+      <td><span class="do"><b>改</b>：预约表单现在提交后没人接。接一个真通道（邮件或企业微信机器人），提交即通知</span>
+          <span class="done"><b>算好</b>：真提交一次，5 分钟内收件人收到，后台能看到这条线索</span>
+          <span class="blk2"><b>不做</b>：不接通道就上线，等于上线当天开始丢线索</span></td>
+      <td>等定收件人</td><td class="chk">☐</td>
+    </tr>
+  </table>
+
+  <h3 class="blk">⑤ 行业洞察</h3>
+  <table>
+    <tr><th>#</th><th style="width:21%">改哪里</th><th>怎么改</th><th style="width:88px">卡在谁</th><th class="chk">☐</th></tr>
+    <tr>
+      <td class="n">36</td>
+      <td class="file">insights.html 页头</td>
+      <td><span class="do"><b>改</b>：现在翻到这页看不出是哪个栏目。补栏目名加一句定位</span>
+          <span class="done"><b>算好</b>：遮住导航，只看页头也知道这是「行业洞察」</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">37</td>
+      <td class="file">—（仅登记）</td>
+      <td><span class="do"><b>改</b>：这页归郭总，本批只登记，内容不动</span>
+          <span class="done"><b>算好</b>：有书面记录，页面不变</span></td>
+      <td>郭总</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">38</td>
+      <td class="file">文章数据<br>insights.html 列表区</td>
+      <td><span class="do"><b>改</b>：现在只有 3 篇，页面下半截空着。两条路选一条：补到 9 篇填满，或者改成「3 篇 + 订阅入口」并把版式收口</span>
+          <span class="done"><b>算好</b>：页面底部不再是一片空白；少于 6 篇时不出现「加载更多」空按钮</span></td>
+      <td>等稿件</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">39</td>
+      <td class="file">insights.html 视频区</td>
+      <td><span class="do"><b>改</b>：视频区现在本质是「一句说明 + 一个空按钮」。要么放一个真视频，要么整块撤掉</span>
+          <span class="done"><b>算好</b>：点按钮能播；或者这块根本不存在。不允许「点了没反应」</span></td>
+      <td>等视频</td><td class="chk">☐</td>
+    </tr>
+  </table>
+
+  <h3 class="blk">⑥ 关于 DSG</h3>
+  <table>
+    <tr><th>#</th><th style="width:21%">改哪里</th><th>怎么改</th><th style="width:88px">卡在谁</th><th class="chk">☐</th></tr>
+    <tr>
+      <td class="n">40</td>
+      <td class="file">about.html 首屏<br>assets/styles.css</td>
+      <td><span class="do"><b>改</b>：愿景使命写太大了，占了整屏。字号降一档，改成小标题加两行说明</span>
+          <span class="done"><b>算好</b>：首屏除了愿景，还能看到下一块内容露出来一点</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">41</td>
+      <td class="file">about.html 图形区<br>assets/styles.css</td>
+      <td><span class="do"><b>改</b>：紫色圆点和全站金色系打架。改成墨色或金色，或者去掉圆点只留数字</span>
+          <span class="done"><b>算好</b>：全站截图里只剩一套主色，找不到紫色</span></td>
+      <td>决定 1</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">42</td>
+      <td class="file">about.html 团队区<br>嘉宾/团队数据</td>
+      <td><span class="do"><b>改</b>：补核心高层和合伙人：3–5 人，照片加职位加一句话背景（做过什么、带过谁）</span>
+          <span class="done"><b>算好</b>：能看到具体的人，不是「我们有一支专业团队」这种话</span></td>
+      <td>等资料</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">43</td>
+      <td class="file">about.html 整页</td>
+      <td><span class="do"><b>改</b>：这页以排版为主——只调间距、字号层级、留白节奏，不改文案口径</span>
+          <span class="done"><b>算好</b>：文案与现状逐句一致，只有版式变化</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+  </table>
+
+  <h3 class="blk">⑦ 联系我们</h3>
+  <table>
+    <tr><th>#</th><th style="width:21%">改哪里</th><th>怎么改</th><th style="width:88px">卡在谁</th><th class="chk">☐</th></tr>
+    <tr>
+      <td class="n">44</td>
+      <td class="file">contact.html 两批信息合并</td>
+      <td><span class="do"><b>改</b>：信息太多反而没人联系。并成一面：参会报名 / 参展赞助 / 商务合作 / 媒体，四个入口，联系方式置底</span>
+          <span class="done"><b>算好</b>：首屏能看到四个入口，每个点下去有明确的下一步</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">45</td>
+      <td class="file">contact.html 报名表单</td>
+      <td><span class="do"><b>改</b>：报名框现在占首屏一大块，挪到页面下方一小块</span>
+          <span class="done"><b>算好</b>：首屏不再是大表单；表单字段不超过 5 个</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">46</td>
+      <td class="file">contact.html<br>首页与详情页按钮</td>
+      <td><span class="do"><b>改</b>：报名和参展两个入口反而要放大，做成主按钮，全站位置一致</span>
+          <span class="done"><b>算好</b>：首页、详情页、联系页三处的这两个按钮文字和位置一致</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">47</td>
+      <td class="file">contact.html 商务联系人</td>
+      <td><span class="do"><b>改</b>：保留商务联系人姓名加邮箱（现在是 jason.huang@dsgcorp.cn），可点直接写信</span>
+          <span class="done"><b>算好</b>：点邮箱能唤起写信</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">48</td>
+      <td class="file">contact.html + 页脚<br>build.config.json</td>
+      <td><span class="do"><b>改</b>：页面上的地址、电话、邮箱是<b>旧负责人的信息</b>。换成新的，同时改配置文件，两处必须一致</span>
+          <span class="done"><b>算好</b>：页面上的地址电话邮箱与配置文件完全一致</span></td>
+      <td>等运营发新信息</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">49</td>
+      <td class="file">contact.html + 页脚</td>
+      <td><span class="do"><b>改</b>：公众号、视频号必须放。两个二维码，各配一句「扫码关注」</span>
+          <span class="done"><b>算好</b>：手机扫码能关注，二维码不模糊</span></td>
+      <td>等二维码</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">50</td>
+      <td class="file">contact.html 底部</td>
+      <td><span class="do"><b>改</b>：底部加一张会场实景当底图，暗化处理保证字能看清</span>
+          <span class="done"><b>算好</b>：底图上方文字对比度够，手机上也能读</span></td>
+      <td>等照片</td><td class="chk">☐</td>
+    </tr>
+  </table>
+
+  <div class="gate">
+    <b>这批的出口</b>　四页里：没有空按钮、没有半屏空白、没有内部话、联系方式与配置一致。<b>归郭总的内容一个字不动，这条也算过。</b>
+  </div>
+</section>
+
+<!-- ============ 六 后台上线 ============ -->
+<section class="pg" id="p-6">
+  <h2>第六批 · 后台上线<span class="path">admin.html / content/ / tools/</span></h2>
+  <p class="lead">这是「交给她们自己用」的那一步。做不好，前面 50 条的成果，运营每次改活动还得回来找你。8 条，2 天。</p>
+
+  <table>
+    <tr><th>#</th><th style="width:21%">改哪里</th><th>怎么改</th><th style="width:88px">卡在谁</th><th class="chk">☐</th></tr>
+    <tr>
+      <td class="n">51</td>
+      <td class="file">admin.html<br>角色数据</td>
+      <td><span class="do"><b>改</b>：只要两级：管理员（全权）/ 运营（只能动活动）。现在只是前端切换角色，任何人拿到地址就能进，这不算权限</span>
+          <span class="done"><b>算好</b>：运营账号看不到模板和样式入口；管理员能做运营做不了的事</span>
+          <span class="blk2"><b>说明</b>：真权限要服务端。现阶段只能做到界面隔离，这一点必须写进交付说明</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">52</td>
+      <td class="file">admin.html 活动编辑区</td>
+      <td><span class="do"><b>改</b>：运营要能独立做四件事：上传月度海报 / 加图 / 改字 / 更新活动。现在新增活动只有「图片路径」一个填空，没有上传入口</span>
+          <span class="done"><b>算好</b>：给她一台机器、不发消息问你，她能自己发一场新活动</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">53</td>
+      <td class="file">admin.html 新增流程</td>
+      <td><span class="do"><b>改</b>：不做批量导入。但要有「复制上一场」——一场活动 28 个字段，每次从空表单填是折磨</span>
+          <span class="done"><b>算好</b>：复制一场改 6 个字段就能发布，全程 5 分钟内</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">54</td>
+      <td class="file">admin.html 首页</td>
+      <td><span class="do"><b>改</b>：「总览」没人说得清要看什么。按决定 4：先不做；真做也只做「本月要发几场」这一行</span>
+          <span class="done"><b>算好</b>：登录后第一屏就是活动列表，不出现没人看的仪表盘</span></td>
+      <td>决定 4</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">55</td>
+      <td class="file">content/events.json（60 条）<br>admin.html 列表</td>
+      <td><span class="do"><b>改</b>：历史活动怎么进系统没人给过答案。按决定 4：只灌「已办 + 有海报」的，其余留草稿；列表要能按年份、类型筛</span>
+          <span class="done"><b>算好</b>：后台能搜到 2024 年那场；列 60 条不卡</span></td>
+      <td>决定 4</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">56</td>
+      <td class="file">12 个英文页<br>content-en/ 全套数据</td>
+      <td><span class="do"><b>改</b>：中文定稿后一次性同步英文：文案、页面标题描述、活动标题摘要</span>
+          <span class="done"><b>算好</b>：随便挑三页切到英文，内容与中文对得上，不出现中文残留</span></td>
+      <td>等中文定稿</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">57</td>
+      <td class="file">content/pages.json<br>tools/build.py</td>
+      <td><span class="do"><b>改</b>：改每页标题和描述（改数据文件，不改页面）；跑一次生成，出站点地图和 robots；提交搜索引擎</span>
+          <span class="done"><b>算好</b>：搜「供应链论坛」「银行峰会」这类词，第一屏能找到这站；site: 查得到首页</span>
+          <span class="blk2"><b>说明</b>：这才是整站真正的验收底线，比好看重要</span></td>
+      <td>等域名 / 备案</td><td class="chk">☐</td>
+    </tr>
+    <tr>
+      <td class="n">58</td>
+      <td class="file">tools/smoke_test.py<br>tools/validate_content.py</td>
+      <td><span class="do"><b>改</b>：跑两个检查脚本到 0 报错；再人工点 10 个页面（含 3 个英文）</span>
+          <span class="done"><b>算好</b>：无死链、无脚本报错、表单能提交、手机上打开不串版</span></td>
+      <td>　</td><td class="chk">☐</td>
+    </tr>
+  </table>
+
+  <div class="gate">
+    <b>这批的出口</b>　运营独立发一场活动 + 检查脚本全过 + 搜索引擎能搜到。<b>三条都过，这个站才算交付。</b>
+  </div>
+</section>
+
+<!-- ============ 要东西 ============ -->
+<section class="pg" id="p-need">
+  <h2>要东西清单<span class="path">没有这些，那几条只能一直挂着</span></h2>
+  <p class="lead">这页可以直接截图发群里。每条都写清：要什么、用在哪、没有它卡住第几条。</p>
+
+  <table>
+    <tr><th style="width:64px">找谁</th><th style="width:33%">要什么</th><th style="width:19%">用在哪</th><th style="width:52px">卡住</th><th>备注</th></tr>
+    <tr><td><b>销售</b></td><td>四个真实数字：办过多少场 / 覆盖多少 500 强 / 决策层占比 / 合作客户数，各带口径和截止时间</td><td>首页四个指标</td><td class="n">10</td><td>没有就留空，不估</td></tr>
+    <tr><td><b>销售</b></td><td>五类活动的准确叫法（现在只有三类有名字）</td><td>活动分类</td><td class="n">16</td><td>名字一定，全站跟着改</td></tr>
+    <tr><td><b>销售</b></td><td>合伙人 / 高层的照片、职位、一句话背景，3–5 人</td><td>关于页团队区</td><td class="n">42</td><td>这条最影响「信任」</td></tr>
+    <tr><td><b>运营</b></td><td>2025 峰会真实议程：时间点 / 环节 / 讲者</td><td>详情页议程</td><td class="n">25</td><td>不要「上午 / 下午」</td></tr>
+    <tr><td><b>运营</b></td><td>3–4 届的现场照、每届人数、级别占比</td><td>详情页届次对比</td><td class="n">30</td><td>圆图的数据源</td></tr>
+    <tr><td><b>运营</b></td><td>新的地址、电话、邮箱（现在是旧负责人的）</td><td>联系页 + 全站页脚</td><td class="n">48</td><td>两处要同时改</td></tr>
+    <tr><td><b>运营</b></td><td>备案号</td><td>13 处页脚</td><td class="n">5</td><td>没有号上不了线</td></tr>
+    <tr><td><b>运营</b></td><td>公众号、视频号二维码，两张原图</td><td>联系页 + 页脚</td><td class="n">49</td><td>手机要能扫出来</td></tr>
+    <tr><td><b>运营</b></td><td>月度海报原图（已知有一部分）</td><td>日历海报位</td><td class="n">21</td><td>以后她自己传</td></tr>
+    <tr><td><b>运营</b></td><td>现场照片，替换 AI 生成图</td><td>首页 + 详情页 + 联系页底图</td><td class="n">15</td><td>先换首页那一张</td></tr>
+    <tr><td><b>郭总</b></td><td>供应链 AI、行业洞察两页的方向：给谁看、放什么、要不要报告下载</td><td>两个栏目整页</td><td class="n">32<br>37</td><td>本批不碰，等他定</td></tr>
+    <tr><td><b>你</b></td><td>六个决定：颜色、宽度、主标题、后台范围、英文节奏、两页归属</td><td>全站</td><td class="n">—</td><td>不定，后面会返工</td></tr>
+  </table>
+
+  <div class="note">
+    <b>建议的发法：</b>这张表别一次全发。先发运营那六条（回得最快），同时把六个决定自己定了。
+    <b>销售那三条——数字、分类名、合伙人——决定了首页和活动页能不能完工</b>，可以单独催一次，别混在素材里。
+  </div>
+</section>
+
+<!-- ============ 风险 ============ -->
+<section class="pg" id="p-risk">
+  <h2>回滚与底线<span class="path">这站没有版本管理，先把丑话说在前面</span></h2>
+  <p class="lead">下面六个是真正会咬人的地方。每条都有对应动作，不是「注意风险」这种空话。</p>
+
+  <table>
+    <tr><th style="width:146px">会咬人的地方</th><th style="width:34%">为什么</th><th>怎么防</th></tr>
+    <tr>
+      <td><b>改坏了退不回去</b></td>
+      <td>目录里没有版本库，只有一个人工备份。58 条连着改，中途出错只能翻压缩包</td>
+      <td>第 1、2 条先做掉。每批结束存一次；这批出口过不了，整批退回</td>
+    </tr>
+    <tr>
+      <td><b>改文案改错地方</b></td>
+      <td>活动内容在数据文件里，页面上是渲染出来的。直接改页面文字，下次生成就白改</td>
+      <td>凡是活动名、状态、议程、时间，一律改数据文件，改完重新生成再验页面</td>
+    </tr>
+    <tr>
+      <td><b>页面头信息被覆盖</b></td>
+      <td>生成脚本会重写每页的标题描述区块，手改无效</td>
+      <td>标题描述一律改 <span class="file">content/pages.json</span>，页面里那段当只读</td>
+    </tr>
+    <tr>
+      <td><b>只改了中文</b></td>
+      <td>24 个页面里一半是英文，数据也有两套。这是最常见的「改完还是旧话」</td>
+      <td>第 56 条一次性同步；在那之前，英文站不作为对外版本</td>
+    </tr>
+    <tr>
+      <td><b>表单收不到线索</b></td>
+      <td>表单层是能插拔的，但通道没配就哪儿也不去。客户填了，你永远不知道</td>
+      <td>第 35 条必须在上线前完成；真提交一次，确认收到</td>
+    </tr>
+    <tr>
+      <td><b>配色一动全站返工</b></td>
+      <td>主色能一处改，但散落的硬编码还有一批。换主色等于每页重看一遍</td>
+      <td>先做第 3 条收敛，再谈改不改；决定 1 没结论之前不动主色</td>
+    </tr>
+  </table>
+
+  <h3 class="blk">三条底线（我自己的纪律）</h3>
+  <ul class="tight">
+    <li><b>不编数据。</b>没有的数字、议程、照片，一律留空写「待补」，不用示例值顶。</li>
+    <li><b>不替郭总改他那两页。</b>只删给我们自己看的话，内容一个字不动，改之前先问。</li>
+    <li><b>不把问题说轻。</b>「太单薄」「浪费版面」「跟主视觉不搭」，改完要能对着截图说「这条解决了」，不是「优化了一下」。</li>
+  </ul>
+
+  <div class="warn">
+    <b>最后一件要说清：</b>这站现在是「文件型内容库 + 前端渲染」，不是真 CMS。后台两级权限只能做到界面隔离，
+    任何人拿到后台地址依然能进。<b>写在这里，是为了上线时别被当成「已经安全了」。</b>
+  </div>
+
+  <footer class="end">
+    对照版本：D:\数创时代官网修改中版（60 场活动 / 3 篇文章 / 24 个页面）　|　依据：11 月 6 日需求会 + 现有代码逐页核对　|　整理 2026-11-09<br>
+    这份文件自包含：58 条任务、六个决定、要东西清单都在里面，不用对着别的文档看。
+  </footer>
+</section>
+
+</div>
+
+<div id="edittools">
+  <div id="etStat">编辑中 · 改动自动暂存</div>
+  <div id="etPanel">
+    <button id="etEdit" class="primary">✓ 编辑中（点此退出）</button>
+    <div class="row">
+      <button id="etUndo" title="Ctrl+Z">↶ 撤销</button>
+      <button id="etRedo" title="Ctrl+Y">↷ 重做</button>
+    </div>
+    <div id="etDepth">可退回 0 步</div>
+    <div class="hr"></div>
+    <button id="etDup">＋ 复制光标所在行</button>
+    <div class="hr"></div>
+    <button id="etSave">保存到文件　Ctrl+S</button>
+    <button id="etDl">下载一份副本</button>
+    <button id="etReset">还原成文件最初内容</button>
+    <div class="hr"></div>
+    <button id="etPrint">打印 / 存成 PDF</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 页签 ---------- */
+  var tabs = document.getElementById('tabs');
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.pg'));
+
+  function show(id) {
+    pages.forEach(function (p) { p.classList.toggle('on', p.id === id); });
+    Array.prototype.forEach.call(tabs.querySelectorAll('button'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-p') === id);
+    });
+    var want = '#/' + id.replace(/^p-/, '');
+    if (location.hash !== want) {
+      try { history.replaceState(null, '', want); } catch (e) { }
+    }
+    window.scrollTo(0, 0);
+  }
+  tabs.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (b && b.getAttribute('data-p')) show(b.getAttribute('data-p'));
+  });
+  var mh = location.hash.match(/^#\/(.+)$/);
+  if (mh) {
+    var tid = 'p-' + mh[1];
+    if (document.getElementById(tid)) show(tid);
+  }
+
+  /* ---------- 编辑与撤销 ---------- */
+  var doc = document.getElementById('doc');
+  var statEl = document.getElementById('etStat');
+  var btnEdit = document.getElementById('etEdit');
+  var btnUndo = document.getElementById('etUndo');
+  var btnRedo = document.getElementById('etRedo');
+  var depthEl = document.getElementById('etDepth');
+  var editing = false;
+  var storageOK = true;
+  var K_MODE = 'dsgplan.mode';
+  var K_DRAFT = '';
+  var FILE = '修改计划.html';
+
+  var undoStack = [];
+  var redoStack = [];
+  var lastSnap = doc.innerHTML;
+  var snapTimer = null;
+  var applying = false;
+  var MAX = 60;
+
+  function hash(s) {
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+  try {
+    window.localStorage.setItem('__p__', '1');
+    window.localStorage.removeItem('__p__');
+  } catch (e) { storageOK = false; }
+
+  K_DRAFT = 'dsgplan.draft.' + hash(doc.innerHTML);
+
+  function toast(msg, ms) {
+    var old = document.querySelector('.et-toast');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var t = document.createElement('div');
+    t.className = 'et-toast';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    window.setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, ms || 3000);
+  }
+
+  function updateBtns() {
+    btnUndo.disabled = undoStack.length === 0;
+    btnRedo.disabled = redoStack.length === 0;
+    depthEl.textContent = '可退回 ' + undoStack.length + ' 步' + (redoStack.length ? '　可重做 ' + redoStack.length + ' 步' : '');
+  }
+
+  /* 每次输入停顿 500ms 记一个快照（存的是「这次改动之前」的样子） */
+  function pushSnap() {
+    var now = doc.innerHTML;
+    if (now === lastSnap) return;
+    undoStack.push(lastSnap);
+    if (undoStack.length > MAX) undoStack.shift();
+    lastSnap = now;
+    redoStack.length = 0;
+    updateBtns();
+    persistSoon();
+  }
+  function flushSnap() {
+    window.clearTimeout(snapTimer);
+    pushSnap();
+  }
+
+  function applyHtml(html) {
+    applying = true;
+    var y = window.scrollY;
+    var active = document.activeElement;
+    doc.innerHTML = html;
+    lastSnap = html;
+    window.scrollTo(0, y);
+    applying = false;
+    if (editing) { try { doc.focus({ preventScroll: true }); } catch (e) { } }
+    persistNow();
+    updateBtns();
+  }
+
+  function doUndo() {
+    if (!editing) { toast('先开启编辑。'); return; }
+    flushSnap();
+    if (!undoStack.length) { toast('没有更早的改动了。'); return; }
+    var cur = doc.innerHTML;
+    var prev = undoStack.pop();
+    redoStack.push(cur);
+    applyHtml(prev);
+    toast('已退回上一步。要反悔点「↷ 重做」。');
+  }
+
+  function doRedo() {
+    if (!editing) { toast('先开启编辑。'); return; }
+    if (!redoStack.length) { toast('没有可以重做的改动。'); return; }
+    var cur = doc.innerHTML;
+    var next = redoStack.pop();
+    undoStack.push(cur);
+    applyHtml(next);
+    toast('已重做一步。');
+  }
+
+  function persistNow() {
+    if (!storageOK) return;
+    window.clearTimeout(snapTimer);
+    try { window.localStorage.setItem(K_DRAFT, doc.innerHTML); } catch (e) {}
+  }
+  function persistSoon() {
+    if (!storageOK || !editing) return;
+    window.clearTimeout(snapTimer);
+    snapTimer = window.setTimeout(function () {
+      try { window.localStorage.setItem(K_DRAFT, doc.innerHTML); } catch (e) {}
+    }, 700);
+  }
+
+  if (storageOK) {
+    try {
+      var d = window.localStorage.getItem(K_DRAFT);
+      if (d && d !== doc.innerHTML) {
+        doc.innerHTML = d;
+        lastSnap = d;
+        toast('已恢复上次未保存到文件的修改。要回到原样，点「还原成文件最初内容」。', 6000);
+      }
+    } catch (e) {}
+  }
+
+  function setMode(on) {
+    editing = !!on;
+    if (editing) doc.setAttribute('contenteditable', 'true');
+    else doc.removeAttribute('contenteditable');
+    doc.classList.toggle('editing', editing);
+    btnEdit.textContent = editing ? '✓ 编辑中（点此退出）' : '✎ 开启编辑';
+    statEl.textContent = editing ? '编辑中 · 改动自动暂存' : '只读 · 点下面按钮开启编辑';
+    statEl.classList.toggle('on', editing);
+    btnUndo.disabled = !editing || undoStack.length === 0;
+    btnRedo.disabled = !editing || redoStack.length === 0;
+    if (!editing) flushSnap();
+    try { window.localStorage.setItem(K_MODE, editing ? '1' : '0'); } catch (e) {}
+  }
+
+  doc.addEventListener('input', function () {
+    if (applying) return;
+    window.clearTimeout(snapTimer);
+    snapTimer = window.setTimeout(pushSnap, 500);
+    if (storageOK && editing) {
+      try { window.localStorage.setItem(K_DRAFT, doc.innerHTML); } catch (e) {}
+    }
+  });
+
+  /* 粘贴只取纯文本，避免把外站样式带进来 */
+  doc.addEventListener('paste', function (e) {
+    if (!editing) return;
+    e.preventDefault();
+    var txt = '';
+    try { txt = (e.clipboardData || window.clipboardData).getData('text/plain') || ''; } catch (err) { return; }
+    var sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return;
+    var r = sel.getRangeAt(0);
+    r.deleteContents();
+    var parts = txt.split(/\r?\n/);
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < parts.length; i++) {
+      if (i) frag.appendChild(document.createElement('br'));
+      frag.appendChild(document.createTextNode(parts[i]));
+    }
+    r.insertNode(frag);
+    r.collapse(false);
+    sel.removeAllRanges();
+    sel.addRange(r);
+    window.clearTimeout(snapTimer);
+    snapTimer = window.setTimeout(pushSnap, 200);
+  });
+
+  /* 快捷键：Ctrl+Z 撤销 / Ctrl+Y 或 Ctrl+Shift+Z 重做 / Ctrl+S 保存 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+      if (k === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) doRedo(); else doUndo();
+        return;
+      }
+      if (k === 'y') { e.preventDefault(); doRedo(); return; }
+      if (k === 's') { e.preventDefault(); saveFile(); return; }
+    }
+    if (e.key === 'Escape') {
+      var lb = document.getElementById('lb');
+      if (lb) lb.classList.remove('on');
+    }
+  });
+
+  function serialize() {
+    var clone = document.documentElement.cloneNode(true);
+    var d = clone.querySelector('#doc');
+    if (d) { d.removeAttribute('contenteditable'); d.classList.remove('editing'); }
+    var ts = clone.querySelectorAll('.et-toast');
+    for (var i = 0; i < ts.length; i++) if (ts[i].parentNode) ts[i].parentNode.removeChild(ts[i]);
+    var b = clone.querySelector('#etEdit');
+    if (b) b.textContent = '✎ 开启编辑';
+    var p = clone.querySelector('#etPanel');
+    if (p) p.removeAttribute('class');
+    var s = clone.querySelector('#etStat');
+    if (s) { s.textContent = '编辑中 · 改动自动暂存'; s.removeAttribute('class'); }
+    var dep = clone.querySelector('#etDepth');
+    if (dep) dep.textContent = '可退回 0 步';
+    var pgs = clone.querySelectorAll('.pg');
+    for (var j = 0; j < pgs.length; j++) {
+      pgs[j].removeAttribute('class');
+      pgs[j].className = pgs[j].id === 'p-ov' ? 'pg on' : 'pg';
+    }
+    var tb = clone.querySelectorAll('#tabs button');
+    for (var k = 0; k < tb.length; k++) {
+      tb[k].removeAttribute('class');
+      tb[k].className = tb[k].getAttribute('data-p') === 'p-ov' ? 'on' : '';
+    }
+    var ub = clone.querySelector('#etUndo'), rb = clone.querySelector('#etRedo');
+    if (ub) ub.removeAttribute('disabled');
+    if (rb) rb.removeAttribute('disabled');
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+
+  function download(html) {
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = FILE;
+    document.body.appendChild(a);
+    a.click();
+    window.setTimeout(function () {
+      if (a.parentNode) a.parentNode.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 2000);
+    toast('已下载到「下载」文件夹。用它覆盖原文件即可（覆盖前先关掉当前页面）。', 5500);
+  }
+
+  function saveFile() {
+    flushSnap();
+    var html = serialize();
+    if (window.showSaveFilePicker) {
+      window.showSaveFilePicker({
+        suggestedName: FILE,
+        types: [{ description: 'HTML 文件', accept: { 'text/html': ['.html'] } }]
+      }).then(function (h) {
+        return h.createWritable().then(function (w) {
+          return w.write(new Blob([html], { type: 'text/html;charset=utf-8' })).then(function () { return w.close(); });
+        });
+      }).then(function () {
+        toast('已写回文件。刷新后看到的就是保存后的内容。', 4000);
+      }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        download(html);
+      });
+      return;
+    }
+    download(html);
+  }
+
+  function reset() {
+    if (!window.confirm('将丢弃所有修改，恢复成这个文件最初的内容。继续？')) return;
+    try { window.localStorage.removeItem(K_DRAFT); } catch (e) {}
+    window.location.reload();
+  }
+
+  function dupRow() {
+    if (!editing) { toast('先开启编辑。'); return; }
+    var sel = window.getSelection();
+    if (!sel || !sel.rangeCount) { toast('先把光标点到一个表格行里。'); return; }
+    var n = sel.getRangeAt(0).startContainer;
+    var el = n.nodeType === 1 ? n : n.parentElement;
+    var tr = el && el.closest ? el.closest('tr') : null;
+    if (!tr) { toast('先把光标点到一个任务行里。'); return; }
+    if (tr.querySelector('th')) { toast('这是表头，不能复制。'); return; }
+    var cp = tr.cloneNode(true);
+    var cells = cp.querySelectorAll('td');
+    for (var i = 0; i < cells.length; i++) {
+      if (cells[i].className === 'chk') cells[i].textContent = '☐';
+      else if (cells[i].className === 'n') cells[i].textContent = '—';
+      else cells[i].innerHTML = '　';
+    }
+    tr.parentNode.insertBefore(cp, tr.nextSibling);
+    flushSnap();
+    toast('已复制一行，改内容和序号即可。');
+  }
+
+  btnEdit.addEventListener('click', function () { setMode(!editing); });
+  btnUndo.addEventListener('click', doUndo);
+  btnRedo.addEventListener('click', doRedo);
+  statEl.addEventListener('click', function () {
+    document.getElementById('etPanel').classList.toggle('collapsed');
+  });
+  document.getElementById('etDup').addEventListener('click', dupRow);
+  document.getElementById('etSave').addEventListener('click', saveFile);
+  document.getElementById('etDl').addEventListener('click', function () { flushSnap(); download(serialize()); });
+  document.getElementById('etReset').addEventListener('click', reset);
+  document.getElementById('etPrint').addEventListener('click', function () { window.print(); });
+
+  var wasEditing = false;
+  window.addEventListener('beforeprint', function () { wasEditing = editing; if (editing) setMode(false); });
+  window.addEventListener('afterprint', function () { if (wasEditing) setMode(true); });
+
+  var m = null;
+  try { m = window.localStorage.getItem(K_MODE); } catch (e) {}
+  setMode(m === null ? true : m === '1');
+  updateBtns();
+})();
+</script>
+</body>
+</html>

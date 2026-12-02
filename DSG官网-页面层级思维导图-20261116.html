@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数创时代官网 · 栏目与页面层级导图</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;background:#fff;overflow:hidden;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:#1f2933;-webkit-font-smoothing:auto;text-rendering:optimizeLegibility}
+
+/* ============ 工具栏（右下角浮动） ============ */
+.bar{position:fixed;right:14px;bottom:14px;top:auto;left:auto;z-index:90;
+  background:rgba(255,255,255,.965);border:1px solid #dfe6ec;border-radius:11px;
+  box-shadow:0 6px 24px rgba(24,34,45,.14);
+  display:flex;align-items:center;gap:4px;padding:7px 9px;flex-wrap:wrap;
+  max-width:min(632px,calc(100vw - 24px));
+  backdrop-filter:saturate(150%) blur(7px)}
+.bar .ttl{font-size:11px;font-weight:700;letter-spacing:-.1px;margin-right:3px;white-space:nowrap}
+.bar .ttl em{font-style:normal;font-weight:400;color:#98a2ab;font-size:9.5px;margin-left:4px}
+.bar .sp{width:1px;height:13px;background:#e6ebef;margin:0 1px;flex:none}
+button{font:inherit;font-size:10.5px;padding:3.5px 7px;border:1px solid #d8dfe5;background:#fff;
+  border-radius:4px;color:#374049;cursor:pointer;white-space:nowrap;transition:.12s}
+button:hover:not(:disabled){background:#f2f6f9;border-color:#b4c1cb}
+button:active:not(:disabled){transform:translateY(.5px)}
+button:disabled{opacity:.35;cursor:not-allowed}
+button.pri{background:#1f2933;border-color:#1f2933;color:#fff}
+button.pri:hover:not(:disabled){background:#33414e;border-color:#33414e}
+button.mn{width:22px;padding:3px 0;text-align:center;font-size:11px;line-height:1;color:#7c8790}
+/* 隐藏后右下角留下的小按钮 */
+.peek{position:fixed;right:14px;bottom:14px;z-index:90;display:none;
+  width:34px;height:30px;padding:0;border:1px solid #dfe6ec;border-radius:8px;
+  background:rgba(255,255,255,.96);box-shadow:0 4px 16px rgba(24,34,45,.15);
+  color:#4a5560;font-size:11px;line-height:1;cursor:pointer;
+  align-items:center;justify-content:center}
+.peek:hover{background:#fff;border-color:#b9c6d0;color:#101619}
+body.hidebar .bar{display:none}
+body.hidebar .peek{display:flex}
+
+/* ============ 画布 ============ */
+#viewport{position:fixed;top:0;left:0;right:0;bottom:0;overflow:auto;
+  background:radial-gradient(circle at 1px 1px,#eef2f5 1px,transparent 0) 0 0/26px 26px;
+  cursor:grab}
+#viewport.drag{cursor:grabbing}
+#spacer{position:relative}
+#stage{position:absolute;transform-origin:0 0}
+#links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#nodes{position:absolute;left:0;top:0}
+
+/* ============ 节点 ============ */
+.nd{position:absolute;border-radius:8px;background:#fff;border:1px solid #e0e6eb;
+  box-shadow:0 1px 2px rgba(24,34,45,.045);cursor:pointer;user-select:none;
+  transition:box-shadow .14s,border-color .14s,transform .12s;text-align:left}
+.nd:hover{box-shadow:0 4px 14px rgba(24,34,45,.1)}
+.nd.sel{border-color:#3a6ea8;box-shadow:0 0 0 2px rgba(58,110,168,.2),0 4px 14px rgba(24,34,45,.1)}
+.tx{padding:6px 11px}
+.nm{font-size:12.5px;font-weight:600;line-height:1.28;white-space:nowrap;color:#101619;
+  overflow:hidden;text-overflow:ellipsis}
+.nt{font-size:9.5px;line-height:1.32;color:#101619;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb{font-size:9.5px;line-height:1.34;color:#101619;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 中心 */
+.nd.d0{background:#202b36;border-color:#202b36;border-radius:11px;
+  box-shadow:0 4px 18px rgba(32,43,54,.24)}
+.nd.d0 .tx{padding:12px 18px;text-align:center}
+.nd.d0 .nm{font-size:14.5px;font-weight:700;color:#fff;letter-spacing:.4px}
+.nd.d0 .nt{font-size:9.5px;color:#9db0c0;margin-top:3px;letter-spacing:.3px}
+
+/* 一级栏目 */
+.nd.d1{border-left:3px solid #ccc;border-radius:7px}
+.nd.d1 .tx{padding:9px 13px}
+.nd.d1 .nm{font-size:13.5px;letter-spacing:-.1px}
+.nd.d1 .nt{font-size:9.5px;color:#101619;font-weight:500;margin-top:3px}
+
+/* 页面（有真实路径） */
+.nd.d2{border-left:2px solid #ccc;border-radius:6px}
+.nd.d2 .tx{padding:7px 11px}
+.nd.d2 .nm{font-size:12px}
+.nd.d2 .nt{font-size:9px;margin-top:1px}
+.nd.d2 .sb{font-size:9px;margin-top:1px}
+
+/* 板块（无路径） */
+.nd.d3{background:#f6f8fa;border-color:#e9eef2;border-left-width:2px;border-radius:5px}
+.nd.d3 .tx{padding:4px 10px}
+.nd.d3 .nm{font-size:10.5px;font-weight:400;color:#101619;line-height:1.24;
+  white-space:normal;word-break:break-word;text-wrap:balance;overflow:visible;text-overflow:clip}
+.nd.d3 .nt{font-size:8.5px;margin-top:0}
+.nd.d3 .sb{font-size:9px;margin-top:1px;color:#101619}
+.nd.d3.sel .nm{color:#101619}
+
+/* 辅助页 */
+.nd.aux{background:#f7f8f9;border-style:dashed}
+.nd.aux .nm{color:#101619}
+
+/* ============ 折叠钮 + / − ============ */
+.tg{position:absolute;top:50%;width:17px;height:17px;margin-top:-8.5px;border-radius:50%;
+  background:#fff;border:1.4px solid #c6d1d9;color:#54626c;
+  font-size:13px;line-height:13px;font-weight:700;font-family:Arial,sans-serif;
+  text-align:center;cursor:pointer;z-index:6;padding:0;
+  box-shadow:0 1px 3px rgba(24,34,45,.12);transition:.13s}
+.tg:hover{background:#202b36;border-color:#202b36;color:#fff;transform:scale(1.12)}
+.tg.cl{background:#eef3f7;color:#3d4a55;border-color:#a9bac6}
+.tg.cl:hover{background:#202b36;color:#fff}
+.tg.L{left:-9px} .tg.R{right:-9px}
+
+/* ============ 编辑态 ============ */
+[contenteditable="true"]{outline:none;background:#fffdf0;box-shadow:0 0 0 1px #dfc36a inset;
+  border-radius:3px;cursor:text;user-select:text;padding:0 3px;margin:0 -3px;
+  white-space:normal !important;overflow:visible !important;text-overflow:clip !important;
+  word-break:break-word;position:relative;z-index:9}
+.nd.d0 [contenteditable="true"]{color:#1f2933}
+
+/* ============ 底注 ============ */
+.hud{position:fixed;left:12px;bottom:9px;z-index:60;font-size:10px;color:#8d979f;
+  background:rgba(255,255,255,.95);padding:5px 9px;border-radius:5px;border:1px solid #e4e9ed}
+.hud b{color:#4a555e;font-weight:600}
+
+@media print{
+  .bar,.hud,.peek{display:none}
+  #viewport{position:static;overflow:visible;background:#fff;cursor:auto}
+  @page{size:A3 landscape;margin:6mm}
+}
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar">
+  <span class="ttl">数创时代官网<em>栏目与页面层级 · 与站点导航逐字一致</em></span>
+  <button id="expand">全部展开</button>
+  <button id="collapse">只看主干</button>
+  <span class="sp"></span>
+  <button id="addChild" disabled>＋ 子项</button>
+  <button id="addBranchL">＋ 左栏目</button>
+  <button id="addBranchR">＋ 右栏目</button>
+  <button id="delNode" disabled>删除</button>
+  <button id="up" disabled>↑</button>
+  <button id="down" disabled>↓</button>
+  <span class="sp"></span>
+  <button id="z100">100%</button>
+  <button id="zin">放大</button>
+  <button id="zout">缩小</button>
+  <button id="fitv">适应</button>
+  <span class="sp"></span>
+  <button id="saveHTML" class="pri">存成 HTML</button>
+  <button id="expJson">导出 JSON</button>
+  <button id="reset">还原</button>
+  <button id="hideBar" class="mn" title="隐藏工具条">▾</button>
+</div>
+
+<button id="showBar" class="peek" title="显示工具条">▴</button>
+
+<div id="viewport">
+  <div id="spacer">
+    <div id="stage">
+      <svg id="links" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="nodes"></div>
+    </div>
+  </div>
+</div>
+
+<div class="hud"><b>双击</b>改字 · 选中后增删/调序 · <b>−/+</b> 收起或展开下级 · 拖拽平移 · Ctrl+滚轮缩放</div>
+
+<script id="exportData" type="application/json"></script>
+
+<script>
+(function(){
+"use strict";
+
+/* ======================= 配色 ======================= */
+var C = {
+  blue:"24,95,165", red:"176,70,54", green:"15,110,86", violet:"118,102,190",
+  teal:"20,122,134", rose:"160,77,122", amber:"168,116,26", gray:"118,124,130"
+};
+
+/* ======================= 初始结构（按 events.html 等页面原文摘录） ======================= */
+function seed(){ return {
+  text:"数创时代官网", note:"DSG · 2026 改版", root:true, children:[
+
+  { text:"首页", note:"index.html", c:C.blue, side:"left", children:[
+    { text:"技术鸿沟的跨越者 产业连接的修桥人" },
+    { text:"近期活动" },
+    { text:"案例驱动，不做空泛概念陈列" }
+  ]},
+
+  { text:"活动", note:"events.html", c:C.red, side:"left", children:[
+    { text:"活动日历", note:"events.html#calendar", children:[
+      { text:"点开月份查看当月每场活动" }
+    ]},
+    { text:"年度峰会", note:"events-summits.html", children:[
+      { text:"正在招募的年度峰会" },
+      { text:"往期峰会" },
+      { text:"峰会现场" }
+    ]},
+    { text:"城市沙龙", note:"events-city.html", children:[
+      { text:"区域议题承接" },
+      { text:"客户关系转化" },
+      { text:"案例现场化" },
+      { text:"城市接力" },
+      { text:"正在招募的城市会议" },
+      { text:"城市沙龙历史案例" },
+      { text:"城市会议现场氛围" }
+    ]},
+    { text:"精英六人谈", note:"events-elite-talks.html", children:[
+      { text:"正在招募的精英六人谈" },
+      { text:"闭门会历史案例" },
+      { text:"走进企业系列" },
+      { text:"闭门交流现场" }
+    ]},
+    { text:"活动详情", note:"event-detail.html?id=", children:[
+      { text:"活动议程" },
+      { text:"适用人群与交流价值" },
+      { text:"主办与合作伙伴" },
+      { text:"现场照片" },
+      { text:"希望参与这类活动？" }
+    ]}
+  ]},
+
+  { text:"供应链AI创新专区", note:"supply-chain-ai.html", c:C.green, side:"right", children:[
+    { text:"每张卡片都是一个业务场景" },
+    { text:"围绕供应链链路组织产品能力" },
+    { text:"预约一次供应链 AI 场景诊断" }
+  ]},
+
+  { text:"轻咨询", note:"consult.html", c:C.violet, side:"right", children:[
+    { text:"两条服务线" },
+    { text:"MIT 路径" },
+    { text:"Power Platform 实施" },
+    { text:"先聊清楚要解决哪一个问题" }
+  ]},
+
+  { text:"行业洞察", note:"insights.html", c:C.teal, side:"right", children:[
+    { text:"视频与洞察合并为一个内容频道" },
+    { text:"年度峰会回放样板" }
+  ]},
+
+  { text:"关于 DSG", note:"about.html", c:C.rose, side:"right", children:[
+    { text:"公司愿景" },
+    { text:"公司使命" },
+    { text:"连接人工智能技术与行业的桥梁" },
+    { text:"以开放式创新生态，推动技术与应用双轮驱动" }
+  ]},
+
+  { text:"预约咨询", note:"contact.html", c:C.amber, side:"right", children:[
+    { text:"我想报名参会" },
+    { text:"我想预约供应链 AI Demo" },
+    { text:"我想了解商务合作" },
+    { text:"我想提交媒体/内容合作" },
+    { text:"DSG 数创时代" }
+  ]},
+
+  { text:"辅助页", note:"导航栏不含", c:C.gray, side:"right", aux:true, children:[
+    { text:"隐私条款", note:"privacy.html" },
+    { text:"404",      note:"404.html" },
+    { text:"后台",     note:"admin.html" },
+    { text:"EN 英文镜像", note:"*-en.html（13 页）" }
+  ]}
+]};}
+
+/* ======================= 尺寸参数 ======================= */
+var K = "dsg-mindmap-v7";
+
+var SIZE = {
+  wRoot: 212, wL1: 168, wPage: 200, wBlock: 186,
+  gapX: 84,        // 列间距：决定曲线舒展程度
+  gapY: 6,         // 同一父节点下兄弟间距
+  gapB: 20,        // 一级栏目之间的额外间距
+  pad: 40
+};
+
+var data = null, sel = null, scale = 1, W = 0, H = 0;
+
+var viewport = document.getElementById("viewport");
+var stage    = document.getElementById("stage");
+var svg      = document.getElementById("links");
+var nodesEl  = document.getElementById("nodes");
+var spacer   = document.getElementById("spacer");
+
+/* ======================= 读写 ======================= */
+function clean(d){
+  var o = { text:d.text };
+  if(d.note) o.note = d.note;
+  if(d.sub)  o.sub  = d.sub;
+  if(d.c)    o.c    = d.c;
+  if(d.side) o.side = d.side;
+  if(d.aux)  o.aux  = true;
+  if(d.collapsed) o.collapsed = true;
+  if(d.root) o.root = true;
+  if(d.children && d.children.length) o.children = d.children.map(clean);
+  return o;
+}
+function save(){
+  try{ localStorage.setItem(K, JSON.stringify(clean(data))); }catch(e){}
+}
+function load(){
+  var tag = document.getElementById("exportData");
+  if(tag && tag.textContent && tag.textContent.trim()){
+    try{
+      var d0 = JSON.parse(tag.textContent);
+      if(d0 && d0.children) return d0;
+    }catch(e){}
+  }
+  try{
+    var s = localStorage.getItem(K);
+    if(s){ var d = JSON.parse(s); if(d && d.children) return d; }
+  }catch(e){}
+  return seed();
+}
+
+/* ======================= 工具 ======================= */
+function mk(t,c){ var e = document.createElement(t); if(c) e.className = c; return e; }
+function rgb(c){ return "rgb(" + c + ")"; }
+function rgba(c,a){ return "rgba(" + c + "," + a + ")"; }
+
+/* ======================= 构建节点 ======================= */
+function buildTree(n, depth, side, col, parent){
+  n._d = depth;
+  n._side = (depth === 1) ? (n.side || "right") : side;
+  n._col = col || n.c || C.gray;
+  n._p = parent;
+  n._el = null;
+
+  var isPage = !!n.note;
+  var lv = depth === 0 ? 0 : (depth === 1 ? 1 : (isPage ? 2 : 3));
+  n._lv = lv;
+  n._w = depth === 0 ? SIZE.wRoot
+       : depth === 1 ? SIZE.wL1
+       : (isPage ? SIZE.wPage : SIZE.wBlock);
+
+  var el = mk("div", "nd d" + lv + (n.aux ? " aux" : ""));
+  el.style.width = n._w + "px";
+  if(depth > 0){
+    el.style.borderLeftColor = rgb(n._col);
+    if(lv === 2) el.style.background = rgba(n._col, .028);
+    if(lv === 3) el.style.borderLeftColor = rgba(n._col, .5);
+  }
+
+  var tx = mk("div","tx");
+  var nm = mk("div","nm"); nm.textContent = n.text || "（未命名）";
+  nm.title = (n.text || "") + (n.note ? "  ·  " + n.note : "");
+  tx.appendChild(nm);
+  if(n.note){
+    var nt = mk("div","nt"); nt.textContent = n.note; nt.title = n.note;
+    tx.appendChild(nt);
+  }
+  if(n.sub){
+    var sb = mk("div","sb"); sb.textContent = n.sub; sb.title = n.sub;
+    tx.appendChild(sb);
+  }
+  el.appendChild(tx);
+
+  // 折叠钮：展开显 −，收起显 +
+  if(depth > 0 && n.children && n.children.length){
+    var tg = mk("button","tg " + (n._side === "left" ? "R" : "L") + (n.collapsed ? " cl" : ""));
+    tg.type = "button";
+    tg.textContent = n.collapsed ? "+" : "\u2212";
+    tg.title = n.collapsed ? "展开下一级" : "收起下一级";
+    tg.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      n.collapsed = !n.collapsed;
+      render();
+    });
+    el.appendChild(tg);
+  }
+
+  el._d = n;
+  nodesEl.appendChild(el);
+  n._el = el;
+
+  if(n.children && n.children.length && !n.collapsed){
+    n.children.forEach(function(c){ buildTree(c, depth+1, n._side, n._col, n); });
+  }
+}
+
+/* ======================= 度量 ======================= */
+function meas(n){
+  var elH = n._el.offsetHeight || 30;
+  n._eh = elH;
+  var kids = (!n.collapsed && n.children) ? n.children : null;
+  if(!kids || !kids.length){ n._h = elH; return n._h; }
+  var h = 0;
+  kids.forEach(function(c,i){ meas(c); h += c._h + (i ? SIZE.gapY : 0); });
+  n._h = Math.max(h, elH);
+  return n._h;
+}
+
+/* ======================= 摆放 ======================= */
+function place(n, x, top){
+  var dir = n._side === "left" ? -1 : 1;
+  n._top = top + (n._h - n._eh)/2;
+  n._cy  = n._top + n._eh/2;
+  n._x   = x;
+  n._el.style.left = x + "px";
+  n._el.style.top  = n._top + "px";
+
+  if(!n.children || !n.children.length || n.collapsed) return;
+
+  var sum = 0;
+  n.children.forEach(function(c,i){ sum += c._h + (i ? SIZE.gapY : 0); });
+  var cy0 = top + (n._h - sum)/2;
+
+  n.children.forEach(function(c){
+    var cx = dir > 0 ? (x + n._w + SIZE.gapX) : (x - SIZE.gapX - c._w);
+    place(c, cx, cy0);
+    cy0 += c._h + SIZE.gapY;
+  });
+}
+
+/* ======================= 连线 ======================= */
+function curve(px, py, cx, cy, dir, color, width, op){
+  var dx = Math.abs(cx - px);
+  var k  = Math.max(20, dx * 0.52);
+  var d  = "M" + px + " " + py +
+           " C" + (px + dir*k) + " " + py +
+           ", " + (cx - dir*k) + " " + cy +
+           ", " + cx + " " + cy;
+  var p = document.createElementNS("http://www.w3.org/2000/svg","path");
+  p.setAttribute("d", d);
+  p.setAttribute("fill","none");
+  p.setAttribute("stroke", color);
+  p.setAttribute("stroke-width", width);
+  p.setAttribute("stroke-linecap","round");
+  p.setAttribute("opacity", op);
+  svg.appendChild(p);
+}
+
+function draw(n){
+  if(!n.children || !n.children.length || n.collapsed) return;
+
+  // 按子节点所在的一侧分组：左侧子节点从父节点左边缘引出，右侧从右边缘引出
+  var groups = { left: [], right: [] };
+  n.children.forEach(function(c){
+    groups[c._side === "left" ? "left" : "right"].push(c);
+  });
+
+  ["left", "right"].forEach(function(sd){
+    var list = groups[sd];
+    if(!list.length) return;
+
+    var dir  = sd === "left" ? -1 : 1;
+    var px   = dir > 0 ? (n._x + n._w) : n._x;
+    var cnt  = list.length;
+
+    // 出线点沿本侧边缘纵向分散，避免全部挤在同一点
+    var elH  = n._eh || 40;
+    var span = Math.min(elH * 0.6, cnt > 1 ? 32 : 0);
+    var y0   = n._cy - span/2;
+    var dy   = cnt > 1 ? span/(cnt-1) : 0;
+
+    var w  = n._d === 0 ? 2.3 : (n._d === 1 ? 1.7 : 1.15);
+    var op = n._d === 0 ? .92 : (n._d === 1 ? .72 : .55);
+
+    list.forEach(function(c, i){
+      var py = cnt > 1 ? (y0 + dy*i) : n._cy;
+      var cx = dir > 0 ? c._x : (c._x + c._w);
+      curve(px, py, cx, c._cy, dir, rgb(c._col), w, op);
+    });
+  });
+
+  n.children.forEach(draw);
+}
+
+/* ======================= 渲染 ======================= */
+function render(){
+  nodesEl.innerHTML = "";
+  svg.innerHTML = "";
+
+  buildTree(data, 0, "right", null, null);
+  meas(data);
+
+  var L = [], R = [];
+  (data.children || []).forEach(function(b){
+    ((b.side || "right") === "left" ? L : R).push(b);
+  });
+
+  function spanOf(list){
+    var h = 0;
+    list.forEach(function(b,i){ h += b._h + (i ? SIZE.gapB : 0); });
+    return h;
+  }
+  var hl = spanOf(L), hr = spanOf(R);
+  H = Math.max(hl, hr, 70) + SIZE.pad*2;
+
+  var rootW  = data._w;
+  var armLen = SIZE.gapX + SIZE.wL1 + SIZE.gapX + SIZE.wPage + SIZE.gapX + SIZE.wBlock;
+  W = rootW + armLen*2 + SIZE.pad*2;
+
+  var rootX = SIZE.pad + armLen;
+  data._x = rootX; data._w = rootW; data._cy = H/2; data._d = 0; data._side = "right";
+
+  var rootEl = data._el;
+  rootEl.style.left = rootX + "px";
+  rootEl.style.top  = (H/2 - (data._eh || 56)/2) + "px";
+
+  function layArm(list){
+    var h = 0;
+    list.forEach(function(b,i){ h += b._h + (i ? SIZE.gapB : 0); });
+    var y = (H - h)/2;
+    list.forEach(function(b){
+      var bx = b._side === "left"
+             ? rootX - SIZE.gapX - b._w
+             : rootX + rootW + SIZE.gapX;
+      place(b, bx, y);
+      y += b._h + SIZE.gapB;
+    });
+  }
+  layArm(L);
+  layArm(R);
+
+  stage.style.width  = W + "px";
+  stage.style.height = H + "px";
+  svg.setAttribute("width", W);
+  svg.setAttribute("height", H);
+
+  draw(data);
+  applyScale();
+  save();
+}
+
+/* ======================= 缩放 ======================= */
+function applyScale(){
+  // 100% 时不套 transform，避免任何重采样导致的发虚
+  var one = Math.abs(scale - 1) < 0.002;
+  stage.style.transform = one ? "none" : "scale(" + scale + ")";
+  var vw = viewport.clientWidth, vh = viewport.clientHeight;
+  var sw = W*scale, sh = H*scale;
+  stage.style.left = Math.max(0,(vw-sw)/2) + "px";
+  stage.style.top  = Math.max(0,(vh-sh)/2) + "px";
+  spacer.style.width  = Math.max(vw, sw) + "px";
+  // 底部+右侧留出空间，避免右下角浮动工具条压住最后一排节点
+  spacer.style.height = (Math.max(vh, sh) + 96) + "px";
+}
+function actual(){ scale = 1; applyScale(); }
+function fit(){
+  var vw = viewport.clientWidth - 14, vh = viewport.clientHeight - 14;
+  scale = Math.min(vw/W, vh/H, 1.05);
+  if(scale < .26) scale = .26;
+  applyScale();
+}
+
+/* ======================= 编辑 ======================= */
+function edit(el, d, key){
+  if(!el) return;
+  el.contentEditable = "true";
+  el.focus();
+  try{
+    var rg = document.createRange();
+    rg.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(rg);
+  }catch(e){}
+
+  var done = false;
+  function finish(commit){
+    if(done) return; done = true;
+    el.removeEventListener("blur", onBlur);
+    el.contentEditable = "false";
+    if(commit){
+      var v = (el.textContent || "").replace(/^\s+|\s+$/g,"");
+      if(key === "text"){
+        if(v) d.text = v; else el.textContent = d.text || "（未命名）";
+      }else{
+        if(v) d[key] = v; else delete d[key];
+      }
+    }
+    render();
+  }
+  function onBlur(){ finish(true); }
+
+  el.addEventListener("blur", onBlur);
+  el.addEventListener("keydown", function(ev){
+    if(ev.key === "Enter"){ ev.preventDefault(); el.blur(); }
+    else if(ev.key === "Escape"){ ev.preventDefault(); finish(false); }
+    else if(ev.key === "Tab"){
+      ev.preventDefault();
+      var other = el.parentNode.querySelector(key === "text" ? ".nt" : ".nm");
+      el.blur();
+      if(other) setTimeout(function(){ edit(other, d, key === "text" ? "note" : "text"); }, 12);
+    }
+  });
+}
+
+nodesEl.addEventListener("dblclick", function(ev){
+  var host = ev.target.closest ? ev.target.closest(".nd") : null;
+  if(!host) return;
+  var d = host._d, t = ev.target;
+  if(t.classList.contains("nt"))      edit(t, d, "note");
+  else if(t.classList.contains("sb")) edit(t, d, "sub");
+  else                                edit(host.querySelector(".nm"), d, "text");
+});
+
+nodesEl.addEventListener("click", function(ev){
+  if(ev.target.classList.contains("tg")) return;
+  var host = ev.target.closest ? ev.target.closest(".nd") : null;
+  if(!host) return;
+  ev.stopPropagation();
+  select(host);
+});
+
+function select(el){
+  if(sel) sel.classList.remove("sel");
+  sel = el;
+  if(el) el.classList.add("sel");
+  var on = !!el, isRoot = !!(el && el._d === data);
+  setDis("addChild", !on);
+  setDis("delNode", !on || isRoot);
+  setDis("up", !on || isRoot);
+  setDis("down", !on || isRoot);
+}
+function setDis(id, v){ var b = document.getElementById(id); if(b) b.disabled = !!v; }
+
+function parentOf(n){
+  var found = null;
+  (function walk(x){
+    if(found) return;
+    if(x.children){
+      if(x.children.indexOf(n) >= 0){ found = x.children; return; }
+      x.children.forEach(walk);
+    }
+  })(data);
+  return found;
+}
+
+/* ======================= 操作 ======================= */
+document.getElementById("expand").onclick = function(){
+  (function walk(n){ delete n.collapsed; (n.children||[]).forEach(walk); })(data);
+  render(); fit();
+};
+document.getElementById("collapse").onclick = function(){
+  (data.children||[]).forEach(function(b){
+    b.collapsed = true;
+    (b.children||[]).forEach(function(c){ if(c.children) c.collapsed = true; });
+  });
+  render(); fit();
+};
+
+document.getElementById("addChild").onclick = function(){
+  if(!sel) return;
+  var d = sel._d;
+  if(!d.children) d.children = [];
+  d.children.push({ text:"新条目", sub:"双击修改" });
+  delete d.collapsed;
+  render();
+  var tgt = d.children[d.children.length-1];
+  setTimeout(function(){
+    if(tgt._el){ select(tgt._el); edit(tgt._el.querySelector(".nm"), tgt, "text"); }
+  }, 20);
+};
+
+function addBranch(side){
+  if(!data.children) data.children = [];
+  var pal = [C.blue,C.red,C.green,C.violet,C.teal,C.rose,C.amber];
+  var nb = { text:"新栏目", note:"page.html", c:pal[data.children.length % pal.length], side:side, children:[] };
+  data.children.push(nb);
+  render();
+  setTimeout(function(){
+    if(nb._el){ select(nb._el); edit(nb._el.querySelector(".nm"), nb, "text"); }
+  }, 20);
+}
+document.getElementById("addBranchL").onclick = function(){ addBranch("left"); };
+document.getElementById("addBranchR").onclick = function(){ addBranch("right"); };
+
+document.getElementById("delNode").onclick = function(){
+  if(!sel) return;
+  var d = sel._d;
+  if(d === data) return;
+  var list = parentOf(d);
+  if(!list) return;
+  var i = list.indexOf(d);
+  if(i < 0) return;
+  if(d.children && d.children.length){
+    if(!confirm("「" + d.text + "」下面还有 " + d.children.length + " 个子项，一并删除？")) return;
+  }
+  list.splice(i,1);
+  sel = null;
+  render();
+};
+
+document.getElementById("up").onclick   = function(){ move(-1); };
+document.getElementById("down").onclick = function(){ move(1); };
+function move(delta){
+  if(!sel) return;
+  var d = sel._d, list = parentOf(d);
+  if(!list) return;
+  var i = list.indexOf(d), j = i + delta;
+  if(j < 0 || j >= list.length) return;
+  list.splice(i,1); list.splice(j,0,d);
+  render();
+  setTimeout(function(){ if(d._el) select(d._el); }, 10);
+}
+
+document.getElementById("z100").onclick = function(){ actual(); };
+document.getElementById("zin").onclick  = function(){ scale = Math.min(2, scale + .1); applyScale(); };
+document.getElementById("zout").onclick = function(){ scale = Math.max(.24, scale - .1); applyScale(); };
+document.getElementById("fitv").onclick = function(){ fit(); };
+
+document.getElementById("hideBar").onclick = function(){
+  document.body.classList.add("hidebar");
+};
+document.getElementById("showBar").onclick = function(){
+  document.body.classList.remove("hidebar");
+};
+
+document.getElementById("reset").onclick = function(){
+  if(!confirm("放弃全部修改，还原为站点实测结构？")) return;
+  try{ localStorage.removeItem(K); }catch(e){}
+  var tag = document.getElementById("exportData");
+  if(tag) tag.textContent = "";
+  data = seed(); sel = null;
+  render(); actual();
+};
+
+/* ---- 存成 HTML（保留当前全部改动） ---- */
+document.getElementById("saveHTML").onclick = function(){
+  var clone = document.documentElement.cloneNode(true);
+  if(clone.querySelector("body")) clone.querySelector("body").classList.remove("hidebar");
+
+  var cl = clone.querySelector("#links"); if(cl) cl.innerHTML = "";
+  var cn = clone.querySelector("#nodes"); if(cn) cn.innerHTML = "";
+  var cs = clone.querySelector("#stage"); if(cs) cs.removeAttribute("style");
+  var csp = clone.querySelector("#spacer"); if(csp) csp.removeAttribute("style");
+
+  Array.prototype.forEach.call(clone.querySelectorAll(".sel"), function(e){ e.classList.remove("sel"); });
+  Array.prototype.forEach.call(clone.querySelectorAll("[contenteditable]"), function(e){ e.removeAttribute("contenteditable"); });
+
+  var tg = clone.querySelector("#exportData");
+  if(!tg){
+    tg = clone.ownerDocument.createElement("script");
+    tg.id = "exportData"; tg.type = "application/json";
+    (clone.querySelector("body") || clone).appendChild(tg);
+  }
+  tg.textContent = JSON.stringify(clean(data)).replace(/</g, "\\u003c");
+
+  dl("<!DOCTYPE html>\n" + clone.outerHTML, "DSG官网-页面层级导图-" + stamp() + ".html", "text/html");
+};
+
+document.getElementById("expJson").onclick = function(){
+  dl(JSON.stringify(clean(data), null, 2), "DSG官网-页面层级-" + stamp() + ".json", "application/json");
+};
+
+function stamp(){
+  var d = new Date(), p = function(n){ return (n<10?"0":"") + n; };
+  return "" + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes());
+}
+function dl(txt, name, mime){
+  var b = new Blob([txt], { type: mime + ";charset=utf-8" });
+  var u = URL.createObjectURL(b);
+  var a = document.createElement("a");
+  a.href = u; a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(u); a.remove(); }, 400);
+}
+
+/* ======================= 拖拽平移 ======================= */
+(function(){
+  var down = false, sx = 0, sy = 0, sl = 0, st = 0;
+  viewport.addEventListener("mousedown", function(ev){
+    if(ev.target.closest && ev.target.closest(".nd")) return;
+    down = true;
+    sx = ev.clientX; sy = ev.clientY;
+    sl = parseFloat(stage.style.left) || 0;
+    st = parseFloat(stage.style.top) || 0;
+    viewport.classList.add("drag");
+  });
+  window.addEventListener("mousemove", function(ev){
+    if(!down) return;
+    stage.style.left = (sl + ev.clientX - sx) + "px";
+    stage.style.top  = (st + ev.clientY - sy) + "px";
+  });
+  window.addEventListener("mouseup", function(){
+    down = false; viewport.classList.remove("drag");
+  });
+  viewport.addEventListener("wheel", function(ev){
+    if(!ev.ctrlKey && !ev.metaKey) return;
+    ev.preventDefault();
+    scale = Math.max(.24, Math.min(2, scale + (ev.deltaY > 0 ? -.07 : .07)));
+    applyScale();
+  }, { passive:false });
+})();
+
+/* ======================= 启动 ======================= */
+data = load();
+render();
+requestAnimationFrame(function(){ actual(); });
+setTimeout(function(){ actual(); }, 280);
+window.addEventListener("resize", function(){ applyScale(); });
+
+})();
+</script>
+</body>
+</html>

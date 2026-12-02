@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSG 数创时代官网 · 网站结构树状图</title>
+<style>
+  :root{
+    --ink:#111315; --muted:#6a7178; --line:#dfe4e8; --paper:#f7f6f1; --white:#fff;
+    --teal:#00c0b0; --teal-dark:#0f6e56; --teal-fill:#e1f5ee; --gold:#b8924a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1120px;margin:0 auto;padding:38px 28px 72px}
+
+  h1{font-size:24px;margin:0 0 6px;letter-spacing:-.3px}
+  .sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+  .sub b{color:var(--ink);font-weight:600}
+
+  .bar{display:flex;gap:8px;align-items:center;margin:18px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  button{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:6px;cursor:pointer;
+    border:1px solid var(--line);background:var(--white);color:var(--ink);transition:.14s}
+  button:hover{border-color:#b9c1c7}
+  .tip{font-size:11.5px;color:var(--muted);margin-left:auto}
+
+  ul.t{list-style:none;margin:0;padding-left:0}
+  ul.t.kids{padding-left:20px;position:relative;margin-top:6px}
+  ul.t.kids::before{content:"";position:absolute;left:8px;top:0;bottom:12px;width:1px;background:var(--line)}
+  li.nd{position:relative;margin:6px 0}
+  ul.t.kids>li.nd::before{content:"";position:absolute;left:-12px;top:22px;width:11px;height:1px;background:var(--line)}
+  li.collapsed>ul.t{display:none}
+
+  /* level 1 : 栏目 */
+  .lv1{display:flex;align-items:flex-start;gap:10px;background:var(--white);border:1px solid var(--line);
+    border-left:3px solid var(--teal);border-radius:9px;padding:12px 16px;transition:.14s}
+  .lv1:hover{box-shadow:0 1px 8px rgba(17,19,21,.055)}
+  .lv1 .name{font-size:15.5px;font-weight:650;letter-spacing:-.2px}
+  .lv1 .role{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:3px}
+
+  /* level 2 : 页面 */
+  .lv2{display:flex;align-items:flex-start;gap:10px;background:#fcfcfa;border:1px solid #e7ebee;
+    border-radius:7px;padding:8px 13px}
+  .lv2 .name{font-size:13.5px;font-weight:600}
+  .lv2 .role{font-size:12px;color:var(--muted);line-height:1.6;margin-top:2px}
+
+  /* level 3 : 关键内容 chips */
+  .chips{display:flex;flex-wrap:wrap;gap:6px;padding:7px 0 2px 4px}
+  .chip{font-size:11.5px;color:var(--teal-dark);background:var(--teal-fill);
+    border:1px solid #c6e9e0;border-radius:5px;padding:3px 8px;line-height:1.4}
+  .chip.plain{color:var(--muted);background:#f2f4f5;border-color:#e4e8ea}
+
+  .path{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:11px;
+    color:#5b6470;background:#eef1f4;padding:1px 6px;border-radius:4px;white-space:nowrap}
+  .tg{flex:0 0 auto;width:15px;height:15px;margin-top:2px;border-radius:4px;border:1px solid var(--line);
+    background:#fbfaf7;color:var(--muted);font-size:9px;line-height:13px;text-align:center;cursor:pointer;user-select:none}
+  .tg.empty{visibility:hidden}
+  .head{flex:1;min-width:0}
+  .l1row{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+
+  /* 附录 */
+  li.nd.apx{margin-top:34px;padding-top:22px;border-top:1px dashed #cfd6db}
+  .lvA{border-left-color:#a8afb5}
+  .lvA .name{font-size:14px}
+  footer{margin-top:30px;color:var(--muted);font-size:11.5px;line-height:1.8}
+  @media print{.bar{display:none}body{background:#fff}li.collapsed>ul.t{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>DSG 数创时代官网 · 网站结构树状图</h1>
+  <p class="sub">
+    六个一级栏目 · 11 组页面 · 中英双语。灰色标签是该级页面承载的<b>关键内容板块</b>；
+    设计主线为「<b>活动发现 → 详情说服 → 线索转化</b>」，供应链 AI 与行业洞察作为两条能力/内容副线并行承接。
+  </p>
+
+  <div class="bar">
+    <button id="ex">展开全部</button>
+    <button id="co">收起全部</button>
+    <span class="tip">点击 ▾ 折叠 / 展开</span>
+  </div>
+
+  <div id="tree"></div>
+
+  <footer>
+    路径以页面语义路径表示；实际文件为同名 <code>.html</code>，英文版为 <code>*-en.html</code> 镜像。
+  </footer>
+</div>
+
+<script>
+const TREE = [
+  {
+    n:"首页", p:"/", r:"第一印象与分流入口：先立主张，再给证据，最后给三个去向。",
+    k:["品牌主张：以活动连接产业 · 以 AI 重构供应链","核心指标条：47 期闭门会 / 6 城 / 3 期走访 / 2 条峰会线",
+       "近期活动（含报名状态）","三条业务线并列：峰会 · 城市沙龙 · 私董会","案例与洞察引流","报名与联系 CTA"]
+  },
+  {
+    n:"活动", p:"/events", r:"活动中枢：按活动层级筛选，向下分发到三个垂直列表页，再汇入日历与详情。",
+    kids:[
+      {n:"年度峰会", p:"/events-summits", r:"产业级议题与品牌势能，两条每年各一届的旗舰线。",
+       k:["未开始的峰会（承接报名）","往期峰会与资料沉淀","现场与视觉资料","主办与合作伙伴"]},
+      {n:"城市会议（城市沙龙）", p:"/events-city", r:"把年度议题带到重点产业城市，区域客户的近距离触点。",
+       k:["未开始的城市会议","城市沙龙历史案例","城市现场氛围","按城市筛选"]},
+      {n:"精英六人谈（闭门私董会）", p:"/events-elite-talks", r:"6–15 人闭门会：不追求规模，追求问题密度与同桌质量。",
+       k:["未开始的闭门场次","闭门会历史案例","走进企业系列（已办 3 期）","闭门交流现场"]},
+      {n:"活动日历", p:"/events-calendar", r:"只负责「发现」：按月看全量排期，点进详情再谈报名。",
+       k:["月历视图","全量活动排期","快速报名入口"]},
+      {n:"活动详情", p:"/event-detail", r:"负责「说服」：单场活动的完整决策页，报名动作在这里完成。",
+       k:["活动议程","适合人群与交流价值","分享嘉宾","主办与合作伙伴","会后资料与内容沉淀","现场图片与活动资产","参与 CTA"]}
+    ]
+  },
+  {
+    n:"供应链 AI 创新专区", p:"/supply-chain-ai", r:"轻咨询与产品能力的展示面：用案例展示产品，用场景说服客户。",
+    k:["三个业务场景案例卡","产品能力（沿供应链链路组织）","场景诊断 / Demo 预约"]
+  },
+  {
+    n:"行业洞察", p:"/insights", r:"让活动之后的观点继续产生价值，文章与视频合并为一个内容频道。",
+    k:["行业文章","峰会与活动视频回放","闭门会纪要"]
+  },
+  {
+    n:"关于 DSG", p:"/about", r:"回答「你是谁、凭什么」：定位、愿景、使命与生态。",
+    k:["定位：制造业与科技的修桥人","公司愿景","公司使命","开放式创新生态"]
+  },
+  {
+    n:"联系我们", p:"/contact", r:"三类意图分流，全部表单落在同一条线索管道上。",
+    k:["报名参会","预约 Demo","发起商务合作","地址 / 邮箱 / 电话"]
+  },
+  {
+    n:"页脚与辅助页", p:"footer", r:"全站复述导航与联系信息，承载合规与兜底页面。",
+    k:["隐私条款（中英）","404 页面","导航与联系方式复述"]
+  },
+  {
+    n:"附：后台与内容结构", p:"admin + content", r:"支撑前台的写作端：后台管内容，内容层做唯一数据源，一处编辑多处生效。",
+    apx:true,
+    kids:[
+      {n:"管理后台", p:"/admin", r:"运营人员日常写作与审核的地方，不对访客开放。",
+       k:["仪表盘","会议管理（草稿 → 已发布 → 已下架）","AI 案例管理","行业洞察管理","权限矩阵（5 类角色）","线索管理（仅超管）"]},
+      {n:"内容层", p:"content/*.json", r:"一条活动只存一份，首页 / 活动中心 / 日历 / 详情页共用。",
+       k:["活动","文章","AI 案例","企业","嘉宾","素材台账","页面 SEO","站点全局"]}
+    ]
+  }
+];
+
+const tree = document.getElementById('tree');
+
+function node(d, depth){
+  const li = document.createElement('li');
+  li.className = 'nd';
+  const box = document.createElement('div');
+  box.className = depth === 1 ? (d.apx ? 'lv1 lvA' : 'lv1') : 'lv2';
+
+  const tg = document.createElement('div');
+  tg.className = 'tg' + (d.kids ? '' : ' empty');
+  tg.textContent = '▾';
+  if (d.kids) tg.onclick = e => {
+    e.stopPropagation();
+    li.classList.toggle('collapsed');
+    tg.textContent = li.classList.contains('collapsed') ? '▸' : '▾';
+  };
+  box.appendChild(tg);
+
+  const head = document.createElement('div');
+  head.className = 'head';
+  const row = document.createElement('div');
+  row.className = 'l1row';
+
+  const nm = document.createElement('span');
+  nm.className = 'name';
+  nm.textContent = d.n;
+  row.appendChild(nm);
+
+  if (d.p){
+    const p = document.createElement('span');
+    p.className = 'path';
+    p.textContent = d.p;
+    row.appendChild(p);
+  }
+  head.appendChild(row);
+
+  if (d.r){
+    const r = document.createElement('div');
+    r.className = 'role';
+    r.textContent = d.r;
+    head.appendChild(r);
+  }
+  if (d.k){
+    const chips = document.createElement('div');
+    chips.className = 'chips';
+    d.k.forEach(t => {
+      const c = document.createElement('span');
+      c.className = 'chip';
+      c.textContent = t;
+      chips.appendChild(c);
+    });
+    head.appendChild(chips);
+  }
+  box.appendChild(head);
+  li.appendChild(box);
+
+  if (d.kids){
+    const ul = document.createElement('ul');
+    ul.className = 't kids';
+    d.kids.forEach(ch => ul.appendChild(node(ch, depth + 1)));
+    li.appendChild(ul);
+  }
+  return li;
+}
+
+const root = document.createElement('ul');
+root.className = 't';
+TREE.forEach(d => {
+  const li = node(d, 1);
+  if (d.apx){
+    li.classList.add('apx');
+    li.classList.add('collapsed');
+    const tg = li.querySelector(':scope > div > .tg');
+    if (tg) tg.textContent = '▸';
+  }
+  root.appendChild(li);
+});
+tree.appendChild(root);
+
+function sync(){
+  document.querySelectorAll('li.nd').forEach(li => {
+    const tg = li.querySelector(':scope > div > .tg');
+    if (!tg || tg.classList.contains('empty')) return;
+    tg.textContent = li.classList.contains('collapsed') ? '▸' : '▾';
+  });
+}
+document.getElementById('ex').onclick = () => {
+  document.querySelectorAll('li.nd').forEach(li => li.classList.remove('collapsed'));
+  sync();
+};
+document.getElementById('co').onclick = () => {
+  document.querySelectorAll('li.nd').forEach(li => {
+    if (li.querySelector('ul.t')) li.classList.add('collapsed');
+  });
+  sync();
+};
+</script>
+</body>
+</html>

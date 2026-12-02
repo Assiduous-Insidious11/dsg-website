@@ -11,7 +11,7 @@
   "use strict";
 
   // 缓存版本号：内容更新时同步修改，用于绕过浏览器与 CDN 缓存
-  var CONTENT_VERSION = "20b97148cace";
+  var CONTENT_VERSION = "d82be22c3e43";
 
   var CONTENT_FILES = {
     events: "events",
@@ -993,14 +993,10 @@
         if (bd && bt && (bt.indexOf(bd) === 0 || bt.slice(0, 4) === bd.slice(-4))) return t;
         return d + "　" + t;
       },
-      /** 地点：城市与场馆重复时只写一次 */
+      /** 地点：城市与场馆重复时只写一次（详情页同样只写城市，2026-12-02 统一口径） */
       placeOf(event) {
         if (!event) return "";
-        var city = (event.city || "").trim();
-        var venue = (event.venue || "").trim();
-        if (!venue) return city;
-        if (!city || venue === city || venue.indexOf(city) === 0) return venue;
-        return city + " · " + venue;
+        return this.cityTextOf(event);
       },
       flowRows(event) {
         var doc = (event && event.docAgenda) || [];
@@ -1480,18 +1476,23 @@
         }
         return d;
       },
-      /** 地点：城市 + 楼/酒店；两者相同就只写一次，不出现「上海 · 上海」 */
+      /** 地点：只写城市。多个城市一律用「、」连接，
+          不带括号备注（DAY2游学之类）、不写酒店场馆名。
+          2026-12-02 定：这一栏只认 city；venue 里的场地信息不再进列表。 */
       cardWhere(event) {
+        return this.cityTextOf(event);
+      },
+      /** 城市文案的唯一出口：有 city 用 city，没有才从 venue 里剥（去括号、分隔符统一成「、」） */
+      cityTextOf(event) {
         var city = String((event && event.city) || "").trim();
-        var venue = String((event && event.venue) || "").trim();
-        if (!venue) return city;
-        if (!city) return venue;
-        if (venue.indexOf(city) === 0) {
-          var rest = venue.slice(city.length).replace(/^[·\-—\s]+/, "").trim();
-          return rest ? city + " · " + rest : city;
-        }
-        if (venue === city) return city;
-        return city + " · " + venue;
+        if (city) return city;
+        return String((event && event.venue) || "").trim()
+          .replace(/[（(][^）)]*[）)]/g, "")
+          .replace(/\s*[·・]\s*/g, "、")
+          .replace(/\s*[,，/]\s*/g, "、")
+          .replace(/、+/g, "、")
+          .replace(/^、|、$/g, "")
+          .trim();
       },
       isEventEnded(event) {
         return String((event && event.date) || "") < chinaToday;
@@ -1512,94 +1513,82 @@
         return isEn ? "Register" : "立即报名";
       },
       /* ------------------------------------------------------------------
-       * 转发到微信（2026-12-02 第三次改，定稿）
-       * 规则：所有条目一律有「分享至微信」，不分类型、不分场次。
-       * 剪贴板里只放一张卡片图（标题 / 摘要 / 缩略图 / 来源），
-       * 同时用 weixin:// 唤起微信；面板标题就写「即将打开微信」。
-       * 任何时候都不复制、不显示任何网址 —— file:// 和 github.io 那种一长串
-       * 发给别人既打不开也不像话，这个方案里根本不存在。
+       * 转发到微信（2026-12-02 第四次，定稿）
+       * 点条目右下角「分享至：微信」＝ 立刻把这条活动的分享页地址复制到剪贴板，
+       * 同时唤起微信；粘到聊天框发出去，微信把它渲染成卡片：
+       * 标题 + 摘要 + 缩略图 + 来源，对方点开就是这条活动的内容页。
+       * 不弹任何中转面板，也不复制图片。
+       * 地址永远是公网地址 —— 本机双击（file://）打开时也改用线上域名，
+       * 绝不会把 file:///D:/... 发出去。
        * ---------------------------------------------------------------- */
-      /** 打开 / 关闭转发面板。打开时先把卡片字节预取回来，
-          点按钮那一刻不用等，剪贴板写入才不会被浏览器判成"非用户手势"。 */
-      openShare(event) {
-        this.shareEvent = event || null;
-        this.shareCopied = "";
-        if (event && event.id) { this.loadShareCard(String(event.id)).catch(function () {}); }
-      },
-      closeShare() {
-        this.shareEvent = null;
-        this.shareCopied = "";
-      },
-      /** 卡片图：微信里那张卡片的真身（离线渲染好的位图，面板里看到的就是它） */
-      shareCardImage(event) {
+
+      /** 分享页地址：e/<活动ID>.html（页面带完整 og 标签，微信据此生成卡片） */
+      shareUrlOf(event) {
         var id = String((event && event.id) || "").trim();
         if (!id) return "";
-        return this.siteDir() + "assets/share/cards/" + encodeURIComponent(id) + ".png";
+        return this.shareBase() + "e/" + encodeURIComponent(id) + ".html";
       },
-      siteDir() {
-        return String(global.location.pathname || "").replace(/[^/]*$/, "");
+      /** 站点公网基址：线上用当前域名；本机双击打开则固定用线上地址 */
+      shareBase() {
+        var loc = global.location;
+        if (/^https?:$/.test(loc.protocol)) {
+          return loc.origin + loc.pathname.replace(/[^/]*$/, "");
+        }
+        return "https://assiduous-insidious11.github.io/dsg-website/";
       },
-      /** 取出这张卡的字节（data URI）。
-          走 .js 而不是直接 fetch 图片：本机 file:// 打开时 fetch 会被拦，
-          脚本标签不会被拦，所以两种环境拿到的是同一份字节。 */
-      loadShareCard(id) {
-        var store = global.DSGShareCards || (global.DSGShareCards = {});
-        if (store[id]) return Promise.resolve(store[id]);
-        var dir = this.siteDir();
-        return new Promise(function (resolve, reject) {
-          var s = global.document.createElement("script");
-          s.src = dir + "assets/share/cards/" + encodeURIComponent(id) + ".js";
-          s.onload = function () { store[id] ? resolve(store[id]) : reject(new Error("empty")); };
-          s.onerror = function () { reject(new Error("load")); };
-          global.document.head.appendChild(s);
-        });
-      },
-      /** 复制卡片图并唤起微信。
-          剪贴板里只有这张图，没有任何网址 —— 粘到聊天框发出去就是卡片本身。 */
-      copyShareCard() {
+      /** 点「分享至：微信」：复制分享页地址，随即唤起微信 */
+      openShare(event) {
+        var url = this.shareUrlOf(event);
+        if (!url) return;
         var self = this;
-        var e = this.shareEvent;
-        if (!e) return;
-        var id = String(e.id);
-        this.shareCopied = "正在复制卡片…";
-        this.loadShareCard(id).then(function (uri) {
-          return global.fetch(uri).then(function (r) { return r.blob(); });
-        }).then(function (blob) {
-          if (!global.ClipboardItem || !global.navigator.clipboard || !global.navigator.clipboard.write) {
-            throw new Error("noclip");
-          }
-          return global.navigator.clipboard.write([new global.ClipboardItem({ "image/png": blob })]);
-        }).then(function () {
-          self.shareCopied = "卡片已复制。微信正在打开 —— 在聊天窗口按 Ctrl+V（手机长按）发送。";
-          global.setTimeout(function () { self.openWeChat(true); }, 400);
-        }).catch(function (err) {
-          if (err && err.message === "noclip") {
-            self.shareCopied = "这个浏览器不支持直接复制图片：已为你打开卡片图，右键「复制图片」再粘贴到微信。";
-            global.open(self.shareCardImage(e), "_blank");
-          } else {
-            self.shareCopied = "复制没成功：点一下上面的卡片图，右键「复制图片」再粘贴到微信。";
-          }
-        });
-      },
-      /** 唤起微信：weixin:// 已注册就会把微信窗口提到前面（首次可能弹系统确认框） */
-      openWeChat(auto) {
-        var ok = false;
-        try {
-          var a = global.document.createElement("a");
-          a.href = "weixin://";
-          a.style.display = "none";
-          global.document.body.appendChild(a);
-          a.click();
-          global.document.body.removeChild(a);
-          ok = true;
-        } catch (err) { ok = false; }
-        if (!auto) {
-          this.shareCopied = ok
-            ? "已向系统请求打开微信。没反应就手动切到微信窗口，粘贴即可。"
-            : "没能在浏览器里唤起微信，请手动打开微信窗口，粘贴即可。";
+        var after = function () {
+          global.__dsgToast("链接已复制，正在打开微信 —— 粘贴发送即为卡片");
+          global.setTimeout(function () { self.openWeChat(); }, 260);
+        };
+        if (global.navigator.clipboard && global.navigator.clipboard.writeText) {
+          global.navigator.clipboard.writeText(url).then(after).catch(function () {
+            self.legacyCopy(url); after();
+          });
+        } else {
+          self.legacyCopy(url);
+          after();
         }
       },
-
+      legacyCopy(text) {
+        try {
+          var ta = global.document.createElement("textarea");
+          ta.value = text;
+          ta.style.cssText = "position:fixed;left:-9999px;top:0";
+          global.document.body.appendChild(ta);
+          ta.select();
+          global.document.execCommand("copy");
+          global.document.body.removeChild(ta);
+        } catch (e) {}
+      },
+      /** 唤起微信。微信内打开时不唤起（自己就是微信），改成提示走右上角；
+          手机浏览器走 location.href（a 标签点击在 iOS/安卓常被忽略），
+          桌面用隐藏 iframe，不会把当前页导航走。 */
+      openWeChat() {
+        var ua = global.navigator.userAgent || "";
+        if (/MicroMessenger/i.test(ua)) {
+          global.__dsgToast("链接已复制：点右上角「···」→ 发送给朋友，或直接粘贴到聊天框");
+          return;
+        }
+        var isMobile = /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(ua);
+        try {
+          if (isMobile) {
+            global.location.href = "weixin://";
+          } else {
+            var f = global.document.createElement("iframe");
+            f.style.cssText = "display:none;width:0;height:0";
+            f.src = "weixin://";
+            global.document.body.appendChild(f);
+            global.setTimeout(function () {
+              if (f && f.parentNode) f.parentNode.removeChild(f);
+            }, 1500);
+          }
+        } catch (e) {}
+      },
       zoomImage(src) {
         if (!src) return;
         this.zoomSrc = src;

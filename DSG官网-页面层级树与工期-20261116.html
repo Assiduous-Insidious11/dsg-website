@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数创时代官网 · 页面层级与工期</title>
+<style>
+:root{
+  --ink:#1d2125; --ink2:#5a626a; --ink3:#8b939b;
+  --line:#e4e8ec; --line2:#d2d9df; --bg:#fff; --bg2:#f8fafb;
+  --blue:#185fa5; --blue-l:#e6f1fb;
+  --teal:#0f6e56; --teal-l:#e1f5ee;
+  --amber:#b3701a; --amber-l:#fbf0dd;
+  --red:#b03a2e; --red-l:#fbeceb;
+  --gray:#8a8f95;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:1020px;margin:0 auto;padding:34px 34px 50px}
+
+header{border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:8px}
+h1{font-size:20px;font-weight:600;margin:0 0 5px;letter-spacing:-.2px}
+.sub{font-size:12.5px;color:var(--ink2)}
+.meta{font-size:11px;color:var(--ink3);margin-top:7px}
+
+.hint{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:var(--ink3);
+  padding:8px 0 14px;border-bottom:1px solid var(--line);margin-bottom:0}
+.hint b{color:var(--ink2);font-weight:600}
+
+/* 表头 */
+.thead{display:grid;grid-template-columns:298px 1fr 302px;border-bottom:1px solid var(--line2);
+  background:var(--bg2);font-size:10.5px;color:var(--ink3);position:sticky;top:0;z-index:3}
+.thead>div{padding:7px 12px}
+.thead .ax{padding:0 12px 0 0}
+.ax-inner{display:grid;grid-template-columns:repeat(15,1fr);height:100%}
+.ax-inner span{font-size:9.5px;text-align:center;padding:7px 0;border-right:1px solid #edf0f3;
+  font-variant-numeric:tabular-nums;color:var(--ink3)}
+.ax-inner span:last-child{border-right:none}
+.ax-inner span.m{color:var(--ink);font-weight:600}
+.ax-inner span.wk{background:#f2f4f6}
+.ax-inner span.g{color:#c0503a;font-weight:600}
+
+/* 行 */
+.n{display:grid;grid-template-columns:298px 1fr 302px;border-bottom:1px solid var(--line);
+  align-items:stretch}
+.n:hover{background:#fcfdfe}
+.n.l1{background:#fff}
+.c-tree{padding:8px 12px;position:relative;border-right:1px solid var(--line)}
+.c-lv3{padding:8px 12px;font-size:11px;color:var(--ink3);line-height:1.9;
+  display:flex;flex-wrap:wrap;gap:4px 6px;align-content:center;border-right:1px solid var(--line)}
+.c-bar{padding:8px 12px 8px 0}
+
+.lv{font-size:9px;font-weight:600;letter-spacing:.5px;color:#fff;background:var(--gray);
+  padding:1px 4px;border-radius:2px;vertical-align:1px;margin-right:6px}
+.lv.a{background:var(--blue)}
+.lv.b{background:#5a8fc4}
+.lv.c{background:#a9b3bc}
+
+.nm{font-size:13.5px;font-weight:600;display:inline}
+.nm2{font-size:12.5px;font-weight:500;display:inline}
+.pth{font-size:10px;color:var(--ink3);font-family:ui-monospace,Consolas,monospace;
+  margin-left:7px;letter-spacing:-.1px}
+
+.n.child .c-tree{padding-left:38px}
+.n.child .c-tree::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:1px;background:var(--line2)}
+.n.child .c-tree::after{content:"";position:absolute;left:16px;top:50%;width:14px;height:1px;background:var(--line2)}
+.n.child.last .c-tree::before{bottom:50%}
+
+.chip{display:inline-block;padding:1px 6px;border-radius:3px;font-size:10.5px;
+  background:var(--bg2);border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+.chip.new{background:var(--amber-l);border-color:#ecd9b6;color:var(--amber)}
+.chip.p2{background:#f4f5f6;color:var(--gray);border-style:dashed}
+
+.flag{font-size:9.5px;padding:1px 5px;border-radius:2px;font-weight:600;white-space:nowrap;margin-left:5px}
+.flag.err{background:var(--red-l);color:var(--red)}
+.flag.ii{background:#f1efe8;color:#7a7568}
+
+/* 甘特 */
+.bar-wrap{position:relative;height:20px;display:grid;grid-template-columns:repeat(15,1fr);align-items:center}
+.bar{grid-row:1;height:15px;border-radius:2px;background:#378add;
+  font-size:9.5px;color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bar.lite{background:#b9d7f0;color:#28597f}
+.bar.sum{background:#dbe7f3;color:#3d6b94;height:9px;border-radius:1px}
+.bar.gray{background:#dfe2e5;color:#6d7278}
+.bar.dash{background:repeating-linear-gradient(45deg,#e8ebee 0 4px,#f6f7f8 4px 8px);
+  color:#8b939b;border:1px solid #e0e4e7;height:14px}
+.bar.teal{background:#2fa87c}
+.ms{grid-row:1;justify-self:center;width:0;height:20px;border-left:1.5px dashed #c0503a;position:relative}
+.ms::after{content:"";position:absolute;top:6px;left:-3.5px;width:6px;height:6px;border-radius:50%;
+  background:#c0503a;border:1px solid #fff}
+
+/* 收尾行 */
+.rows{position:relative}
+.foot-ms{display:grid;grid-template-columns:298px 1fr 302px;border-top:1px solid var(--line2);
+  background:var(--bg2);font-size:11px;color:var(--ink2)}
+.foot-ms>div{padding:7px 12px}
+.foot-ms .c-bar{padding-right:12px}
+
+.legend{display:flex;flex-wrap:wrap;gap:15px;margin-top:12px;font-size:11px;color:var(--ink2)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0}
+
+.note{margin-top:18px;padding:11px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:5px;
+  font-size:11.5px;color:var(--ink2)}
+.note b{color:var(--ink)}
+.note ul{margin:5px 0 0;padding-left:16px}
+.note li{margin:2.5px 0}
+.note code{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;background:#eceff2;
+  padding:0 3px;border-radius:2px;color:#a33f31}
+
+footer{margin-top:26px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:10.5px;color:var(--ink3);display:flex;justify-content:space-between}
+
+@media print{
+  .thead{position:static}
+  .page{max-width:none;padding:10px 12px}
+  .n,.foot-ms{page-break-inside:avoid}
+  @page{size:A4 landscape;margin:8mm}
+}
+@media(max-width:900px){
+  .page{padding:20px 14px}
+  .thead{display:none}
+  .n,.foot-ms{grid-template-columns:1fr;border-bottom:2px solid var(--line)}
+  .c-tree,.c-lv3{border-right:none}
+  .c-lv3{padding-top:0;padding-bottom:4px}
+  .c-bar{padding:0 12px 9px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>数创时代官网 · 页面层级与工期</h1>
+  <div class="sub">首页 → 一级栏目 → 二级页面 → 三级板块。一行一个页面，右侧是该页面的工期。</div>
+  <div class="meta">2026-11-16 定稿版　·　一期 11/16–11/30（15 天）　·　现站 26 个 HTML 实测</div>
+</header>
+
+<div class="hint">
+  <span><b>L1</b> 一级栏目</span>
+  <span><b>L2</b> 二级页面</span>
+  <span><b>三级板块</b> = 该页面内要做的内容分区</span>
+  <span>灰格 = 周末</span>
+</div>
+
+<div class="thead">
+  <div>页面层级</div>
+  <div>三级板块（页面内内容分区）</div>
+  <div class="ax"><div class="ax-inner">
+    <span class="m g">16</span><span>17</span><span>18</span><span>19</span><span class="g">20</span><span class="wk">21</span><span class="wk">22</span><span class="m">23</span><span>24</span><span>25</span><span>26</span><span class="g">27</span><span class="wk">28</span><span class="wk">29</span><span class="m">30</span>
+  </div></div>
+</div>
+
+<div class="rows">
+
+  <div class="n l1">
+    <div class="c-tree"><span class="lv a">L1</span><span class="nm">首页</span><span class="pth">index.html</span></div>
+    <div class="c-lv3"><span class="chip">主张与数据背书</span><span class="chip">近期活动轮换</span><span class="chip">案例驱动</span><span class="chip">三入口</span></div>
+    <div class="c-bar"><div class="bar-wrap"><div class="bar" style="grid-column:3/span 1">11/17</div></div></div>
+  </div>
+
+  <div class="n l1">
+    <div class="c-tree"><span class="lv a">L1</span><span class="nm">活动</span><span class="pth">events.html</span></div>
+    <div class="c-lv3"><span class="chip">五类活动一览</span><span class="chip">活动日历嵌块</span><span class="chip">外部承办四段</span></div>
+    <div class="c-bar"><div class="bar-wrap"><div class="bar sum" style="grid-column:4/span 3"></div></div></div>
+  </div>
+
+  <div class="n child">
+    <div class="c-tree"><span class="lv b">L2</span><span class="nm2">年度峰会</span><span class="pth">events-summits</span></div>
+    <div class="c-lv3"><span class="chip">正在招募</span><span class="chip">往期峰会</span><span class="chip">峰会现场</span></div>
+    <div class="c-bar"><div class="bar-wrap"><div class="bar" style="grid-column:4/span 2">2 天</div></div></div>
+  </div>
+
+  <div class="n child">
+    <div class="c-tree"><span class="lv b">L2</span><span class="nm2">城市沙龙</span><span class="pth">events-city</span></div>
+    <div class="c-lv3"><span class="chip">正在招募</span><span class="chip">历史案例</span><span class="chip">现场氛围</span></div>
+    <div class="c-bar"><div class="bar-wrap"><div class="bar lite" style="grid-column:5/span 1">1 天</div></div></div>
+  </div>
+
+  <div class="n child">
+    <div class="c-tree"><span class="lv b">L2</span><span class="nm2">精英论坛</span><span class="pth">events-elite-talks</span></div>
+    <div class="c-lv3"><span class="chip">正在招募</span><span class="chip">闭门会案例</span><span class="chip">走进企业</span><span class="chip">交流现场</span></div>
+    <div class="c-bar"><div class="bar-wrap"><div class="bar" style="grid-column:5/span 2">2 天</div></div></div>
+  </div>
+
+  <div class="n child">
+    <div class="c-tree"><span class="lv b">L2</span><span class="nm2">闭门会</span><span class="pth">#closed</span><span class="flag err">死链</span></div>
+    <div class="c-lv3"><span class="chip new">需新建独立页</span><span class="chip">数据已有 4 场</span></div>
+    <div class="c-bar"><div class="bar-wrap"><div class="bar teal" style="grid-column:6/span 1">新建</div></div></div>
+  </div>
+
+  <div class="n child">
+    <div class="c-tree"><span class="lv b">L2</span><span class="nm2">外部承办</span><span class="pth">#external</span><span class="flag err">死链</span></div>
+    <div class="c-lv3"><span class="chip new">需新建独立页</span><span class="chip">产业联盟</span><span class="chip">企业专场</span><span class="chip">四段可拆</span></div>
+    <div class="c-bar"><div class="bar-wrap"><div class="bar teal" style="grid-column:6/span 1">新建</div></div></div>
+  </div>
+
+  <div class="n child">
+    <div class="c-tree"><span class="lv b">L2</span><span class="nm2">活动日历</span><span class="pth">events-calendar</span></div>
+    <div class="c-lv3"><span class="chip">年 12 格</span><span class="chip">点月展开</span><span class="chip">月度海报</span><span class="chip">年级切换</span></div>
+    <div class="c-bar"><div class="bar-wrap"><div class="bar" style="grid-column:9/span 2">2 天</div></div></div>
+  </div>
+
+  <div class="n child last">
+    <div class="c-tree"><span class="lv b">L2</span><span class="nm2">活动详情</span><span class="pth">event-detail</span></div>
+    <div class="c-lv3"><span class="chip">议程</span><span class="chip">人群与价值</span><span class="chip">主办与伙伴</span><span class="chip">现场照片</span><span class="chip">报名</span></div>
+    <div class="c-bar"><div class="bar-wrap"><div class="bar" style="grid-column:11/span 2">2 天</div></div></div>
+  </div>
+
+  <div class="n l1">
+    <div class="c-tree"><span class="lv a">L1</span><span class="nm">关于 DSG</span><span class="pth">about.html</span></div>
+    <div class="c-lv3"><span class="chip">愿景</span><span class="chip">使命</span><span class="chip">桥梁定位</span><span class="chip">创新生态</span><span class="chip">核心高层</span></div>
+    <div class="c-bar"><div class="bar-wrap"><div class="bar" style="grid-column:11/span 1">11/25</div></div></div>
+  </div>
+
+  <div class="n l1">
+    <div class="c-tree"><span class="lv a">L1</span><span class="nm">联系我们</span><span class="pth">contact.html</span></div>
+    <div class="c-lv3"><span class="chip">商务人与邮箱</span><span class="chip">公众号视频号</span><span class="chip">参会参展入口</span><span class="chip">留资</span></div>
+    <div class="c-bar"><div class="bar-wrap"><div class="bar" style="grid-column:12/span 1">11/26</div></div></div>
+  </div>
+
+  <div class="n l1">
+    <div class="c-tree"><span class="lv a">L1</span><span class="nm">供应链 AI 专区</span><span class="pth">supply-chain-ai</span><span class="flag ii">二期</span></div>
+    <div class="c-lv3"><span class="chip p2">场景卡片</span><span class="chip p2">产品能力</span><span class="chip p2">预约诊断</span></div>
+    <div class="c-bar"><div class="bar-wrap"><div class="bar dash" style="grid-column:12/span 1">保</div></div></div>
+  </div>
+
+  <div class="n l1">
+    <div class="c-tree"><span class="lv a">L1</span><span class="nm">行业洞察</span><span class="pth">insights.html</span><span class="flag ii">二期</span></div>
+    <div class="c-lv3"><span class="chip p2">视频与洞察频道</span></div>
+    <div class="c-bar"><div class="bar-wrap"><div class="bar dash" style="grid-column:12/span 1">保</div></div></div>
+  </div>
+
+  <div class="n l1">
+    <div class="c-tree"><span class="lv c">附</span><span class="nm2">后台</span><span class="pth">admin.html</span></div>
+    <div class="c-lv3"><span class="chip">活动上传</span><span class="chip">海报</span><span class="chip">日历联动</span><span class="chip">两级角色</span></div>
+    <div class="c-bar"><div class="bar-wrap"><div class="bar teal" style="grid-column:9/span 4">4 天（并行）</div></div></div>
+  </div>
+
+  <div class="n l1">
+    <div class="c-tree"><span class="lv c">附</span><span class="nm2">隐私条款 / 404</span><span class="pth">privacy · 404</span></div>
+    <div class="c-lv3"><span class="chip">条款校对</span><span class="chip">错误页</span></div>
+    <div class="c-bar"><div class="bar-wrap"><div class="bar gray" style="grid-column:5/span 1">11/19</div></div></div>
+  </div>
+
+  <div class="n l1">
+    <div class="c-tree"><span class="lv c">附</span><span class="nm2">英文镜像</span><span class="pth">10 × -en</span><span class="flag err">中文正文</span></div>
+    <div class="c-lv3"><span class="chip new">一期先隐藏入口</span><span class="chip">待英文文案</span></div>
+    <div class="c-bar"><div class="bar-wrap"><div class="bar gray" style="grid-column:13/span 1">隐</div></div></div>
+  </div>
+
+</div>
+
+<div class="foot-ms">
+  <div style="color:#c0503a;font-weight:600">里程碑</div>
+  <div style="color:var(--ink3)">地图定稿 → 分类定稿 → 验收 → 上线</div>
+  <div class="c-bar">
+    <div class="bar-wrap">
+      <div class="ms" style="grid-column:2"></div>
+      <div class="ms" style="grid-column:6"></div>
+      <div class="ms" style="grid-column:13"></div>
+      <div class="ms" style="grid-column:16"></div>
+    </div>
+  </div>
+</div>
+
+<div class="legend">
+  <span><i style="background:#378add"></i>开发</span>
+  <span><i style="background:#b9d7f0"></i>轻改</span>
+  <span><i style="background:#2fa87c"></i>新建页</span>
+  <span><i style="background:#dfe2e5"></i>校对 / 收尾</span>
+  <span><i style="background:#f0f2f4;border:1px solid #e0e4e7"></i>保留待二期</span>
+  <span><i style="background:#c0503a;border-radius:50%"></i>里程碑</span>
+</div>
+
+<div class="note">
+  <b>四件事必须先说，否则这张表执行不下去</b>
+  <ul>
+    <li><b>导航有两个死链。</b>全站每个页面都写了 <code>events.html#closed</code> 和 <code>#external</code>，但 <code>events.html</code> 里没有这两个锚点（实测 0 个）。现在点「闭门会」「外部承办」只会停在页首。修复要在 11/16 当天完成，否则后面所有活动页的导航都是错的。</li>
+    <li><b>这两个二级栏目要独立成页。</b>闭门会有 4 场真实数据、外部承办有产业联盟和企业专场两块内容，都塞在 <code>events.html</code> 一页里会越来越长。11/20 各建一页，结构照抄现有三个列表页即可。</li>
+    <li><b>活动日历和活动详情是唯一的两个重活。</b>日历要从现在的按月单页改成「年 12 格 + 点月展开」；详情要支持同系列 3–4 届合并一页。这两天各给 2 天，是全表最紧的两段。</li>
+    <li><b>英文版一期只做一件事：把入口藏起来。</b>10 个 <code>-en</code> 页正文全是中文，标签却是 <code>lang="en"</code>。没有文案之前不能上线，也不能留个半成品在那儿。</li>
+  </ul>
+</div>
+
+<div class="note" style="background:#fff">
+  <b>验收标准只有一条</b>
+  <ul>
+    <li>11/27：运营同事（Kimi）在后台存一条活动，活动日历上立刻出现这一场，点进去能报名。做到就发，做不到就延到 11/30 之后。</li>
+    <li>11/28–11/29 是周末，留作缓冲。这四天（含 11/21、22）里如果有活干不完，就顺延到这里，不再加新需求。</li>
+  </ul>
+</div>
+
+<footer>
+  <span>数创时代 DSG · 官网改版</span>
+  <span>2026-11-16　·　对应 11-13 周会后汇报</span>
+</footer>
+
+</div>
+</body>
+</html>

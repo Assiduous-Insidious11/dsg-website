@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSG 官网 · 逐页需求对齐 v2</title>
+<style>
+  :root{
+    --ink:#1b1a17; --ink2:#4a463e; --ink3:#857f72;
+    --paper:#faf9f6; --line:#e4dfd6; --card:#fff;
+    --gold:#a8853f; --goldbg:#fbf6ea;
+    --ok:#2f7a4d; --okbg:#eaf5ee;
+    --wait:#a8741a; --waitbg:#fdf3e0;
+    --bad:#b03a2e; --badbg:#fbeceb;
+    --none:#6f6a61; --nonebg:#f0eeea;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+    font-size:14.5px; line-height:1.75;
+  }
+  .wrap{max-width:1060px; margin:0 auto; padding:44px 28px 110px}
+
+  header.top{border-bottom:2px solid var(--ink); padding-bottom:20px}
+  .kicker{font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); font-weight:700}
+  h1{font-size:31px; line-height:1.32; margin:10px 0 8px; letter-spacing:-.01em}
+  .sub{color:var(--ink2); font-size:13.5px; max-width:78ch; margin:0}
+  .meta{display:flex; gap:24px; flex-wrap:wrap; margin-top:14px; font-size:12.5px; color:var(--ink3)}
+  .meta b{color:var(--ink2); font-weight:600}
+
+  /* 页签 */
+  #tabs{
+    position:sticky; top:0; z-index:50; margin:0 0 6px; padding:9px 0;
+    display:flex; gap:3px; overflow-x:auto;
+    background:rgba(250,249,246,.97); border-bottom:1px solid var(--line);
+  }
+  #tabs button{
+    appearance:none; border:0; background:transparent; font:inherit;
+    font-size:13px; color:var(--ink2); padding:7px 13px; border-radius:7px;
+    cursor:pointer; white-space:nowrap; line-height:1.3;
+  }
+  #tabs button:hover{background:#f0ece4}
+  #tabs button.on{background:var(--ink); color:#fff; font-weight:600}
+
+  .pg{display:none}
+  .pg.on{display:block}
+
+  h2{font-size:21px; margin:28px 0 6px; letter-spacing:-.005em}
+  h2 .path{font-family:ui-monospace,Consolas,monospace; font-size:11.5px; color:var(--ink3); font-weight:400; margin-left:10px}
+  .lead{font-size:14px; color:var(--ink2); margin:0 0 6px; max-width:80ch}
+  h3.blk{font-size:12px; letter-spacing:.1em; color:var(--gold); font-weight:700; margin:30px 0 4px}
+
+  /* 状态标签 */
+  .tg{display:inline-block; font-size:11px; padding:1px 8px; border-radius:3px; white-space:nowrap; font-weight:600; line-height:1.75}
+  .tg.ok{background:var(--okbg); color:var(--ok)}
+  .tg.wait{background:var(--waitbg); color:var(--wait)}
+  .tg.bad{background:var(--badbg); color:var(--bad)}
+  .tg.none{background:var(--nonebg); color:var(--none)}
+  .legend{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 0}
+
+  /* 截图块 */
+  figure.shot{margin:20px 0 12px; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#fff}
+  figure.shot img{display:block; width:100%; cursor:zoom-in}
+  figure.shot figcaption{font-size:12px; color:var(--ink3); padding:8px 14px; background:#f8f5ef; border-top:1px solid var(--line)}
+  figure.shot figcaption b{color:var(--ink2)}
+
+  /* 条目卡片 */
+  .item{background:var(--card); border:1px solid var(--line); border-radius:10px; margin:9px 0; overflow:hidden}
+  .ih{display:flex; align-items:center; gap:10px; padding:10px 16px; background:#f8f5ef; border-bottom:1px solid var(--line); flex-wrap:wrap}
+  .ih .no{font-family:ui-monospace,Consolas,monospace; font-size:12px; font-weight:700; color:var(--gold)}
+  .ih b{font-size:14.5px; font-weight:600}
+  .ih .tg{margin-left:auto}
+  .item dl{margin:0; padding:11px 16px 12px; display:grid; grid-template-columns:52px 1fr}
+  .item dt{margin:0; font-size:12px; color:var(--ink3); padding:5px 0; border-bottom:1px dashed #f2eee7}
+  .item dd{margin:0; font-size:13.5px; color:var(--ink2); padding:5px 0; border-bottom:1px dashed #f2eee7; line-height:1.72}
+  .item dd:last-child, .item dt:nth-last-child(2){border-bottom:0}
+  em.q{font-style:normal; color:var(--ink); background:var(--goldbg); padding:0 3px; border-radius:2px}
+  i.src{display:block; font-style:normal; font-size:11.5px; color:var(--ink3); margin-top:2px}
+
+  /* 普通表格 */
+  table{width:100%; border-collapse:collapse; margin:12px 0 16px; background:var(--card); font-size:13.2px}
+  th{text-align:left; font-size:11.5px; letter-spacing:.06em; color:var(--ink3); font-weight:700; padding:9px 12px; border-bottom:1px solid var(--line); background:#f6f3ee; white-space:nowrap}
+  td{padding:10px 12px; border-bottom:1px solid #f0ece5; vertical-align:top; line-height:1.7}
+  tr:last-child td{border-bottom:none}
+  td.mono{font-family:ui-monospace,Consolas,monospace; font-size:12px; color:var(--gold); font-weight:700; white-space:nowrap}
+
+  .note{background:var(--goldbg); border-left:3px solid var(--gold); padding:13px 17px; margin:16px 0; font-size:13px; color:var(--ink2)}
+  .note b{color:var(--ink)}
+  .warn{background:var(--badbg); border-left:3px solid var(--bad); padding:13px 17px; margin:16px 0; font-size:13px; color:var(--ink2)}
+  .warn b{color:var(--bad)}
+  ul.tight{margin:6px 0 0; padding-left:19px}
+  ul.tight li{margin:4px 0; font-size:13.5px; color:var(--ink2)}
+
+  footer.end{margin-top:56px; padding-top:18px; border-top:1px solid var(--line); font-size:12px; color:var(--ink3)}
+
+  /* 放大看图 */
+  #lb{position:fixed; inset:0; background:rgba(18,16,13,.9); display:none; z-index:9997; padding:20px; overflow:auto; cursor:zoom-out}
+  #lb.on{display:block}
+  #lb img{display:block; max-width:100%; margin:0 auto; border-radius:4px}
+
+  /* 编辑工具条 */
+  #edittools{position:fixed; right:16px; bottom:16px; z-index:9999; display:flex; flex-direction:column; gap:8px; align-items:flex-end}
+  #etStat{font-size:11px; letter-spacing:.05em; color:#fff; background:#8a8480; border-radius:20px; padding:5px 12px; box-shadow:0 2px 10px rgba(0,0,0,.18); white-space:nowrap; cursor:pointer; user-select:none}
+  #etStat.on{background:var(--ok)}
+  #etPanel{background:#1c1c1c; border-radius:11px; overflow:hidden; box-shadow:0 10px 34px rgba(0,0,0,.3); display:flex; flex-direction:column}
+  #etPanel.collapsed{display:none}
+  #etPanel button{appearance:none; border:0; background:transparent; color:#f2efe7; font-family:inherit; font-size:12.5px; line-height:1.2; padding:9px 15px; text-align:left; cursor:pointer; white-space:nowrap}
+  #etPanel button:hover{background:#343434}
+  #etPanel button.primary{color:#f6dfa8; font-weight:600}
+  #etPanel .hr{height:1px; background:#383838}
+  #doc.editing{caret-color:var(--gold)}
+  #doc.editing td:hover,#doc.editing th:hover,#doc.editing p:hover,#doc.editing h1:hover,
+  #doc.editing h2:hover,#doc.editing h3:hover,#doc.editing li:hover,#doc.editing dd:hover,
+  #doc.editing dt:hover,#doc.editing .ih b:hover,#doc.editing figcaption:hover{
+    outline:1px dashed rgba(168,133,63,.6); outline-offset:2px;
+  }
+  .et-toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); background:#1c1c1c; color:#f7f4ec; font-size:13px; line-height:1.5; padding:11px 20px; border-radius:9px; box-shadow:0 8px 28px rgba(0,0,0,.32); z-index:10000; max-width:78vw; text-align:center}
+
+  @media print{
+    body{background:#fff; font-size:11pt}
+    .wrap{padding:0; max-width:none}
+    #tabs,#edittools,.et-toast,#lb{display:none !important}
+    .pg{display:block !important}
+    .pg{break-before:page}
+    .item,figure.shot,table{break-inside:avoid}
+    h2{break-after:avoid}
+  }
+  @media (max-width:760px){
+    .wrap{padding:26px 15px 70px}
+    h1{font-size:24px}
+    .item dl{grid-template-columns:1fr}
+    .item dt{padding-top:9px; border-bottom:0}
+    .item dd{border-bottom:1px dashed #f2eee7; padding-bottom:8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="doc">
+
+<header class="top">
+  <div class="kicker">DSG Website · Page by Page</div>
+  <h1>DSG 官网 · 逐页需求对齐</h1>
+  <p class="sub">
+    一场会，六个栏目，每页单独一页。每页上面是<b>把那一块单独拎出来的截图</b>，下面跟着这一块的问题条目：
+    <b>现在是什么、她们原话怎么说的、要改成什么</b>。原话后面带时间戳，可以回录音对。
+  </p>
+  <div class="meta">
+    <div><b>依据</b>　11/6 销售＋运营需求会（53 分钟，3 人）</div>
+    <div><b>对照版本</b>　D:\数创时代官网修改中版</div>
+    <div><b>整理</b>　2026-11-08</div>
+  </div>
+  <div class="legend">
+    <span class="tg ok">✓ 已明确</span>
+    <span class="tg wait">? 待确认</span>
+    <span class="tg bad">✗ 冲突 / 缺口</span>
+    <span class="tg none">○ 无依据</span>
+  </div>
+</header>
+
+<nav id="tabs" contenteditable="false">
+  <button data-p="p-ov" class="on">总览</button>
+  <button data-p="p-home">① 首页</button>
+  <button data-p="p-ev">② 活动</button>
+  <button data-p="p-dt">③ 活动详情</button>
+  <button data-p="p-ai">④ 供应链 AI</button>
+  <button data-p="p-in">⑤ 行业洞察</button>
+  <button data-p="p-ab">⑥ 关于 DSG</button>
+  <button data-p="p-ct">⑦ 联系我们</button>
+  <button data-p="p-ad">后台</button>
+</nav>
+
+<!-- ================= 总览 ================= -->
+<section class="pg on" id="p-ov">
+  <h2>总览<span class="path">先看这页，再看后面六页</span></h2>
+  <p class="lead">会上 53 分钟，说的其实是三种不同分量的话。分清楚，才知道哪句能改、哪句不能改。</p>
+
+  <h3 class="blk">一、这场会的三条主线</h3>
+  <table>
+    <tr><th style="width:120px">主线</th><th style="width:150px">谁说的</th><th>要解决的问题</th></tr>
+    <tr><td><b>被搜到</b></td><td>销售（第一位）</td><td>客户在百度搜「供应链论坛」「银行峰会」「汽车 CIO 峰会」，第一屏能不能出现 DSG</td></tr>
+    <tr><td><b>被信任</b></td><td>销售</td><td>点进来要一眼看到：办过什么会、来的是什么级别、请得动谁、合伙人什么背景</td></tr>
+    <tr><td><b>被联系</b></td><td>销售 + Kimi</td><td>看完知道下一步找谁：报名参会、参展赞助、闭门定制、一对一引荐</td></tr>
+  </table>
+  <div class="note">
+    <b>销售自己给的验收底线：</b>「先有一个可用的版本，别人搜的时候大概率能搜到我们，网上能看到我们的基本情况，先给我搞一个这个出来。」（00:26:48）<br>
+    这句话比任何验收判据都硬，因为它把「好看」排到了第二位。
+  </div>
+
+  <h3 class="blk">二、六个栏目，谁有依据、谁没有</h3>
+  <table>
+    <tr><th style="width:130px">页面</th><th style="width:110px">依据强度</th><th style="width:120px">归谁</th><th>这一页重点</th></tr>
+    <tr><td><b>① 首页</b></td><td class="mono">✓ 重点</td><td>销售 + 运营</td><td>公司能做什么 + 最近一场活动，背景可换</td></tr>
+    <tr><td><b>② 活动</b></td><td class="mono">✓ 依据最全</td><td>销售 + 运营</td><td>五类分类、年度 12 格日历、每类精选 1–2 场</td></tr>
+    <tr><td><b>③ 活动详情</b></td><td class="mono">✓ 讲得最细</td><td>销售 + 运营</td><td>整页要重做：断句、分行、三到四届对比</td></tr>
+    <tr><td><b>④ 供应链 AI</b></td><td class="mono">○ 无依据</td><td><b>郭总</b></td><td>卖 AI 产品，与销售运营无关，需单独对</td></tr>
+    <tr><td><b>⑤ 行业洞察</b></td><td class="mono">○ 无依据</td><td><b>郭总</b></td><td>推测放报告，需单独对</td></tr>
+    <tr><td><b>⑥ 关于 DSG</b></td><td class="mono">✓ 有依据</td><td>销售</td><td>以排版为主，补高层与合伙人背景</td></tr>
+    <tr><td><b>⑦ 联系我们</b></td><td class="mono">✓ 有依据</td><td>销售 + 运营</td><td>两批并成一面、入口放大、公众号视频号</td></tr>
+    <tr><td><b>后台</b></td><td class="mono">✓ 权限明确</td><td>运营</td><td>两级角色，只开活动更新，不做批量导入</td></tr>
+  </table>
+
+  <h3 class="blk">三、全站性的两处硬伤（不是某一页的问题）</h3>
+
+  <figure class="shot">
+    <img src="_对齐清单图/01-home-hero.webp" alt="首页首屏">
+    <figcaption><b>① 首页首屏全貌</b>　深色底图压了一层遮罩，标题压在上面</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">G-01</span><b>页面「中间太宽、展示墙太小、颜色跟 KV 不搭」</b><span class="tg bad">✗ 冲突</span></div>
+    <dl>
+      <dt>现在</dt><dd>深炭色 + 金色体系；首屏大图压了一层遮罩</dd>
+      <dt>原话</dt><dd><em class="q">它这个里面中间是不是太宽了？然后压缩这旁边这展示墙，是不是太小了？</em><br><em class="q">还是它这个颜色不好看，你发现吗？跟 KV 也不搭。</em><br><em class="q">就深蓝那种，对啊，就很好看。前面为什么要再糊一层？</em><i class="src">销售 + 运营 00:50:25–00:50:50</i></dd>
+      <dt>改成</dt><dd>她说的是<b>三件事</b>：正文栏宽要收、配图展示墙要放大、主色改深蓝。<br><b>但这条跟你当场说的「颜色是固定的不许改」直接对撞</b>——见下面 D-01，必须先定。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">G-02</span><b>页面下方大段留白，是为了摆桌子</b><span class="tg wait">? 待确认</span></div>
+    <dl>
+      <dt>现在</dt><dd>多处区块之间留了大块空白，看起来空</dd>
+      <dt>原话</dt><dd><em class="q">他下面不要留这个太多了，好像不好看。</em><br><em class="q">如果只是为了前面那个桌子摆在前面留那个空，导致这个画面很丑……人自己站过去站中间就好了。</em><i class="src">销售 00:46:27–00:46:59</i></dd>
+      <dt>改成</dt><dd>洽谈区随便靠墙摆桌，不为摆桌留空。<b>这条我可以直接改</b>，不依赖任何人。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">G-03</span><b>页面上写着给工程师看的话</b><span class="tg bad">✗ 缺口</span></div>
+    <dl>
+      <dt>现在</dt><dd>例：「未来后台可以维护应用场景、绑定案例、绑定视频和预约表单」「正式版本中，这里的表单可以按类型进入不同后台队列」「详情页后续可绑定真实现场照片」</dd>
+      <dt>原话</dt><dd>没有人提这条，但这是「粗糙」最具体的一处。郭总 9/17 原话：<em class="q">没有人网站做成这个样子。</em></dd>
+      <dt>改成</dt><dd><b>全站清理这类施工说明。</b>它们原本是你自己的备注，现在露在客户面前。这条不依赖任何人，能直接做。</dd>
+    </dl>
+  </div>
+
+  <h3 class="blk">四、必须先定的一处冲突</h3>
+  <div class="warn">
+    <b>D-01 · 颜色到底能不能改？</b><br>
+    开场你说的是「6 个模块的页面样式、颜色和页面逻辑是固定的，不要去改」（录音 00:03:49，你自己的原话）。<br>
+    会议最后她们说的是「颜色不好看、跟 KV 不搭、深蓝那种好看」（00:50:35）。<br>
+    <b>这两句不能同时成立。</b>不改颜色，G-01 就永远解决不了；改颜色，等于推翻你开场立的规矩。
+  </div>
+</section>
+
+<!-- ================= 首页 ================= -->
+<section class="pg" id="p-home">
+  <h2>① 首页<span class="path">index.html</span></h2>
+  <p class="lead">首页只回答一个问题：<b>这家公司能做什么</b>。其次是放最近一场活动。这一页她们讲得最多，但真正能落地的只有一半——另一半卡在「三块业务框架不能动」上。</p>
+
+  <h3 class="blk">第一屏</h3>
+  <figure class="shot">
+    <img src="_对齐清单图/01-home-hero.webp" alt="首页首屏">
+    <figcaption><b>① 首屏</b>　导航 / 主标题两行 / 95 字正文 / 两个按钮 / 四个指标</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">H-01</span><b>主标题回答不了「这家公司做什么」</b><span class="tg bad">✗ 冲突</span></div>
+    <dl>
+      <dt>现在</dt><dd>「以活动连接产业 / 以AI重构供应链」——两句口号，只提了活动和 AI，<b>行业洞察整个没出现</b></dd>
+      <dt>原话</dt><dd><em class="q">首页就是看一下我们公司具体的业务能做什么，对吧？</em><i class="src">销售 00:35:08</i></dd>
+      <dt>改成</dt><dd>要变成业务陈述，不是口号。但改成什么，取决于「咨询」这层身份放不放进去（见 H-04），<b>先等郭总</b>。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">H-02</span><b>首屏正文一段 95 个字</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>「DSG 数创时代围绕年度峰会和城市会议分享"全球化与创新"，通过"精英六人谈"深度碰撞思想…」</dd>
+      <dt>原话</dt><dd><em class="q">现在还有谁会去看大段的文字吗？短视频时代，还有谁会去看那么长段的文字？</em><i class="src">销售 00:20:48</i></dd>
+      <dt>改成</dt><dd>压到一到两句。删掉「精英六人谈」这类只有内部才懂的名词。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">H-03</span><b>四个数字不是客户想看的数字</b><span class="tg wait">? 待数据</span></div>
+    <dl>
+      <dt>现在</dt><dd>四个已核实的数字（"约"字已清干净）</dd>
+      <dt>原话</dt><dd><em class="q">你最好在首页可以直接体现出那个参会的嘉宾有多少，就是用个大概数字，就几百家。</em><i class="src">运营 Kimi 00:16:30</i></dd>
+      <dt>改成</dt><dd>口径从「覆盖多少行业」换成<b>「多少人参会、什么级别、总监以上占比」</b>。具体用哪几个数，要销售给。</dd>
+    </dl>
+  </div>
+
+  <h3 class="blk">三块业务卡</h3>
+  <figure class="shot">
+    <img src="_对齐清单图/02-home-biz.webp" alt="三块业务卡">
+    <figcaption><b>② 业务架构</b>　A 活动生态 / I 行业洞察 / AI 供应链 AI 创新专区</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">H-04</span><b>「我们是咨询公司」这句话，全站没有落点</b><span class="tg none">○ 待郭总</span></div>
+    <dl>
+      <dt>现在</dt><dd>三张卡分别是活动、洞察、AI。<b>没有任何一处提到咨询、合伙人、外部专家。</b></dd>
+      <dt>原话</dt><dd><em class="q">我们肯定也是一家咨询公司。除了办活动的运营执行能力很强以外，实际上我们是懂这个行业的。</em><br><em class="q">我们的合伙人或者 partner，不一定是我们公司内部的人，可能是合作的一些行业专家老师。</em><br><em class="q">所以我们会比其他会务公司更懂客户的需求。</em><i class="src">销售 00:08:44–00:09:15（本场最重要的一段）</i></dd>
+      <dt>改成</dt><dd>这是她用来区别于会务公司的<b>唯一</b>理由。但加第四张卡等于改框架。<br>折中：卡不动，在「关于 DSG」页补上核心高层和合伙人背景，作为证据。</dd>
+    </dl>
+  </div>
+
+  <h3 class="blk">近期活动</h3>
+  <figure class="shot">
+    <img src="_对齐清单图/03-home-events.webp" alt="近期活动区">
+    <figcaption><b>③ 近期活动</b>　横排三张卡，第一张是 8 月 20 日已经办完的场次</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">H-05</span><b>三张卡 → 只留一场，还是时间最近那场</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>横排三张活动卡，信息量平均摊开</dd>
+      <dt>原话</dt><dd><em class="q">最近的活动，他会放在首页。</em><br><em class="q">就比如跟这个时间最接近的一个活动。</em><br><em class="q">会不断地去更换这个背景。</em><i class="src">销售 00:14:48–00:15:00</i></dd>
+      <dt>改成</dt><dd>三张收成<b>一张主推</b>：11 月 13 日那场。做成有分量的版面，不是一排小卡。背景图要能换 → 后台必须支持替换。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">H-06</span><b>首推的是已经办完的场次</b><span class="tg bad">✗ 缺口</span></div>
+    <dl>
+      <dt>现在</dt><dd>第一张卡是「金融峰会 · 8月20日周四 · 上海」，标签写着「已存档」</dd>
+      <dt>原话</dt><dd><em class="q">就不需要把他们已存档放在最前面。你就写个 2026 8 20 跟 21，我估计都不会有人去看那个报名情况了，肯定都过了。</em><i class="src">运营 Kimi 00:16:48</i></dd>
+      <dt>改成</dt><dd>首推按日期排序取最近的<b>未过期</b>场次；过期的不进首屏。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">H-07</span><b>「已存档」这个状态不该存在</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>卡片右上角标「已存档」</dd>
+      <dt>原话</dt><dd><em class="q">你加个年份就不需要什么已存档，那自己也知道过时间了。</em><i class="src">运营 Kimi 00:22:12</i></dd>
+      <dt>改成</dt><dd>删掉「已存档 / 已结束」这类状态词，直接写年份和日期，客户自己判断。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">H-08</span><b>活动配图还是 AI 生成的</b><span class="tg bad">✗ 缺素材</span></div>
+    <dl>
+      <dt>现在</dt><dd>卡片图用的是 AI 生成图，三场活动的图观感接近</dd>
+      <dt>原话</dt><dd><em class="q">我认为是不是可以用我们真实的照片？</em><br><em class="q">真实的照片和真实的 KV 至少，就是每一期活动的 KV。</em><i class="src">销售 00:12:36–00:12:46</i><br><em class="q">我现在就感觉整体的这个主题色占得太满了，看上去都差不多。</em><i class="src">运营 Kimi 00:12:47</i></dd>
+      <dt>改成</dt><dd>换成真实现场照片 + 每期真实 KV。<b>这条不是技术问题，是素材问题</b>：要拿到照片才能做。</dd>
+    </dl>
+  </div>
+
+  <h3 class="blk">页脚</h3>
+  <figure class="shot">
+    <img src="_对齐清单图/04-home-footer.webp" alt="页脚">
+    <figcaption><b>④ 页脚</b>　现在只有一行 slogan、两个链接、一行版权</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">H-09</span><b>页脚没有地址、电话、邮箱、备案号</b><span class="tg bad">✗ 缺口</span></div>
+    <dl>
+      <dt>现在</dt><dd>只有「DSG 数创时代 · 活动生态、行业洞察与供应链AI」＋「活动日历 / 联系我们」＋版权行</dd>
+      <dt>原话</dt><dd>页脚本身会上没细讲，但联系信息在会上被点名：<em class="q">地址邮箱电话都是从之前老老板的那个。</em><i class="src">00:39:16</i></dd>
+      <dt>改成</dt><dd>补：公司全称、地址、总机、商务邮箱、公众号/视频号二维码位、ICP 备案号位。<b>具体值等销售会后发</b>（她答应留她本人邮箱和电话）。</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= 活动 ================= -->
+<section class="pg" id="p-ev">
+  <h2>② 活动<span class="path">events.html</span></h2>
+  <p class="lead">这一页会上讲得<b>最长、最具体</b>。核心是三条：分类从 3 类变 5 类、日历从按月变按年 12 格、列表从全量变每类精选 1–2 场。</p>
+
+  <h3 class="blk">首屏与分类</h3>
+  <figure class="shot">
+    <img src="_对齐清单图/05-ev-hero.webp" alt="活动页首屏">
+    <figcaption><b>① 活动页首屏</b>　「从年度峰会到闭门深聊，构建 DSG 的活动生态」</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">E-01</span><b>分类只有 3 类，缺 2 类</b><span class="tg bad">✗ 缺口</span></div>
+    <dl>
+      <dt>现在</dt><dd>年度峰会 / 城市会议 / 精英六人谈 —— 3 类</dd>
+      <dt>原话</dt><dd><em class="q">年度峰会、城市沙龙、精英论坛、闭门会，然后还有一些就是外部承办的一些活动，至少活动类型是这些。</em><i class="src">销售 00:13:52</i><br><em class="q">就是还要加一类，外部承办。</em><i class="src">00:14:10</i></dd>
+      <dt>改成</dt><dd>扩到 <b>5 类</b>：年度峰会 / 城市沙龙 / 精英论坛 / 闭门会 / 外部承办（金融科技产业联盟、扬子江药业那种）。<br>「精英六人谈」是品牌名，别删，放在「闭门会」下面当子项。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">E-02</span><b>分类层级不够，活动一多就乱</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>一级：活动页；二级：3 个类型标签；没有三级</dd>
+      <dt>原话</dt><dd><em class="q">我觉得这个活动的归类做得不是很好，因为活动越来越多之后，你肯定要想怎么给它归类。</em><br><em class="q">他如果活动太多的话，可能他就会分三级菜单了。</em><i class="src">销售 00:17:16–00:17:38</i></dd>
+      <dt>改成</dt><dd>三级：类型 → 子类 → 单场。二级做成进页面后的筛选条（不要塞进下拉，鼠标要悬停两次）。</dd>
+    </dl>
+  </div>
+
+  <h3 class="blk">日历（这一处改动最大）</h3>
+  <figure class="shot">
+    <img src="_对齐清单图/06-ev-calendar.webp" alt="活动日历">
+    <figcaption><b>② 现在的日历</b>　按月显示一个月，日期格里塞满活动标注，右侧还有同月列表</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">E-03</span><b>月历 → 年度 12 格</b><span class="tg bad">✗ 冲突</span></div>
+    <dl>
+      <dt>现在</dt><dd>单月月历（7 列 × 5 行），只显示当前月</dd>
+      <dt>原话</dt><dd><em class="q">我不认为你用具体的时间去标，我认为你可以按月份，比如说今年的 12 个月。</em><br><em class="q">每个月里面的几场活动体现在这个框里就好了，而不是说一个月这一个大面，而是一年这一个大面。</em><i class="src">销售 00:27:48–00:28:05</i></dd>
+      <dt>改成</dt><dd>改成 <b>12 个格子（1–12 月）</b>，每格显示：该月几场 + 什么类型 + 一句话。<b>不要再用日期格标活动。</b></dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">E-04</span><b>三级点击链路：月份 → 该月活动 → 月度海报</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>点日期没有弹层，只能看列表</dd>
+      <dt>原话</dt><dd><em class="q">他如果想要去具体看，就点开这个月份……弹出来，具体这个月份这些活动的基本情况就结束了。</em><br><em class="q">这个活动详情点开看，海报跳出来。</em><br><em class="q">你可以设计一个按钮，点击详情。</em><i class="src">销售 00:28:39–00:34:43</i></dd>
+      <dt>改成</dt><dd>链路定死三层：<b>12 格 → 点月份弹出该月活动清单（日期/主题/行业/地点）→ 点「详情」跳月度海报</b>。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">E-05</span><b>年份要能切 24 / 25 / 26 / 27</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>没有年份切换</dd>
+      <dt>原话</dt><dd><em class="q">历史年份他自己可以去挑嘛，26 年 27 年，他可以去选年份，可以选月份。</em><i class="src">销售 00:33:23</i></dd>
+      <dt>改成</dt><dd>日历上方加年份切换，往季和未来排期都能看。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">E-06</span><b>月度海报：一类新内容，现在完全没有</b><span class="tg ok">✓ 有素材</span></div>
+    <dl>
+      <dt>现在</dt><dd>没有任何月度海报</dd>
+      <dt>原话</dt><dd><em class="q">这个 AI 我看就是现在 AI 能给我做，比如这个月，他能把这个月的活动给我做一个海报，做的还挺好看的。</em><br><em class="q">我这里做的是 3 个月的嘛，你其实可以一个月做一张。</em><br><em class="q">我发到公司群里了。</em><i class="src">销售 00:28:53–00:31:03</i></dd>
+      <dt>改成</dt><dd>后台要能<b>按月上传一张海报图</b>。素材：她已经做了 3 个月样例，在公司群，先拿到手当模板。</dd>
+    </dl>
+  </div>
+
+  <h3 class="blk">活动列表</h3>
+  <figure class="shot">
+    <img src="_对齐清单图/07-ev-list.webp" alt="活动列表">
+    <figcaption><b>③ 活动列表</b>　全量平铺，每场一张卡、一张图、一段摘要</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">E-07</span><b>全量平铺 → 每类精选 1–2 场</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>符合条件的活动全部出卡</dd>
+      <dt>原话</dt><dd><em class="q">每一种类型的活动挑 1~2 场，比如说 2 场 3 场，每一个类型的活动里面去挑几个有代表性的去展示一下它的细节就可以。</em><i class="src">销售 00:29:28</i><br><em class="q">一种活动类型一批，这一批都在这一面展示下就结束了。</em><i class="src">00:36:13–00:36:29</i></dd>
+      <dt>改成</dt><dd>不是列表，是<b>「每类一批代表作」</b>。其余活动只进日历，不占版面。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">E-08</span><b>不必每个活动都配 PDF 和照片</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>每张卡都带图、摘要、标签、按钮</dd>
+      <dt>原话</dt><dd><em class="q">我不需要每个活动都有一个 PDF，每个活动都有照片。其实我只要挑一两个有代表性的。</em><br><em class="q">活动太多了，客户看的也头晕。不要跟 ACE 学，他们内容太多。</em><i class="src">销售 00:32:28–00:33:01</i></dd>
+      <dt>改成</dt><dd>只有选中的代表作做「厚」，其余做「薄」（一行字：年份 + 名称）。</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= 活动详情 ================= -->
+<section class="pg" id="p-dt">
+  <h2>③ 活动详情<span class="path">event-detail.html</span></h2>
+  <p class="lead">这一页会上花了将近 20 分钟，<b>结论是整页重做</b>，不是改几个字。核心四件事：标题断句、信息分行加冒号、一面放三到四届、合作伙伴合成一面墙。</p>
+
+  <h3 class="blk">首屏标题</h3>
+  <figure class="shot">
+    <img src="_对齐清单图/08-dt-hero.webp" alt="活动详情首屏">
+    <figcaption><b>① 详情首屏</b>　标题被切成三行，「暨」后面断开</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">D-01</span><b>字号太大，标题被切在词中间</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>「第四届 DSG 金融领袖峰会暨苏州农商行社区金融游学研讨会」跨三行，断点没有逻辑</dd>
+      <dt>原话</dt><dd><em class="q">他这个字太大了，这个画面有点大，这个字不好看，丑陋，需要重新去调。</em><i class="src">00:15:27</i><br><em class="q">领袖峰会这个标题长一点、大一点，然后下面的可以小一点。</em><i class="src">运营 Kimi 00:15:44</i></dd>
+      <dt>改成</dt><dd>主标题字号下调一档；主标题大、下面信息小，形成层级。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">D-02</span><b>断句要按语义，不是按字数</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>整句连排，自动换行切在「苏州农商行社 / 区金融」这种位置</dd>
+      <dt>原话</dt><dd><em class="q">比如说第四届 DS 金融领袖峰会，肯定是在同一行，不是应该给它断行。</em><br><em class="q">继苏州农商行社区金融游学研讨会，这应该是下一行。</em><br><em class="q">一行归一行。</em><i class="src">销售 00:16:11–00:16:24</i></dd>
+      <dt>改成</dt><dd>两行：<b>第一行「第四届 DSG 金融领袖峰会」（加粗）</b>，第二行「暨苏州农商行社区金融游学研讨会」（细体）。<b>用强制换行控制，不靠自动折行。</b></dd>
+    </dl>
+  </div>
+
+  <h3 class="blk">议程与信息分层</h3>
+  <figure class="shot">
+    <img src="_对齐清单图/09-dt-agenda.webp" alt="议程区">
+    <figcaption><b>② 议程 + 适用人群与交流价值</b>　右侧一块深色内容卡，左侧是议程条目</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">D-03</span><b>别把三类信息堆成一段</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>主题口号、参会人员、活动形式混在一块文字里</dd>
+      <dt>原话</dt><dd><em class="q">你得有主题口号，然后参会人员信息，得有个冒号吧。</em><br><em class="q">活动形式 day one、day two，这跟前面两个也是属于第三类信息。</em><br><em class="q">你把这些东西都搭在一起，乱成一堆，根本就没人看。</em><i class="src">运营 Kimi + 销售 00:20:20–00:20:39</i></dd>
+      <dt>改成</dt><dd>拆成三行，每行「标签：内容」——<b>主题口号 / 参会人员 / 活动形式</b>。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">D-04</span><b>议程是笼统的，不是真议程</b><span class="tg wait">? 待素材</span></div>
+    <dl>
+      <dt>现在</dt><dd>议程写的是「全天峰会围绕主题展开分论坛」这类概括</dd>
+      <dt>原话</dt><dd><em class="q">这议程需要拿真实的，不是这种笼统的。</em><i class="src">00:23:58</i></dd>
+      <dt>改成</dt><dd>换成真实议程（时间 + 环节 + 讲者）。这条要销售或运营提供原始议程表。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">D-05</span><b>「适用人群」字号比正文还小</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>「适用人群和交流价值」这一栏正文字号明显小于其他区块</dd>
+      <dt>原话</dt><dd><em class="q">你那个适用人群那个字也太小，比其他字都小。</em><i class="src">运营 Kimi 00:24:40</i></dd>
+      <dt>改成</dt><dd>字号提到和正文一致；内容改成 <b>1 / 2 / 3 三条</b>，能上图标就上图标。</dd>
+    </dl>
+  </div>
+
+  <h3 class="blk">分享嘉宾</h3>
+  <figure class="shot">
+    <img src="_对齐清单图/10-dt-mid.webp" alt="分享嘉宾区">
+    <figcaption><b>③ 分享嘉宾</b>　一列人名 + 公司名，没有头像，版面很空</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">D-06</span><b>嘉宾要头像，压得过虚</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>只有文字名单，一列排下去</dd>
+      <dt>原话</dt><dd><em class="q">在下面是分享嘉宾。头像下面放他的一个头像，然后下面放他的人名跟公司名嘛。</em><i class="src">销售 00:24:33</i></dd>
+      <dt>改成</dt><dd>卡片式：<b>头像 + 人名 + 公司名</b>。头像素材要销售提供。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">D-07</span><b>「怎么证明来的是大咖」</b><span class="tg wait">? 待素材</span></div>
+    <dl>
+      <dt>现在</dt><dd>嘉宾只有名字，没有背书</dd>
+      <dt>原话</dt><dd><em class="q">放一些大的企业 logo，大家都是牛逼的人放上去啊，大的合作过的。</em><br><em class="q">这个可以我们来给你提供，但你要告诉我们这一趴放什么。</em><i class="src">销售 00:10:18–00:10:43</i></dd>
+      <dt>改成</dt><dd>嘉宾卡上加<b>企业 logo</b>；或者整页放一面「合作过大企业 logo 墙」。素材由销售提供。</dd>
+    </dl>
+  </div>
+
+  <h3 class="blk">合作伙伴与收尾</h3>
+  <figure class="shot">
+    <img src="_对齐清单图/11-dt-tail.webp" alt="主办与合作伙伴">
+    <figcaption><b>④ 主办与合作伙伴 / 会后资料</b>　每场单独放一排 logo</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">D-08</span><b>每场都放合作伙伴 → 合并成一面墙</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>每个详情页底部单独一排主办/合作伙伴 logo</dd>
+      <dt>原话</dt><dd><em class="q">我觉得每一场不用放单场的合作伙伴，你合作伙伴可以在最后一趴，比如说一个合作伙伴墙，全体现一下就结束了。</em><br><em class="q">你不用每一场就体现一个合作伙伴，你就把所有的合作伙伴合并，弄个墙。</em><br><em class="q">看起来更震撼。</em><i class="src">销售 00:25:54–00:26:12</i></dd>
+      <dt>改成</dt><dd>详情页删掉这块；在活动页或关于页做<b>一面统一合作伙伴墙</b>。</dd>
+    </dl>
+  </div>
+
+  <figure class="shot">
+    <img src="_对齐清单图/12-dt-scene.webp" alt="现场图片与活动资产">
+    <figcaption><b>⑤ 现场图片与活动资产</b>　一整面就一张大图，下面一个按钮，其余全是空的</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">D-09</span><b>一面只放一张图，太单薄</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>「现场图片与活动资产」一整面基本就是一张大图</dd>
+      <dt>原话</dt><dd><em class="q">版面很大，但是几乎没内容，就那么一小块儿，就没必要，你不是浪费了吗？</em><br><em class="q">你这个就太单薄了。</em><i class="src">00:18:13–00:19:20</i></dd>
+      <dt>改成</dt><dd>这一面改成 <b>3–4 届的对比</b>，每届一组：在哪办 / 多少人 / 来的人是谁 / 总监级别占比圆图 / 主题方案 / 活动形式 / 现场照片。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">D-10</span><b>「占比」用圆形图标，一个数字胜过一段话</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>没有占比图表</dd>
+      <dt>原话</dt><dd><em class="q">每一届你们可以做一个这种圆圆的图标，比如占比什么总监、什么级别占比多少，大家清清楚楚看出来。</em><br><em class="q">气泡圈那种大的圆圈，直接用很大的数字代表这个活动的成果就行。</em><i class="src">销售 + 运营 00:18:55、00:23:08</i></dd>
+      <dt>改成</dt><dd>加圆形占比图 + 大数字。数据要销售给。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">D-11</span><b>整页先大改，细节先别抠</b><span class="tg ok">✓ 优先级</span></div>
+    <dl>
+      <dt>现在</dt><dd>你当时在逐项问时间、地点、状态这些字段</dd>
+      <dt>原话</dt><dd><em class="q">这些你都大改，改完之后再说里面还改什么。改完了我们觉得这一版 OK 的情况下，去里面改细节。</em><br><em class="q">你现在说这里细节是没有意义的。你先拿出来给我们看个东西嘛。</em><i class="src">销售 00:23:24–00:23:50</i></dd>
+      <dt>改成</dt><dd><b>这条是给整个项目的排期指令</b>：先交整页，再抠字段。别陷在单场字段里。</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= 供应链 AI ================= -->
+<section class="pg" id="p-ai">
+  <h2>④ 供应链 AI 创新专区<span class="path">supply-chain-ai.html</span></h2>
+  <p class="lead"><b>这一页会上只说了两句，但结论很明确：不归她们，归郭总。</b>所以这一页本场不动结构，只清施工说明。下面列的是现状，供你跟郭总对的时候用。</p>
+
+  <figure class="shot">
+    <img src="_对齐清单图/13-ai-hero.webp" alt="供应链AI首屏">
+    <figcaption><b>① 首屏</b>　「用案例展示产品，用场景说服客户」</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">A-01</span><b>归属：郭总，与销售运营无关</b><span class="tg none">○ 无依据</span></div>
+    <dl>
+      <dt>现在</dt><dd>页面上是三个产品方向的案例陈列</dd>
+      <dt>原话</dt><dd><em class="q">这个工业 AI 创新专区是郭总弄的。</em><br><em class="q">是不是说要卖他那个 AI 产品？</em><br><em class="q">这个你自己跟他对嘛，跟我们都没有关系嘛。</em><i class="src">销售 + 运营 00:36:58–00:37:16</i></dd>
+      <dt>改成</dt><dd><b>本场不定这一页。</b>要单独约郭总，问三件事：卖哪几个产品、案例放几个、首页上这块占多大。</dd>
+    </dl>
+  </div>
+
+  <figure class="shot">
+    <img src="_对齐清单图/14-ai-cards.webp" alt="案例卡">
+    <figcaption><b>② 三个案例卡</b>　三张卡用的是同一张图</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">A-02</span><b>三个案例，同一张图</b><span class="tg bad">✗ 缺口</span></div>
+    <dl>
+      <dt>现在</dt><dd>需求预测 / 库存优化 / 物流调度 三张卡，配图完全一样</dd>
+      <dt>原话</dt><dd>没人提这条。但 9/17 郭总说过：<em class="q">不能拿 AI 给你的数字就直接去做。</em>同理，重复的 AI 图等于没做。</dd>
+      <dt>改成</dt><dd>要么给三张不同的图，要么改成不用图的列表样式。<b>等郭总定产品形态。</b></dd>
+    </dl>
+  </div>
+
+  <figure class="shot">
+    <img src="_对齐清单图/15-ai-scen.webp" alt="场景区">
+    <figcaption><b>③ 场景区</b>　副标题里直接写着「未来后台可以维护…」</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">A-03</span><b>把后台说明写进了客户看的页面</b><span class="tg bad">✗ 缺口</span></div>
+    <dl>
+      <dt>现在</dt><dd>「围绕供应链链路组织产品能力。<b>未来后台可以维护应用场景、绑定案例、绑定视频和预约表单。</b>」</dd>
+      <dt>原话</dt><dd>对应郭总 9/17 那句：<em class="q">没有人网站做成这个样子。</em></dd>
+      <dt>改成</dt><dd>删掉后半句。<b>这条不依赖任何人，现在就能改。</b></dd>
+    </dl>
+  </div>
+
+  <figure class="shot">
+    <img src="_对齐清单图/16-ai-demo.webp" alt="预约Demo">
+    <figcaption><b>④ 预约 Demo</b>　一个表单，提交后去哪没有人回答过</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">A-04</span><b>预约表单提交后没人接</b><span class="tg wait">? 待定</span></div>
+    <dl>
+      <dt>现在</dt><dd>表单只写进浏览器本地（`channel: local-queue`），<b>线索根本没出去</b></dd>
+      <dt>原话</dt><dd>会上没问这块（不归她们）。但销售说过一句更大的：<em class="q">我搜的时候为什么他能跳出来，这中间是有什么样关联？</em></dd>
+      <dt>改成</dt><dd>等郭总定这块要不要留。要留就必须接一条真实的线索出口（企微 / 邮箱 / 表单服务）。</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= 行业洞察 ================= -->
+<section class="pg" id="p-in">
+  <h2>⑤ 行业洞察<span class="path">insights.html</span></h2>
+  <p class="lead">会议上<b>现场就发现了这一页缺标题</b>（翻到这页时销售直接问「怎么还是这个」）。内容归属同样是郭总，推测放报告。</p>
+
+  <figure class="shot">
+    <img src="_对齐清单图/17-in-hero.webp" alt="行业洞察首屏">
+    <figcaption><b>① 首屏</b>　「让活动之后的观点继续产生价值」</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">I-01</span><b>翻到这页时，看不出是哪个栏目</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>页面上没有明显的栏目标识，视觉和上一页接近</dd>
+      <dt>原话</dt><dd><em class="q">哎，但不对吧，行业洞察。怎么还是这个？</em><br><em class="q">所以你这应该也是行业洞察吧？不然人家不知道你这个是正常。</em><br><em class="q">有个标题应该对应的吧，比如说你 6 块。</em><i class="src">销售 00:03:10–00:03:25</i></dd>
+      <dt>改成</dt><dd>六个栏目每页都要有<b>统一的栏目名标识</b>，位置固定。这条是郭总 9/17 也提过的「缺标题」。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">I-02</span><b>归属：郭总，推测放报告</b><span class="tg none">○ 无依据</span></div>
+    <dl>
+      <dt>现在</dt><dd>3 篇文章 + 一个视频库</dd>
+      <dt>原话</dt><dd><em class="q">行业洞察我就不知道是不是他会放一些报告啊什么的在里面吧，我觉得可能是吧。</em><br><em class="q">就一些报告集中在这里吧，我估计也就是这样了。</em><i class="src">销售 00:37:17–00:37:24</i></dd>
+      <dt>改成</dt><dd>本场不定。要跟郭总确认：放报告还是放文章、谁来写、多久一篇。</dd>
+    </dl>
+  </div>
+
+  <figure class="shot">
+    <img src="_对齐清单图/18-in-articles.webp" alt="文章列表">
+    <figcaption><b>② 文章列表</b>　三张卡片，之后再无内容</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">I-03</span><b>只有 3 篇，页面下半部是空的</b><span class="tg bad">✗ 缺口</span></div>
+    <dl>
+      <dt>现在</dt><dd>3 篇文章，卡片之下直接是视频区</dd>
+      <dt>原话</dt><dd>没直接说数量。但销售对整站的判断适用于这里：<em class="q">你做出来的东西别人看都不愿意看，你觉得有什么用呢？</em><i class="src">00:21:39</i></dd>
+      <dt>改成</dt><dd>要么补到 8–10 篇（郭总那边出），要么这一块先做成收敛版，别摆三张卡假装有内容。</dd>
+    </dl>
+  </div>
+
+  <figure class="shot">
+    <img src="_对齐清单图/19-in-video.webp" alt="视频库">
+    <figcaption><b>③ 视频与洞察</b>　「合并为一个内容频道」——这句也是写给自己的说明</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">I-04</span><b>这一屏本质上是一句说明加一个空按钮</b><span class="tg bad">✗ 缺口</span></div>
+    <dl>
+      <dt>现在</dt><dd>标题「视频与洞察合并为一个内容频道」，下面一个空播放按钮</dd>
+      <dt>原话</dt><dd>同 G-03：<em class="q">没有人网站做成这个样子。</em></dd>
+      <dt>改成</dt><dd>要么接真实视频，要么整块先删。<b>别把规划写成客户可见的文案。</b></dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= 关于 DSG ================= -->
+<section class="pg" id="p-ab">
+  <h2>⑥ 关于 DSG<span class="path">about.html</span></h2>
+  <p class="lead">销售的定位很干脆：<b>「关于 DSG 就是告诉大家 DSG 资源有哪些、背景是什么」</b>，以排版为主，内容比首页更深一层。但有两块现在完全没有：<b>核心高层、合伙人背景</b>。</p>
+
+  <h3 class="blk">首屏与愿景</h3>
+  <figure class="shot">
+    <img src="_对齐清单图/20-ab-hero.webp" alt="关于页首屏">
+    <figcaption><b>① 首屏</b>　「传统制造业与先进科技的修桥人」</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="_对齐清单图/21-ab-vision.webp" alt="公司愿景">
+    <figcaption><b>② 公司愿景 / 公司使命</b>　两段并列</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">B-01</span><b>愿景使命写太大了</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>「作为传统制造业和先进科技之间的修桥人，推动人工智能等前沿技术…」</dd>
+      <dt>原话</dt><dd><em class="q">愿景使命小 P 一点嘛，这太大大大了。</em><br><em class="q">我觉得也就一批差不多了，你自己不用这么大，你自己小一点也可以。</em><i class="src">销售 00:38:30–00:38:41</i></dd>
+      <dt>改成</dt><dd>收敛到一两句，别写成企业宣言。</dd>
+    </dl>
+  </div>
+
+  <h3 class="blk">业务概览（紫色圆圈那四块）</h3>
+  <figure class="shot">
+    <img src="_对齐清单图/22-ab-overview.webp" alt="业务概览">
+    <figcaption><b>③ 业务概览</b>　四个紫色圆圈 01–04，与全站金色 / 炭色体系明显冲突</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">B-02</span><b>紫色圆圈跟全站配色打架</b><span class="tg bad">✗ 冲突</span></div>
+    <dl>
+      <dt>现在</dt><dd>四个目标色圆环 01–04，紫罗兰色，全站其他部分是金 + 炭</dd>
+      <dt>原话</dt><dd><em class="q">还是它这个颜色不好看，你发现吗？跟 KV 也不搭。</em><i class="src">销售 00:50:35</i></dd>
+      <dt>改成</dt><dd>并入主色体系。<b>但改不改颜色本身是 D-01 那条冲突</b>，先定 D-01。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">B-03</span><b>缺核心高层和合伙人背景</b><span class="tg bad">✗ 缺口</span></div>
+    <dl>
+      <dt>现在</dt><dd>四个板块：业务概览、创新领导力、愿景、修桥人。没有人物，没有合伙人。</dd>
+      <dt>原话</dt><dd><em class="q">关于 DSG 你其实就写公司业务，然后公司可能就是一些核心的高层是什么，合伙人有什么背景资源。</em><br><em class="q">DSG 其实就是告诉大家 DSG 资源是有哪些，DSG 的背景是什么，就结束了。</em><i class="src">销售 00:37:44–00:38:10</i></dd>
+      <dt>改成</dt><dd>补两块：<b>核心高层（姓名 + 头衔 + 一句话背景）</b>、<b>合伙人 / 外部专家资源</b>。<br>这也是 H-04「我们是咨询公司」唯一的落脚地。</dd>
+    </dl>
+  </div>
+
+  <h3 class="blk">创新领导力</h3>
+  <figure class="shot">
+    <img src="_对齐清单图/23-ab-innov.webp" alt="创新领导力">
+    <figcaption><b>④ 创新领导力</b>　「以开放式创新生态，推动技术与应用双轮驱动」</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">B-04</span><b>这一页整体「以排版为主」</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>四块内容并列，版式偏碎</dd>
+      <dt>原话</dt><dd><em class="q">关于 DSG 的话，就是搞排版，让它先更好看一些，然后比首页要详细、更深一些。</em><i class="src">00:43:57–00:44:03</i></dd>
+      <dt>改成</dt><dd>这一页的优先级是<b>排版</b>，不是加内容。除了 B-03 那两块要补，其余先按版式做。</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= 联系我们 ================= -->
+<section class="pg" id="p-ct">
+  <h2>⑦ 联系我们<span class="path">contact.html</span></h2>
+  <p class="lead">一句话：<b>「信息太多了，没人联系我」</b>。她们要的是<b>一面</b>：底图 + 商务联系人 + 报名/参展入口放大 + 公众号视频号。</p>
+
+  <figure class="shot">
+    <img src="_对齐清单图/24-ct-hero.webp" alt="联系我们首屏">
+    <figcaption><b>① 首屏</b>　「报名参会、预约 Demo 或发起商务合作」</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">C-01</span><b>信息太多，反而没人联系</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>一个表单区 + 一个联系方式卡，两批内容</dd>
+      <dt>原话</dt><dd><em class="q">联系我们感觉其实信息太多了，没人联系我。</em><br><em class="q">联系我们为啥要做两批？那么一批就结束了呀，做两批干嘛？</em><i class="src">销售 00:38:49–00:38:57</i></dd>
+      <dt>改成</dt><dd><b>两批并成一面</b>，往下拉就到底，不要第二个页面。</dd>
+    </dl>
+  </div>
+
+  <figure class="shot">
+    <img src="_对齐清单图/25-ct-form.webp" alt="表单与联系方式">
+    <figcaption><b>② 表单 + 联系方式卡</b>　表单占了整块版面，联系方式缩在右侧</figcaption>
+  </figure>
+
+  <div class="item">
+    <div class="ih"><span class="no">C-02</span><b>报名框太大 → 挪到底部一小块</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>一个大表单块，占页面主要位置</dd>
+      <dt>原话</dt><dd><em class="q">我觉得如果你留的话，我不要这么大吧，你就在下面嘛，留那么一底部。</em><br><em class="q">可有可无吧。但是如果你要的话，也不应该是这样，就是一小块一小块。</em><i class="src">销售 00:39:54–00:40:04</i></dd>
+      <dt>改成</dt><dd>表单降到页面底部，做成一小块。她补了一句大实话：<em class="q">他要打就直接打电话了呀。</em></dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">C-03</span><b>报名 / 参展入口反而要放大</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>入口藏在表单的下拉里</dd>
+      <dt>原话</dt><dd><em class="q">我想要报名参会、我想做参展商、我想做什么商。</em><br><em class="q">我要做参展商，这个反而得放大一点。</em><i class="src">销售 + 运营 00:40:13–00:40:19</i></dd>
+      <dt>改成</dt><dd>做成三个并排的大按钮：<b>我要参会 / 我要参展 / 我要赞助</b>，点击直接进对应动作。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">C-04</span><b>商务联系人 + 邮箱要保留</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>卡片里有联系人、邮箱、地址、电话</dd>
+      <dt>原话</dt><dd><em class="q">就是商务联系人嘛，还有联系邮箱，对吧？</em><i class="src">销售 00:39:40–00:39:44</i></dd>
+      <dt>改成</dt><dd>保留，但只保留<b>一个人 + 一个邮箱</b>，别列一串。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">C-05</span><b>地址电话邮箱全是老老板的旧信息</b><span class="tg wait">? 待她发</span></div>
+    <dl>
+      <dt>现在</dt><dd>jason.huang@dsgcorp.cn / +86 189 1635 8954 / 徐汇区钦州北路 1066 号</dd>
+      <dt>原话</dt><dd><em class="q">地址邮箱电话都是从之前老老板的那个。</em><i class="src">00:39:16</i><br><em class="q">邮箱你就留我的呀，电话也可以留我的呀。我可以给你啊。</em><i class="src">00:41:45–00:41:51</i></dd>
+      <dt>改成</dt><dd>她答应会后发本人邮箱和电话。<b>拿到就换，拿不到就留占位，别用错的。</b></dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">C-06</span><b>公众号、视频号必须放</b><span class="tg bad">✗ 缺口</span></div>
+    <dl>
+      <dt>现在</dt><dd>全站没有任何公众号 / 视频号入口</dd>
+      <dt>原话</dt><dd><em class="q">还有公众号啊什么的，肯定要放嘛，视频号、公众号，那肯定就联系我们视频号、公众号什么的都得放一下嘛。</em><br><em class="q">可以去关注嘛。</em><i class="src">销售 00:40:59–00:41:16</i></dd>
+      <dt>改成</dt><dd>放两个二维码 + 名称。素材要运营提供。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">C-07</span><b>底部要一张底图</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>纯色背景</dd>
+      <dt>原话</dt><dd><em class="q">这个底图，然后画面像……放个底图。</em><i class="src">销售 00:39:01</i></dd>
+      <dt>改成</dt><dd>底部放一张现场照片做底图（真实照片，不要 AI 图）。</dd>
+    </dl>
+  </div>
+
+  <figure class="shot">
+    <img src="_对齐清单图/26-ct-footer.webp" alt="页脚">
+    <figcaption><b>③ 页脚</b>　全站统一，问题同 H-09</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 后台 ================= -->
+<section class="pg" id="p-ad">
+  <h2>后台<span class="path">admin.html</span></h2>
+  <p class="lead">会上这一段很短，但结论很干净：<b>只要两级角色，只开活动更新，不做批量导入。</b>唯一没答案的是「总览」。</p>
+
+  <div class="item">
+    <div class="ih"><span class="no">K-01</span><b>只要两级：管理员 + 运营</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>纯前端角色切换，没有服务端，任何人拿到地址就能进</dd>
+      <dt>原话</dt><dd><em class="q">你可能开一个管理员，肯定是有一个嘛，然后下面可能就是运营的。</em><br><em class="q">开一个可以更新的那个权限就可以了，别到时候把乱七八糟标题也给改了。</em><i class="src">销售 + 运营 00:48:04–00:48:17</i></dd>
+      <dt>改成</dt><dd>两级：<b>管理员（全权）/ 运营（只能改活动相关）</b>。代码和模板权限不对运营开放。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">K-02</span><b>运营要能做的四件事</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>新增活动只有「图片路径」一个填空，没有上传入口</dd>
+      <dt>原话</dt><dd><em class="q">权限无非就是说给运营能够……每个月做那个海报嘛，以后我们可以自己生成然后自己上传。</em><br><em class="q">说白了就是我要在里面加图、我要在里面改字、更新活动。</em><i class="src">销售 00:47:43–00:47:57</i></dd>
+      <dt>改成</dt><dd>四件事：<b>上传月度海报 / 加图 / 改字 / 更新活动</b>。都要能独立完成，不用找你。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">K-03</span><b>不做批量导入</b><span class="tg ok">✓ 已明确</span></div>
+    <dl>
+      <dt>现在</dt><dd>之前判断需要批量导入（因为日历要铺 24/25/26 三年）</dd>
+      <dt>原话</dt><dd><em class="q">那不会的，一个月嘛，就是两三个图片撑死了。</em><i class="src">销售 00:49:12</i></dd>
+      <dt>改成</dt><dd>新活动不做批量导入。<b>但历史活动（24/25 年）怎么进系统，这条她没回答</b>——见下面 K-05。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">K-04</span><b>「总览」她们没概念</b><span class="tg wait">? 待问别人</span></div>
+    <dl>
+      <dt>现在</dt><dd>后台有个总览页</dd>
+      <dt>原话</dt><dd><em class="q">这总览是给自己看。</em><br><em class="q">总览要干嘛？目的是什么？</em><br><em class="q">这个我就不知道，这个你应该问派出所（相关同事），我们没概念，我只知道展现端我们想要什么东西。</em><i class="src">运营 + 销售 00:51:04–00:51:33</i></dd>
+      <dt>改成</dt><dd>本场没答案。要么先做一个最小版（本月活动数、待发布数、最近改动），要么去问她们指的同事。</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="ih"><span class="no">K-05</span><b>历史活动怎么进系统</b><span class="tg bad">✗ 未回答</span></div>
+    <dl>
+      <dt>现在</dt><dd>系统里目前只有一批迁移数据，日期是均分排布的</dd>
+      <dt>原话</dt><dd>她说不需要批量导入（K-03），但日历又要铺 24、25、26 三年、每年 12 格。<b>这两件事对不上。</b></dd>
+      <dt>改成</dt><dd>下次必须问一句：<b>24、25 年的活动，是你们一条条录，还是我一次性导进去？</b>不回答这个，年度日历就是空的。</dd>
+    </dl>
+  </div>
+
+  <div class="note">
+    <b>还有一个必须补的坑：</b>现在的报名表单只写进浏览器本地，线索根本没出去。这条会上没人提，但它是「被联系」那条主线的最后一段——客户点了报名，销售收不到，前三步全白做。
+  </div>
+</section>
+
+<footer class="end">
+  依据：2026-11-06 销售＋运营需求沟通会（53 分钟，3 人）逐字稿　|　对照版本：D:\数创时代官网修改中版　|　整理 2026-11-08<br>
+  这份文件只记录「谁说过什么、对应到页面哪个位置」，不代替任何人的决定。标红的都是需要有人拍板的地方。
+</footer>
+
+</div>
+
+<div id="lb"><img src="" alt=""></div>
+
+<div id="edittools">
+  <div id="etStat">编辑中 · 改动自动暂存</div>
+  <div id="etPanel">
+    <button id="etEdit" class="primary">✎ 开启编辑</button>
+    <button id="etDup">＋ 复制光标所在条目</button>
+    <div class="hr"></div>
+    <button id="etSave">保存到文件　Ctrl+S</button>
+    <button id="etDl">下载一份副本</button>
+    <button id="etReset">还原成文件最初内容</button>
+    <div class="hr"></div>
+    <button id="etPrint">打印 / 存成 PDF</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 页签 ---------- */
+  var tabs = document.getElementById('tabs');
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.pg'));
+  var cur = 'p-ov';
+
+  function show(id) {
+    cur = id;
+    pages.forEach(function (p) { p.classList.toggle('on', p.id === id); });
+    Array.prototype.forEach.call(tabs.querySelectorAll('button'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-p') === id);
+    });
+    var want = '#/' + id.replace(/^p-/, '');
+    if (location.hash !== want) {
+      try { history.replaceState(null, '', want); } catch (e) { }
+    }
+    window.scrollTo(0, 0);
+  }
+  tabs.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (b && b.getAttribute('data-p')) show(b.getAttribute('data-p'));
+  });
+
+  // 地址可写成 #/home 直接打开某一页；刷新后停在同一页
+  var mh = location.hash.match(/^#\/(.+)$/);
+  if (mh) {
+    var tid = 'p-' + mh[1];
+    if (document.getElementById(tid)) show(tid);
+  }
+
+  /* ---------- 放大看图 ---------- */
+  var lb = document.getElementById('lb');
+  var lbImg = lb.querySelector('img');
+  document.addEventListener('click', function (e) {
+    var im = e.target;
+    if (im.tagName === 'IMG' && im.closest && im.closest('figure.shot')) {
+      lbImg.src = im.src;
+      lb.classList.add('on');
+    } else if (im === lb || im === lbImg) {
+      lb.classList.remove('on');
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') lb.classList.remove('on');
+  });
+
+  /* ---------- 编辑 ---------- */
+  var doc = document.getElementById('doc');
+  var statEl = document.getElementById('etStat');
+  var btnEdit = document.getElementById('etEdit');
+  var editing = false;
+  var timer = null;
+  var storageOK = true;
+  var K_MODE = 'dsgalign2.mode';
+  var K_DRAFT = '';
+
+  function hash(s) {
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+  try {
+    window.localStorage.setItem('__p__', '1');
+    window.localStorage.removeItem('__p__');
+  } catch (e) { storageOK = false; }
+
+  K_DRAFT = 'dsgalign2.draft.' + hash(doc.innerHTML);
+
+  function toast(msg, ms) {
+    var old = document.querySelector('.et-toast');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var t = document.createElement('div');
+    t.className = 'et-toast';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    window.setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, ms || 3200);
+  }
+
+  function persistNow() {
+    if (!storageOK) return;
+    window.clearTimeout(timer);
+    try { window.localStorage.setItem(K_DRAFT, doc.innerHTML); } catch (e) {}
+  }
+  function persistSoon() {
+    if (!storageOK || !editing) return;
+    window.clearTimeout(timer);
+    timer = window.setTimeout(persistNow, 600);
+  }
+
+  if (storageOK) {
+    try {
+      var d = window.localStorage.getItem(K_DRAFT);
+      if (d && d !== doc.innerHTML) {
+        doc.innerHTML = d;
+        toast('已恢复上次未保存到文件的修改。要回到原样，点「还原成文件最初内容」。', 6000);
+      }
+    } catch (e) {}
+  }
+
+  function setMode(on) {
+    editing = !!on;
+    if (editing) doc.setAttribute('contenteditable', 'true');
+    else doc.removeAttribute('contenteditable');
+    doc.classList.toggle('editing', editing);
+    btnEdit.textContent = editing ? '✓ 编辑中（点此退出）' : '✎ 开启编辑';
+    statEl.textContent = editing ? '编辑中 · 改动自动暂存' : '只读 · 点下面按钮开启编辑';
+    statEl.classList.toggle('on', editing);
+    if (!editing) persistNow();
+    try { window.localStorage.setItem(K_MODE, editing ? '1' : '0'); } catch (e) {}
+  }
+
+  doc.addEventListener('input', persistSoon);
+
+  doc.addEventListener('paste', function (e) {
+    if (!editing) return;
+    e.preventDefault();
+    var txt = '';
+    try { txt = (e.clipboardData || window.clipboardData).getData('text/plain') || ''; } catch (err) { return; }
+    var sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return;
+    var r = sel.getRangeAt(0);
+    r.deleteContents();
+    var parts = txt.split(/\r?\n/);
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < parts.length; i++) {
+      if (i) frag.appendChild(document.createElement('br'));
+      frag.appendChild(document.createTextNode(parts[i]));
+    }
+    r.insertNode(frag);
+    r.collapse(false);
+    sel.removeAllRanges();
+    sel.addRange(r);
+    persistSoon();
+  });
+
+  function serialize() {
+    var clone = document.documentElement.cloneNode(true);
+    var d = clone.querySelector('#doc');
+    if (d) { d.removeAttribute('contenteditable'); d.classList.remove('editing'); }
+    var ts = clone.querySelectorAll('.et-toast');
+    for (var i = 0; i < ts.length; i++) if (ts[i].parentNode) ts[i].parentNode.removeChild(ts[i]);
+    var lb2 = clone.querySelector('#lb');
+    if (lb2) lb2.removeAttribute('class');
+    var b = clone.querySelector('#etEdit');
+    if (b) b.textContent = '✎ 开启编辑';
+    var p = clone.querySelector('#etPanel');
+    if (p) p.removeAttribute('class');
+    var s = clone.querySelector('#etStat');
+    if (s) { s.textContent = '只读 · 点下面按钮开启编辑'; s.removeAttribute('class'); }
+    // 归档时回到总览页
+    var pgs = clone.querySelectorAll('.pg');
+    for (var j = 0; j < pgs.length; j++) {
+      pgs[j].removeAttribute('class');
+      pgs[j].className = pgs[j].id === 'p-ov' ? 'pg on' : 'pg';
+    }
+    var tb = clone.querySelectorAll('#tabs button');
+    for (var k = 0; k < tb.length; k++) {
+      tb[k].removeAttribute('class');
+      tb[k].className = tb[k].getAttribute('data-p') === 'p-ov' ? 'on' : '';
+    }
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+
+  function download(html) {
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '需求对齐清单-v2.html';
+    document.body.appendChild(a);
+    a.click();
+    window.setTimeout(function () {
+      if (a.parentNode) a.parentNode.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 2000);
+    toast('已下载到「下载」文件夹。用它覆盖原文件即可（覆盖前先关掉当前页面）。', 5500);
+  }
+
+  function saveFile() {
+    persistNow();
+    var html = serialize();
+    if (window.showSaveFilePicker) {
+      window.showSaveFilePicker({
+        suggestedName: '需求对齐清单-v2.html',
+        types: [{ description: 'HTML 文件', accept: { 'text/html': ['.html'] } }]
+      }).then(function (h) {
+        return h.createWritable().then(function (w) {
+          return w.write(new Blob([html], { type: 'text/html;charset=utf-8' })).then(function () { return w.close(); });
+        });
+      }).then(function () {
+        toast('已写回文件。刷新后看到的就是保存后的内容。', 4000);
+      }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        download(html);
+      });
+      return;
+    }
+    download(html);
+  }
+
+  function reset() {
+    if (!window.confirm('将丢弃所有修改，恢复成这个文件最初的内容。继续？')) return;
+    try { window.localStorage.removeItem(K_DRAFT); } catch (e) {}
+    window.location.reload();
+  }
+
+  function dupItem() {
+    if (!editing) { toast('先开启编辑。'); return; }
+    var sel = window.getSelection();
+    if (!sel || !sel.rangeCount) { toast('先把光标点到某个条目里。'); return; }
+    var n = sel.getRangeAt(0).startContainer;
+    var el = n.nodeType === 1 ? n : n.parentElement;
+    var item = el && el.closest ? el.closest('.item') : null;
+    if (!item) { toast('先把光标点到某个条目卡片里。'); return; }
+    var cp = item.cloneNode(true);
+    Array.prototype.forEach.call(cp.querySelectorAll('dd,dt,b'), function (x) {
+      if (x.tagName !== 'B') x.innerHTML = '　';
+    });
+    item.parentNode.insertBefore(cp, item.nextSibling);
+    persistSoon();
+    toast('已复制一条，改编号和文字即可。');
+  }
+
+  btnEdit.addEventListener('click', function () { setMode(!editing); });
+  statEl.addEventListener('click', function () {
+    document.getElementById('etPanel').classList.toggle('collapsed');
+  });
+  document.getElementById('etDup').addEventListener('click', dupItem);
+  document.getElementById('etSave').addEventListener('click', saveFile);
+  document.getElementById('etDl').addEventListener('click', function () { persistNow(); download(serialize()); });
+  document.getElementById('etReset').addEventListener('click', reset);
+  document.getElementById('etPrint').addEventListener('click', function () { window.print(); });
+
+  var wasEditing = false;
+  window.addEventListener('beforeprint', function () { wasEditing = editing; if (editing) setMode(false); });
+  window.addEventListener('afterprint', function () { if (wasEditing) setMode(true); });
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 's' || e.key === 'S')) {
+      e.preventDefault();
+      saveFile();
+    }
+  });
+
+  var m = null;
+  try { m = window.localStorage.getItem(K_MODE); } catch (e) {}
+  setMode(m === null ? true : m === '1');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSG 官网 · 执行计划（可编辑）2026-11-12</title>
+<style>
+  :root{
+    --ink:#111315; --ink2:#1d2328; --gold:#b08d4f; --gold-soft:#f1e8d6;
+    --paper:#f6f4ef; --card:#ffffff; --line:#ddd7cb; --muted:#6b6660;
+    --ok:#3f7a52; --okbg:#e8f1ea; --warn:#9a6b1f; --warnbg:#fbf1df;
+    --stop:#8c3a2f; --stopbg:#f8e6e2;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font:15px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:#f0ece2;padding:1px 5px;border-radius:4px}
+  /* 编号说明用的三个小类 */
+  .mono{font-family:ui-monospace,Consolas,monospace;font-size:.94em;letter-spacing:.01em}
+  .chip{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);background:var(--gold-soft);border-radius:4px;padding:1px 8px;margin-left:8px;vertical-align:2px;letter-spacing:0}
+  .gray{color:var(--muted);font-size:13px;line-height:1.65;margin:10px 0 0}
+  td .gray, td .chip{font-weight:400}
+
+  /* ---------- 编号总表 ---------- */
+  .pill.miss{background:var(--stopbg);color:var(--stop)}
+  .cm-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:6px 0 2px;
+             font-size:12px;color:var(--muted)}
+  .cm-leg{display:inline-flex;align-items:center;gap:5px}
+  .cm-idx{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+  .cm-idx a{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid var(--line);
+            border-radius:999px;background:#fff;text-decoration:none;font-size:12.5px;transition:.15s}
+  .cm-idx a b{font-family:ui-monospace,Consolas,monospace;color:var(--gold);font-size:13px}
+  .cm-idx a:hover{border-color:var(--gold);color:var(--gold)}
+  .cm-grp{display:flex;align-items:baseline;gap:8px;margin:22px 0 8px;padding:8px 12px;
+          background:#f1ede3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+          font-weight:700;font-size:13.5px;scroll-margin-top:70px}
+  .cm-grp b{font-family:ui-monospace,Consolas,monospace;color:var(--gold);font-size:14px}
+  .cm-grp span{font-weight:400;color:var(--muted);font-size:12px;margin-left:4px}
+  .cm-scroll{background:#fff;border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+  table.cm-table{min-width:1120px;font-size:12.5px;table-layout:fixed}
+  table.cm-table th,table.cm-table td{padding:9px 10px}
+  table.cm-table tr:last-child td{border-bottom:0}
+  .cm-code{width:76px;font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:13px}
+  .cm-where{width:132px;color:#3a3a38}
+  .cm-title{width:182px;font-weight:600;line-height:1.55}
+  .cm-diff{width:auto;color:#33322f;line-height:1.6}
+  .cm-diff .cm-k{color:var(--muted);font-size:11px;letter-spacing:.06em;margin-right:4px}
+  .cm-plan{width:118px}
+  .cm-status{width:74px}
+  .cm-shot{width:132px}
+  .cm-shot img{width:118px;border-radius:5px;border:1px solid var(--line);display:block}
+  .cm-cap{font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:3px}
+  .cm-f{display:block;color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:11px;margin-top:2px;font-weight:400}
+  .cm-n-title{width:180px;font-weight:600;line-height:1.55}
+  .cm-n-desc{width:auto;color:#33322f;line-height:1.6}
+  .cm-n-where{width:230px}
+  details.cm-org{margin-top:5px}
+  details.cm-org summary{cursor:pointer;color:var(--gold);font-size:11.5px;list-style:none}
+  details.cm-org summary::-webkit-details-marker{display:none}
+  details.cm-org summary::before{content:"＋ "}
+  details.cm-org[open] summary::before{content:"－ "}
+  details.cm-org p{margin:5px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65}
+  @media print{.cm-scroll{overflow:visible}details.cm-org{display:none}}
+
+
+  /* ---------- 顶部 ---------- */
+  .top{background:linear-gradient(135deg,rgba(17,19,21,.98),rgba(29,35,40,.96));color:#fff;padding:34px 0 26px}
+  .wrap{width:min(1220px,calc(100% - 40px));margin:0 auto}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border-left:2px solid var(--gold);padding-left:8px;margin-bottom:12px}
+  h1{margin:0 0 10px;font-size:clamp(26px,3vw,38px);line-height:1.25;font-weight:800;letter-spacing:-.01em}
+  .sub{color:#c9c4bb;max-width:820px;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-size:13px;color:#a9a49b}
+  .meta b{color:#fff;font-weight:700}
+
+  .progress-wrap{display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
+  .bar{flex:1;min-width:220px;height:9px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#e0c184);transition:width .4s}
+  .progress-txt{font-size:13px;color:#d8d3c9}
+  .progress-txt b{color:#fff;font-size:16px}
+
+  /* ---------- 工具条 ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:30;background:rgba(246,244,239,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  .toolbar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0}
+  .btn{
+    border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;
+    padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit;transition:.15s;
+  }
+  .btn:hover{border-color:var(--gold);color:var(--gold)}
+  .btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.ghost{background:transparent}
+  input[type=search], .field input{
+    border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;
+    font:inherit;font-size:13px;color:var(--ink);outline:none;min-width:180px;
+  }
+  input[type=search]:focus,.field input:focus{border-color:var(--gold)}
+  .saved{margin-left:auto;font-size:12px;color:var(--muted)}
+
+  /* ---------- 段落 ---------- */
+  section.block{padding:30px 0}
+  .block h2{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+  .block h2 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+  .block > .wrap > p.lead{color:var(--muted);margin:0 0 18px;max-width:900px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .card + .card{margin-top:16px}
+  .card-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .card-head h3{margin:0;font-size:16px}
+  .card-head .cnt{font-size:12px;color:var(--muted)}
+  .card-head .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+
+  /* ---------- 表格 ---------- */
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed;min-width:940px}
+  th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #eee8dc}
+  th{background:#faf8f3;font-weight:700;font-size:12.5px;color:var(--muted);white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#fcfbf7}
+  .c-check{width:38px;text-align:center}
+  .c-id{width:58px;color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:12px}
+  .c-title{width:190px;font-weight:700}
+  .c-desc{width:auto}
+  .c-where{width:170px;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#4a4640}
+  .c-pre{width:130px;font-size:12.5px;color:#5b5650}
+  .c-hours{width:62px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .c-note{width:150px}
+  .c-act{width:52px;text-align:center}
+
+  input[type=checkbox]{width:17px;height:17px;accent-color:var(--gold);cursor:pointer;margin-top:3px}
+  td[contenteditable]:focus{outline:2px solid var(--gold-soft);background:#fffdf6;border-radius:4px}
+  .note-input{width:100%;border:1px dashed transparent;background:transparent;border-radius:6px;padding:4px 6px;font:inherit;font-size:12.5px;color:var(--ink)}
+  .note-input:hover{border-color:var(--line)}
+  .note-input:focus{border-color:var(--gold);background:#fff;outline:none}
+
+  tr.done .c-title, tr.done .c-desc, tr.done .c-where{text-decoration:line-through;color:#98928a}
+  tr.done .c-title::after{content:" 已完成";color:var(--ok);font-size:11px;font-weight:700;text-decoration:none;margin-left:6px}
+  tr.dropped .c-title, tr.dropped .c-desc{text-decoration:line-through;color:#b3ada4}
+  tr.dropped .c-title::after{content:" 已划掉";color:var(--muted);font-size:11px;text-decoration:none;margin-left:6px}
+  .mini{border:0;background:transparent;cursor:pointer;color:#a9a39a;font-size:15px;line-height:1;padding:2px 4px}
+  .mini:hover{color:var(--stop)}
+
+  .pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap}
+  .pill.ok{background:var(--okbg);color:var(--ok)}
+  .pill.todo{background:#f0ece2;color:#6b6660}
+  .pill.stop{background:var(--warnbg);color:var(--warn)}
+  .pill.hard{background:var(--stopbg);color:var(--stop)}
+
+  /* ---------- 卡点填空 ---------- */
+  .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px}
+  .field{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fdfcf9}
+  .field.done-field{background:var(--okbg);border-color:#c9dccd}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:2px}
+  .field .hint{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .field input{width:100%;min-width:0}
+  .field .row{display:flex;gap:8px;align-items:center}
+
+  @media (max-width:820px){ .fields{grid-template-columns:1fr} }
+
+  /* ---------- 其他 ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:820px){ .grid2{grid-template-columns:1fr} }
+  ul.plain{margin:0;padding-left:18px}
+  ul.plain li{margin:5px 0}
+  .flow{font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:2;background:#faf8f3;border:1px solid var(--line);border-radius:12px;padding:16px 18px;white-space:pre;overflow-x:auto}
+  .timeline{border-left:2px solid var(--line);padding-left:18px;margin:0;list-style:none}
+  .timeline li{position:relative;padding:0 0 16px}
+  .timeline li::before{content:"";position:absolute;left:-25px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .timeline b{display:block;font-size:13px}
+  .timeline span{color:var(--muted);font-size:13px}
+  footer{padding:30px 0 50px;color:var(--muted);font-size:12.5px}
+  .kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:11.5px;background:#fff}
+
+  @media print{
+    .toolbar,.no-print{display:none!important}
+    body{background:#fff}
+    .top{background:#fff;color:#000;border-bottom:1px solid #ccc}
+    .top .sub,.meta,.progress-txt{color:#333}
+    section.block{padding:14px 0;page-break-inside:avoid}
+    .card{break-inside:avoid}
+    table{min-width:0;font-size:11px}
+    th,td{padding:6px 8px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="tag">Execution Plan</div>
+    <h1>DSG 官网改版 · 执行计划</h1>
+    <p class="sub">以 2026-11-12 最后一次实际执行结果为准。这一份就是主文档：可以勾选、划掉、直接改字、当场填空，改完自动存在本机浏览器里。</p>
+    <div class="meta">
+      <span>版本 <b id="verLabel">v3.1</b></span>
+      <span>更新 <b>2026-11-12 18:40</b></span>
+      <span>范围 <b>26 个页面 / 8 批 / <span id="totalItems">—</span> 条</b></span>
+      <span>已完成第 1 批 + 当日补丁</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="progress-txt">总进度 <b id="pctTxt">0%</b> · 已完成 <b id="doneTxt">0</b> / <span id="allTxt">0</span> 条</div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <div class="wrap">
+    <button class="btn on" data-filter="all">全部</button>
+    <button class="btn" data-filter="todo">只看待办</button>
+    <button class="btn" data-filter="done">只看已完成</button>
+    <button class="btn" data-filter="stop">只看卡点</button>
+    <input type="search" id="q" placeholder="搜条目 / 文件 / 关键词…">
+    <button class="btn ghost" id="btnPrint">打印 / 存 PDF</button>
+    <button class="btn ghost" id="btnExportHTML">导出 HTML（带进度）</button>
+    <button class="btn ghost" id="btnBackup">备份数据</button>
+    <button class="btn ghost" id="btnRestore">恢复备份</button>
+    <button class="btn ghost" id="btnReset">重置</button>
+    <input type="file" id="fileRestore" accept=".json" hidden>
+    <span class="saved" id="savedTip">改动自动保存</span>
+  </div>
+</div>
+
+<main>
+
+<section class="block">
+  <div class="wrap">
+    <h2>一、现在到哪儿了<small>一句话版本</small></h2>
+    <p class="lead">第 1 批（地基）与第 1 批补丁已交付，共 24 条：你验收时指出「点谁都进金融峰会」「标题词中腰断」，连带查出首页卡标题隐形、月历溢出、页脚错位、卡片灰字三种说法，都已修完并用本机浏览器实渲染复验。排版方向你今天拍了 D+A（宋体标题 + 黑体正文 + 松行距），已全站落地，见 N-19~N-23。第 2 批还剩 9 条待办，其中 2 条卡住：宋体字体要自托管（需要你点头下载字体文件）、联系页那段副文是对内说明（需要你给口径）。第 3 批（活动）已按 11-06 评审做完：五分类、每类精选、年度 12 格、月份弹层、年份切换全部落地，只剩「月度海报」等运营出图；第 6 批仍卡在「后台技术路线」。</p>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head"><h3>已经改完的（无需再动）</h3><span class="cnt" id="doneCnt">—</span></div>
+        <div class="table-scroll">
+          <table style="min-width:520px">
+            <thead><tr><th style="width:120px">类别</th><th>结论</th></tr></thead>
+            <tbody>
+              <tr><td>字号阶梯</td><td>详情页与全站 H1 已收到 48px，详情首屏 40px，字阶 token 同步；层级倒挂（2-10）仍待第 2 批处理</td></tr>
+              <tr><td>卡片对齐</td><td>标签吸底 + 按钮让出 auto，三卡标签与按钮已同一水平线（首页三卡实测）</td></tr>
+              <tr><td>页脚</td><td>两栏垂直居中已生效；结构统一（2-11）留到第 2 批</td></tr>
+              <tr><td>详情页取数</td><td>日历页 60 条、首页 3 条链接全部带 id；四场活动实测标题与配图各不相同</td></tr>
+              <tr><td>标题断行</td><td>60 场标题统一走语义断行规则，不再词中腰断</td></tr>
+              <tr><td>回归测试</td><td>162 / 169，与改动前一致，无新增失败</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>需要你拍板或给料的</h3><span class="cnt">7 项</span></div>
+        <div class="table-scroll">
+          <table style="min-width:520px">
+            <thead><tr><th style="width:130px">卡点</th><th style="width:78px">卡住哪批</th><th>要什么</th></tr></thead>
+            <tbody>
+              <tr><td>五分类官方叫法</td><td><span class="pill ok">已落地</span></td><td>按 11-06 销售原话落地为 5 类：年度峰会 · 城市沙龙 · 精英论坛 · 闭门会 · 外部承办，62 场已贴好标签。默认认为这套名字可用；要改名的话只改 content/events.json 的 categoryLabel 与导航文案</td></tr>
+              <tr><td>后台技术路线</td><td><span class="pill hard">第 6 批</span></td><td>TECH_DECISIONS 写"不做 CMS"，后来又说 Directus，两份决定冲突</td></tr>
+              <tr><td>真实配图 / 海报</td><td><span class="pill stop">2-7 / 第 7 批</span></td><td>首页 3 张 AI 模块图换现场照；Banner 要 3~5 张轮播 + 每场 1 张</td></tr>
+              <tr><td>ICP 备案号</td><td><span class="pill stop">2-8</span></td><td>页脚现在是占位注释，没号不能上线</td></tr>
+              <tr><td>新联系方式</td><td><span class="pill stop">5-15~5-18</span></td><td>地址/电话/邮箱是旧老板的，还有公众号二维码</td></tr>
+              <tr><td>真实议程 / 嘉宾头像</td><td><span class="pill stop">第 4 批</span></td><td>现在三段文案 60 场一模一样；63 位嘉宾无头像</td></tr>
+              <tr><td>断链兜底策略</td><td><span class="pill stop">N-9</span></td><td>id 对不上时：回落到第一场，还是显示提示页</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>二、卡点填空<small>直接在这里写答案，写完我就按你写的开工</small></h2>
+    <p class="lead">填完自动保存。右边的小勾表示这条已经给了答案，不用再问。</p>
+    <div class="card">
+      <div class="fields" id="fields"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>三、批次总览<small>条目数和工时都由下面的明细自动统计，不再手填</small></h2>
+    <p class="lead">原文档手写的「63 条 / 56 条」与实际列出的条目对不上，这里改为按明细实时计数。</p>
+    <div class="card">
+      <div class="table-scroll">
+        <table style="min-width:820px">
+          <thead>
+            <tr>
+              <th style="width:52px">批</th><th style="width:210px">名称</th>
+              <th style="width:76px">条目</th><th style="width:96px">已完成</th>
+              <th style="width:96px">预估工时</th><th>状态与说明</th>
+            </tr>
+          </thead>
+          <tbody id="overview"></tbody>
+          <tfoot>
+            <tr style="background:#faf8f3;font-weight:800">
+              <td colspan="2">合计</td>
+              <td id="sumItems">—</td><td id="sumDone">—</td><td id="sumHours">—</td>
+              <td id="sumState">—</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>编号怎么读<small>两套编号各管一件事，不是一回事</small></h2>
+    <p class="lead">同一条改动身上会同时挂两个号，例：<b>3-1</b> 就是 <b>E-01</b>。前面的批次号回答「什么时候做」，后面的模块码回答「这是哪一页的毛病」。搞混了会觉得编号重复，其实是两个坐标轴。</p>
+
+    <div class="grid2" style="align-items:start">
+      <div class="card">
+        <div class="card-head"><h3>批次号 <span class="chip">x-y</span></h3></div>
+        <table>
+          <tbody>
+            <tr><td style="width:64px"><b>x</b></td><td>第几批做（1~7，按施工顺序排；1b 是第 1 批的当日验收补丁）</td></tr>
+            <tr><td><b>y</b></td><td>该批里的第几条，按你在页面上看到的行序，从 1 起连号</td></tr>
+            <tr><td><b>例</b></td><td><b>4-3</b> = 第 4 批 · 第 3 条 = 活动详情页的 D-03「三类信息分行」</td></tr>
+          </tbody>
+        </table>
+        <p class="gray">批次号会变：条目调换批次时，批次号跟着改；模块码永远不变。</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>模块码 <span class="chip">字母-序号</span></h3></div>
+        <table>
+          <tbody>
+            <tr><td style="width:64px"><b>字母</b></td><td>问题归属的页面或类别，见下表</td></tr>
+            <tr><td><b>序号</b></td><td>在该页面里从上往下数的顺序（首屏 → 中部 → 页脚）</td></tr>
+            <tr><td><b>例</b></td><td><b>E-03</b> = 活动页 · 第 3 处 = 日历要从月历改成年度 12 格</td></tr>
+          </tbody>
+        </table>
+        <p class="gray">字母码来自《需求对齐清单-v2》，是按销售原话逐条落下来的原始编号，所以顺序跟录音时间走，不跟页面走。</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="card-head"><h3>字母表（10 个前缀）</h3><span class="cnt">55 个定义 / 53 个进计划</span></div>
+      <div class="table-scroll">
+        <table style="min-width:640px">
+          <thead><tr><th style="width:56px">码</th><th style="width:150px">对应哪一页</th><th style="width:96px">清单里定义</th><th>覆盖什么</th></tr></thead>
+          <tbody>
+            <tr><td><b class="mono">G</b></td><td>全站通用</td><td>3 条</td><td>不属于某一页的通病：中段留白、空留白、页面里混进对内说的话</td></tr>
+            <tr><td><b class="mono">H</b></td><td>① 首页 <span class="gray">Home</span></td><td>9 条</td><td>首屏标题/长文/数据、业务卡、近期活动取数、页脚</td></tr>
+            <tr><td><b class="mono">E</b></td><td>② 活动 <span class="gray">Events</span></td><td>8 条</td><td>分类、层级、年度 12 格日历、年份切换、月度海报、精选</td></tr>
+            <tr><td><b class="mono">D</b></td><td>③ 活动详情 <span class="gray">Detail</span></td><td>11 条</td><td>首屏字号与断句、信息分层、议程、嘉宾、合作墙、往届</td></tr>
+            <tr><td><b class="mono">A</b></td><td>④ 供应链 AI 专区 <span class="gray">AI</span></td><td>4 条</td><td>归属、配图、删后台说明、表单兜底</td></tr>
+            <tr><td><b class="mono">I</b></td><td>⑤ 行业洞察 <span class="gray">Insights</span></td><td>4 条</td><td>栏目标识、内容缺口、空按钮</td></tr>
+            <tr><td><b class="mono">B</b></td><td>⑥ 关于 DSG <span class="gray">Brand</span></td><td>4 条</td><td>愿景、配色、高层背景、以排版为主</td></tr>
+            <tr><td><b class="mono">C</b></td><td>⑦ 联系我们 <span class="gray">Contact</span></td><td>7 条</td><td>合并一面、报名框、入口放大、商务联系人、公众号视频号</td></tr>
+            <tr><td><b class="mono">K</b></td><td>后台 <span class="gray">Console</span></td><td>5 条</td><td>两级角色、运营四件事、不做批量导入、删总览、历史活动</td></tr>
+            <tr><td><b class="mono">N</b></td><td><b>不在清单里</b> <span class="gray">New</span></td><td>无定义</td><td>施工中新冒出来的问题（你验收时指出、或我自查发现），只在执行计划里有</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:14px;align-items:start">
+      <div class="card" style="min-width:0">
+        <div class="card-head"><h3>92 条是怎么构成的</h3></div>
+        <div class="table-scroll">
+        <table style="min-width:0">
+          <tbody>
+            <tr><td style="width:120px"><b>53 条</b></td><td>字母码，直接继承《需求对齐清单-v2》的原始编号</td></tr>
+            <tr><td><b>17 条</b></td><td><b class="mono">N-7~N-23</b>，施工中新发现，只有 N 码没有批次外编号</td></tr>
+            <tr><td><b>22 条</b></td><td>只有批次号、没有字母码：第 1 批 7 条（1-1~1-7）、第 2 批 2-10~2-13、第 6 批 6-6~6-9、第 7 批 7-1~7-7。这四组是纯技术活或新需求，清单里原本没有对应项</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="card" style="min-width:0">
+        <div class="card-head"><h3>三处编号不整齐（如实说明）</h3></div>
+        <div class="table-scroll">
+        <table style="min-width:0">
+          <tbody>
+            <tr><td style="width:86px"><b class="mono">H-04</b></td><td>清单里有、计划里没排：缺「我们是咨询公司」这句的落点，要等郭总口径 → 属漏排，第 5 批补</td></tr>
+            <tr><td><b class="mono">I-02</b></td><td>清单里有、计划里没有：洞察页归属郭总，放报告还是文章没定 → 故意不排，等郭总</td></tr>
+            <tr><td><b class="mono">N-1~N-6</b></td><td>根本没出现：第 1 批那 7 条当时只按 1-1~1-7 记，N 码从 N-7 才开始 → 两套编号在第一批混用过</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="gray">为什么不重排成一套连续编号：你的勾选进度是按键存进浏览器的，改编号等于把已完成状态全部清零。宁可留跳号，也不动号。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>编号总表<small>55 个字母码 + 17 个 N 码，一条一行，配改动前截图</small></h2>
+    <p class="lead">上一节讲的是「编号怎么读」，这一节是<b>每个编号到底指哪一处</b>。同一行里能同时看到五件事：这处问题在哪个区块、原来什么样、要改成什么样、排在第几批第几条、现在什么状态。截图取自 <code>_对齐清单图/</code>，拍的是<b>改动之前</b>的原样——灰字「现在」说的就是这个。</p>
+    <div class="cm-idx">
+      <a href="#LG"><b>G</b>全站通用 · 3</a>
+      <a href="#LH"><b>H</b>① 首页 · 9</a>
+      <a href="#LE"><b>E</b>② 活动 · 8</a>
+      <a href="#LD"><b>D</b>③ 活动详情 · 11</a>
+      <a href="#LA"><b>A</b>④ 供应链 AI 专区 · 4</a>
+      <a href="#LI"><b>I</b>⑤ 行业洞察 · 4</a>
+      <a href="#LB"><b>B</b>⑥ 关于 DSG · 4</a>
+      <a href="#LC"><b>C</b>⑦ 联系我们 · 7</a>
+      <a href="#LK"><b>K</b>后台 Console · 5</a>
+      <a href="#LN"><b>N</b>施工新增 · 17</a>
+    </div>
+    <div class="cm-legend">
+      <span class="cm-leg"><span class="pill ok">已改完</span>落地并复验过</span>
+      <span class="cm-leg"><span class="pill todo">待办</span>排进批次，还没开工</span>
+      <span class="cm-leg"><span class="pill stop">卡点</span>排进去了，但要你先拍板或给素材</span>
+      <span class="cm-leg"><span class="pill miss">未排</span>清单里有、计划里没有对应条目</span>
+    </div>
+
+    <div class="cm-grp" id="LG"><b>G</b> 全站通用<span>3 条　落点 不属于某一页的通病</span></div>
+    <div class="table-scroll cm-scroll">
+      <table class="cm-table"><thead><tr><th class="cm-code">编号</th><th class="cm-where">哪一页 / 哪一块</th><th class="cm-title">问题一句话</th><th class="cm-diff">现在什么样 → 要改成什么</th><th class="cm-plan">计划位置</th><th class="cm-status">状态</th><th class="cm-shot">当时截图</th></tr></thead><tbody>
+        <tr><td class="cm-code">G-01</td><td class="cm-where">全站通用<span class="cm-f">不属于某一页的通病</span></td><td class="cm-title">页面「中间太宽、展示墙太小、颜色跟 KV 不搭」</td><td class="cm-diff"><span class="cm-k">现在</span>深炭色 + 金色体系；首屏大图压了一层遮罩<br><span class="cm-k">改成</span>她说的是三件事：正文栏宽要收、配图展示墙要放大、主色改深蓝。 但这条跟你当场说的「颜色是固定的不许改」直接对撞——见下面 D-01，必须先定。<details class="cm-org"><summary>销售原话</summary><p>它这个里面中间是不是太宽了？然后压缩这旁边这展示墙，是不是太小了？ 还是它这个颜色不好看，你发现吗？跟 KV 也不搭。 就深蓝那种，对啊，就很好看。前面为什么要再糊一层？〔销售 + 运营 00:50:25–00:50:50〕</p></details></td><td class="cm-plan"><b class="mono">5-19</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"></td></tr>
+        <tr><td class="cm-code">G-02</td><td class="cm-where">全站通用<span class="cm-f">不属于某一页的通病</span></td><td class="cm-title">页面下方大段留白，是为了摆桌子</td><td class="cm-diff"><span class="cm-k">现在</span>多处区块之间留了大块空白，看起来空<br><span class="cm-k">改成</span>洽谈区随便靠墙摆桌，不为摆桌留空。这条我可以直接改，不依赖任何人。<details class="cm-org"><summary>销售原话</summary><p>他下面不要留这个太多了，好像不好看。 如果只是为了前面那个桌子摆在前面留那个空，导致这个画面很丑……人自己站过去站中间就好了。〔销售 00:46:27–00:46:59〕</p></details></td><td class="cm-plan"><b class="mono">5-20</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"></td></tr>
+        <tr><td class="cm-code">G-03</td><td class="cm-where">全站通用<span class="cm-f">不属于某一页的通病</span></td><td class="cm-title">页面上写着给工程师看的话</td><td class="cm-diff"><span class="cm-k">现在</span>例：「未来后台可以维护应用场景、绑定案例、绑定视频和预约表单」「正式版本中，这里的表单可以按类型进入不同后台队列」「详情页后续可绑定真实现场照片」<br><span class="cm-k">改成</span>全站清理这类施工说明。它们原本是你自己的备注，现在露在客户面前。这条不依赖任何人，能直接做。<details class="cm-org"><summary>销售原话</summary><p>没有人提这条，但这是「粗糙」最具体的一处。郭总 9/17 原话：没有人网站做成这个样子。</p></details></td><td class="cm-plan"><b class="mono">2-9</b><span class="cm-f">第 2 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"></td></tr>
+      </tbody></table>
+    </div>
+    <div class="cm-grp" id="LH"><b>H</b> ① 首页<span>9 条　落点 index.html</span></div>
+    <div class="table-scroll cm-scroll">
+      <table class="cm-table"><thead><tr><th class="cm-code">编号</th><th class="cm-where">哪一页 / 哪一块</th><th class="cm-title">问题一句话</th><th class="cm-diff">现在什么样 → 要改成什么</th><th class="cm-plan">计划位置</th><th class="cm-status">状态</th><th class="cm-shot">当时截图</th></tr></thead><tbody>
+        <tr><td class="cm-code">H-01</td><td class="cm-where">① 首页 › 第一屏<span class="cm-f">index.html</span></td><td class="cm-title">主标题回答不了「这家公司做什么」</td><td class="cm-diff"><span class="cm-k">现在</span>「以活动连接产业 / 以AI重构供应链」——两句口号，只提了活动和 AI，行业洞察整个没出现<br><span class="cm-k">改成</span>要变成业务陈述，不是口号。但改成什么，取决于「咨询」这层身份放不放进去（见 H-04），先等郭总。<details class="cm-org"><summary>销售原话</summary><p>首页就是看一下我们公司具体的业务能做什么，对吧？〔销售 00:35:08〕</p></details></td><td class="cm-plan"><b class="mono">2-1</b><span class="cm-f">第 2 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/01-home-hero.webp" target="_blank"><img src="_对齐清单图/01-home-hero.webp" alt="H-01" loading="lazy"></a><div class="cm-cap">① 首屏 导航 / 主标题两行 / 95 字正文…</div></td></tr>
+        <tr><td class="cm-code">H-02</td><td class="cm-where">① 首页 › 第一屏<span class="cm-f">index.html</span></td><td class="cm-title">首屏正文一段 95 个字</td><td class="cm-diff"><span class="cm-k">现在</span>「DSG 数创时代围绕年度峰会和城市会议分享"全球化与创新"，通过"精英六人谈"深度碰撞思想…」<br><span class="cm-k">改成</span>压到一到两句。删掉「精英六人谈」这类只有内部才懂的名词。<details class="cm-org"><summary>销售原话</summary><p>现在还有谁会去看大段的文字吗？短视频时代，还有谁会去看那么长段的文字？〔销售 00:20:48〕</p></details></td><td class="cm-plan"><b class="mono">2-2</b><span class="cm-f">第 2 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/01-home-hero.webp" target="_blank"><img src="_对齐清单图/01-home-hero.webp" alt="H-02" loading="lazy"></a><div class="cm-cap">① 首屏 导航 / 主标题两行 / 95 字正文…</div></td></tr>
+        <tr><td class="cm-code">H-03</td><td class="cm-where">① 首页 › 第一屏<span class="cm-f">index.html</span></td><td class="cm-title">四个数字不是客户想看的数字</td><td class="cm-diff"><span class="cm-k">现在</span>四个已核实的数字（"约"字已清干净）<br><span class="cm-k">改成</span>口径从「覆盖多少行业」换成「多少人参会、什么级别、总监以上占比」。具体用哪几个数，要销售给。<details class="cm-org"><summary>销售原话</summary><p>你最好在首页可以直接体现出那个参会的嘉宾有多少，就是用个大概数字，就几百家。〔运营 Kimi 00:16:30〕</p></details></td><td class="cm-plan"><b class="mono">2-3</b><span class="cm-f">第 2 批</span></td><td class="cm-status"><span class="pill stop">卡点</span></td><td class="cm-shot"><a href="_对齐清单图/01-home-hero.webp" target="_blank"><img src="_对齐清单图/01-home-hero.webp" alt="H-03" loading="lazy"></a><div class="cm-cap">① 首屏 导航 / 主标题两行 / 95 字正文…</div></td></tr>
+        <tr><td class="cm-code">H-04</td><td class="cm-where">① 首页 › 三块业务卡<span class="cm-f">index.html</span></td><td class="cm-title">「我们是咨询公司」这句话，全站没有落点</td><td class="cm-diff"><span class="cm-k">现在</span>三张卡分别是活动、洞察、AI。没有任何一处提到咨询、合伙人、外部专家。<br><span class="cm-k">改成</span>这是她用来区别于会务公司的唯一理由。但加第四张卡等于改框架。 折中：卡不动，在「关于 DSG」页补上核心高层和合伙人背景，作为证据。<details class="cm-org"><summary>销售原话</summary><p>我们肯定也是一家咨询公司。除了办活动的运营执行能力很强以外，实际上我们是懂这个行业的。 我们的合伙人或者 partner，不一定是我们公司内部的人，可能是合作的一些行业专家老师。 所以我们会比其他会务公司更懂客户的需求。〔销售 00:08:44–00:09:15（本场最重要的一段）〕</p></details></td><td class="cm-plan"><span class="cm-f">计划里没有</span></td><td class="cm-status"><span class="pill miss">未排</span></td><td class="cm-shot"><a href="_对齐清单图/02-home-biz.webp" target="_blank"><img src="_对齐清单图/02-home-biz.webp" alt="H-04" loading="lazy"></a><div class="cm-cap">② 业务架构 A 活动生态 / I 行业洞察 / A…</div></td></tr>
+        <tr><td class="cm-code">H-05</td><td class="cm-where">① 首页 › 近期活动<span class="cm-f">index.html</span></td><td class="cm-title">三张卡 → 只留一场，还是时间最近那场</td><td class="cm-diff"><span class="cm-k">现在</span>横排三张活动卡，信息量平均摊开<br><span class="cm-k">改成</span>三张收成一张主推：11 月 13 日那场。做成有分量的版面，不是一排小卡。背景图要能换 → 后台必须支持替换。<details class="cm-org"><summary>销售原话</summary><p>最近的活动，他会放在首页。 就比如跟这个时间最接近的一个活动。 会不断地去更换这个背景。〔销售 00:14:48–00:15:00〕</p></details></td><td class="cm-plan"><b class="mono">2-4</b><span class="cm-f">第 2 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/03-home-events.webp" target="_blank"><img src="_对齐清单图/03-home-events.webp" alt="H-05" loading="lazy"></a><div class="cm-cap">③ 近期活动 横排三张卡，第一张是 8 月 20 日…</div></td></tr>
+        <tr><td class="cm-code">H-06</td><td class="cm-where">① 首页 › 近期活动<span class="cm-f">index.html</span></td><td class="cm-title">首推的是已经办完的场次</td><td class="cm-diff"><span class="cm-k">现在</span>第一张卡是「金融峰会 · 8月20日周四 · 上海」，标签写着「已存档」<br><span class="cm-k">改成</span>首推按日期排序取最近的未过期场次；过期的不进首屏。<details class="cm-org"><summary>销售原话</summary><p>就不需要把他们已存档放在最前面。你就写个 2026 8 20 跟 21，我估计都不会有人去看那个报名情况了，肯定都过了。〔运营 Kimi 00:16:48〕</p></details></td><td class="cm-plan"><b class="mono">2-5</b><span class="cm-f">第 2 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/03-home-events.webp" target="_blank"><img src="_对齐清单图/03-home-events.webp" alt="H-06" loading="lazy"></a><div class="cm-cap">③ 近期活动 横排三张卡，第一张是 8 月 20 日…</div></td></tr>
+        <tr><td class="cm-code">H-07</td><td class="cm-where">① 首页 › 近期活动<span class="cm-f">index.html</span></td><td class="cm-title">「已存档」这个状态不该存在</td><td class="cm-diff"><span class="cm-k">现在</span>卡片右上角标「已存档」<br><span class="cm-k">改成</span>删掉「已存档 / 已结束」这类状态词，直接写年份和日期，客户自己判断。<details class="cm-org"><summary>销售原话</summary><p>你加个年份就不需要什么已存档，那自己也知道过时间了。〔运营 Kimi 00:22:12〕</p></details></td><td class="cm-plan"><b class="mono">2-6</b><span class="cm-f">第 2 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/03-home-events.webp" target="_blank"><img src="_对齐清单图/03-home-events.webp" alt="H-07" loading="lazy"></a><div class="cm-cap">③ 近期活动 横排三张卡，第一张是 8 月 20 日…</div></td></tr>
+        <tr><td class="cm-code">H-08</td><td class="cm-where">① 首页 › 近期活动<span class="cm-f">index.html</span></td><td class="cm-title">活动配图还是 AI 生成的</td><td class="cm-diff"><span class="cm-k">现在</span>卡片图用的是 AI 生成图，三场活动的图观感接近<br><span class="cm-k">改成</span>换成真实现场照片 + 每期真实 KV。这条不是技术问题，是素材问题：要拿到照片才能做。<details class="cm-org"><summary>销售原话</summary><p>我认为是不是可以用我们真实的照片？ 真实的照片和真实的 KV 至少，就是每一期活动的 KV。〔销售 00:12:36–00:12:46〕 我现在就感觉整体的这个主题色占得太满了，看上去都差不多。〔运营 Kimi 00:12:47〕</p></details></td><td class="cm-plan"><b class="mono">2-7</b><span class="cm-f">第 2 批</span></td><td class="cm-status"><span class="pill stop">卡点</span></td><td class="cm-shot"><a href="_对齐清单图/03-home-events.webp" target="_blank"><img src="_对齐清单图/03-home-events.webp" alt="H-08" loading="lazy"></a><div class="cm-cap">③ 近期活动 横排三张卡，第一张是 8 月 20 日…</div></td></tr>
+        <tr><td class="cm-code">H-09</td><td class="cm-where">① 首页 › 页脚<span class="cm-f">index.html</span></td><td class="cm-title">页脚没有地址、电话、邮箱、备案号</td><td class="cm-diff"><span class="cm-k">现在</span>只有「DSG 数创时代 · 活动生态、行业洞察与供应链AI」＋「活动日历 / 联系我们」＋版权行<br><span class="cm-k">改成</span>补：公司全称、地址、总机、商务邮箱、公众号/视频号二维码位、ICP 备案号位。具体值等销售会后发（她答应留她本人邮箱和电话）。<details class="cm-org"><summary>销售原话</summary><p>页脚本身会上没细讲，但联系信息在会上被点名：地址邮箱电话都是从之前老老板的那个。〔00:39:16〕</p></details></td><td class="cm-plan"><b class="mono">2-8</b><span class="cm-f">第 2 批</span></td><td class="cm-status"><span class="pill stop">卡点</span></td><td class="cm-shot"><a href="_对齐清单图/04-home-footer.webp" target="_blank"><img src="_对齐清单图/04-home-footer.webp" alt="H-09" loading="lazy"></a><div class="cm-cap">④ 页脚 现在只有一行 slogan、两个链接、一行…</div></td></tr>
+      </tbody></table>
+    </div>
+    <div class="cm-grp" id="LE"><b>E</b> ② 活动<span>8 条　落点 events.html</span></div>
+    <div class="table-scroll cm-scroll">
+      <table class="cm-table"><thead><tr><th class="cm-code">编号</th><th class="cm-where">哪一页 / 哪一块</th><th class="cm-title">问题一句话</th><th class="cm-diff">现在什么样 → 要改成什么</th><th class="cm-plan">计划位置</th><th class="cm-status">状态</th><th class="cm-shot">当时截图</th></tr></thead><tbody>
+        <tr><td class="cm-code">E-01</td><td class="cm-where">② 活动 › 首屏与分类<span class="cm-f">events.html</span></td><td class="cm-title">分类只有 3 类，缺 2 类</td><td class="cm-diff"><span class="cm-k">现在</span>年度峰会 / 城市会议 / 精英六人谈 —— 3 类<br><span class="cm-k">改成</span>扩到 5 类：年度峰会 / 城市沙龙 / 精英论坛 / 闭门会 / 外部承办（金融科技产业联盟、扬子江药业那种）。 「精英六人谈」是品牌名，别删，放在「闭门会」下面当子项。<details class="cm-org"><summary>销售原话</summary><p>年度峰会、城市沙龙、精英论坛、闭门会，然后还有一些就是外部承办的一些活动，至少活动类型是这些。〔销售 00:13:52〕 就是还要加一类，外部承办。〔00:14:10〕</p></details></td><td class="cm-plan"><b class="mono">3-1</b><span class="cm-f">第 3 批</span></td><td class="cm-status"><span class="pill ok">已完成</span></td><td class="cm-shot"><a href="_对齐清单图/05-ev-hero.webp" target="_blank"><img src="_对齐清单图/05-ev-hero.webp" alt="E-01" loading="lazy"></a><div class="cm-cap">① 活动页首屏 「从年度峰会到闭门深聊，构建 DSG…</div></td></tr>
+        <tr><td class="cm-code">E-02</td><td class="cm-where">② 活动 › 首屏与分类<span class="cm-f">events.html</span></td><td class="cm-title">分类层级不够，活动一多就乱</td><td class="cm-diff"><span class="cm-k">现在</span>一级：活动页；二级：3 个类型标签；没有三级<br><span class="cm-k">改成</span>三级：类型 → 子类 → 单场。二级做成进页面后的筛选条（不要塞进下拉，鼠标要悬停两次）。<details class="cm-org"><summary>销售原话</summary><p>我觉得这个活动的归类做得不是很好，因为活动越来越多之后，你肯定要想怎么给它归类。 他如果活动太多的话，可能他就会分三级菜单了。〔销售 00:17:16–00:17:38〕</p></details></td><td class="cm-plan"><b class="mono">3-2</b><span class="cm-f">第 3 批</span></td><td class="cm-status"><span class="pill ok">已完成</span></td><td class="cm-shot"><a href="_对齐清单图/05-ev-hero.webp" target="_blank"><img src="_对齐清单图/05-ev-hero.webp" alt="E-02" loading="lazy"></a><div class="cm-cap">① 活动页首屏 「从年度峰会到闭门深聊，构建 DSG…</div></td></tr>
+        <tr><td class="cm-code">E-03</td><td class="cm-where">② 活动 › 日历（这一处改动最大）<span class="cm-f">events.html</span></td><td class="cm-title">月历 → 年度 12 格</td><td class="cm-diff"><span class="cm-k">现在</span>单月月历（7 列 × 5 行），只显示当前月<br><span class="cm-k">改成</span>改成 12 个格子（1–12 月），每格显示：该月几场 + 什么类型 + 一句话。不要再用日期格标活动。<details class="cm-org"><summary>销售原话</summary><p>我不认为你用具体的时间去标，我认为你可以按月份，比如说今年的 12 个月。 每个月里面的几场活动体现在这个框里就好了，而不是说一个月这一个大面，而是一年这一个大面。〔销售 00:27:48–00:28:05〕</p></details></td><td class="cm-plan"><b class="mono">3-3</b><span class="cm-f">第 3 批</span></td><td class="cm-status"><span class="pill ok">已完成</span></td><td class="cm-shot"><a href="_对齐清单图/06-ev-calendar.webp" target="_blank"><img src="_对齐清单图/06-ev-calendar.webp" alt="E-03" loading="lazy"></a><div class="cm-cap">② 现在的日历 按月显示一个月，日期格里塞满活动标注…</div></td></tr>
+        <tr><td class="cm-code">E-04</td><td class="cm-where">② 活动 › 日历（这一处改动最大）<span class="cm-f">events.html</span></td><td class="cm-title">三级点击链路：月份 → 该月活动 → 月度海报</td><td class="cm-diff"><span class="cm-k">现在</span>点日期没有弹层，只能看列表<br><span class="cm-k">改成</span>链路定死三层：12 格 → 点月份弹出该月活动清单（日期/主题/行业/地点）→ 点「详情」跳月度海报。<details class="cm-org"><summary>销售原话</summary><p>他如果想要去具体看，就点开这个月份……弹出来，具体这个月份这些活动的基本情况就结束了。 这个活动详情点开看，海报跳出来。 你可以设计一个按钮，点击详情。〔销售 00:28:39–00:34:43〕</p></details></td><td class="cm-plan"><b class="mono">3-4</b><span class="cm-f">第 3 批</span></td><td class="cm-status"><span class="pill ok">已完成</span></td><td class="cm-shot"><a href="_对齐清单图/06-ev-calendar.webp" target="_blank"><img src="_对齐清单图/06-ev-calendar.webp" alt="E-04" loading="lazy"></a><div class="cm-cap">② 现在的日历 按月显示一个月，日期格里塞满活动标注…</div></td></tr>
+        <tr><td class="cm-code">E-05</td><td class="cm-where">② 活动 › 日历（这一处改动最大）<span class="cm-f">events.html</span></td><td class="cm-title">年份要能切 24 / 25 / 26 / 27</td><td class="cm-diff"><span class="cm-k">现在</span>没有年份切换<br><span class="cm-k">改成</span>日历上方加年份切换，往季和未来排期都能看。<details class="cm-org"><summary>销售原话</summary><p>历史年份他自己可以去挑嘛，26 年 27 年，他可以去选年份，可以选月份。〔销售 00:33:23〕</p></details></td><td class="cm-plan"><b class="mono">3-5</b><span class="cm-f">第 3 批</span></td><td class="cm-status"><span class="pill ok">已完成</span></td><td class="cm-shot"><a href="_对齐清单图/06-ev-calendar.webp" target="_blank"><img src="_对齐清单图/06-ev-calendar.webp" alt="E-05" loading="lazy"></a><div class="cm-cap">② 现在的日历 按月显示一个月，日期格里塞满活动标注…</div></td></tr>
+        <tr><td class="cm-code">E-06</td><td class="cm-where">② 活动 › 日历（这一处改动最大）<span class="cm-f">events.html</span></td><td class="cm-title">月度海报：一类新内容，现在完全没有</td><td class="cm-diff"><span class="cm-k">现在</span>没有任何月度海报<br><span class="cm-k">改成</span>后台要能按月上传一张海报图。素材：她已经做了 3 个月样例，在公司群，先拿到手当模板。<details class="cm-org"><summary>销售原话</summary><p>这个 AI 我看就是现在 AI 能给我做，比如这个月，他能把这个月的活动给我做一个海报，做的还挺好看的。 我这里做的是 3 个月的嘛，你其实可以一个月做一张。 我发到公司群里了。〔销售 00:28:53–00:31:03〕</p></details></td><td class="cm-plan"><b class="mono">3-6</b><span class="cm-f">第 3 批</span></td><td class="cm-status"><span class="pill stop">卡点</span></td><td class="cm-shot"><a href="_对齐清单图/06-ev-calendar.webp" target="_blank"><img src="_对齐清单图/06-ev-calendar.webp" alt="E-06" loading="lazy"></a><div class="cm-cap">② 现在的日历 按月显示一个月，日期格里塞满活动标注…</div></td></tr>
+        <tr><td class="cm-code">E-07</td><td class="cm-where">② 活动 › 活动列表<span class="cm-f">events.html</span></td><td class="cm-title">全量平铺 → 每类精选 1–2 场</td><td class="cm-diff"><span class="cm-k">现在</span>符合条件的活动全部出卡<br><span class="cm-k">改成</span>不是列表，是「每类一批代表作」。其余活动只进日历，不占版面。<details class="cm-org"><summary>销售原话</summary><p>每一种类型的活动挑 1~2 场，比如说 2 场 3 场，每一个类型的活动里面去挑几个有代表性的去展示一下它的细节就可以。〔销售 00:29:28〕 一种活动类型一批，这一批都在这一面展示下就结束了。〔00:36:13–00:36:29〕</p></details></td><td class="cm-plan"><b class="mono">3-7</b><span class="cm-f">第 3 批</span></td><td class="cm-status"><span class="pill ok">已完成</span></td><td class="cm-shot"><a href="_对齐清单图/07-ev-list.webp" target="_blank"><img src="_对齐清单图/07-ev-list.webp" alt="E-07" loading="lazy"></a><div class="cm-cap">③ 活动列表 全量平铺，每场一张卡、一张图、一段摘要…</div></td></tr>
+        <tr><td class="cm-code">E-08</td><td class="cm-where">② 活动 › 活动列表<span class="cm-f">events.html</span></td><td class="cm-title">不必每个活动都配 PDF 和照片</td><td class="cm-diff"><span class="cm-k">现在</span>每张卡都带图、摘要、标签、按钮<br><span class="cm-k">改成</span>只有选中的代表作做「厚」，其余做「薄」（一行字：年份 + 名称）。<details class="cm-org"><summary>销售原话</summary><p>我不需要每个活动都有一个 PDF，每个活动都有照片。其实我只要挑一两个有代表性的。 活动太多了，客户看的也头晕。不要跟 ACE 学，他们内容太多。〔销售 00:32:28–00:33:01〕</p></details></td><td class="cm-plan"><b class="mono">3-8</b><span class="cm-f">第 3 批</span></td><td class="cm-status"><span class="pill ok">已完成</span></td><td class="cm-shot"><a href="_对齐清单图/07-ev-list.webp" target="_blank"><img src="_对齐清单图/07-ev-list.webp" alt="E-08" loading="lazy"></a><div class="cm-cap">③ 活动列表 全量平铺，每场一张卡、一张图、一段摘要…</div></td></tr>
+      </tbody></table>
+    </div>
+    <div class="cm-grp" id="LD"><b>D</b> ③ 活动详情<span>11 条　落点 event-detail.html</span></div>
+    <div class="table-scroll cm-scroll">
+      <table class="cm-table"><thead><tr><th class="cm-code">编号</th><th class="cm-where">哪一页 / 哪一块</th><th class="cm-title">问题一句话</th><th class="cm-diff">现在什么样 → 要改成什么</th><th class="cm-plan">计划位置</th><th class="cm-status">状态</th><th class="cm-shot">当时截图</th></tr></thead><tbody>
+        <tr><td class="cm-code">D-01</td><td class="cm-where">③ 活动详情 › 首屏标题<span class="cm-f">event-detail.html</span></td><td class="cm-title">字号太大，标题被切在词中间</td><td class="cm-diff"><span class="cm-k">现在</span>「第四届 DSG 金融领袖峰会暨苏州农商行社区金融游学研讨会」跨三行，断点没有逻辑<br><span class="cm-k">改成</span>主标题字号下调一档；主标题大、下面信息小，形成层级。<details class="cm-org"><summary>销售原话</summary><p>他这个字太大了，这个画面有点大，这个字不好看，丑陋，需要重新去调。〔00:15:27〕 领袖峰会这个标题长一点、大一点，然后下面的可以小一点。〔运营 Kimi 00:15:44〕</p></details></td><td class="cm-plan"><b class="mono">4-1</b><span class="cm-f">第 4 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/08-dt-hero.webp" target="_blank"><img src="_对齐清单图/08-dt-hero.webp" alt="D-01" loading="lazy"></a><div class="cm-cap">① 详情首屏 标题被切成三行，「暨」后面断开</div></td></tr>
+        <tr><td class="cm-code">D-02</td><td class="cm-where">③ 活动详情 › 首屏标题<span class="cm-f">event-detail.html</span></td><td class="cm-title">断句要按语义，不是按字数</td><td class="cm-diff"><span class="cm-k">现在</span>整句连排，自动换行切在「苏州农商行社 / 区金融」这种位置<br><span class="cm-k">改成</span>两行：第一行「第四届 DSG 金融领袖峰会」（加粗），第二行「暨苏州农商行社区金融游学研讨会」（细体）。用强制换行控制，不靠自动折行。<details class="cm-org"><summary>销售原话</summary><p>比如说第四届 DS 金融领袖峰会，肯定是在同一行，不是应该给它断行。 继苏州农商行社区金融游学研讨会，这应该是下一行。 一行归一行。〔销售 00:16:11–00:16:24〕</p></details></td><td class="cm-plan"><b class="mono">4-2</b><span class="cm-f">第 4 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/08-dt-hero.webp" target="_blank"><img src="_对齐清单图/08-dt-hero.webp" alt="D-02" loading="lazy"></a><div class="cm-cap">① 详情首屏 标题被切成三行，「暨」后面断开</div></td></tr>
+        <tr><td class="cm-code">D-03</td><td class="cm-where">③ 活动详情 › 议程与信息分层<span class="cm-f">event-detail.html</span></td><td class="cm-title">别把三类信息堆成一段</td><td class="cm-diff"><span class="cm-k">现在</span>主题口号、参会人员、活动形式混在一块文字里<br><span class="cm-k">改成</span>拆成三行，每行「标签：内容」——主题口号 / 参会人员 / 活动形式。<details class="cm-org"><summary>销售原话</summary><p>你得有主题口号，然后参会人员信息，得有个冒号吧。 活动形式 day one、day two，这跟前面两个也是属于第三类信息。 你把这些东西都搭在一起，乱成一堆，根本就没人看。〔运营 Kimi + 销售 00:20:20–00:20:39〕</p></details></td><td class="cm-plan"><b class="mono">4-3</b><span class="cm-f">第 4 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/09-dt-agenda.webp" target="_blank"><img src="_对齐清单图/09-dt-agenda.webp" alt="D-03" loading="lazy"></a><div class="cm-cap">② 议程 + 适用人群与交流价值 右侧一块深色内容卡…</div></td></tr>
+        <tr><td class="cm-code">D-04</td><td class="cm-where">③ 活动详情 › 议程与信息分层<span class="cm-f">event-detail.html</span></td><td class="cm-title">议程是笼统的，不是真议程</td><td class="cm-diff"><span class="cm-k">现在</span>议程写的是「全天峰会围绕主题展开分论坛」这类概括<br><span class="cm-k">改成</span>换成真实议程（时间 + 环节 + 讲者）。这条要销售或运营提供原始议程表。<details class="cm-org"><summary>销售原话</summary><p>这议程需要拿真实的，不是这种笼统的。〔00:23:58〕</p></details></td><td class="cm-plan"><b class="mono">4-4</b><span class="cm-f">第 4 批</span></td><td class="cm-status"><span class="pill stop">卡点</span></td><td class="cm-shot"><a href="_对齐清单图/09-dt-agenda.webp" target="_blank"><img src="_对齐清单图/09-dt-agenda.webp" alt="D-04" loading="lazy"></a><div class="cm-cap">② 议程 + 适用人群与交流价值 右侧一块深色内容卡…</div></td></tr>
+        <tr><td class="cm-code">D-05</td><td class="cm-where">③ 活动详情 › 议程与信息分层<span class="cm-f">event-detail.html</span></td><td class="cm-title">「适用人群」字号比正文还小</td><td class="cm-diff"><span class="cm-k">现在</span>「适用人群和交流价值」这一栏正文字号明显小于其他区块<br><span class="cm-k">改成</span>字号提到和正文一致；内容改成 1 / 2 / 3 三条，能上图标就上图标。<details class="cm-org"><summary>销售原话</summary><p>你那个适用人群那个字也太小，比其他字都小。〔运营 Kimi 00:24:40〕</p></details></td><td class="cm-plan"><b class="mono">4-5</b><span class="cm-f">第 4 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/09-dt-agenda.webp" target="_blank"><img src="_对齐清单图/09-dt-agenda.webp" alt="D-05" loading="lazy"></a><div class="cm-cap">② 议程 + 适用人群与交流价值 右侧一块深色内容卡…</div></td></tr>
+        <tr><td class="cm-code">D-06</td><td class="cm-where">③ 活动详情 › 分享嘉宾<span class="cm-f">event-detail.html</span></td><td class="cm-title">嘉宾要头像，压得过虚</td><td class="cm-diff"><span class="cm-k">现在</span>只有文字名单，一列排下去<br><span class="cm-k">改成</span>卡片式：头像 + 人名 + 公司名。头像素材要销售提供。<details class="cm-org"><summary>销售原话</summary><p>在下面是分享嘉宾。头像下面放他的一个头像，然后下面放他的人名跟公司名嘛。〔销售 00:24:33〕</p></details></td><td class="cm-plan"><b class="mono">4-6</b><span class="cm-f">第 4 批</span></td><td class="cm-status"><span class="pill stop">卡点</span></td><td class="cm-shot"><a href="_对齐清单图/10-dt-mid.webp" target="_blank"><img src="_对齐清单图/10-dt-mid.webp" alt="D-06" loading="lazy"></a><div class="cm-cap">③ 分享嘉宾 一列人名 + 公司名，没有头像，版面很…</div></td></tr>
+        <tr><td class="cm-code">D-07</td><td class="cm-where">③ 活动详情 › 分享嘉宾<span class="cm-f">event-detail.html</span></td><td class="cm-title">「怎么证明来的是大咖」</td><td class="cm-diff"><span class="cm-k">现在</span>嘉宾只有名字，没有背书<br><span class="cm-k">改成</span>嘉宾卡上加企业 logo；或者整页放一面「合作过大企业 logo 墙」。素材由销售提供。<details class="cm-org"><summary>销售原话</summary><p>放一些大的企业 logo，大家都是牛逼的人放上去啊，大的合作过的。 这个可以我们来给你提供，但你要告诉我们这一趴放什么。〔销售 00:10:18–00:10:43〕</p></details></td><td class="cm-plan"><b class="mono">4-7</b><span class="cm-f">第 4 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/10-dt-mid.webp" target="_blank"><img src="_对齐清单图/10-dt-mid.webp" alt="D-07" loading="lazy"></a><div class="cm-cap">③ 分享嘉宾 一列人名 + 公司名，没有头像，版面很…</div></td></tr>
+        <tr><td class="cm-code">D-08</td><td class="cm-where">③ 活动详情 › 合作伙伴与收尾<span class="cm-f">event-detail.html</span></td><td class="cm-title">每场都放合作伙伴 → 合并成一面墙</td><td class="cm-diff"><span class="cm-k">现在</span>每个详情页底部单独一排主办/合作伙伴 logo<br><span class="cm-k">改成</span>详情页删掉这块；在活动页或关于页做一面统一合作伙伴墙。<details class="cm-org"><summary>销售原话</summary><p>我觉得每一场不用放单场的合作伙伴，你合作伙伴可以在最后一趴，比如说一个合作伙伴墙，全体现一下就结束了。 你不用每一场就体现一个合作伙伴，你就把所有的合作伙伴合并，弄个墙。 看起来更震撼。〔销售 00:25:54–00:26:12〕</p></details></td><td class="cm-plan"><b class="mono">4-8</b><span class="cm-f">第 4 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/11-dt-tail.webp" target="_blank"><img src="_对齐清单图/11-dt-tail.webp" alt="D-08" loading="lazy"></a><div class="cm-cap">④ 主办与合作伙伴 / 会后资料 每场单独放一排 l…</div></td></tr>
+        <tr><td class="cm-code">D-09</td><td class="cm-where">③ 活动详情 › 合作伙伴与收尾<span class="cm-f">event-detail.html</span></td><td class="cm-title">一面只放一张图，太单薄</td><td class="cm-diff"><span class="cm-k">现在</span>「现场图片与活动资产」一整面基本就是一张大图<br><span class="cm-k">改成</span>这一面改成 3–4 届的对比，每届一组：在哪办 / 多少人 / 来的人是谁 / 总监级别占比圆图 / 主题方案 / 活动形式 / 现场照片。<details class="cm-org"><summary>销售原话</summary><p>版面很大，但是几乎没内容，就那么一小块儿，就没必要，你不是浪费了吗？ 你这个就太单薄了。〔00:18:13–00:19:20〕</p></details></td><td class="cm-plan"><b class="mono">4-9</b><span class="cm-f">第 4 批</span></td><td class="cm-status"><span class="pill stop">卡点</span></td><td class="cm-shot"><a href="_对齐清单图/12-dt-scene.webp" target="_blank"><img src="_对齐清单图/12-dt-scene.webp" alt="D-09" loading="lazy"></a><div class="cm-cap">⑤ 现场图片与活动资产 一整面就一张大图，下面一个按…</div></td></tr>
+        <tr><td class="cm-code">D-10</td><td class="cm-where">③ 活动详情 › 合作伙伴与收尾<span class="cm-f">event-detail.html</span></td><td class="cm-title">「占比」用圆形图标，一个数字胜过一段话</td><td class="cm-diff"><span class="cm-k">现在</span>没有占比图表<br><span class="cm-k">改成</span>加圆形占比图 + 大数字。数据要销售给。<details class="cm-org"><summary>销售原话</summary><p>每一届你们可以做一个这种圆圆的图标，比如占比什么总监、什么级别占比多少，大家清清楚楚看出来。 气泡圈那种大的圆圈，直接用很大的数字代表这个活动的成果就行。〔销售 + 运营 00:18:55、00:23:08〕</p></details></td><td class="cm-plan"><b class="mono">4-10</b><span class="cm-f">第 4 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/12-dt-scene.webp" target="_blank"><img src="_对齐清单图/12-dt-scene.webp" alt="D-10" loading="lazy"></a><div class="cm-cap">⑤ 现场图片与活动资产 一整面就一张大图，下面一个按…</div></td></tr>
+        <tr><td class="cm-code">D-11</td><td class="cm-where">③ 活动详情 › 合作伙伴与收尾<span class="cm-f">event-detail.html</span></td><td class="cm-title">整页先大改，细节先别抠</td><td class="cm-diff"><span class="cm-k">现在</span>你当时在逐项问时间、地点、状态这些字段<br><span class="cm-k">改成</span>这条是给整个项目的排期指令：先交整页，再抠字段。别陷在单场字段里。<details class="cm-org"><summary>销售原话</summary><p>这些你都大改，改完之后再说里面还改什么。改完了我们觉得这一版 OK 的情况下，去里面改细节。 你现在说这里细节是没有意义的。你先拿出来给我们看个东西嘛。〔销售 00:23:24–00:23:50〕</p></details></td><td class="cm-plan"><b class="mono">4-11</b><span class="cm-f">第 4 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/12-dt-scene.webp" target="_blank"><img src="_对齐清单图/12-dt-scene.webp" alt="D-11" loading="lazy"></a><div class="cm-cap">⑤ 现场图片与活动资产 一整面就一张大图，下面一个按…</div></td></tr>
+      </tbody></table>
+    </div>
+    <div class="cm-grp" id="LA"><b>A</b> ④ 供应链 AI 专区<span>4 条　落点 supply-chain-ai.html</span></div>
+    <div class="table-scroll cm-scroll">
+      <table class="cm-table"><thead><tr><th class="cm-code">编号</th><th class="cm-where">哪一页 / 哪一块</th><th class="cm-title">问题一句话</th><th class="cm-diff">现在什么样 → 要改成什么</th><th class="cm-plan">计划位置</th><th class="cm-status">状态</th><th class="cm-shot">当时截图</th></tr></thead><tbody>
+        <tr><td class="cm-code">A-01</td><td class="cm-where">④ 供应链 AI 专区<span class="cm-f">supply-chain-ai.html</span></td><td class="cm-title">归属：郭总，与销售运营无关</td><td class="cm-diff"><span class="cm-k">现在</span>页面上是三个产品方向的案例陈列<br><span class="cm-k">改成</span>本场不定这一页。要单独约郭总，问三件事：卖哪几个产品、案例放几个、首页上这块占多大。<details class="cm-org"><summary>销售原话</summary><p>这个工业 AI 创新专区是郭总弄的。 是不是说要卖他那个 AI 产品？ 这个你自己跟他对嘛，跟我们都没有关系嘛。〔销售 + 运营 00:36:58–00:37:16〕</p></details></td><td class="cm-plan"><b class="mono">5-1</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/13-ai-hero.webp" target="_blank"><img src="_对齐清单图/13-ai-hero.webp" alt="A-01" loading="lazy"></a><div class="cm-cap">① 首屏 「用案例展示产品，用场景说服客户」</div></td></tr>
+        <tr><td class="cm-code">A-02</td><td class="cm-where">④ 供应链 AI 专区<span class="cm-f">supply-chain-ai.html</span></td><td class="cm-title">三个案例，同一张图</td><td class="cm-diff"><span class="cm-k">现在</span>需求预测 / 库存优化 / 物流调度 三张卡，配图完全一样<br><span class="cm-k">改成</span>要么给三张不同的图，要么改成不用图的列表样式。等郭总定产品形态。<details class="cm-org"><summary>销售原话</summary><p>没人提这条。但 9/17 郭总说过：不能拿 AI 给你的数字就直接去做。同理，重复的 AI 图等于没做。</p></details></td><td class="cm-plan"><b class="mono">5-2</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/14-ai-cards.webp" target="_blank"><img src="_对齐清单图/14-ai-cards.webp" alt="A-02" loading="lazy"></a><div class="cm-cap">② 三个案例卡 三张卡用的是同一张图</div></td></tr>
+        <tr><td class="cm-code">A-03</td><td class="cm-where">④ 供应链 AI 专区<span class="cm-f">supply-chain-ai.html</span></td><td class="cm-title">把后台说明写进了客户看的页面</td><td class="cm-diff"><span class="cm-k">现在</span>「围绕供应链链路组织产品能力。未来后台可以维护应用场景、绑定案例、绑定视频和预约表单。」<br><span class="cm-k">改成</span>删掉后半句。这条不依赖任何人，现在就能改。<details class="cm-org"><summary>销售原话</summary><p>对应郭总 9/17 那句：没有人网站做成这个样子。</p></details></td><td class="cm-plan"><b class="mono">5-3</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/15-ai-scen.webp" target="_blank"><img src="_对齐清单图/15-ai-scen.webp" alt="A-03" loading="lazy"></a><div class="cm-cap">③ 场景区 副标题里直接写着「未来后台可以维护…」</div></td></tr>
+        <tr><td class="cm-code">A-04</td><td class="cm-where">④ 供应链 AI 专区<span class="cm-f">supply-chain-ai.html</span></td><td class="cm-title">预约表单提交后没人接</td><td class="cm-diff"><span class="cm-k">现在</span>表单只写进浏览器本地（`channel: local-queue`），线索根本没出去<br><span class="cm-k">改成</span>等郭总定这块要不要留。要留就必须接一条真实的线索出口（企微 / 邮箱 / 表单服务）。<details class="cm-org"><summary>销售原话</summary><p>会上没问这块（不归她们）。但销售说过一句更大的：我搜的时候为什么他能跳出来，这中间是有什么样关联？</p></details></td><td class="cm-plan"><b class="mono">5-4</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/16-ai-demo.webp" target="_blank"><img src="_对齐清单图/16-ai-demo.webp" alt="A-04" loading="lazy"></a><div class="cm-cap">④ 预约 Demo 一个表单，提交后去哪没有人回答过…</div></td></tr>
+      </tbody></table>
+    </div>
+    <div class="cm-grp" id="LI"><b>I</b> ⑤ 行业洞察<span>4 条　落点 insights.html</span></div>
+    <div class="table-scroll cm-scroll">
+      <table class="cm-table"><thead><tr><th class="cm-code">编号</th><th class="cm-where">哪一页 / 哪一块</th><th class="cm-title">问题一句话</th><th class="cm-diff">现在什么样 → 要改成什么</th><th class="cm-plan">计划位置</th><th class="cm-status">状态</th><th class="cm-shot">当时截图</th></tr></thead><tbody>
+        <tr><td class="cm-code">I-01</td><td class="cm-where">⑤ 行业洞察<span class="cm-f">insights.html</span></td><td class="cm-title">翻到这页时，看不出是哪个栏目</td><td class="cm-diff"><span class="cm-k">现在</span>页面上没有明显的栏目标识，视觉和上一页接近<br><span class="cm-k">改成</span>六个栏目每页都要有统一的栏目名标识，位置固定。这条是郭总 9/17 也提过的「缺标题」。<details class="cm-org"><summary>销售原话</summary><p>哎，但不对吧，行业洞察。怎么还是这个？ 所以你这应该也是行业洞察吧？不然人家不知道你这个是正常。 有个标题应该对应的吧，比如说你 6 块。〔销售 00:03:10–00:03:25〕</p></details></td><td class="cm-plan"><b class="mono">5-5</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/17-in-hero.webp" target="_blank"><img src="_对齐清单图/17-in-hero.webp" alt="I-01" loading="lazy"></a><div class="cm-cap">① 首屏 「让活动之后的观点继续产生价值」</div></td></tr>
+        <tr><td class="cm-code">I-02</td><td class="cm-where">⑤ 行业洞察<span class="cm-f">insights.html</span></td><td class="cm-title">归属：郭总，推测放报告</td><td class="cm-diff"><span class="cm-k">现在</span>3 篇文章 + 一个视频库<br><span class="cm-k">改成</span>本场不定。要跟郭总确认：放报告还是放文章、谁来写、多久一篇。<details class="cm-org"><summary>销售原话</summary><p>行业洞察我就不知道是不是他会放一些报告啊什么的在里面吧，我觉得可能是吧。 就一些报告集中在这里吧，我估计也就是这样了。〔销售 00:37:17–00:37:24〕</p></details></td><td class="cm-plan"><span class="cm-f">计划里没有</span></td><td class="cm-status"><span class="pill miss">未排</span></td><td class="cm-shot"><a href="_对齐清单图/17-in-hero.webp" target="_blank"><img src="_对齐清单图/17-in-hero.webp" alt="I-02" loading="lazy"></a><div class="cm-cap">① 首屏 「让活动之后的观点继续产生价值」</div></td></tr>
+        <tr><td class="cm-code">I-03</td><td class="cm-where">⑤ 行业洞察<span class="cm-f">insights.html</span></td><td class="cm-title">只有 3 篇，页面下半部是空的</td><td class="cm-diff"><span class="cm-k">现在</span>3 篇文章，卡片之下直接是视频区<br><span class="cm-k">改成</span>要么补到 8–10 篇（郭总那边出），要么这一块先做成收敛版，别摆三张卡假装有内容。<details class="cm-org"><summary>销售原话</summary><p>没直接说数量。但销售对整站的判断适用于这里：你做出来的东西别人看都不愿意看，你觉得有什么用呢？〔00:21:39〕</p></details></td><td class="cm-plan"><b class="mono">5-6</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill stop">卡点</span></td><td class="cm-shot"><a href="_对齐清单图/18-in-articles.webp" target="_blank"><img src="_对齐清单图/18-in-articles.webp" alt="I-03" loading="lazy"></a><div class="cm-cap">② 文章列表 三张卡片，之后再无内容</div></td></tr>
+        <tr><td class="cm-code">I-04</td><td class="cm-where">⑤ 行业洞察<span class="cm-f">insights.html</span></td><td class="cm-title">这一屏本质上是一句说明加一个空按钮</td><td class="cm-diff"><span class="cm-k">现在</span>标题「视频与洞察合并为一个内容频道」，下面一个空播放按钮<br><span class="cm-k">改成</span>要么接真实视频，要么整块先删。别把规划写成客户可见的文案。<details class="cm-org"><summary>销售原话</summary><p>同 G-03：没有人网站做成这个样子。</p></details></td><td class="cm-plan"><b class="mono">5-7</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/19-in-video.webp" target="_blank"><img src="_对齐清单图/19-in-video.webp" alt="I-04" loading="lazy"></a><div class="cm-cap">③ 视频与洞察 「合并为一个内容频道」——这句也是写…</div></td></tr>
+      </tbody></table>
+    </div>
+    <div class="cm-grp" id="LB"><b>B</b> ⑥ 关于 DSG<span>4 条　落点 about.html</span></div>
+    <div class="table-scroll cm-scroll">
+      <table class="cm-table"><thead><tr><th class="cm-code">编号</th><th class="cm-where">哪一页 / 哪一块</th><th class="cm-title">问题一句话</th><th class="cm-diff">现在什么样 → 要改成什么</th><th class="cm-plan">计划位置</th><th class="cm-status">状态</th><th class="cm-shot">当时截图</th></tr></thead><tbody>
+        <tr><td class="cm-code">B-01</td><td class="cm-where">⑥ 关于 DSG › 首屏与愿景<span class="cm-f">about.html</span></td><td class="cm-title">愿景使命写太大了</td><td class="cm-diff"><span class="cm-k">现在</span>「作为传统制造业和先进科技之间的修桥人，推动人工智能等前沿技术…」<br><span class="cm-k">改成</span>收敛到一两句，别写成企业宣言。<details class="cm-org"><summary>销售原话</summary><p>愿景使命小 P 一点嘛，这太大大大了。 我觉得也就一批差不多了，你自己不用这么大，你自己小一点也可以。〔销售 00:38:30–00:38:41〕</p></details></td><td class="cm-plan"><b class="mono">5-8</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/21-ab-vision.webp" target="_blank"><img src="_对齐清单图/21-ab-vision.webp" alt="B-01" loading="lazy"></a><div class="cm-cap">② 公司愿景 / 公司使命 两段并列</div></td></tr>
+        <tr><td class="cm-code">B-02</td><td class="cm-where">⑥ 关于 DSG › 业务概览（紫色圆圈那四块）<span class="cm-f">about.html</span></td><td class="cm-title">紫色圆圈跟全站配色打架</td><td class="cm-diff"><span class="cm-k">现在</span>四个目标色圆环 01–04，紫罗兰色，全站其他部分是金 + 炭<br><span class="cm-k">改成</span>并入主色体系。但改不改颜色本身是 D-01 那条冲突，先定 D-01。<details class="cm-org"><summary>销售原话</summary><p>还是它这个颜色不好看，你发现吗？跟 KV 也不搭。〔销售 00:50:35〕</p></details></td><td class="cm-plan"><b class="mono">5-9</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/22-ab-overview.webp" target="_blank"><img src="_对齐清单图/22-ab-overview.webp" alt="B-02" loading="lazy"></a><div class="cm-cap">③ 业务概览 四个紫色圆圈 01–04，与全站金色…</div></td></tr>
+        <tr><td class="cm-code">B-03</td><td class="cm-where">⑥ 关于 DSG › 业务概览（紫色圆圈那四块）<span class="cm-f">about.html</span></td><td class="cm-title">缺核心高层和合伙人背景</td><td class="cm-diff"><span class="cm-k">现在</span>四个板块：业务概览、创新领导力、愿景、修桥人。没有人物，没有合伙人。<br><span class="cm-k">改成</span>补两块：核心高层（姓名 + 头衔 + 一句话背景）、合伙人 / 外部专家资源。 这也是 H-04「我们是咨询公司」唯一的落脚地。<details class="cm-org"><summary>销售原话</summary><p>关于 DSG 你其实就写公司业务，然后公司可能就是一些核心的高层是什么，合伙人有什么背景资源。 DSG 其实就是告诉大家 DSG 资源是有哪些，DSG 的背景是什么，就结束了。〔销售 00:37:44–00:38:10〕</p></details></td><td class="cm-plan"><b class="mono">5-10</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill stop">卡点</span></td><td class="cm-shot"><a href="_对齐清单图/22-ab-overview.webp" target="_blank"><img src="_对齐清单图/22-ab-overview.webp" alt="B-03" loading="lazy"></a><div class="cm-cap">③ 业务概览 四个紫色圆圈 01–04，与全站金色…</div></td></tr>
+        <tr><td class="cm-code">B-04</td><td class="cm-where">⑥ 关于 DSG › 创新领导力<span class="cm-f">about.html</span></td><td class="cm-title">这一页整体「以排版为主」</td><td class="cm-diff"><span class="cm-k">现在</span>四块内容并列，版式偏碎<br><span class="cm-k">改成</span>这一页的优先级是排版，不是加内容。除了 B-03 那两块要补，其余先按版式做。<details class="cm-org"><summary>销售原话</summary><p>关于 DSG 的话，就是搞排版，让它先更好看一些，然后比首页要详细、更深一些。〔00:43:57–00:44:03〕</p></details></td><td class="cm-plan"><b class="mono">5-11</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/23-ab-innov.webp" target="_blank"><img src="_对齐清单图/23-ab-innov.webp" alt="B-04" loading="lazy"></a><div class="cm-cap">④ 创新领导力 「以开放式创新生态，推动技术与应用双…</div></td></tr>
+      </tbody></table>
+    </div>
+    <div class="cm-grp" id="LC"><b>C</b> ⑦ 联系我们<span>7 条　落点 contact.html</span></div>
+    <div class="table-scroll cm-scroll">
+      <table class="cm-table"><thead><tr><th class="cm-code">编号</th><th class="cm-where">哪一页 / 哪一块</th><th class="cm-title">问题一句话</th><th class="cm-diff">现在什么样 → 要改成什么</th><th class="cm-plan">计划位置</th><th class="cm-status">状态</th><th class="cm-shot">当时截图</th></tr></thead><tbody>
+        <tr><td class="cm-code">C-01</td><td class="cm-where">⑦ 联系我们<span class="cm-f">contact.html</span></td><td class="cm-title">信息太多，反而没人联系</td><td class="cm-diff"><span class="cm-k">现在</span>一个表单区 + 一个联系方式卡，两批内容<br><span class="cm-k">改成</span>两批并成一面，往下拉就到底，不要第二个页面。<details class="cm-org"><summary>销售原话</summary><p>联系我们感觉其实信息太多了，没人联系我。 联系我们为啥要做两批？那么一批就结束了呀，做两批干嘛？〔销售 00:38:49–00:38:57〕</p></details></td><td class="cm-plan"><b class="mono">5-12</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/24-ct-hero.webp" target="_blank"><img src="_对齐清单图/24-ct-hero.webp" alt="C-01" loading="lazy"></a><div class="cm-cap">① 首屏 「报名参会、预约 Demo 或发起商务合作…</div></td></tr>
+        <tr><td class="cm-code">C-02</td><td class="cm-where">⑦ 联系我们<span class="cm-f">contact.html</span></td><td class="cm-title">报名框太大 → 挪到底部一小块</td><td class="cm-diff"><span class="cm-k">现在</span>一个大表单块，占页面主要位置<br><span class="cm-k">改成</span>表单降到页面底部，做成一小块。她补了一句大实话：他要打就直接打电话了呀。<details class="cm-org"><summary>销售原话</summary><p>我觉得如果你留的话，我不要这么大吧，你就在下面嘛，留那么一底部。 可有可无吧。但是如果你要的话，也不应该是这样，就是一小块一小块。〔销售 00:39:54–00:40:04〕</p></details></td><td class="cm-plan"><b class="mono">5-13</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/25-ct-form.webp" target="_blank"><img src="_对齐清单图/25-ct-form.webp" alt="C-02" loading="lazy"></a><div class="cm-cap">② 表单 + 联系方式卡 表单占了整块版面，联系方式…</div></td></tr>
+        <tr><td class="cm-code">C-03</td><td class="cm-where">⑦ 联系我们<span class="cm-f">contact.html</span></td><td class="cm-title">报名 / 参展入口反而要放大</td><td class="cm-diff"><span class="cm-k">现在</span>入口藏在表单的下拉里<br><span class="cm-k">改成</span>做成三个并排的大按钮：我要参会 / 我要参展 / 我要赞助，点击直接进对应动作。<details class="cm-org"><summary>销售原话</summary><p>我想要报名参会、我想做参展商、我想做什么商。 我要做参展商，这个反而得放大一点。〔销售 + 运营 00:40:13–00:40:19〕</p></details></td><td class="cm-plan"><b class="mono">5-14</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"><a href="_对齐清单图/25-ct-form.webp" target="_blank"><img src="_对齐清单图/25-ct-form.webp" alt="C-03" loading="lazy"></a><div class="cm-cap">② 表单 + 联系方式卡 表单占了整块版面，联系方式…</div></td></tr>
+        <tr><td class="cm-code">C-04</td><td class="cm-where">⑦ 联系我们<span class="cm-f">contact.html</span></td><td class="cm-title">商务联系人 + 邮箱要保留</td><td class="cm-diff"><span class="cm-k">现在</span>卡片里有联系人、邮箱、地址、电话<br><span class="cm-k">改成</span>保留，但只保留一个人 + 一个邮箱，别列一串。<details class="cm-org"><summary>销售原话</summary><p>就是商务联系人嘛，还有联系邮箱，对吧？〔销售 00:39:40–00:39:44〕</p></details></td><td class="cm-plan"><b class="mono">5-15</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill stop">卡点</span></td><td class="cm-shot"><a href="_对齐清单图/25-ct-form.webp" target="_blank"><img src="_对齐清单图/25-ct-form.webp" alt="C-04" loading="lazy"></a><div class="cm-cap">② 表单 + 联系方式卡 表单占了整块版面，联系方式…</div></td></tr>
+        <tr><td class="cm-code">C-05</td><td class="cm-where">⑦ 联系我们<span class="cm-f">contact.html</span></td><td class="cm-title">地址电话邮箱全是老老板的旧信息</td><td class="cm-diff"><span class="cm-k">现在</span>jason.huang@dsgcorp.cn / +86 189 1635 8954 / 徐汇区钦州北路 1066 号<br><span class="cm-k">改成</span>她答应会后发本人邮箱和电话。拿到就换，拿不到就留占位，别用错的。<details class="cm-org"><summary>销售原话</summary><p>地址邮箱电话都是从之前老老板的那个。〔00:39:16〕 邮箱你就留我的呀，电话也可以留我的呀。我可以给你啊。〔00:41:45–00:41:51〕</p></details></td><td class="cm-plan"><b class="mono">5-16</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill stop">卡点</span></td><td class="cm-shot"><a href="_对齐清单图/25-ct-form.webp" target="_blank"><img src="_对齐清单图/25-ct-form.webp" alt="C-05" loading="lazy"></a><div class="cm-cap">② 表单 + 联系方式卡 表单占了整块版面，联系方式…</div></td></tr>
+        <tr><td class="cm-code">C-06</td><td class="cm-where">⑦ 联系我们<span class="cm-f">contact.html</span></td><td class="cm-title">公众号、视频号必须放</td><td class="cm-diff"><span class="cm-k">现在</span>全站没有任何公众号 / 视频号入口<br><span class="cm-k">改成</span>放两个二维码 + 名称。素材要运营提供。<details class="cm-org"><summary>销售原话</summary><p>还有公众号啊什么的，肯定要放嘛，视频号、公众号，那肯定就联系我们视频号、公众号什么的都得放一下嘛。 可以去关注嘛。〔销售 00:40:59–00:41:16〕</p></details></td><td class="cm-plan"><b class="mono">5-17</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill stop">卡点</span></td><td class="cm-shot"><a href="_对齐清单图/25-ct-form.webp" target="_blank"><img src="_对齐清单图/25-ct-form.webp" alt="C-06" loading="lazy"></a><div class="cm-cap">② 表单 + 联系方式卡 表单占了整块版面，联系方式…</div></td></tr>
+        <tr><td class="cm-code">C-07</td><td class="cm-where">⑦ 联系我们<span class="cm-f">contact.html</span></td><td class="cm-title">底部要一张底图</td><td class="cm-diff"><span class="cm-k">现在</span>纯色背景<br><span class="cm-k">改成</span>底部放一张现场照片做底图（真实照片，不要 AI 图）。<details class="cm-org"><summary>销售原话</summary><p>这个底图，然后画面像……放个底图。〔销售 00:39:01〕</p></details></td><td class="cm-plan"><b class="mono">5-18</b><span class="cm-f">第 5 批</span></td><td class="cm-status"><span class="pill stop">卡点</span></td><td class="cm-shot"><a href="_对齐清单图/25-ct-form.webp" target="_blank"><img src="_对齐清单图/25-ct-form.webp" alt="C-07" loading="lazy"></a><div class="cm-cap">② 表单 + 联系方式卡 表单占了整块版面，联系方式…</div></td></tr>
+      </tbody></table>
+    </div>
+    <div class="cm-grp" id="LK"><b>K</b> 后台 Console<span>5 条　落点 admin.html</span></div>
+    <div class="table-scroll cm-scroll">
+      <table class="cm-table"><thead><tr><th class="cm-code">编号</th><th class="cm-where">哪一页 / 哪一块</th><th class="cm-title">问题一句话</th><th class="cm-diff">现在什么样 → 要改成什么</th><th class="cm-plan">计划位置</th><th class="cm-status">状态</th><th class="cm-shot">当时截图</th></tr></thead><tbody>
+        <tr><td class="cm-code">K-01</td><td class="cm-where">后台 Console<span class="cm-f">admin.html</span></td><td class="cm-title">只要两级：管理员 + 运营</td><td class="cm-diff"><span class="cm-k">现在</span>纯前端角色切换，没有服务端，任何人拿到地址就能进<br><span class="cm-k">改成</span>两级：管理员（全权）/ 运营（只能改活动相关）。代码和模板权限不对运营开放。<details class="cm-org"><summary>销售原话</summary><p>你可能开一个管理员，肯定是有一个嘛，然后下面可能就是运营的。 开一个可以更新的那个权限就可以了，别到时候把乱七八糟标题也给改了。〔销售 + 运营 00:48:04–00:48:17〕</p></details></td><td class="cm-plan"><b class="mono">6-1</b><span class="cm-f">第 6 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"></td></tr>
+        <tr><td class="cm-code">K-02</td><td class="cm-where">后台 Console<span class="cm-f">admin.html</span></td><td class="cm-title">运营要能做的四件事</td><td class="cm-diff"><span class="cm-k">现在</span>新增活动只有「图片路径」一个填空，没有上传入口<br><span class="cm-k">改成</span>四件事：上传月度海报 / 加图 / 改字 / 更新活动。都要能独立完成，不用找你。<details class="cm-org"><summary>销售原话</summary><p>权限无非就是说给运营能够……每个月做那个海报嘛，以后我们可以自己生成然后自己上传。 说白了就是我要在里面加图、我要在里面改字、更新活动。〔销售 00:47:43–00:47:57〕</p></details></td><td class="cm-plan"><b class="mono">6-2</b><span class="cm-f">第 6 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"></td></tr>
+        <tr><td class="cm-code">K-03</td><td class="cm-where">后台 Console<span class="cm-f">admin.html</span></td><td class="cm-title">不做批量导入</td><td class="cm-diff"><span class="cm-k">现在</span>之前判断需要批量导入（因为日历要铺 24/25/26 三年）<br><span class="cm-k">改成</span>新活动不做批量导入。但历史活动（24/25 年）怎么进系统，这条她没回答——见下面 K-05。<details class="cm-org"><summary>销售原话</summary><p>那不会的，一个月嘛，就是两三个图片撑死了。〔销售 00:49:12〕</p></details></td><td class="cm-plan"><b class="mono">6-3</b><span class="cm-f">第 6 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"></td></tr>
+        <tr><td class="cm-code">K-04</td><td class="cm-where">后台 Console<span class="cm-f">admin.html</span></td><td class="cm-title">「总览」她们没概念</td><td class="cm-diff"><span class="cm-k">现在</span>后台有个总览页<br><span class="cm-k">改成</span>本场没答案。要么先做一个最小版（本月活动数、待发布数、最近改动），要么去问她们指的同事。<details class="cm-org"><summary>销售原话</summary><p>这总览是给自己看。 总览要干嘛？目的是什么？ 这个我就不知道，这个你应该问派出所（相关同事），我们没概念，我只知道展现端我们想要什么东西。〔运营 + 销售 00:51:04–00:51:33〕</p></details></td><td class="cm-plan"><b class="mono">6-4</b><span class="cm-f">第 6 批</span></td><td class="cm-status"><span class="pill todo">待办</span></td><td class="cm-shot"></td></tr>
+        <tr><td class="cm-code">K-05</td><td class="cm-where">后台 Console<span class="cm-f">admin.html</span></td><td class="cm-title">历史活动怎么进系统</td><td class="cm-diff"><span class="cm-k">现在</span>系统里目前只有一批迁移数据，日期是均分排布的<br><span class="cm-k">改成</span>下次必须问一句：24、25 年的活动，是你们一条条录，还是我一次性导进去？不回答这个，年度日历就是空的。<details class="cm-org"><summary>销售原话</summary><p>她说不需要批量导入（K-03），但日历又要铺 24、25、26 三年、每年 12 格。这两件事对不上。</p></details></td><td class="cm-plan"><b class="mono">6-5</b><span class="cm-f">第 6 批</span></td><td class="cm-status"><span class="pill stop">卡点</span></td><td class="cm-shot"></td></tr>
+      </tbody></table>
+    </div>
+    <div class="cm-grp" id="LN"><b>N</b> 施工中新发现<span>17 条　不在《需求对齐清单》里，只在执行计划中</span></div>
+    <div class="table-scroll cm-scroll">
+      <table class="cm-table"><thead><tr><th class="cm-code">编号</th><th class="cm-n-title">是什么问题</th><th class="cm-n-desc">具体表现 / 怎么修</th><th class="cm-n-where">落点文件</th><th class="cm-plan">所在批次</th><th class="cm-status">状态</th></tr></thead><tbody>
+        <tr><td class="cm-code">N-7</td><td class="cm-n-title">活动日历「详情」按钮写死链接</td><td class="cm-n-desc">60 个按钮都是静态 href，不带 id，点任何一场都进第一场</td><td class="cm-n-where"><span class="cm-f">events.html#calendar / -en.html</span></td><td class="cm-plan"><b class="mono">1b</b><span class="cm-f">第 1 批补丁</span></td><td class="cm-status"><span class="pill ok">已改完</span></td></tr>
+        <tr><td class="cm-code">N-8</td><td class="cm-n-title">首页活动卡「查看详情」写死链接</td><td class="cm-n-desc">3 张卡同样不带 id，全部落到金融峰会</td><td class="cm-n-where"><span class="cm-f">index.html / index-en.html</span></td><td class="cm-plan"><b class="mono">1b</b><span class="cm-f">第 1 批补丁</span></td><td class="cm-status"><span class="pill ok">已改完</span></td></tr>
+        <tr><td class="cm-code">N-9</td><td class="cm-n-title">详情页静默回落</td><td class="cm-n-desc">拿不到 id 就用 events[0]，不报错不提示 → 表现为「点谁都一样」；链接已全部带 id，兜底策略待你拍</td><td class="cm-n-where"><span class="cm-f">assets/site.js currentEvent</span></td><td class="cm-plan"><b class="mono">1b</b><span class="cm-f">第 1 批补丁</span></td><td class="cm-status"><span class="pill stop">卡点</span></td></tr>
+        <tr><td class="cm-code">N-10</td><td class="cm-n-title">首页活动卡标题隐形</td><td class="cm-n-desc">.surface-dark 设了白字，卡片背景白、标题没单独设色 → 白字白底看不见</td><td class="cm-n-where"><span class="cm-f">assets/dsg-2026.css</span></td><td class="cm-plan"><b class="mono">1b</b><span class="cm-f">第 1 批补丁</span></td><td class="cm-status"><span class="pill ok">已改完</span></td></tr>
+        <tr><td class="cm-code">N-11</td><td class="cm-n-title">月历格子内容溢出</td><td class="cm-n-desc">活动名撑 3~4 行并溢出到相邻格子 → 限 2 行 + 省略号</td><td class="cm-n-where"><span class="cm-f">dsg-2026.css .day-event</span></td><td class="cm-plan"><b class="mono">1b</b><span class="cm-f">第 1 批补丁</span></td><td class="cm-status"><span class="pill ok">已改完</span></td></tr>
+        <tr><td class="cm-code">N-12</td><td class="cm-n-title">栏目页「未开始」整块空白</td><td class="cm-n-desc">峰会页、精英页 0 张卡 0 句话 → 补空状态文案（三页中英）</td><td class="cm-n-where"><span class="cm-f">events-summits / events-elite-talks / events-city</span></td><td class="cm-plan"><b class="mono">1b</b><span class="cm-f">第 1 批补丁</span></td><td class="cm-status"><span class="pill ok">已改完</span></td></tr>
+        <tr><td class="cm-code">N-13</td><td class="cm-n-title">标题词中腰断</td><td class="cm-n-desc">新增 titleLines()：冒号留上行末、「——」「暨」随下行、「·与和及」仅单行 &gt;16 字时断；13 页 17 处</td><td class="cm-n-where"><span class="cm-f">assets/site.js + 13 个页面</span></td><td class="cm-plan"><b class="mono">1b</b><span class="cm-f">第 1 批补丁</span></td><td class="cm-status"><span class="pill ok">已改完</span></td></tr>
+        <tr><td class="cm-code">N-14</td><td class="cm-n-title">首屏 15 字副标题放不下</td><td class="cm-n-desc">h1 48→40px，文字栏 .95fr→1.06fr，让「暨…」整行放下</td><td class="cm-n-where"><span class="cm-f">styles.css .program-hero</span></td><td class="cm-plan"><b class="mono">1b</b><span class="cm-f">第 1 批补丁</span></td><td class="cm-status"><span class="pill ok">已改完</span></td></tr>
+        <tr><td class="cm-code">N-15</td><td class="cm-n-title">页脚左右对不齐</td><td class="cm-n-desc">法务行挂在 .footer-inner 之外，只有底板内边距；底板又被收成 --page-w 不通栏 → 法务行移入容器，底板 100%，与导航同一套栅格</td><td class="cm-n-where"><span class="cm-f">assets/dsg-2026.css + 25 个页面页脚</span></td><td class="cm-plan"><b class="mono">1b</b><span class="cm-f">第 1 批补丁</span></td><td class="cm-status"><span class="pill ok">已改完</span></td></tr>
+        <tr><td class="cm-code">N-16</td><td class="cm-n-title">卡片灰字三种说法、左边对不齐</td><td class="cm-n-desc">第一张写「主题口号：」、第二张「主题：」、第三张什么都不写；自由文本长度不一 → 数据层统一出「主题／参会／形式」三行，标签列定宽、行高定高</td><td class="cm-n-where"><span class="cm-f">assets/site.js eventFacts + 14 处卡片 + dsg-2026.css</span></td><td class="cm-plan"><b class="mono">1b</b><span class="cm-f">第 1 批补丁</span></td><td class="cm-status"><span class="pill ok">已改完</span></td></tr>
+        <tr><td class="cm-code">N-17</td><td class="cm-n-title">首页近期活动顺序错</td><td class="cm-n-desc">events.slice(0,3) 取的是文件顺序，最近的 11-13 排最后，前两张是 3 月和 8 月已结束场次 → 改 homeEvents：未开按日期升序在前，往期按时间倒序补后</td><td class="cm-n-where"><span class="cm-f">assets/site.js + index.html / index-en.html</span></td><td class="cm-plan"><b class="mono">1b</b><span class="cm-f">第 1 批补丁</span></td><td class="cm-status"><span class="pill ok">已改完</span></td></tr>
+        <tr><td class="cm-code">N-18</td><td class="cm-n-title">全站字阶方向未定</td><td class="cm-n-desc">4 个备选已出 → 2026-11-12 晚定为 D 的标题 + A 的正文密度（宋体标题 / 黑体正文 / 14–15px 高行距），已落地，详见 N-19~N-23</td><td class="cm-n-where"><span class="cm-f">排版方案-4选1-20261112.html</span></td><td class="cm-plan"><b class="mono">1b</b><span class="cm-f">第 1 批补丁</span></td><td class="cm-status"><span class="pill ok">已改完</span></td></tr>
+        <tr><td class="cm-code">N-19</td><td class="cm-n-title">全站字体系统落地（D+A）</td><td class="cm-n-desc">标题 h1/h2/h3 切宋体（STSong → Songti → Noto Serif → SimSun 降级链），正文与按钮绑黑体；--fs-display 48→44、--fs-h2 40→38、--fs-h3 22、--fs-body 16→15、行高 1.78→1.85；宋体行高需要更松，--lh-display 1.16→1.3</td><td class="cm-n-where"><span class="cm-f">assets/dsg-2026.css :root + h1/h2/h3</span></td><td class="cm-plan"><b class="mono">1b</b><span class="cm-f">第 1 批补丁</span></td><td class="cm-status"><span class="pill ok">已改完</span></td></tr>
+        <tr><td class="cm-code">N-20</td><td class="cm-n-title">主标题与副标没有层级</td><td class="cm-n-desc">「暨…」「——…」这类协办说明和主标题一样大一样重，读者分不清哪句是活动名、哪句是补充 → titleHtml() 给这类行打 .title-sub，降 0.64 号转黑体；深色首屏用 inherit+opacity，避免写死深色导致看不见</td><td class="cm-n-where"><span class="cm-f">assets/site.js titleHtml + dsg-2026.css .title-sub</span></td><td class="cm-plan"><b class="mono">1b</b><span class="cm-f">第 1 批补丁</span></td><td class="cm-status"><span class="pill ok">已改完</span></td></tr>
+        <tr><td class="cm-code">N-21</td><td class="cm-n-title">静态大标题仍在词中腰断</td><td class="cm-n-desc">「活动日历负责发现，详 / 情页负责说服报名。」在「详情」中间断开 → 3 个栏目页首屏标题在逗号后断行，与活动标题同一套语义断句原则</td><td class="cm-n-where"><span class="cm-f">events-calendar / events / supply-chain-ai 的 h1</span></td><td class="cm-plan"><b class="mono">1b</b><span class="cm-f">第 1 批补丁</span></td><td class="cm-status"><span class="pill ok">已改完</span></td></tr>
+        <tr><td class="cm-code">N-22</td><td class="cm-n-title">详情页导语带着录入标签</td><td class="cm-n-desc">首屏导语以「主题口号：」开头，等于把字段名当正文念给访客听 → 新增 summaryText() 只剥前缀，正文一字不改</td><td class="cm-n-where"><span class="cm-f">assets/site.js + event-detail.html</span></td><td class="cm-plan"><b class="mono">1b</b><span class="cm-f">第 1 批补丁</span></td><td class="cm-status"><span class="pill ok">已改完</span></td></tr>
+        <tr><td class="cm-code">N-23</td><td class="cm-n-title">卡片标题行高被基础层写死</td><td class="cm-n-desc">styles.css 用 .event-card h3 把字号钉成 22px/1.25，特异性高于覆盖层 h3 规则，宋体行高被压紧 → 覆盖层用同特异性拉回 --fs-h3 / 1.45</td><td class="cm-n-where"><span class="cm-f">assets/dsg-2026.css</span></td><td class="cm-plan"><b class="mono">1b</b><span class="cm-f">第 1 批补丁</span></td><td class="cm-status"><span class="pill ok">已改完</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="grid2" style="margin-top:16px;align-items:start">
+      <div class="card" style="min-width:0">
+        <div class="card-head"><h3>读完这张表要知道的三件事</h3></div>
+        <div class="table-scroll"><table style="min-width:0"><tbody>
+          <tr><td style="width:96px"><b>状态</b></td><td>55 条字母码里目前<b>没有一条是「已改完」</b>。已交付的 24 条全部是第 1 批技术条目和施工期新发现（<code>1-1~1-7</code>、<code>N-7~N-23</code>），它们本来就没有字母码，所以这张表只有「待办」和「卡点」两种状态</td></tr>
+          <tr><td><b>未排 2 条</b></td><td><code>H-04</code>（咨询公司那句没落点，卡口径，属我漏排，待第 5 批补）、<code>I-02</code>（洞察页归属郭总，故意不排）。原因写在上面「三处编号不整齐」那张卡里</td></tr>
+          <tr><td><b>截图</b></td><td>全部是<b>改动之前</b>的原样，红框标的就是那处问题；点图可放大。G 组是全站通病，没有单页截图</td></tr>
+        </tbody></table></div>
+      </div>
+
+      <div class="card" style="min-width:0">
+        <div class="card-head"><h3>这张表和下面「逐条明细」什么关系</h3></div>
+        <div class="table-scroll"><table style="min-width:0"><tbody>
+          <tr><td style="width:96px"><b>本表</b></td><td>回答<b>「问题指哪一处」</b>——按页面归组（G/H/E/D/A/I/B/C/K/N），一行一个编号，不动</td></tr>
+          <tr><td><b>逐条明细</b></td><td>回答<b>「什么时候做」</b>——按批次归组（1~7），带勾选框、工时、备注</td></tr>
+          <tr><td><b>怎么对上</b></td><td>本表「计划位置」列就是明细里的行号，例：<code>H-01</code> → <code>2-1</code>。两边是同一件事的两种叫法</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>四、逐条明细<small>勾一下就完成、划掉按钮表示这件不做了、灰色小字是备注列</small></h2>
+    <p class="lead">每张表的最后一列可以随手写备注（负责人、实际用时、为什么改）。每张表右下角「＋ 加一条」可以直接补新需求。</p>
+    <div id="batches"></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>第 6 批专项 · 后台（Console）<small>范围边界 → 现状缺口 → 9 条清单 → 施工顺序 → 待定项 → 验收</small></h2>
+    <p class="lead">这一节只讲后台，把散在 K 组的 5 条和 4 条纯技术项合成一份能直接开工的计划。<b>技术路线没定之前，第一组（3.1 h）可以先干，第二组（8 h）动不了。</b></p>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head"><h3>本批做的（范围边界）</h3><span class="cnt">4 件事</span></div>
+        <table style="min-width:0">
+          <tbody>
+            <tr><td style="width:96px"><b>运营四件事</b></td><td>传月度海报 / 加图 / 改字 / 更新活动，每件都能独立完成，不用找开发</td></tr>
+            <tr><td><b>两级角色</b></td><td>管理员（全权）+ 运营（只能碰活动）。代码与模板权限不对运营开放</td></tr>
+            <tr><td><b>真数据落库</b></td><td>内容存服务器，不再存在个人浏览器里；换电脑、换人看到的是同一份</td></tr>
+            <tr><td><b>一键发布</b></td><td>现在改一条内容要敲 7 步命令，改成一个按钮，90 秒内前台可见</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>本批明确不做的</h3><span class="cnt">8 项，避免范围膨胀</span></div>
+        <table style="min-width:0">
+          <tbody>
+            <tr><td style="width:96px"><b>批量导入</b></td><td>销售原话「一个月两三张图片撑死了」〔00:49:12〕，主动砍掉</td></tr>
+            <tr><td><b>审批流</b></td><td>运营填完直接发，不设主管二级审批</td></tr>
+            <tr><td><b>素材库</b></td><td>不做图库分类、标签、检索，只做上传与引用</td></tr>
+            <tr><td><b>数据看板</b></td><td>不做访问量、报名转化这类统计</td></tr>
+            <tr><td><b>版本回滚</b></td><td>不做历史版本，靠 Git 兜底</td></tr>
+            <tr><td><b>定时发布</b></td><td>不做预约到点自动上线</td></tr>
+            <tr><td><b>多语言后台</b></td><td>中英双份前台已有，后台只管中文源</td></tr>
+            <tr><td><b>对外 API</b></td><td>不开放第三方读取</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="card-head"><h3>现状盘点：哪些已经有了、哪些是真缺的</h3><span class="cnt">2026-11-13 核实</span></div>
+      <div class="table-scroll">
+        <table style="min-width:820px">
+          <thead><tr><th style="width:74px">状态</th><th style="width:150px">项</th><th>实际情况</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill ok">已有</span></td><td>界面框架</td><td>侧栏 + 活动列表 + 四个编辑器（活动 / 供应链案例 / 洞察 / 角色权限），<code>admin.html</code></td></tr>
+            <tr><td><span class="pill ok">已有</span></td><td>字段与表单</td><td>43 个绑定项，中文栏目齐全（活动标题、日期、城市、规模、数字口径说明、核对人、批准人）</td></tr>
+            <tr><td><span class="pill ok">已有</span></td><td>发布状态机</td><td>已发布 / 待审核 / 草稿 / 已下架，四态在界面上可切</td></tr>
+            <tr><td><span class="pill ok">已有</span></td><td>角色定义</td><td><code>content/users.json</code> 里 5 个角色（超级管理员 / 会议管理员 / 供应链 AI 管理员等），带 permissions 数组</td></tr>
+            <tr><td><span class="pill stop">缺</span></td><td>真登录</td><td><code>admin.js</code> 里 <code>password</code> 字段为空串、没有校验逻辑。拿到 <code>admin.html</code> 地址就能进</td></tr>
+            <tr><td><span class="pill stop">缺</span></td><td>数据库</td><td>草稿、角色、发布队列全在浏览器 localStorage（<code>dsg-admin-draft</code> / <code>dsg-admin-roles-v1</code> / <code>dsg-demo-published-v1</code> / <code>dsg-admin-session-v1</code>），换台电脑就是空的</td></tr>
+            <tr><td><span class="pill stop">缺</span></td><td>图片上传</td><td>新增活动只有「图片路径」一个填空，没有上传入口，运营得自己找地方放图再抄路径</td></tr>
+            <tr><td><span class="pill stop">缺</span></td><td>发布动作</td><td>代码原文是「发布到前台（<b>Demo 模式</b>）：把草稿写入本机 localStorage 发布队列」——点了前台不会变</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="gray" style="margin:10px 0 0">结论：缺的不是界面，是四样底座。界面按你们业务语言写的，一个像素不用改，直接接上这四样就能用。</p>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="card-head"><h3>9 条清单（工时合计 18.6 h ≈ 2.5 个工作日）</h3><span class="cnt">3 条卡点</span></div>
+      <div class="table-scroll">
+        <table style="min-width:960px">
+          <thead><tr>
+            <th style="width:56px">编号</th><th style="width:126px">事项</th><th style="width:200px">要交付出什么</th>
+            <th style="width:172px">落在哪</th><th style="width:92px">依赖</th><th style="width:58px">工时</th>
+            <th style="width:62px">状态</th><th>验收标准</th>
+          </tr></thead>
+          <tbody>
+            <tr><td><b class="mono">6-1</b><br><span class="gray">K-01</span></td><td>两级角色</td><td>5 个角色收敛成管理员 + 运营两级权限</td><td><code>content/users.json</code><br><code>assets/admin.js</code></td><td>无</td><td>1 h</td><td><span class="pill todo">待办</span></td><td>运营账号登录后侧栏只剩活动相关项，访问其余模块被拒</td></tr>
+            <tr><td><b class="mono">6-2</b><br><span class="gray">K-02</span></td><td>运营四件事</td><td>传海报 / 加图 / 改字 / 发布四条链路各自闭环</td><td><code>assets/admin.js</code></td><td>6-4</td><td>6 h</td><td><span class="pill todo">待办</span></td><td>运营独立走完一轮（传图→改字→发布），全程不找开发</td></tr>
+            <tr><td><b class="mono">6-3</b><br><span class="gray">K-03</span></td><td>不做批量导入</td><td>写进范围说明，后续需求变更走下一批</td><td>—</td><td>无</td><td>0 h</td><td><span class="pill ok">已定</span></td><td>范围文档写明；有人提批量导入时指向本行</td></tr>
+            <tr><td><b class="mono">6-4</b><br><span class="gray">K-04</span></td><td>删「总览」</td><td>去掉总览页，登录直接落在活动列表</td><td><code>admin.html</code></td><td>无</td><td>0.5h</td><td><span class="pill stop">待定</span></td><td>登录后第一屏是活动列表，侧栏无「总览」</td></tr>
+            <tr><td><b class="mono">6-5</b><br><span class="gray">K-05</span></td><td>历史活动入库</td><td>24、25 年那批活动的入库口径（逐条录 or 一次性导）</td><td><code>content/events.json</code></td><td>业务定范围</td><td>1 h</td><td><span class="pill stop">卡点</span></td><td>年度日历 24 / 25 / 26 三年各 12 格都有数据</td></tr>
+            <tr><td><b class="mono">6-6</b></td><td>补 5 个模块入口</td><td>侧栏补齐 ai / events / insights / leads / permissions</td><td><code>admin.html</code></td><td>无</td><td>2 h</td><td><span class="pill todo">待办</span></td><td>5 个入口逐一点开无报错，与权限矩阵一致</td></tr>
+            <tr><td><b class="mono">6-7</b></td><td>删明文密码</td><td>假登录换成真认证（账号存库、加密码哈希、会话）</td><td><code>assets/admin.js</code></td><td>技术路线</td><td>2 h</td><td><span class="pill stop">卡点</span></td><td>源码里查不到明文口令；未登录访问后台被拒</td></tr>
+            <tr><td><b class="mono">6-8</b></td><td>打通发布链路</td><td>7 步人工命令 → 一键发布或保存即构建</td><td><code>admin.js</code><br><code>tools/build.py</code></td><td>6-7</td><td>6 h</td><td><span class="pill stop">卡点</span></td><td>后台点发布，90 秒内前台页面可见新内容</td></tr>
+            <tr><td><b class="mono">6-9</b></td><td>补 .gitignore</td><td>排除 <code>assets/form-config.js</code> 等敏感配置</td><td><code>.gitignore</code></td><td>无</td><td>0.1h</td><td><span class="pill todo">待办</span></td><td><code>git status</code> 不再出现该文件</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <div class="card-head"><h3>施工顺序：分三组，能不能开工看组</h3></div>
+        <div class="table-scroll">
+          <table style="min-width:0">
+            <thead><tr><th style="width:118px">组</th><th>包含条目</th><th style="width:56px">工时</th></tr></thead>
+            <tbody>
+              <tr><td><span class="pill ok">第一组</span><br><span class="gray">不等任何人</span></td><td>6-9 补 .gitignore → 6-1 两级角色 → 6-6 补模块入口 → 6-3 范围确认</td><td>3.1 h</td></tr>
+              <tr><td><span class="pill stop">第二组</span><br><span class="gray">等路线</span></td><td>6-7 真认证 → 6-8 一键发布（6-7 做完才能接 6-8）</td><td>8 h</td></tr>
+              <tr><td><span class="pill stop">第三组</span><br><span class="gray">等业务口径</span></td><td>6-5 历史活动范围、6-4 总览去留 → 6-2 运营四件事（依赖 6-4）</td><td>7.5 h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="gray" style="margin:10px 0 0">3.1 + 8 + 7.5 = 18.6 h。第二组是全批最重的 8 小时，也是唯一必须等路线的一组。</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>三件待定：谁定、定了改哪几条</h3></div>
+        <div class="table-scroll">
+          <table style="min-width:0">
+            <thead><tr><th style="width:112px">待定项</th><th style="width:74px">谁定</th><th>影响</th></tr></thead>
+            <tbody>
+              <tr><td><b>技术路线</b></td><td>会上</td><td>6-7、6-8 的写法；以及 6-1 / 6-2 / 6-4 / 6-6 在成品系统下要不要保留（见下表）</td></tr>
+              <tr><td><b>历史活动入库</b></td><td>销售 / 运营</td><td>6-5。不定则 24、25 年日历 24 个格子是空的</td></tr>
+              <tr><td><b>总览去留</b></td><td>运营</td><td>6-4，并连带卡住 6-2 那 6 小时。运营原话「总览要干嘛？我们没概念」〔00:51:04〕</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="gray" style="margin:10px 0 0">三项里只有第一项需要开会定；另两项问一句就有答案，不必占会议时间。</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="card-head"><h3>路线一旦选定，这 9 条怎么变</h3><span class="cnt">三条路的工时其实差不多，差别在谁管机器</span></div>
+      <div class="table-scroll">
+        <table style="min-width:900px">
+          <thead><tr><th style="width:132px">条目</th><th>选 Directus（成品后台）</th><th>选自研（现有界面接后端）</th><th style="width:150px">先不做 CMS</th></tr></thead>
+          <tbody>
+            <tr><td><b class="mono">6-1</b> 两级角色</td><td>在它里面建 2 个 role</td><td>改 <code>users.json</code> 两级权限</td><td>不做</td></tr>
+            <tr><td><b class="mono">6-2</b> 运营四件事</td><td>建表 + 配权限，字段要重建一遍</td><td>现有 4 个编辑器接真接口，界面不动</td><td>不做</td></tr>
+            <tr><td><b class="mono">6-4</b> 删总览</td><td><b>做不到</b>：模块栏固定，只能靠权限藏内容</td><td>能删，登录直接进活动列表</td><td>—</td></tr>
+            <tr><td><b class="mono">6-6</b> 补模块入口</td><td><b>不需要</b>：侧栏按内容类型自动生成</td><td>改侧栏，补 5 个入口</td><td>—</td></tr>
+            <tr><td><b class="mono">6-7</b> 删明文密码</td><td><b>自动解决</b>：认证是它自带的</td><td>自己写：密码哈希 + 会话</td><td>不做</td></tr>
+            <tr><td><b class="mono">6-8</b> 一键发布</td><td>用流程引擎打 webhook 触发构建</td><td>保存后调提交接口触发构建</td><td>保持现在的人工 7 步</td></tr>
+            <tr><td><b>首期工时</b></td><td>3~4 天（部署 + 建表 + 导数据 + 前台改接口）</td><td><b>18.6 h ≈ 2.5 天</b>（前台不用动）</td><td>0</td></tr>
+            <tr><td><b>钱</b></td><td>软件免费（人数符合免费授权）；云版 $99/月</td><td>托管免费档 ≈ ¥0</td><td>0</td></tr>
+            <tr><td><b>以后加字段</b></td><td>设置面板点几下</td><td>写代码（找开发）</td><td>改 schema + 跑构建</td></tr>
+            <tr><td><b>谁管机器</b></td><td><b>必须有人管</b>服务器 + 数据库</td><td>不用开服务器，运维接近零</td><td>无人需管</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="gray" style="margin:10px 0 0">判定依据只有一条：<b>以后这台机器谁来管。</b>内容类型涨到 10 个以上、需要审批流、要给销售开只读账号——这三件中出现两件，成品系统才划算。</p>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="card-head"><h3>上线前置条件与回滚</h3></div>
+      <div class="table-scroll">
+        <table style="min-width:820px">
+          <thead><tr><th style="width:180px">项</th><th>做法</th></tr></thead>
+          <tbody>
+            <tr><td><b>前置条件</b></td><td>6-7 完成前，<code>admin.html</code> 不得对外发布（现在没有真登录，拿到地址就能进）。已列在「六、风险与回滚」</td></tr>
+            <tr><td><b>上线顺序</b></td><td>先在内部试跑一轮真实活动（运营自己操作一遍）→ 再开放给运营日常使用</td></tr>
+            <tr><td><b>回滚</b></td><td>后台是独立页面，出问题不影响前台 26 页；<code>git checkout -- admin.html assets/admin.js</code> 即退回</td></tr>
+            <tr><td><b>数据安全</b></td><td>接库后按周导出一次 JSON 快照，存放位置与 <code>content/</code> 同级的备份目录</td></tr>
+            <tr><td><b>不做的事也有记录</b></td><td>6-3 与「本批明确不做的 8 项」写在本节，后续有人提，指向这里，不重新讨论</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>五、依赖关系<small>不能跳的顺序</small></h2>
+    <div class="flow">第 1 批（地基）✅ 已交付
+   ↓
+第 1 批补丁（取数 / 断行 / 隐形标题 / 溢出 / 空状态）✅ 已交付
+   ↓
+第 2 批（首页）──── 需：配图、备案号
+   ↓
+第 3 批（活动）──── 需：五分类叫法 ★硬卡点
+   ↓
+第 4 批（详情）──── 需：真实议程、嘉宾头像
+   ↓
+第 5 批（其余四页）── 需：新联系方式、公众号码
+   ↓
+第 6 批（后台）──── 需：技术路线 ★硬卡点
+   ↓
+第 7 批（Banner）── 需：轮播素材与每场海报（引擎可先做）</div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>六、风险与回滚</h2>
+    <div class="card">
+      <div class="table-scroll">
+        <table style="min-width:820px">
+          <thead><tr><th style="width:280px">风险</th><th>应对</th></tr></thead>
+          <tbody>
+            <tr><td>改 CSS 影响未预期页面</td><td>每批改完跑 <code>python tools/smoke_test.py</code>，基线 162/169；出现新失败就停手</td></tr>
+            <tr><td>删数据删错</td><td><code>data/</code> 已备份到 <code>_backup_data_20261112/</code>（5 文件 88K），<code>cp -r</code> 即可还原</td></tr>
+            <tr><td>改了 <code>content/</code> 前台不生效</td><td>页面实际读 <code>assets/embedded-data.js</code>，必须跑 <code>python tools/build.py</code></td></tr>
+            <tr><td>改了看不到（旧缓存）</td><td>CSS/JS 引用带 <code>?v=</code>，每次改动必须同步升版本号（现已到 <code>20261112i1</code>）</td></tr>
+            <tr><td>后台密码泄露</td><td><code>admin.js</code> 里仍是明文密码，第 6 批修好前 <b>不要把 admin.html 对外发布</b></td></tr>
+            <tr><td>整批回退</td><td><code>git checkout -- .</code>；当前只有本地提交、无远程，回退范围有限</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>七、变更记录</h2>
+    <div class="card" style="padding:20px 22px">
+      <ul class="timeline">
+        <li><b>2026-11-16 · 第 3 批（活动）按 11-06 评审落地，7 条转已完成</b><span>五分类（年度峰会 / 城市沙龙 / 精英论坛 / 闭门会 / 外部承办）落到 content/events.json 的 category 字段，62 场全部重贴标签；活动页改成「一类一段、段内精选 2–3 场」；日历从单月月历改成年度 12 格 + 月份弹层 + 年份切换；无真图场次不再占图位（有海报裁顶部、没海报用排版 KV）。同时把案例集锦里的真实议程、交流话题、参会名单、会后资料补进 60 场数据。剩 3-6 月度海报等运营出图。编号总表 E-01~E-05、E-07、E-08 状态同步为「已完成」。</span></li>
+        <li><b>2026-11-13 上午 · 新增「第 6 批专项 · 后台」</b><span>把散在 K 组 5 条与 4 条纯技术项合成一节可直接开工的计划：范围边界（做 4 件事 / 明确不做 8 项）、现状盘点（已有 4 项 / 真缺 4 项）、9 条清单带验收标准（合计 18.6 h）、施工三组（3.1 / 8 / 7.5 h）、三件待定、三路线差异对照、上线前置条件与回滚。位置在「四、逐条明细」与「五、依赖关系」之间。</span></li>
+        <li><b>2026-11-12 下午 · 第 1 批补丁</b><span>修掉"点谁都进金融峰会"（4 处写死链接）、标题词中腰断（新增语义断行）、首页卡标题白字白底、月历格子溢出、栏目页空白；详情页首屏标题 48→40px。回归 162/169 无新增失败。</span></li>
+        <li><b>2026-11-12 上午 · 第 1 批交付</b><span>字号阶梯收敛、卡片标签吸底、页脚居中、删除重复 data/、升资源版本号。</span></li>
+        <li><b>2026-11-11 · 全量诊断</b><span>26 页 + 8 个数据文件、30 项检查；确认"同一场活动在 5 个页面各写一遍"是乱的根因。</span></li>
+        <li><b>2026-11-10 · 计划成稿</b><span>按访客路径拆成 6 批；同日追加第 7 批（全站 Banner 动态化）。</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    用法：勾选框＝完成（标题自动加删除线）；行尾 <span class="kbd">×</span> ＝这件不做了（划掉但保留记录）；表格里的字可以直接点着改；备注列随手写。<br>
+    改动存在本机浏览器（localStorage），换浏览器或换打开方式（<code>file://</code> 与 <code>http://</code>）会各存一份，所以固定用同一个入口打开。要长期留档就按「导出 HTML（带进度）」，那份文件到哪台机器打开都是当前进度。
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   数据：以 2026-11-12 最后一次执行结果为准
+   状态：done 已完成 / todo 待办 / stop 有前置卡点
+   ============================================================ */
+const KEY = 'dsg-plan-2026-11-12-v3';
+
+const FIELDS = [
+  {k:'f1', label:'五分类官方叫法', hint:'决定第 3 批能否开工（三分类改五分类）', ph:'例：年度峰会 / 城市会议 / 精英六人谈 / 外部承办 / 行业专场'},
+  {k:'f2', label:'后台技术路线', hint:'决定第 6 批能否开工', ph:'Directus / 自研 admin / 先不做 CMS'},
+  {k:'f3', label:'ICP 备案号', hint:'没有号不能上线，页脚现在是占位', ph:'沪ICP备XXXXXXXX号'},
+  {k:'f4', label:'新联系方式', hint:'5-16：现在的地址电话邮箱是旧老板的', ph:'地址 / 电话 / 邮箱'},
+  {k:'f5', label:'公众号与视频号', hint:'5-17：要二维码，以及是否能给 AppID', ph:'二维码文件 / AppID / 是否已认证'},
+  {k:'f6', label:'Banner 素材', hint:'第 7 批：默认轮播 3~5 张 + 每场海报', ph:'已提供 3 张，放在 assets/…'},
+  {k:'f7', label:'断链兜底策略', hint:'N-9：id 对不上时怎么办', ph:'回落到第一场 / 显示提示页'},
+  {k:'f8', label:'2027 排期是否先录', hint:'N-12：60 场里今天之后只剩 1 场', ph:'先录 2027 前两季 / 暂不录'}
+];
+
+const BATCHES = [
+  {
+    id:'1', name:'第 1 批 · 地基', tag:'ok', note:'已完成 2026-11-12',
+    items:[
+      ['1-1','详情页大标题字号','clamp(44px,4.8vw,72px) → clamp(30px,3.4vw,48px)','styles.css .program-hero h1','无','0.2 h','done'],
+      ['1-2','全站 H1 字号与行高','clamp(42px,5.2vw,72px)/1.98 → clamp(32px,3.6vw,48px)/1.14','styles.css h1','无','0.2 h','done'],
+      ['1-3','字阶 token 收敛','--fs-display 56px → 48px','dsg-2026.css :27','无','0.1 h','done'],
+      ['1-4','活动卡标签吸底','margin-top:14px → auto + padding-top','styles.css .event-body .tag-row','无','0.1 h','done'],
+      ['1-5','按钮让出 auto','margin-top:auto → 0（两个 auto 平分会让吸底失效）','dsg-2026.css .event-card .event-body .actions','无','0.1 h','done'],
+      ['1-6','页脚两栏基线','加 align-items:center; line-height:1.6','styles.css .footer-inner','无','0.1 h','done'],
+      ['1-7','删除废弃 data/','5 文件 88K，零引用，已备份','data/ → _backup_data_20261112/','无','0.1 h','done']
+    ]
+  },
+  {
+    id:'1b', name:'第 1 批补丁 · 当日验收问题', tag:'ok', note:'已完成 2026-11-12 晚（含 N-15~N-23）',
+    items:[
+      ['N-7','活动日历「详情」按钮写死链接','60 个按钮都是静态 href，不带 id，点任何一场都进第一场','events.html#calendar / -en.html','无','0.2 h','done'],
+      ['N-8','首页活动卡「查看详情」写死链接','3 张卡同样不带 id，全部落到金融峰会','index.html / index-en.html','无','0.1 h','done'],
+      ['N-9','详情页静默回落','拿不到 id 就用 events[0]，不报错不提示 → 表现为「点谁都一样」；链接已全部带 id，兜底策略待你拍','assets/site.js currentEvent','待拍：回落 or 404','0.2 h','stop'],
+      ['N-10','首页活动卡标题隐形','.surface-dark 设了白字，卡片背景白、标题没单独设色 → 白字白底看不见','assets/dsg-2026.css','无','0.1 h','done'],
+      ['N-11','月历格子内容溢出','活动名撑 3~4 行并溢出到相邻格子 → 限 2 行 + 省略号','dsg-2026.css .day-event','无','0.1 h','done'],
+      ['N-12','栏目页「未开始」整块空白','峰会页、精英页 0 张卡 0 句话 → 补空状态文案（三页中英）','events-summits / events-elite-talks / events-city','无','0.2 h','done'],
+      ['N-13','标题词中腰断','新增 titleLines()：冒号留上行末、「——」「暨」随下行、「·与和及」仅单行 >16 字时断；13 页 17 处','assets/site.js + 13 个页面','无','1 h','done'],
+      ['N-14','首屏 15 字副标题放不下','h1 48→40px，文字栏 .95fr→1.06fr，让「暨…」整行放下','styles.css .program-hero','无','0.3 h','done'],
+      ['N-15','页脚左右对不齐','法务行挂在 .footer-inner 之外，只有底板内边距；底板又被收成 --page-w 不通栏 → 法务行移入容器，底板 100%，与导航同一套栅格','assets/dsg-2026.css + 25 个页面页脚','无','0.4 h','done'],
+      ['N-16','卡片灰字三种说法、左边对不齐','第一张写「主题口号：」、第二张「主题：」、第三张什么都不写；自由文本长度不一 → 数据层统一出「主题／参会／形式」三行，标签列定宽、行高定高','assets/site.js eventFacts + 14 处卡片 + dsg-2026.css','无','1.2 h','done'],
+      ['N-17','首页近期活动顺序错','events.slice(0,3) 取的是文件顺序，最近的 11-13 排最后，前两张是 3 月和 8 月已结束场次 → 改 homeEvents：未开按日期升序在前，往期按时间倒序补后','assets/site.js + index.html / index-en.html','无','0.3 h','done'],
+      ['N-18','全站字阶方向未定','4 个备选已出 → 2026-11-12 晚定为 D 的标题 + A 的正文密度（宋体标题 / 黑体正文 / 14–15px 高行距），已落地，详见 N-19~N-23','排版方案-4选1-20261112.html','已拍：D+A','3 h','done'],
+      ['N-19','全站字体系统落地（D+A）','标题 h1/h2/h3 切宋体（STSong → Songti → Noto Serif → SimSun 降级链），正文与按钮绑黑体；--fs-display 48→44、--fs-h2 40→38、--fs-h3 22、--fs-body 16→15、行高 1.78→1.85；宋体行高需要更松，--lh-display 1.16→1.3','assets/dsg-2026.css :root + h1/h2/h3','无','1 h','done'],
+      ['N-20','主标题与副标没有层级','「暨…」「——…」这类协办说明和主标题一样大一样重，读者分不清哪句是活动名、哪句是补充 → titleHtml() 给这类行打 .title-sub，降 0.64 号转黑体；深色首屏用 inherit+opacity，避免写死深色导致看不见','assets/site.js titleHtml + dsg-2026.css .title-sub','无','0.8 h','done'],
+      ['N-21','静态大标题仍在词中腰断','「活动日历负责发现，详 / 情页负责说服报名。」在「详情」中间断开 → 3 个栏目页首屏标题在逗号后断行，与活动标题同一套语义断句原则','events-calendar / events / supply-chain-ai 的 h1','无','0.3 h','done'],
+      ['N-22','详情页导语带着录入标签','首屏导语以「主题口号：」开头，等于把字段名当正文念给访客听 → 新增 summaryText() 只剥前缀，正文一字不改','assets/site.js + event-detail.html','无','0.3 h','done'],
+      ['N-23','卡片标题行高被基础层写死','styles.css 用 .event-card h3 把字号钉成 22px/1.25，特异性高于覆盖层 h3 规则，宋体行高被压紧 → 覆盖层用同特异性拉回 --fs-h3 / 1.45','assets/dsg-2026.css','无','0.2 h','done'],
+    ]
+  },
+  {
+    id:'2', name:'第 2 批 · 首页', tag:'todo', note:'9 条待办，其中 2 条卡在字体文件与文案口径',
+    items:[
+      ['2-1','H-01 主标题','首屏 H1 回答「这家公司做什么」，主语必须是 DSG','index.html .hero h1','需你定文案','0.5 h','todo'],
+      ['2-2','H-02 首屏长文','现 95 字正文 → 拆成 3 行以内，每行 ≤ 26 字','index.html .hero p','需你确认','0.5 h','todo'],
+      ['2-3','H-03 四个数字','47 期 / 6 城 / 3 期走访 / 2 条线 → 换成客户关心的数字','content/site.json homeMetrics','需业务给口径与出处','1 h','stop'],
+      ['2-4','H-05 三卡改一场','首页活动区 3 张卡 → 1 张（时间最近的）','index.html','无','0.5 h','todo'],
+      ['2-5','H-06 取下一场','逻辑改为「下一场未举办」，排除已结束/已存档','assets/site.js','无','0.5 h','todo'],
+      ['2-6','H-07 删「已存档」','删掉状态词，只显示年份+日期','events.html + site.js','无','0.3 h','todo'],
+      ['2-7','H-08 换真实配图','3 张 AI 模块图 → 真实现场照','assets/','需真实照片','0.5 h','stop'],
+      ['2-8','H-09 页脚补全','地址/电话/邮箱/备案号/二维码位','26 个页面 footer','需 ICP 备案号','1 h','stop'],
+      ['2-9','G-03 删内部话','清掉「正式版可接入…」「内容详情或视频播放器占位」这类话','全站','无','0.5 h','todo'],
+      ['2-10','修字阶倒挂','原计划把 52px/46px 手动压到 40/36 → 已由 N-19 统一收进字阶变量解决，不再逐条改死值','assets/dsg-2026.css','无','0.5 h','done'],
+      ['2-11','页脚结构统一','两栏都包一层同样的标准结构，不靠裸文本','styles.css + 26 页 footer','无','1 h','todo'],
+      ['2-12','宋体字体自托管','现在走系统字体栈：装过 Office 的机器是华文宋体，没装就掉到中易宋体，大字号笔画发僵，而访客大多没装。要子集化后自托管（只打包站内出现的字），约 120–200KB，OFL 授权商用免费','assets/fonts/ + dsg-2026.css @font-face','需你确认可下载字体文件','1.5 h','stop'],
+      ['2-13','联系页副文是对内说明','「正式版本中，这里的表单可以按类型进入不同后台队列：活动报名、AI Demo…」是写给开发看的，不该出现在访客面前 → 换成对用户有用的一句话','contact.html / contact-en.html','需你给口径','0.3 h','stop']
+    ]
+  },
+  {
+    id:'3', name:'第 3 批 · 活动', tag:'hard', note:'五分类已落地；剩月度海报素材',
+    items:[
+      ['3-1','E-01 五分类','3 类 → 5 类：年度峰会 / 城市沙龙 / 精英论坛 / 闭门会 / 外部承办。名字沿用 11-06 销售原话，未另起叫法；62 场已全部贴新标签（峰会 2 / 城市 7 / 精英 49 / 闭门 4 / 外部承办 0）','content/events.json category 字段 + 导航','名称若要改，一处枚举即可','4 h','done'],
+      ['3-2','E-02 分类层级','活动页一类一段，段内只放精选 2–3 场；其余进日历','events.html','3-1','2 h','done'],
+      ['3-3','E-03 年度 12 格','单月日历 → 一年 12 格总览，每格写场次数 + 类型色点 + 代表活动','events.html#calendar','无','4 h','done'],
+      ['3-4','E-04 三级点击','月份 → 弹层列出该月活动（日期/主题/类型/地点）→ 单场详情','同上 + 新弹层','3-3','3 h','done'],
+      ['3-5','E-05 年份切换','2024 / 2025 / 2026 / 2027 可切','events.html#calendar','3-3','1 h','done'],
+      ['3-6','E-06 月度海报','弹层里已留「月度海报」位，但没有真海报可放；需运营每月一张，拿到样例再接入','content/posters.json + 后台字段','需运营按月产出','3 h','stop'],
+      ['3-7','E-07 每类精选','全量平铺 → 每类 2–3 场代表作，按素材厚度挑（有真照片/有话题/有名单优先）','events.html','3-1','2 h','done'],
+      ['3-8','E-08 不必都配图','无真图不占图位：有海报用海报裁顶部，连海报都没有就用排版 KV，绝不放模块插画假装现场','events.html 卡片','无','1 h','done']
+    ]
+  },
+  {
+    id:'4', name:'第 4 批 · 活动详情', tag:'todo', note:'5 条可立即做，其余等素材',
+    items:[
+      ['4-1','D-01 字号','首屏标题再降一档，副标题降两档','event-detail.html','第 1 批已打底','0.5 h','todo'],
+      ['4-2','D-02 语义断句字段化','标题拆 titleMain + titleSub 两个字段，前端各占一行；断行规则已由 titleLines() 兜住，字段化是为了让运营可控','content/events.json + 模板','需拆 60 场标题','3 h','todo'],
+      ['4-3','D-03 三类信息分行','主题 / 参会人员 / 活动形式，各占一行加冒号','event-detail.html','无','1 h','todo'],
+      ['4-4','D-04 真议程','现三段文案 60 场一字不差 → 用真实议程，无则留空','content/events.json agenda','需真实议程','2 h','stop'],
+      ['4-5','D-05 适宜人群放大','字号从比正文小 → 不小于正文','event-detail.html','无','0.3 h','todo'],
+      ['4-6','D-06 嘉宾头像','头像 + 人名 + 公司；无头像走降级不留空框','assets/site.js speakerPortrait','需 63 位头像','1 h','stop'],
+      ['4-7','D-07 证明是大咖','增加「职级 / 公司 / 往届同台」信息','event-detail.html','4-6','1 h','todo'],
+      ['4-8','D-08 合作墙','每场单独放 → 合并成一面墙','新增 partners 区块','无','2 h','todo'],
+      ['4-9','D-09 多图','一面只放一张太单薄 → 每场 3–4 张','event-detail.html','需现场照','1 h','stop'],
+      ['4-10','D-10 占比图标','数字改圆形图标，一个数字胜过一段话','event-detail.html','无','1 h','todo'],
+      ['4-11','D-11 同类往届','详情页展示同类往届 3–4 届横向对比','event-detail.html','4-2','2 h','todo']
+    ]
+  },
+  {
+    id:'5', name:'第 5 批 · 其余四页', tag:'todo', note:'13 条可立即做，C 组卡外部信息',
+    items:[
+      ['5-1','A-01 归属','AI 专区归郭总，销售运营不干预','—','确认即可','0 h','todo'],
+      ['5-2','A-02 换图','三个案例共用一张图 → 各配各的','supply-chain-ai.html','无','1 h','todo'],
+      ['5-3','A-03 删后台说明','把「正式版可接入 OSS」这类话清掉','supply-chain-ai.html','无','0.3 h','todo'],
+      ['5-4','A-04 表单兜底','预约表单提交后必须有人接','forms.js + 后端','无','0.5 h','todo'],
+      ['5-5','I-01 栏目标识','加面包屑/栏目名，翻到能知道在哪','insights.html','无','0.5 h','todo'],
+      ['5-6','I-03 补内容','只有 3 篇，下半部空 → 至少 9 篇或改版式','content/articles.json','需内容','2 h','stop'],
+      ['5-7','I-04 去空按钮','一屏说明+空按钮 → 要么有内容要么撤','insights.html','无','0.5 h','todo'],
+      ['5-8','B-01 缩小愿景','愿景使命字太大，降一档','about.html','无','0.3 h','todo'],
+      ['5-9','B-02 配色','紫色圆圈与全站深蓝打架','about.html + css','无','0.3 h','todo'],
+      ['5-10','B-03 补高层','缺核心高层与合伙人背景','about.html','需资料','1 h','stop'],
+      ['5-11','B-04 排版为主','关于页以排版优化为主','about.html','无','1 h','todo'],
+      ['5-12','C-01 合并一面','中英两批页面 → 一面','contact.html','无','1.5 h','todo'],
+      ['5-13','C-02 报名框缩小','大表单 → 底部一小块，可有可无','contact.html','无','1 h','todo'],
+      ['5-14','C-03 入口放大','「我要报名」「我要参展」反而放大','contact.html','无','1 h','todo'],
+      ['5-15','C-04 商务联系人','保留联系人+邮箱（留谢总本人）','contact.html','需邮箱','0.3 h','stop'],
+      ['5-16','C-05 换旧信息','地址电话邮箱是旧老板的，全换','全站 footer','需新信息','0.5 h','stop'],
+      ['5-17','C-06 公众号视频号','必须放二维码','全站 footer','需二维码','0.5 h','stop'],
+      ['5-18','C-07 底部底图','联系页底部要一张底图','contact.html','需图','0.5 h','stop'],
+      ['5-19','G-01 中段留白','中间太宽、展示墙太小、配色与 KV 不搭','index.html','无','1 h','todo'],
+      ['5-20','G-02 减少空留白','页面下方大段留白（为摆桌子）','index.html','无','0.5 h','todo']
+    ]
+  },
+  {
+    id:'6', name:'第 6 批 · 后台', tag:'hard', note:'卡在技术路线',
+    items:[
+      ['6-1','K-01 两级角色','5 个角色 → 管理员 + 运营','content/users.json + admin.js','无','1 h','todo'],
+      ['6-2','K-02 运营四件事','加活动 / 改活动 / 传图 / 发布','admin.js','6-4','6 h','todo'],
+      ['6-3','K-03 不做批量导入','明确砍掉，避免范围膨胀','—','无','0 h','todo'],
+      ['6-4','K-04 删「总览」','运营不懂「总览」，首屏直接进活动列表','admin.html','无','0.5 h','todo'],
+      ['6-5','K-05 历史活动','60 场已入库，需确认哪些前台可见','content/events.json','需业务定范围','1 h','stop'],
+      ['6-6','补 5 个模块入口','侧栏缺 ai/events/insights/leads/permissions','admin.html','无','2 h','todo'],
+      ['6-7','删明文密码','admin.js 里的明文口令 → 真认证','assets/admin.js','需技术路线','2 h','stop'],
+      ['6-8','打通发布链路','5 步人工 → 一键发布或自动构建','admin.js + tools/build.py','6-7','6 h','stop'],
+      ['6-9','补 .gitignore','排除 assets/form-config.js','.gitignore','无','0.1 h','todo']
+    ]
+  },
+  {
+    id:'7', name:'第 7 批 · 全站 Banner', tag:'stop', note:'引擎可先做，素材到货才接全站',
+    items:[
+      ['7-1','数据字段','events.json 增加 poster 与统一 heroImage 命名','content/events.json + build.py','无','1 h','todo'],
+      ['7-2','Banner 引擎','优先级判定 + 淡入淡出 + 轮播 + 暂停/预加载','新增 assets/banner.js','无','4 h','todo'],
+      ['7-3','样式','.page-banner / .banner-slide / .is-active，移动端高度与压字保护','dsg-2026.css','无','1.5 h','todo'],
+      ['7-4','全站接入','26 页逐个挂容器（各页 hero 结构不一致）','26 个 HTML','需素材','2 h','stop'],
+      ['7-5','详情页特化','详情页锁定 ?id= 对应活动，不轮播','event-detail.html + banner.js','7-2','1 h','todo'],
+      ['7-6','移动端','≤768px 高度、裁切焦点、角标不压字','dsg-2026.css','7-3','1 h','todo'],
+      ['7-7','验收脚本','遍历 26 页检查 banner 容器与图片可加载','tools/smoke_test.py','无','1 h','todo']
+    ]
+  }
+];
+
+/* ============================================================ 状态 */
+let state = load();
+
+function load(){
+  // 导出的 HTML 会把当时的进度烘进 __BAKED__，优先于浏览器本地存储
+  if (window.__BAKED__ && window.__BAKED__.rows) return window.__BAKED__;
+  try { return JSON.parse(localStorage.getItem(KEY)) || {rows:{}, fields:{}}; }
+  catch(e){ return {rows:{}, fields:{}}; }
+}
+function save(){
+  localStorage.setItem(KEY, JSON.stringify(state));
+  const t = new Date();
+  document.getElementById('savedTip').textContent =
+    '已保存 ' + String(t.getHours()).padStart(2,'0') + ':' + String(t.getMinutes()).padStart(2,'0');
+}
+
+/* ============================================================ 渲染 */
+function stateOf(id, def){ return (state.rows[id] && state.rows[id].st) || def; }
+
+function rowHTML(batchId, it){
+  const [id, title, desc, where, pre, hours, st] = it;
+  const s = state.rows[id] || {};
+  const cur = s.st || st;
+  const cells = s.cells || [title, desc, where, pre, hours];
+  const note = s.note || '';
+  const cls = (cur === 'done' ? 'done' : '') + (s.dropped ? ' dropped' : '');
+  return `<tr data-id="${id}" data-batch="${batchId}" data-st="${cur}" class="${cls}">
+    <td class="c-check"><input type="checkbox" ${cur==='done'?'checked':''}></td>
+    <td class="c-id">${id}</td>
+    <td class="c-title" contenteditable>${esc(cells[0])}</td>
+    <td class="c-desc" contenteditable>${esc(cells[1])}</td>
+    <td class="c-where" contenteditable>${esc(cells[2])}</td>
+    <td class="c-pre" contenteditable>${esc(cells[3])}</td>
+    <td class="c-hours" contenteditable>${esc(cells[4])}</td>
+    <td class="c-note"><input class="note-input" placeholder="备注…" value="${esc(note)}"></td>
+    <td class="c-act"><button class="mini" title="划掉（保留记录）">×</button></td>
+  </tr>`;
+}
+
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function renderBatches(){
+  const host = document.getElementById('batches');
+  host.innerHTML = BATCHES.map(b => `
+    <div class="card" data-batchcard="${b.id}">
+      <div class="card-head">
+        <h3>${b.name}</h3>
+        <span class="cnt" data-batchcnt="${b.id}">—</span>
+        <span class="right"><span class="pill ${b.tag}">${b.note}</span></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="c-check">✓</th><th class="c-id">#</th><th class="c-title">条目</th>
+              <th class="c-desc">改动内容</th><th class="c-where">落点</th><th class="c-pre">前置</th>
+              <th class="c-hours">工时</th><th class="c-note">备注</th><th class="c-act"></th>
+            </tr>
+          </thead>
+          <tbody>${b.items.map(it => rowHTML(b.id, it)).join('')}</tbody>
+        </table>
+      </div>
+      <div style="padding:10px 18px;border-top:1px solid var(--line)">
+        <button class="btn" data-add="${b.id}">＋ 加一条</button>
+      </div>
+    </div>`).join('');
+  restoreExtraRows();
+}
+
+function restoreExtraRows(){
+  Object.keys(state.rows).forEach(id => {
+    const r = state.rows[id];
+    if (!r || !r.batch) return;
+    if (document.querySelector(`tr[data-id="${CSS.escape(id)}"]`)) return;
+    const tbody = document.querySelector(`[data-batchcard="${r.batch}"] tbody`);
+    if (!tbody) return;
+    const tr = document.createElement('tr');
+    tr.innerHTML = rowHTML(r.batch, [id, '', '', '', '', '', r.st || 'todo']).replace(/^<tr[^>]*>/, '').replace(/<\/tr>$/, '');
+    tbody.appendChild(tr);
+  });
+}
+
+function renderFields(){
+  document.getElementById('fields').innerHTML = FIELDS.map(f => {
+    const v = state.fields[f.k] || '';
+    return `<div class="field ${v ? 'done-field' : ''}" data-field="${f.k}">
+      <label>${f.label}</label>
+      <div class="hint">${f.hint}</div>
+      <div class="row"><input class="field-input" placeholder="${esc(f.ph)}" value="${esc(v)}"></div>
+    </div>`;
+  }).join('');
+}
+
+/* ============================================================ 统计 */
+function stats(){
+  const perBatch = {};
+  BATCHES.forEach(b => { perBatch[b.id] = {n:0, d:0, h:0}; });
+  let items = 0, done = 0, hours = 0;
+  // 按页面上的真实行统计，这样「＋ 加一条」补进来的新条目也会计入
+  document.querySelectorAll('tr[data-id]').forEach(tr => {
+    const bid = tr.dataset.batch;
+    if (!perBatch[bid]) perBatch[bid] = {n:0, d:0, h:0};
+    const h = parseFloat((tr.querySelector('.c-hours').textContent || '').replace(/[^\d.]/g,'')) || 0;
+    const isDone = tr.classList.contains('done') && !tr.classList.contains('dropped');
+    perBatch[bid].n++; perBatch[bid].h += h;
+    if (isDone) perBatch[bid].d++;
+    items++; hours += h; if (isDone) done++;
+  });
+  return {perBatch, items, done, hours};
+}
+
+function renderStats(){
+  const st = stats();
+  const pct = st.items ? Math.round(st.done / st.items * 100) : 0;
+  document.getElementById('totalItems').textContent = st.items;
+  document.getElementById('allTxt').textContent = st.items;
+  document.getElementById('doneTxt').textContent = st.done;
+  document.getElementById('pctTxt').textContent = pct + '%';
+  document.getElementById('barFill').style.width = pct + '%';
+  document.getElementById('doneCnt').textContent = st.done + ' / ' + st.items;
+
+  BATCHES.forEach(b => {
+    const s = st.perBatch[b.id];
+    const el = document.querySelector(`[data-batchcnt="${b.id}"]`);
+    if (el) el.textContent = `${s.d} / ${s.n} 已完成 · 预估 ${s.h.toFixed(1)} h`;
+  });
+
+  const ov = document.getElementById('overview');
+  ov.innerHTML = BATCHES.map(b => {
+    const s = st.perBatch[b.id];
+    const pctB = s.n ? Math.round(s.d / s.n * 100) : 0;
+    const pill = pctB === 100 ? '<span class="pill ok">已完成</span>'
+      : (b.tag === 'hard' ? '<span class="pill hard">卡住</span>' : (s.d ? '<span class="pill todo">进行中</span>' : '<span class="pill todo">待开工</span>'));
+    return `<tr><td>${b.id === '1b' ? '1·补' : b.id}</td><td>${b.name}</td>
+      <td>${s.n}</td><td>${s.d}（${pctB}%）</td><td>${s.h.toFixed(1)} h</td>
+      <td>${pill} ${b.note}</td></tr>`;
+  }).join('');
+
+  document.getElementById('sumItems').textContent = st.items;
+  document.getElementById('sumDone').textContent = st.done;
+  document.getElementById('sumHours').textContent = st.hours.toFixed(1) + ' h';
+  const left = st.items - st.done;
+  document.getElementById('sumState').textContent = `还剩 ${left} 条；其中第 3 / 6 批两个硬卡点未解除`;
+}
+
+/* ============================================================ 交互 */
+function syncRow(tr){
+  const id = tr.dataset.id;
+  const cells = [...tr.querySelectorAll('.c-title,.c-desc,.c-where,.c-pre,.c-hours')].map(td => td.textContent.trim());
+  state.rows[id] = state.rows[id] || {};
+  state.rows[id].cells = cells;
+  state.rows[id].note = tr.querySelector('.note-input').value;
+  state.rows[id].st = tr.classList.contains('done') ? 'done' : (tr.dataset.st || 'todo');
+  state.rows[id].dropped = tr.classList.contains('dropped');
+  state.rows[id].batch = tr.dataset.batch;
+}
+
+document.addEventListener('change', e => {
+  const tr = e.target.closest('tr[data-id]');
+  if (e.target.type === 'checkbox' && tr){
+    tr.classList.toggle('done', e.target.checked);
+    if (e.target.checked) tr.classList.remove('dropped');
+    syncRow(tr); save(); renderStats();
+  }
+});
+
+document.addEventListener('input', e => {
+  const tr = e.target.closest('tr[data-id]');
+  if (tr){ syncRow(tr); save(); if (e.target.classList.contains('c-hours')) renderStats(); }
+  const f = e.target.closest('[data-field]');
+  if (f && e.target.classList.contains('field-input')){
+    state.fields[f.dataset.field] = e.target.value;
+    f.classList.toggle('done-field', !!e.target.value.trim());
+    save();
+  }
+});
+
+document.addEventListener('blur', e => {
+  const td = e.target.closest('[contenteditable]');
+  if (td){ const tr = td.closest('tr[data-id]'); if (tr){ syncRow(tr); save(); } }
+}, true);
+
+document.addEventListener('click', e => {
+  const add = e.target.closest('[data-add]');
+  if (add){
+    const tbody = document.querySelector(`[data-batchcard="${add.dataset.add}"] tbody`);
+    const id = 'new-' + Date.now().toString().slice(-6);
+    const tr = document.createElement('tr');
+    tr.dataset.id = id; tr.dataset.batch = add.dataset.add; tr.dataset.st = 'todo';
+    tr.innerHTML = `<td class="c-check"><input type="checkbox"></td>
+      <td class="c-id">新增</td>
+      <td class="c-title" contenteditable></td>
+      <td class="c-desc" contenteditable></td>
+      <td class="c-where" contenteditable></td>
+      <td class="c-pre" contenteditable placeholder="前置"></td>
+      <td class="c-hours" contenteditable></td>
+      <td class="c-note"><input class="note-input" placeholder="备注…"></td>
+      <td class="c-act"><button class="mini" title="划掉（保留记录）">×</button></td>`;
+    tbody.appendChild(tr);
+    state.rows[id] = {cells:['','','','',''], note:'', st:'todo', dropped:false, batch:add.dataset.add};
+    save(); tr.querySelector('.c-title').focus();
+    return;
+  }
+  const mini = e.target.closest('.mini');
+  if (mini){
+    const tr = mini.closest('tr[data-id]');
+    tr.classList.toggle('dropped');
+    if (tr.classList.contains('dropped')){ tr.classList.remove('done'); tr.querySelector('input[type=checkbox]').checked = false; }
+    syncRow(tr); save(); renderStats();
+  }
+});
+
+/* 过滤 */
+let filter = 'all', q = '';
+function applyFilter(){
+  document.querySelectorAll('tr[data-id]').forEach(tr => {
+    const done = tr.classList.contains('done');
+    const stop = tr.dataset.st === 'stop' && !done;
+    let ok = true;
+    if (filter === 'todo') ok = !done;
+    if (filter === 'done') ok = done;
+    if (filter === 'stop') ok = stop;
+    if (ok && q) ok = tr.textContent.toLowerCase().includes(q);
+    tr.style.display = ok ? '' : 'none';
+  });
+  document.querySelectorAll('[data-batchcard]').forEach(card => {
+    const any = [...card.querySelectorAll('tr[data-id]')].some(tr => tr.style.display !== 'none');
+    card.style.display = any ? '' : 'none';
+  });
+}
+document.querySelectorAll('[data-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    filter = btn.dataset.filter; applyFilter();
+  });
+});
+document.getElementById('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); applyFilter(); });
+
+/* 工具 */
+document.getElementById('btnPrint').addEventListener('click', () => window.print());
+document.getElementById('btnExportHTML').addEventListener('click', () => {
+  // 把当前状态固化成一份独立 HTML：换电脑、换浏览器打开也是这个进度
+  const data = JSON.stringify(state).replace(/</g, '\\u003c');
+  let html = document.documentElement.outerHTML;
+  html = html.replace('</head>', '<script>window.__BAKED__=' + data + ';<\/script></head>');
+  const blob = new Blob(['<!doctype html>\n' + html], {type:'text/html;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'DSG官网-执行计划-20261112-带进度.html';
+  a.click(); URL.revokeObjectURL(a.href);
+});
+document.getElementById('btnBackup').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'DSG执行计划-状态备份-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click(); URL.revokeObjectURL(a.href);
+});
+document.getElementById('btnRestore').addEventListener('click', () => document.getElementById('fileRestore').click());
+document.getElementById('fileRestore').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      state = JSON.parse(reader.result);
+      localStorage.setItem(KEY, JSON.stringify(state));
+      location.reload();
+    } catch(err){ alert('文件读不出来，可能不是本页导出的备份。'); }
+  };
+  reader.readAsText(f);
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+  if (!confirm('清空所有勾选、备注和改动，回到初始计划？这一步不能撤销。')) return;
+  localStorage.removeItem(KEY);
+  location.reload();
+});
+
+/* 启动 */
+renderFields();
+renderBatches();
+renderStats();
+</script>
+</body>
+</html>

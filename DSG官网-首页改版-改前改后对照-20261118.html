@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首页改版 · 改前改后对照（2026-11-18）</title>
+<style>
+  :root{--ink:#16181d;--ink2:#454a55;--muted:#7a808c;--line:#e3e5ea;--paper:#f6f7f9;--gold:#a2803c;--red:#c0392b;--green:#1e7a4f;--amber:#a9741a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:44px 26px 90px}
+  h1{font-size:26px;margin:0 0 8px}
+  .head{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:30px}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 4px}
+  .item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px 22px;margin:0 0 26px}
+  .item h2{font-size:17px;margin:0 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .tag{font-size:11.5px;padding:2px 9px;border-radius:20px;border:1px solid}
+  .t-red{color:var(--red);border-color:#f0c4be;background:#fdf1ef}
+  .t-green{color:var(--green);border-color:#c2e2d3;background:#f0f8f4}
+  .t-amber{color:var(--amber);border-color:#ecdcb6;background:#fdf8ec}
+  .note{color:var(--ink2);font-size:13.5px;margin:0 0 14px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:900px){.pair{grid-template-columns:1fr}}
+  figure{margin:0;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#0f1116}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{font-size:12px;padding:7px 11px;background:#171a21;color:#a8aeb8;font-family:ui-monospace,Consolas,monospace}
+  .old figcaption{color:#c9a0a0}
+  .new figcaption{color:#8fc9a8}
+  .done{margin:16px 0 0;padding:12px 14px;background:#f4f7f4;border:1px dashed #cfe0d4;border-radius:8px;font-size:14px}
+  .done b{color:var(--green)}
+  .todo{margin:16px 0 0;padding:12px 14px;background:#fdf8ec;border:1px solid #ecdcb6;border-radius:8px;font-size:14px}
+  .todo b{color:var(--amber)}
+  ul{margin:6px 0 0;padding-left:18px}
+  li{margin:0 0 4px}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#eef0f3;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>首页改版 · 改前／改后对照</h1>
+    <p class="sub">依据 11-17 评审：①删轻咨询、补回联系我们 ②首屏回两个按钮、撤数字带 ③四卡回三卡 ④近期活动换成日历</p>
+    <p class="sub">全部为本地实拍（1440×900，DPR 2），已按板块单独截图</p>
+  </div>
+
+  <article class="item">
+    <h2><span class="tag t-red">改前</span><span class="tag t-green">改后</span>① 首屏 banner</h2>
+    <p class="note">删掉「预约试用」「进入咨询」两个重复入口；五格数字带整块撤下（63／400+／300+／53／63 连同背景框一起消失）；底图换成真实会场照。</p>
+    <div class="pair">
+      <figure class="old"><img src="_shots/h-d-01-hero.png" alt="改前"><figcaption>改前：4 按钮 + 5 格数字带（带背景块）· 高 595px</figcaption></figure>
+      <figure class="new"><img src="_shots/f-f-01-hero.png" alt="改后"><figcaption>改后：2 按钮 · 无数字带 · 高 520px</figcaption></figure>
+    </div>
+    <div class="done"><b>已改：</b>按钮 4 → 2（查看活动日历／查看 AI 案例）；数字带 0 处 DOM；<code>.hero-actions-4</code> 四色按钮只剩金＋描边两种。</div>
+    <div class="todo"><b>要你定：</b>这张会场照主体在右侧（讲者＋投影屏），桌面上被文字压掉一半、手机上更明显只看到吊顶和后脑勺。换一张「舞台全景／千人会场」的会更稳——需要你指一张。</div>
+  </article>
+
+  <article class="item">
+    <h2><span class="tag t-red">改前</span><span class="tag t-green">改后</span>② 业务架构</h2>
+    <p class="note">四张卡回到三张，顺序按郭总原版：活动生态 → 行业洞察 → 供应链AI创新专区。</p>
+    <div class="pair">
+      <figure class="old"><img src="_shots/h-d-02-biz.png" alt="改前"><figcaption>改前：4 张（含「轻咨询」）· 16px 字号 5 列宽</figcaption></figure>
+      <figure class="new"><img src="_shots/f-f-02-biz.png" alt="改后"><figcaption>改后：3 张等高三列</figcaption></figure>
+    </div>
+    <div class="done"><b>已改：</b>「轻咨询」卡删除，栅格 4 列 → 3 列；三卡等高、底部链接对齐；手机端单列竖排。</div>
+    <div class="todo"><b>留着的：</b>标题仍是两行「技术鸿沟的跨越者／产业连接的修桥人」。郭总原话问的是「这是目录还是内容」，属于版面逻辑问题，不是文案——两行成块现在已经统一，没动字。</div>
+  </article>
+
+  <article class="item">
+    <h2><span class="tag t-red">改前</span><span class="tag t-green">改后</span>③ 近期活动 → 活动日历</h2>
+    <p class="note">按郭总第二条路走：「直接把日历挪过来，别的不用放，反正日历里都是有链接的」。主卡、次卡、底部「X 场」胶囊全部撤掉。</p>
+    <div class="pair">
+      <figure class="old"><img src="_shots/h-d-03-recent.png" alt="改前"><figcaption>改前：主卡＋次卡＋一排场次胶囊 · 高 1000px</figcaption></figure>
+      <figure class="new"><img src="_shots/f-f-03-calendar.png" alt="改后"><figcaption>改后：整面月历 · 点活动直接进详情 · 高 1067px</figcaption></figure>
+    </div>
+    <div class="done"><b>已改：</b>首页与活动页共用同一套日历组件（同一份 <code>calCells</code> 数据，不会两处对不上）；加了年月下拉与前后翻月；修了标题被格线切下缘的问题（13 日、24 日两场现在整两行）。</div>
+    <div class="todo"><b>副作用，要你定：</b>11 月只有 2 场活动，月历在首页占 1067px，中间大片空白，比原来的近期活动更「空」。三个解法：<br>
+      ① 保持现状（郭总原话就是这样）；<br>
+      ② 日历上方加一行「本月 2 场 · 共 53 场，查看全部 →」，补一个去活动页的入口；<br>
+      ③ 首页只放「本月＋下月」两个小月，把高度压到一半。
+    </div>
+  </article>
+
+  <article class="item">
+    <h2><span class="tag t-amber">只换了图</span>④ AI 案例区</h2>
+    <p class="note">图从渲染图换成了真实现场照，其余没动。</p>
+    <div class="pair">
+      <figure class="old"><img src="_shots/h-d-04-ai.png" alt="改前"><figcaption>改前：生成式渲染图（大屏＋人物）</figcaption></figure>
+      <figure class="new"><img src="_shots/f-f-04-ai.png" alt="改后"><figcaption>改后：真实活动现场（茶歇人流）</figcaption></figure>
+    </div>
+    <div class="todo"><b>没解决：</b>① 这张真图与首屏那张是同一场、同一类构图，一页里两张「门厅人流」重复；② 郭总 00:23:12 要的是「换成真实产品 DSG AI 排产小助手 + 可预约 demo」，产品视觉素材还没有，所以没动；③ 两个按钮「查看 AI 案例／预约 Demo」与首屏按钮语义重复，建议只留一个。</div>
+  </article>
+
+  <article class="item">
+    <h2><span class="tag t-green">已同步</span>⑤ 全站导航 + 手机端菜单</h2>
+    <div class="done">
+      <b>已改：</b>删除「轻咨询」，补回「联系我们」，六项恢复：首页 / 活动 / 供应链AI创新专区 / 行业洞察 / 关于 DSG / 联系我们。<br>
+      ① 中文 14 页、英文 13 页导航一并同步（英文页是 Home / Events / AI in Supply Chain / Insights / About DSG / Contact，没有直接塞中文）；
+      ② 27 个页面全部加了手机端汉堡菜单——原来六项在 390 宽下要 371px，容器只有 350px，最后一项得横滑才看得见；现在 ≤680px 收成按钮，点开是一屏内的纵向抽屉，「活动」的四个子项静态展开。
+    </div>
+    <figure style="margin-top:14px"><img src="_shots/h-m-nav-open.png" alt="手机菜单"><figcaption>手机 390 · 点开后：六项一级 + 活动下四个子项全部可见，不再需要横滑</figcaption></figure>
+  </article>
+</div>
+</body>
+</html>

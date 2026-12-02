@@ -3663,42 +3663,6 @@ html[lang="en"] .program-hero p {
 .dsg-toast { position: fixed; left: 50%; bottom: 42px; transform: translate(-50%, 12px); background: rgba(17, 20, 24, .92); color: #fff; font-size: 13.5px; line-height: 1.5; padding: 10px 18px; border-radius: 999px; z-index: 200; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; max-width: 82vw; }
 .dsg-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
-/* 转发面板（2026-12-02 第三次）：做成"微信入口"，不是一个链接弹窗。
-   顶部微信绿标识 + 「即将打开微信」，中间摆真正会被粘贴出去的那张卡片图，
-   底部只有一个主按钮：复制卡片并打开微信。全篇不出现任何网址。 */
-.share-pop { display: flex; align-items: center; justify-content: center; padding: 24px; }
-.share-panel { width: min(560px, 94vw); background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .3); }
-.share-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px 14px; background: linear-gradient(180deg, #eefaf2, #fff); }
-.share-brand { display: flex; align-items: center; gap: 12px; }
-.wx-logo { width: 44px; height: 44px; border-radius: 13px; background: #07c160; display: grid; place-items: center; flex: 0 0 auto; box-shadow: 0 6px 16px rgba(7, 193, 96, .28); }
-.wx-logo svg { width: 26px; height: 26px; fill: #fff; }
-.share-head h2 { margin: 3px 0 0; font-size: 20px; line-height: 1.35; letter-spacing: 0; }
-.share-tip { margin: 0 22px 14px; font-size: 13px; line-height: 1.75; color: #5b6470; }
-.share-tip b { color: #1a1d21; font-weight: 600; }
-.wx-chat { margin: 0 22px; background: #ededed; border-radius: 12px; padding: 12px; display: flex; }
-.share-go { display: flex; align-items: center; justify-content: center; gap: 9px; width: calc(100% - 44px); margin: 16px 22px 0; height: 50px; border: 0; border-radius: 999px; background: #07c160; color: #fff; font-size: 16px; font-weight: 600; letter-spacing: 0; cursor: pointer; transition: background .16s ease, transform .16s ease; }
-.share-go svg { width: 21px; height: 21px; fill: currentColor; flex: 0 0 auto; }
-.share-go:hover { background: #06ad56; }
-.share-go:active { transform: translateY(1px); }
-.share-copied { margin: 12px 22px 0; font-size: 13px; line-height: 1.6; color: #0f9d58; font-weight: 500; }
-
-/* ============================================================
-   2026-12-02：转发面板改成「卡片图」
-   面板里显示的就是发出去之后微信里的样子，所见即所得；
-   复制的是这张图的字节，粘贴到微信里不会有任何网址。
-   ============================================================ */
-.wx-card { width: 100%; display: block; border-radius: 8px; background: #fff; }
-.share-alt { margin: 12px 22px 20px; font-size: 12.5px; line-height: 1.7; color: #8b939d; text-align: center; }
-.linkbtn { background: none; border: 0; padding: 0; font: inherit; font-size: 12.5px; line-height: 1.7; color: #b08d4f; text-decoration: underline; cursor: pointer; text-align: left; }
-@media (max-width: 560px) {
-  .share-head { padding: 16px 16px 12px; }
-  .share-tip { margin: 0 16px 12px; }
-  .wx-chat { margin: 0 16px; }
-  .share-go { width: calc(100% - 32px); margin: 14px 16px 0; }
-  .share-copied { margin: 10px 16px 0; }
-  .share-alt { margin: 10px 16px 0; }
-}
-
 /* ============================================================
    2026-12-01：年度峰会 / 城市沙龙 详情页首屏
    —— 只放主KV，从导航下沿一直铺到屏幕底边。
@@ -3796,3 +3760,9 @@ button.day-pop-link { background: transparent; border: 0; padding: 0; text-align
 
 /* 首页日历条目改成链接后，去掉下划线（视觉仍是色块） */
 a.sc-ev, a.sc-ev:hover { text-decoration: none; }
+
+/* ============================================================
+   2026-12-02：转发面板改成「卡片图」
+   面板里显示的就是发出去之后微信里的样子，所见即所得；
+   复制的是这张图的字节，粘贴到微信里不会有任何网址。
+   ============================================================ */
