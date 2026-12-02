@@ -4,13 +4,13 @@
   <meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="assets/optimized/logo_favicon.png">
   <title>活动中心 | DSG 数创时代</title>
-  <link rel="stylesheet" href="assets/styles.css?v=2aca04e9b915">
-  <link rel="stylesheet" href="assets/dsg-2026.css?v=2aca04e9b915">
+  <link rel="stylesheet" href="assets/styles.css?v=b17534f93e72">
+  <link rel="stylesheet" href="assets/dsg-2026.css?v=b17534f93e72">
   <script defer src="assets/alpine.min.js"></script>
-  <script src="assets/embedded-data.js?v=2aca04e9b915"></script>
-  <script src="assets/theme.js?v=2aca04e9b915"></script>
-  <script src="assets/site.js?v=2aca04e9b915"></script>
-  <script src="assets/blocks.js?v=2aca04e9b915"></script>
+  <script src="assets/embedded-data.js?v=b17534f93e72"></script>
+  <script src="assets/theme.js?v=b17534f93e72"></script>
+  <script src="assets/site.js?v=b17534f93e72"></script>
+  <script src="assets/blocks.js?v=b17534f93e72"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
 <!-- seo:begin 由 tools/build.py 生成，勿手动修改 -->
   <meta name="description" content="DSG 活动中心汇总年度峰会、城市沙龙与精英六人谈，可按活动层级、城市和日期筛选，并直达报名与申请席位。">
@@ -162,7 +162,7 @@
                条目里只剩「报名 / 已结束」和「分享至微信」。 -->
           <!-- 2026-12-01 第四次改（本机预览，暂不上线）：
                每个类型各自一条左右轮播，一条一屏，手动翻（箭头 / 拖动 / 触屏滑动）。
-               实现放在 assets/local-carousel.css?v=2aca04e9b915 + .js，删掉文件末尾那两行引用即恢复原样。 -->
+               实现放在 assets/local-carousel.css?v=b17534f93e72 + .js，删掉文件末尾那两行引用即恢复原样。 -->
           <div class="ev2-carousel" data-ev2-carousel>
           <div class="ev2-list">
             <template x-for="(e, ei) in cardEvents()" :key="e.id">
@@ -181,11 +181,12 @@
                       <img :src="cardImage(e)" :alt="cardTitleLines(e).join(' ')" :loading="ei < 3 ? 'eager' : 'lazy'" :fetchpriority="ei < 2 ? 'high' : 'auto'">
                     </span>
                   </template>
+                  <!-- 2026-12-02：没有封面图时不再写任何文字。
+                       画框里只放 DSG 图标，白底，和真图一样占满 16:9，
+                       前台这个状态写死，后台预览用同一套样式。 -->
                   <template x-if="!cardImage(e)">
                     <span class="ev2-media-ph">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>
-                      <b>主 KV 位保留</b>
-                      <span>待提供图片，后台可直接上传</span>
+                      <img src="assets/optimized/logo_full.webp" alt="DSG 数创时代" width="1200" height="822" loading="lazy" decoding="async">
                     </span>
                   </template>
                 </div>
@@ -294,7 +295,7 @@
         <p class="form-message full" x-show="formState.message" x-text="formState.message"></p>
       </form></div></div>
 <script src="assets/dsg-sync.js?v=20260917-eventsync"></script>
-  <script src="assets/nav-blocks.js?v=2aca04e9b915" defer></script>
+  <script src="assets/nav-blocks.js?v=b17534f93e72" defer></script>
 <script>
 /* 首屏数字带入场（2026-11-30）：滚到这一格时五格依次上浮，数字从 0 涨到目标值，只播一次。
    · 不支持 IntersectionObserver 或用户开了「减少动态效果」→ 不加隐藏态，直接显示终值；
@@ -359,9 +360,9 @@
 })();
 </script>
 <!-- 活动条目轮播（2026-12-02）：轮不轮播由后台「外观 → 活动条目轮播」决定，
-     线上同样生效；某一类没勾「启用」时由 local-carousel.js?v=2aca04e9b915 自动还原成上下排列。 -->
-<link rel="stylesheet" href="assets/local-carousel.css?v=2aca04e9b915">
-<script defer src="assets/local-carousel.js?v=2aca04e9b915"></script>
+     线上同样生效；某一类没勾「启用」时由 local-carousel.js?v=b17534f93e72 自动还原成上下排列。 -->
+<link rel="stylesheet" href="assets/local-carousel.css?v=b17534f93e72">
+<script defer src="assets/local-carousel.js?v=b17534f93e72"></script>
 <!-- ↑↑↑ 本机预览专用 ↑↑↑ -->
 </body>
 </html>

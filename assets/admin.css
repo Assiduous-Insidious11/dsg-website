@@ -441,6 +441,28 @@ textarea { min-height: 112px; resize: vertical; }
   margin-bottom: 18px;
 }
 .form-grid .full { grid-column: 1 / -1; }
+/* 2026-12-02 卡片主KV 预览框：16:9，和前台条目左侧画框同一比例。
+   没传图时只放 DSG 图标（不带任何文字），有图就整张 contain 显示。 */
+.kv-shot { display: flex; }
+.kv-frame {
+  position: relative;
+  width: 248px;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(16, 24, 40, .08);
+}
+.kv-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+.kv-frame.is-empty img { inset: auto; left: 18%; top: 18%; width: 64%; height: 64%; }
 /* 首屏背景图预览条：垫在底色的深蓝上，图靠右对齐，和前台首屏的构图一致 */
 .bg-preview {
   height: 96px;

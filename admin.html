@@ -7,12 +7,12 @@
   <title>DSG 管理后台</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="DSG 官网内容管理后台，仅限授权人员使用。">
-  <link rel="stylesheet" href="assets/admin.css?v=2aca04e9b915">
+  <link rel="stylesheet" href="assets/admin.css?v=b17534f93e72">
   <script defer src="assets/alpine.min.js"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
-  <script src="assets/embedded-data.js?v=2aca04e9b915"></script>
-  <script src="assets/theme.js?v=2aca04e9b915"></script>
-  <script src="assets/admin.js?v=2aca04e9b915"></script>
+  <script src="assets/embedded-data.js?v=b17534f93e72"></script>
+  <script src="assets/theme.js?v=b17534f93e72"></script>
+  <script src="assets/admin.js?v=b17534f93e72"></script>
 </head>
 <body x-data="dsgAdmin()" x-init="init()" :class="{'nav-open': navOpen}">
   <template x-if="!session.active">
@@ -854,6 +854,18 @@
               <!-- 2026-12-01 活动条目改版：卡片左图单独一张（主KV），
                    不跟详情页主图混用——KV 换图时详情页的首图不受影响。 -->
               <label class="full">卡片主KV（活动条目左侧那张，建议 16:9）<input x-model="selected.events.cardImage" placeholder="assets/photos/EVT-xxx/kv.webp"><button type="button" class="secondary upload-btn" @click="pickImage('card')">上传KV</button></label>
+              <!-- 2026-12-02：卡片图的预览。没传封面时和前台完全一样——
+                   画框里只放 DSG 图标，不写任何文字。 -->
+              <div class="full kv-shot">
+                <div class="kv-frame" :class="{ 'is-empty': !selected.events.cardImage }">
+                  <template x-if="selected.events.cardImage">
+                    <img :src="selected.events.cardImage" alt="卡片主KV预览">
+                  </template>
+                  <template x-if="!selected.events.cardImage">
+                    <img src="assets/optimized/logo_full.webp" alt="DSG 数创时代">
+                  </template>
+                </div>
+              </div>
               <label class="full">标题分行（一行一句，前台按这个断句排）<textarea rows="2" :value="linesOf(selected.events.titleLines)" @input="setLines(selected.events, 'titleLines', $event.target.value)" placeholder="智造·韧行&#10;2026 DSG 外企制造业 AI 落地与数字化突围沙龙"></textarea></label>
               <label>报名按钮文字<input x-model="selected.events.ctaLabel" placeholder="留空=立即报名"></label>
               <!-- 2026-12-01：转发到微信只认公众号已经发出去的那篇推文，前台不再给本站地址。
