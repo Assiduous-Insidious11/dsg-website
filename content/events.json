@@ -6436,7 +6436,7 @@
     "dateText": "2.6",
     "time": "14:00-18:00+晚宴",
     "city": "杭州",
-    "venue": "杭州",
+    "venue": "杭州·交个朋友",
     "scale": {
       "expected": {
         "value": 30,
@@ -6709,7 +6709,7 @@
     "dateText": "3.6",
     "time": "14:00-18:00",
     "city": "上海",
-    "venue": "上海",
+    "venue": "上海·均胜汽车安全",
     "scale": {
       "expected": {
         "value": 30,
@@ -6975,7 +6975,7 @@
     "dateText": "3.27",
     "time": "3月27日",
     "city": "上海",
-    "venue": "上海",
+    "venue": "上海·普陀白厦pagoda君亭酒店",
     "scale": {
       "expected": {
         "value": 200,
@@ -7134,8 +7134,7 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-SUP/kv.webp",
-    "cardImage": "assets/photos/EVT-2026-SUP/kv.webp"
+    "kvImage": "assets/photos/EVT-2026-SUP/kv.webp"
   },
   {
     "id": "EVT-2026-ELITE-37",
@@ -7875,8 +7874,7 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-CITY-GZ-0424/kv.webp",
-    "cardImage": "assets/photos/EVT-2026-CITY-GZ-0424/kv.webp"
+    "kvImage": "assets/photos/EVT-2026-CITY-GZ-0424/kv.webp"
   },
   {
     "id": "EVT-2026-ELITE-39",
@@ -8561,8 +8559,7 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-CITY-SZ-0521/kv.webp",
-    "cardImage": "assets/photos/EVT-2026-CITY-SZ-0521/kv.webp"
+    "kvImage": "assets/photos/EVT-2026-CITY-SZ-0521/kv.webp"
   },
   {
     "id": "EVT-2026-CITY-SH-0526",
@@ -8661,7 +8658,7 @@
     ],
     "language": "zh-CN",
     "translationStatus": "missing",
-    "publishStatus": "hidden",
+    "publishStatus": "published",
     "contentQuality": "edited",
     "approvedBy": null,
     "seo": {
@@ -8744,8 +8741,7 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-CITY-SH-0526/kv.webp",
-    "cardImage": "assets/photos/EVT-2026-CITY-SH-0526/kv.webp"
+    "kvImage": "assets/photos/EVT-2026-CITY-SH-0526/kv.webp"
   },
   {
     "id": "EVT-2026-CITY-HZ-0626",
@@ -8904,8 +8900,7 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-CITY-HZ-0626/kv.webp",
-    "cardImage": "assets/photos/EVT-2026-CITY-HZ-0626/kv.webp"
+    "kvImage": "assets/photos/EVT-2026-CITY-HZ-0626/kv.webp"
   },
   {
     "id": "EVT-2026-ELITE-41",
@@ -10249,8 +10244,8 @@
     "date": "2026-08-20",
     "dateText": "8.20-8.21",
     "time": "8月20-21日",
-    "city": "上海、苏州",
-    "venue": "上海、苏州",
+    "city": "上海",
+    "venue": "上海·苏州（DAY2游学）",
     "scale": {
       "expected": {
         "value": 300,
@@ -10415,8 +10410,7 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-FIN/kv.webp",
-    "cardImage": "assets/photos/EVT-2026-FIN/kv.webp"
+    "kvImage": "assets/photos/EVT-2026-FIN/kv.webp"
   },
   {
     "id": "EVT-2026-CITY-CQ-0828",
@@ -10582,8 +10576,7 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-CITY-CQ-0828/kv.webp",
-    "cardImage": "assets/photos/EVT-2026-CITY-CQ-0828/kv.webp"
+    "kvImage": "assets/photos/EVT-2026-CITY-CQ-0828/kv.webp"
   },
   {
     "id": "EVT-2026-ELITE-45",
@@ -11799,8 +11792,7 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-CITY-CQ-1023/kv.webp",
-    "cardImage": "assets/photos/EVT-2026-CITY-CQ-1023/kv.webp"
+    "kvImage": "assets/photos/EVT-2026-CITY-CQ-1023/kv.webp"
   },
   {
     "id": "EVT-2026-ELITE-48",
@@ -12305,8 +12297,7 @@
           "assets/photos/EVT-2026-CITY-SH-1113/p04.webp"
         ]
       }
-    },
-    "cardImage": "assets/photos/EVT-2026-CITY-SH-1113/kv.webp"
+    }
   },
   {
     "id": "EVT-2026-CITY-BJ-1124",
@@ -12433,7 +12424,6 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-CITY-BJ-1124/kv.webp",
-    "cardImage": "assets/photos/EVT-2026-CITY-BJ-1124/kv.webp"
+    "kvImage": "assets/photos/EVT-2026-CITY-BJ-1124/kv.webp"
   }
 ]
