@@ -6,15 +6,9 @@
  },
  "blocks": [
   {
-   "type": "gallery",
-   "images": [
-    "assets/photos/EVT-2026-CITY-CQ-1023/wx-01.webp",
-    "assets/photos/EVT-2026-CITY-CQ-1023/wx-02.webp"
-   ]
-  },
-  {
    "type": "h",
-   "text": "大会概括"
+   "text": "大会概括",
+   "icon": "assets/images/rc-ico-robot.webp"
   },
   {
    "type": "p",
@@ -33,30 +27,29 @@
    "text": "以下是本次大会的核心内容回顾。"
   },
   {
-   "type": "gallery",
-   "images": [
-    "assets/photos/EVT-2026-CITY-CQ-1023/wx-03.webp",
-    "assets/photos/EVT-2026-CITY-CQ-1023/wx-04.webp"
-   ]
+   "type": "img",
+   "src": "assets/photos/EVT-2026-CITY-CQ-1023/wx-03.webp"
   },
   {
    "type": "h",
-   "text": "开场致辞"
+   "text": "开场致辞",
+   "icon": "assets/images/rc-ico-robot.webp"
   },
   {
-   "type": "h",
+   "type": "part",
    "text": "PART 00"
   },
   {
-   "type": "p",
-   "text": "蒋啸冰 重庆市国际物流口岸服务协会 秘书长"
+   "type": "who",
+   "name": "蒋啸冰",
+   "org": "重庆市国际物流口岸服务协会 秘书长"
   },
   {
    "type": "img",
    "src": "assets/photos/EVT-2026-CITY-CQ-1023/wx-05.webp"
   },
   {
-   "type": "h",
+   "type": "talk",
    "text": "《开场致辞》"
   },
   {
@@ -72,20 +65,18 @@
    "text": "同时也为整场大会定下了一个务实的基调：不谈宏大叙事，只讲真实落地。"
   },
   {
-   "type": "img",
-   "src": "assets/photos/EVT-2026-CITY-CQ-1023/wx-06.webp"
+   "type": "h",
+   "text": "主旨演讲",
+   "icon": "assets/images/rc-ico-robot.webp"
   },
   {
-   "type": "h",
-   "text": "主旨演讲"
-  },
-  {
-   "type": "h",
+   "type": "part",
    "text": "PART 01"
   },
   {
-   "type": "h",
-   "text": "祝阳 长虹集团 AI数智中心 总经理"
+   "type": "who",
+   "name": "祝阳",
+   "org": "长虹集团 AI数智中心 总经理"
   },
   {
    "type": "gallery",
@@ -96,11 +87,11 @@
    ]
   },
   {
-   "type": "h",
+   "type": "hint",
    "text": "左右滑动查看更多"
   },
   {
-   "type": "p",
+   "type": "talk",
    "text": "《围绕大型制造企业在采购供应链的 AI 实践》"
   },
   {
@@ -112,12 +103,13 @@
    "text": "长虹作为老牌制造企业，年采购规模庞大，供应商数量众多，采购环节的数据复杂度极高。祝总分享了长虹在AI采购领域的几个关键落地场景。还特别强调，大型企业做AI采购，最大的挑战不是技术本身，而是数据治理和业务流程的重构。\"AI不是买个系统就能用，你得先把数据理清楚，把业务流程跑顺。\""
   },
   {
-   "type": "h",
+   "type": "part",
    "text": "PART 02"
   },
   {
-   "type": "h",
-   "text": "夏乾峰 金山办公大制造行业解决方案架构师"
+   "type": "who",
+   "name": "夏乾峰",
+   "org": "金山办公大制造行业解决方案架构师"
   },
   {
    "type": "gallery",
@@ -128,11 +120,11 @@
    ]
   },
   {
-   "type": "h",
+   "type": "hint",
    "text": "左右滑动查看更多"
   },
   {
-   "type": "p",
+   "type": "talk",
    "text": "《AI走进业务，为生产带来价值》"
   },
   {
@@ -144,12 +136,13 @@
    "text": "很多企业对AI的认知还停留在\"写文档、做PPT\"的办公辅助层面，但夏总指出，AI真正的价值在于深入业务流程。他以金山办公自身的实践为例，分享了几个制造业场景中的AI应用。夏总的核心观点是：AI落地不一定要从最复杂的环节开始，从最高频、最耗时的文档和数据处理切入，往往见效最快。"
   },
   {
-   "type": "h",
+   "type": "part",
    "text": "PART 03"
   },
   {
-   "type": "h",
-   "text": "陈娅 合合信息 启信慧眼 供应链风控专家"
+   "type": "who",
+   "name": "陈娅",
+   "org": "合合信息 启信慧眼 供应链风控专家"
   },
   {
    "type": "gallery",
@@ -160,11 +153,11 @@
    ]
   },
   {
-   "type": "h",
+   "type": "hint",
    "text": "左右滑动查看更多"
   },
   {
-   "type": "p",
+   "type": "talk",
    "text": "《AI+数据智能：重构采购供应链业务新范式》"
   },
   {
@@ -176,12 +169,13 @@
    "text": "采购供应链的风险管控，一直是制造业的痛点。供应商资质造假、关联交易隐性化、履约能力波动——这些风险如果不能及时发现，可能给企业带来巨大损失。陈总现场分享了合合信息在供应链风控领域的AI实践模式，表示\"AI可以帮助企业把风控从一次性的门槛审查，变成全生命周期的动态管理。\""
   },
   {
-   "type": "h",
+   "type": "part",
    "text": "PART 04"
   },
   {
-   "type": "h",
-   "text": "郭强 DSG数创时代 创始人"
+   "type": "who",
+   "name": "郭强",
+   "org": "DSG数创时代 创始人"
   },
   {
    "type": "gallery",
@@ -192,11 +186,11 @@
    ]
   },
   {
-   "type": "h",
+   "type": "hint",
    "text": "左右滑动查看更多"
   },
   {
-   "type": "p",
+   "type": "talk",
    "text": "《从 Excel 到 AI， 人工智能时代的生产排产》"
   },
   {
@@ -216,12 +210,13 @@
    "text": "AI排产不是买个软件就完事，需要把生产工艺、设备参数、物料约束等基础数据先梳理清楚。且数据质量决定了AI排产的效果。"
   },
   {
-   "type": "h",
+   "type": "part",
    "text": "PART 05"
   },
   {
-   "type": "h",
-   "text": "严潇庆 荷兰国际物流协会 中国区负责人"
+   "type": "who",
+   "name": "严潇庆",
+   "org": "荷兰国际物流协会 中国区负责人"
   },
   {
    "type": "gallery",
@@ -232,11 +227,11 @@
    ]
   },
   {
-   "type": "h",
+   "type": "hint",
    "text": "左右滑动查看更多"
   },
   {
-   "type": "p",
+   "type": "talk",
    "text": "《面向中国企业的实用指南:打造有韧性且合规的欧盟供应链》"
   },
   {
@@ -252,11 +247,11 @@
    "text": "严总在会上分享了几个中国企业需要重点关注的方向，并表示提前做好合规准备的企业，未来在欧洲市场会更有竞争力。"
   },
   {
-   "type": "h",
+   "type": "part",
    "text": "PART 06"
   },
   {
-   "type": "h",
+   "type": "sub",
    "text": "全员Q&A"
   },
   {
@@ -264,7 +259,7 @@
    "src": "assets/photos/EVT-2026-CITY-CQ-1023/wx-22.webp"
   },
   {
-   "type": "h",
+   "type": "talk",
    "text": "《Q&A环节》"
   },
   {
@@ -272,12 +267,9 @@
    "text": "最后的Q&A环节，现场听众提出了很多实际问题。从\"中小企业预算有限，AI从哪里切入\"到\"数据基础差，怎么起步\"，从\"AI排产和现有ERP怎么对接\"到\"欧盟合规从哪开始做\"——嘉宾们逐一做了解答。"
   },
   {
-   "type": "img",
-   "src": "assets/photos/EVT-2026-CITY-CQ-1023/wx-23.webp"
-  },
-  {
    "type": "h",
-   "text": "大会总结"
+   "text": "大会总结",
+   "icon": "assets/images/rc-ico-robot.webp"
   },
   {
    "type": "gallery",
@@ -289,7 +281,7 @@
    ]
   },
   {
-   "type": "h",
+   "type": "hint",
    "text": "左右滑动查看更多"
   },
   {
@@ -313,11 +305,7 @@
    "text": "下一站，我们继续探讨AI落地与供应链创新的真实课题。"
   },
   {
-   "type": "img",
-   "src": "assets/photos/EVT-2026-CITY-CQ-1023/wx-28.webp"
-  },
-  {
-   "type": "h",
+   "type": "p",
    "text": "感谢以下支持单位/合作伙伴/媒体的支持"
   },
   {
@@ -325,15 +313,14 @@
    "src": "assets/photos/EVT-2026-CITY-CQ-1023/wx-29.webp"
   },
   {
-   "type": "h",
-   "text": "— — — — — — — —"
+   "type": "hr"
   },
   {
    "type": "p",
    "text": "2026 DSG全球供应链创新大会·重庆站"
   },
   {
-   "type": "h",
+   "type": "p",
    "text": "主办：DSG数创时代"
   },
   {
@@ -341,16 +328,13 @@
    "text": "支持：重庆民营经济国际合作商会、重庆市国际物流口岸服务协会、荷兰国际物流协会"
   },
   {
-   "type": "h",
+   "type": "p",
    "text": "合作：合合信息、金山办公、e签宝、通天晓"
   },
   {
-   "type": "h",
-   "text": "2026年10月23日·重庆"
-  },
-  {
    "type": "p",
-   "text": "若需要会后演讲PPT，可私信发送“1023”至数创时代DSG公众号"
+   "text": "2026年10月23日·重庆"
   }
- ]
+ ],
+ "normalized": true
 }

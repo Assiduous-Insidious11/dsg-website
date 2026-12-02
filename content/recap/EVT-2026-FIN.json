@@ -7,19 +7,8 @@
  "blocks": [
   {
    "type": "h",
-   "text": "2026第四届DSG金融领袖峰会"
-  },
-  {
-   "type": "h",
-   "text": "暨银行社区金融游学研讨会圆满举办"
-  },
-  {
-   "type": "img",
-   "src": "assets/photos/EVT-2026-FIN/wx-01.webp"
-  },
-  {
-   "type": "h",
-   "text": "峰会概况"
+   "text": "峰会概况",
+   "icon": "assets/images/rc-ico-robot.webp"
   },
   {
    "type": "p",
@@ -34,11 +23,11 @@
    "src": "assets/photos/EVT-2026-FIN/wx-02.webp"
   },
   {
-   "type": "h",
+   "type": "part",
    "text": "01"
   },
   {
-   "type": "h",
+   "type": "p",
    "text": "主论坛：业务为本·AI赋能·风控筑底"
   },
   {
@@ -46,7 +35,7 @@
    "text": "全程纪实从开场辞到闭幕，一场\"少概念、多业务\"峰会"
   },
   {
-   "type": "h",
+   "type": "p",
    "text": "开幕致辞：先问AI带来了什么结果"
   },
   {
@@ -54,12 +43,13 @@
    "src": "assets/photos/EVT-2026-FIN/wx-03.webp"
   },
   {
-   "type": "h",
+   "type": "sub",
    "text": "郭强"
   },
   {
-   "type": "h",
-   "text": "DSG数创时代 创始人"
+   "type": "who",
+   "name": "DSG数创时代",
+   "org": "创始人"
   },
   {
    "type": "p",
@@ -74,12 +64,13 @@
    "src": "assets/photos/EVT-2026-FIN/wx-04.webp"
   },
   {
-   "type": "h",
+   "type": "sub",
    "text": "查晓隽"
   },
   {
-   "type": "p",
-   "text": "上海农村商业银行 金融科技部副总经理兼研发测试中心副总经理"
+   "type": "who",
+   "name": "上海农村商业银行",
+   "org": "金融科技部副总经理兼研发测试中心副总经理"
   },
   {
    "type": "p",
@@ -98,12 +89,13 @@
    "src": "assets/photos/EVT-2026-FIN/wx-05.webp"
   },
   {
-   "type": "h",
+   "type": "sub",
    "text": "杨超庆"
   },
   {
-   "type": "h",
-   "text": "久盛胜科技 副总裁兼CIO"
+   "type": "who",
+   "name": "久盛胜科技",
+   "org": "副总裁兼CIO"
   },
   {
    "type": "p",
@@ -122,12 +114,13 @@
    "src": "assets/photos/EVT-2026-FIN/wx-06.webp"
   },
   {
-   "type": "h",
+   "type": "sub",
    "text": "陈敏"
   },
   {
-   "type": "p",
-   "text": "合合信息 智能解决方案事业部银行业解决方案负责人"
+   "type": "who",
+   "name": "合合信息",
+   "org": "智能解决方案事业部银行业解决方案负责人"
   },
   {
    "type": "p",
@@ -146,12 +139,13 @@
    "src": "assets/photos/EVT-2026-FIN/wx-07.webp"
   },
   {
-   "type": "h",
+   "type": "sub",
    "text": "林炳贤"
   },
   {
-   "type": "p",
-   "text": "厦门国际银行 总行科技管理部助理总经理兼数字化转型与创新中心主任"
+   "type": "who",
+   "name": "厦门国际银行",
+   "org": "总行科技管理部助理总经理兼数字化转型与创新中心主任"
   },
   {
    "type": "p",
@@ -170,7 +164,7 @@
    "src": "assets/photos/EVT-2026-FIN/wx-08.webp"
   },
   {
-   "type": "h",
+   "type": "sub",
    "text": "田清明"
   },
   {
@@ -186,11 +180,11 @@
    "text": "田清明用一组数字点出中小银行的处境：\"息差收窄、大行下沉、AI焦虑，这是所有中小银行都会碰到的问题。把全国所有银行放一起加权平均，息差只有1.4%——两年前还是1.74%，四年前是2.10%，日子越过越难。\"依托信贷资源稀缺红利的粗放时代已经结束，前几年火爆的零售业务\"转不动了\"，盈利重心正在回归公司业务与普惠业务。"
   },
   {
-   "type": "h",
+   "type": "part",
    "text": "02"
   },
   {
-   "type": "h",
+   "type": "p",
    "text": "2026DSG数字金融奖——颁奖仪式"
   },
   {
@@ -219,11 +213,11 @@
    ]
   },
   {
-   "type": "h",
+   "type": "part",
    "text": "03"
   },
   {
-   "type": "h",
+   "type": "sub",
    "text": "证券&保险科技专场"
   },
   {
@@ -239,7 +233,7 @@
    "src": "assets/photos/EVT-2026-FIN/wx-13.webp"
   },
   {
-   "type": "h",
+   "type": "part",
    "text": "10"
   },
   {
@@ -255,12 +249,13 @@
    "src": "assets/photos/EVT-2026-FIN/wx-14.webp"
   },
   {
-   "type": "h",
+   "type": "sub",
    "text": "韩泽原"
   },
   {
-   "type": "h",
-   "text": "e签宝品牌市场中心 总经理"
+   "type": "who",
+   "name": "e签宝品牌市场中心",
+   "org": "总经理"
   },
   {
    "type": "p",
@@ -275,12 +270,13 @@
    "src": "assets/photos/EVT-2026-FIN/wx-15.webp"
   },
   {
-   "type": "h",
+   "type": "sub",
    "text": "曹刚"
   },
   {
-   "type": "h",
-   "text": "网易智企 行业解决方案总监"
+   "type": "who",
+   "name": "网易智企",
+   "org": "行业解决方案总监"
   },
   {
    "type": "p",
@@ -295,19 +291,20 @@
    "src": "assets/photos/EVT-2026-FIN/wx-16.webp"
   },
   {
-   "type": "h",
+   "type": "sub",
    "text": "何秉卫"
   },
   {
-   "type": "h",
-   "text": "太保科技 数据架构师"
+   "type": "who",
+   "name": "太保科技",
+   "org": "数据架构师"
   },
   {
-   "type": "h",
+   "type": "part",
    "text": "04"
   },
   {
-   "type": "h",
+   "type": "sub",
    "text": "AI专题闭门培训"
   },
   {
@@ -327,12 +324,13 @@
    "src": "assets/photos/EVT-2026-FIN/wx-17.webp"
   },
   {
-   "type": "h",
+   "type": "sub",
    "text": "林炳贤"
   },
   {
-   "type": "p",
-   "text": "厦门国际银行 总行科技管理部助理总经理兼数字化转型与创新中心主任"
+   "type": "who",
+   "name": "厦门国际银行",
+   "org": "总行科技管理部助理总经理兼数字化转型与创新中心主任"
   },
   {
    "type": "p",
@@ -347,15 +345,16 @@
    "src": "assets/photos/EVT-2026-FIN/wx-18.webp"
   },
   {
-   "type": "h",
+   "type": "sub",
    "text": "蔡家洋"
   },
   {
-   "type": "h",
-   "text": "苏州珏惠邻科技 副总经理"
+   "type": "who",
+   "name": "苏州珏惠邻科技",
+   "org": "副总经理"
   },
   {
-   "type": "h",
+   "type": "sub",
    "text": "总结"
   },
   {
@@ -368,7 +367,7 @@
    ]
   },
   {
-   "type": "h",
+   "type": "p",
    "text": "滑动查看下一张图片>>"
   },
   {
@@ -388,7 +387,7 @@
    "text": "明年，第五届峰会，我们再见。"
   },
   {
-   "type": "h",
+   "type": "sub",
    "text": "感谢合作伙伴支持"
   },
   {
@@ -396,20 +395,20 @@
    "src": "assets/photos/EVT-2026-FIN/wx-23.webp"
   },
   {
-   "type": "h",
-   "text": "— — — — — — — —"
+   "type": "hr"
   },
   {
    "type": "p",
    "text": "2026第四届DSG金融领袖峰会暨银行社区金融游学研讨会"
   },
   {
-   "type": "h",
+   "type": "p",
    "text": "主办：DSG数创时代、中国中小银行联盟"
   },
   {
-   "type": "h",
+   "type": "p",
    "text": "2026年8月20日·上海"
   }
- ]
+ ],
+ "normalized": true
 }

@@ -7,12 +7,12 @@
   <title>DSG 管理后台</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="DSG 官网内容管理后台，仅限授权人员使用。">
-  <link rel="stylesheet" href="assets/admin.css?v=66e0c3bcc713">
+  <link rel="stylesheet" href="assets/admin.css?v=2f5422147fc1">
   <script defer src="assets/alpine.min.js"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
-  <script src="assets/embedded-data.js?v=66e0c3bcc713"></script>
-  <script src="assets/theme.js?v=66e0c3bcc713"></script>
-  <script src="assets/admin.js?v=66e0c3bcc713"></script>
+  <script src="assets/embedded-data.js?v=2f5422147fc1"></script>
+  <script src="assets/theme.js?v=2f5422147fc1"></script>
+  <script src="assets/admin.js?v=2f5422147fc1"></script>
 </head>
 <body x-data="dsgAdmin()" x-init="init()" :class="{'nav-open': navOpen}">
   <template x-if="!session.active">
@@ -868,6 +868,9 @@
               </div>
               <label class="full">标题分行（一行一句，前台按这个断句排）<textarea rows="2" :value="linesOf(selected.events.titleLines)" @input="setLines(selected.events, 'titleLines', $event.target.value)" placeholder="智造·韧行&#10;2026 DSG 外企制造业 AI 落地与数字化突围沙龙"></textarea></label>
               <label>报名按钮文字<input x-model="selected.events.ctaLabel" placeholder="留空=立即报名"></label>
+              <!-- 2026-12-02：详情页右栏那颗按钮。默认按活动日期自动切：
+                   日期过了＝实心灰「活动已结束」，没到＝立即报名。 -->
+              <label>详情页按钮<select x-model="selected.events.ctaMode"><option value="auto">自动（按活动日期）</option><option value="open">立即报名（开放中）</option><option value="ended">活动已结束（灰）</option></select></label>
               <!-- 2026-12-01：转发到微信只认公众号已经发出去的那篇推文，前台不再给本站地址。
                    这个框空着，前台就不显示「分享至微信」——避免点开是个打不开的按钮。 -->
               <label class="full">微信推文链接（公众号已发布那篇）<input x-model="selected.events.wechatUrl" placeholder="https://mp.weixin.qq.com/s/…"></label>

@@ -6,15 +6,9 @@
  },
  "blocks": [
   {
-   "type": "gallery",
-   "images": [
-    "assets/photos/EVT-2026-CITY-SH-1113/wx-01.webp",
-    "assets/photos/EVT-2026-CITY-SH-1113/wx-02.webp"
-   ]
-  },
-  {
    "type": "h",
-   "text": "大会概括"
+   "text": "大会概括",
+   "icon": "assets/images/rc-ico-robot.webp"
   },
   {
    "type": "p",
@@ -33,23 +27,22 @@
    "text": "以下是本次沙龙的核心内容回顾。"
   },
   {
-   "type": "gallery",
-   "images": [
-    "assets/photos/EVT-2026-CITY-SH-1113/wx-03.webp",
-    "assets/photos/EVT-2026-CITY-SH-1113/wx-04.webp"
-   ]
+   "type": "img",
+   "src": "assets/photos/EVT-2026-CITY-SH-1113/wx-03.webp"
   },
   {
    "type": "h",
-   "text": "标杆案例拆解"
+   "text": "标杆案例拆解",
+   "icon": "assets/images/rc-ico-robot.webp"
   },
   {
-   "type": "h",
+   "type": "part",
    "text": "PART 01"
   },
   {
-   "type": "h",
-   "text": "戴鹏 佐敦涂料 东北亚区域 IT总监"
+   "type": "who",
+   "name": "戴鹏",
+   "org": "佐敦涂料 东北亚区域 IT总监"
   },
   {
    "type": "gallery",
@@ -59,11 +52,11 @@
    ]
   },
   {
-   "type": "h",
+   "type": "hint",
    "text": "左右滑动查看更多"
   },
   {
-   "type": "p",
+   "type": "talk",
    "text": "《AI辅助业务决策-Jotun粉末涂料排产为例》"
   },
   {
@@ -75,12 +68,13 @@
    "text": "作为化工涂料领域的典型场景，粉末涂料生产长期面临品类繁杂、订单波动大、产线切换成本高的共性难题。戴总在会上分享，AI 排产的核心瓶颈从来不是模型精度，而是对生产现场隐性规则的深度适配，以及与一线生产流程的无缝融合，为同类化工制造企业的排产数字化提供了可参考的实战样本。"
   },
   {
-   "type": "h",
+   "type": "part",
    "text": "PART 02"
   },
   {
-   "type": "h",
-   "text": "王建国 博世数字化 中国区CTO"
+   "type": "who",
+   "name": "王建国",
+   "org": "博世数字化 中国区CTO"
   },
   {
    "type": "gallery",
@@ -90,11 +84,11 @@
    ]
   },
   {
-   "type": "h",
+   "type": "hint",
    "text": "左右滑动查看更多"
   },
   {
-   "type": "h",
+   "type": "talk",
    "text": "《AI时代制造业企业数字化转型实践》"
   },
   {
@@ -110,19 +104,16 @@
    "text": "作为全球化制造企业的标杆，博世的实践经验也为在场嘉宾解答了 “总部标准与本地创新如何平衡” 的核心疑问，给出了兼顾跨境合规性与本地敏捷性的转型参考路径。"
   },
   {
-   "type": "img",
-   "src": "assets/photos/EVT-2026-CITY-SH-1113/wx-09.webp"
+   "type": "h",
+   "text": "AI实战训练营",
+   "icon": "assets/images/rc-ico-robot.webp"
   },
   {
-   "type": "h",
-   "text": "AI实战训练营"
-  },
-  {
-   "type": "h",
+   "type": "part",
    "text": "PART 01"
   },
   {
-   "type": "h",
+   "type": "talk",
    "text": "《生产排产AI小助手》"
   },
   {
@@ -133,11 +124,11 @@
    ]
   },
   {
-   "type": "h",
+   "type": "hint",
    "text": "左右滑动查看更多"
   },
   {
-   "type": "h",
+   "type": "talk",
    "text": "《AI实战训练营-分组讨论》"
   },
   {
@@ -149,11 +140,11 @@
    "text": "A组《生产排产AI小助手》（组长：郭强）：聚焦排产场景的轻量化落地，围绕小批量多品种订单适配、异常工况快速响应、一线人员易用性等问题展开头脑风暴，输出了从 “辅助人工排产” 切入、逐步深化替代的分步落地路径。"
   },
   {
-   "type": "h",
+   "type": "part",
    "text": "PART 02"
   },
   {
-   "type": "h",
+   "type": "talk",
    "text": "《AI采购寻源平台》"
   },
   {
@@ -164,15 +155,11 @@
    ]
   },
   {
-   "type": "h",
+   "type": "hint",
    "text": "左右滑动查看更多"
   },
   {
-   "type": "h",
-   "text": "《AI采购寻源平台》"
-  },
-  {
-   "type": "h",
+   "type": "p",
    "text": "B组《AI采购寻源平台》"
   },
   {
@@ -184,12 +171,9 @@
    "text": "一小时的深度研讨中，各组嘉宾结合自身企业的业务现状碰撞思路，把抽象的 AI 概念转化为了可推进、可验证的具体动作。"
   },
   {
-   "type": "img",
-   "src": "assets/photos/EVT-2026-CITY-SH-1113/wx-14.webp"
-  },
-  {
    "type": "h",
-   "text": "大会总结"
+   "text": "大会总结",
+   "icon": "assets/images/rc-ico-robot.webp"
   },
   {
    "type": "gallery",
@@ -201,7 +185,7 @@
    ]
   },
   {
-   "type": "h",
+   "type": "hint",
    "text": "左右滑动查看更多"
   },
   {
@@ -221,7 +205,7 @@
    "text": "从单点高频场景切入，用可量化的业务价值验证效果，再逐步扩大覆盖范围，是当前阶段更稳妥的转型路径。"
   },
   {
-   "type": "h",
+   "type": "p",
    "text": "感谢以下支持单位/合作伙伴的支持！"
   },
   {
@@ -229,15 +213,14 @@
    "src": "assets/photos/EVT-2026-CITY-SH-1113/wx-19.webp"
   },
   {
-   "type": "h",
-   "text": "— — — — — — — —"
+   "type": "hr"
   },
   {
    "type": "p",
    "text": "[智造·韧行]—DSG外企制造业AI落地与数字化突围沙龙"
   },
   {
-   "type": "h",
+   "type": "p",
    "text": "主办：DSG数创时代"
   },
   {
@@ -245,12 +228,9 @@
    "text": "合作：合合信息、凯纬斯、福昕、神州数码、择仕"
   },
   {
-   "type": "h",
-   "text": "2026年11月13日·上海"
-  },
-  {
    "type": "p",
-   "text": "若需要会后演讲PPT，可私信发送“1113”至数创时代DSG公众号"
+   "text": "2026年11月13日·上海"
   }
- ]
+ ],
+ "normalized": true
 }

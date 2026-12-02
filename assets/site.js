@@ -11,7 +11,7 @@
   "use strict";
 
   // 缓存版本号：内容更新时同步修改，用于绕过浏览器与 CDN 缓存
-  var CONTENT_VERSION = "66e0c3bcc713";
+  var CONTENT_VERSION = "2f5422147fc1";
 
   var CONTENT_FILES = {
     events: "events",
@@ -1507,14 +1507,21 @@
         var isEn = (document.documentElement.lang || "").toLowerCase() === "en";
         return isEn ? "Register" : "立即报名";
       },
-      isEventEnded(event) {
-        return String((event && event.date) || "") < chinaToday;
-      },
-      ctaLabelOf(event) {
-        var v = String((event && event.ctaLabel) || "").trim();
-        if (v) return v;
+      /* ------------------------------------------------------------------
+       * 详情页右栏那颗按钮（2026-12-02）
+       * 与活动条目同一套外衣：已结束＝实心灰「活动已结束」不可点；
+       * 未开始＝金底「立即报名」，点开报名表。
+       * 后台「报名按钮」三档（ctaMode）：
+       *   auto  按活动日期自动判断（缺省，没存过这个字段的场次都走这里）
+       *   open  强制显示「立即报名」，即使日期已经过了（补录、长期开放）
+       *   ended 强制显示「活动已结束」（提前截止）
+       * ---------------------------------------------------------------- */
+      detailCta(event) {
         var isEn = (document.documentElement.lang || "").toLowerCase() === "en";
-        return isEn ? "Register" : "立即报名";
+        var mode = String((event && event.ctaMode) || "auto").toLowerCase();
+        var ended = (mode === "ended") || (mode !== "open" && this.isEventEnded(event));
+        if (ended) return { label: isEn ? "Event ended" : "活动已结束", disabled: true };
+        return { label: this.ctaLabelOf(event), disabled: false };
       },
       /* ------------------------------------------------------------------
        * 转发到微信（2026-12-02 第四次，定稿）
