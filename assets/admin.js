@@ -290,12 +290,33 @@ function dsgAdmin() {
       this.refreshLeads();
       const stored = this.readJson(storageKey, null);
       this.draft = stored ? stored : this.clone(this.source);
+      this.rebaseDraft();
       ["events", "aiCases", "insights"].forEach((k) => {
         if (Array.isArray(this.draft[k])) this.draft[k] = this.draft[k].filter((x) => x && typeof x === "object");
       });
       if (!this.draft.events) this.draft.events = [];
       if (!this.draft.aiCases) this.draft.aiCases = [];
       if (!this.draft.insights) this.draft.insights = [];
+    },
+    // 2026-12-02：本机草稿是「整份快照」，不是补丁。它生成得更早，
+    // 后来往 content/events.json 里加的字段（卡片主KV cardImage、标题分行 titleLines…）
+    // 草稿里根本没有，点一次发布就整份覆盖回去 —— 表现就是「一推送，图片又没了」。
+    // 这里按 id 把线上有、草稿缺的字段补回来：只补缺，不覆盖用户改过的值。
+    rebaseDraft() {
+      ["events", "aiCases", "insights"].forEach((key) => {
+        const base = this.source && this.source[key];
+        const list = this.draft && this.draft[key];
+        if (!Array.isArray(base) || !Array.isArray(list)) return;
+        const byId = {};
+        base.forEach((it) => { if (it && it.id) byId[it.id] = it; });
+        list.forEach((it) => {
+          const src = it && it.id ? byId[it.id] : null;
+          if (!src) return;
+          Object.keys(src).forEach((k) => {
+            if (!(k in it)) it[k] = JSON.parse(JSON.stringify(src[k]));
+          });
+        });
+      });
     },
     async fetchJson(url) {
       try {
