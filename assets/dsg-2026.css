@@ -3865,7 +3865,7 @@ html[data-hero-fit="contain"] .program-hero.kv-full .dt-hero-bg {
   /* 左栏 = 677 正文 + 左右各 32 白条内边距 = 741。
      677 这个数不能动：公众号在 PC 上的阅读宽度就是它，
      换个宽度，每一段的换行位置都跟推文对不上。 */
-  grid-template-columns: minmax(0, 741px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 677px) minmax(0, 1fr);
   gap: clamp(28px, 3.4vw, 64px);
   align-items: start;
 }
@@ -3873,7 +3873,7 @@ html[data-hero-fit="contain"] .program-hero.kv-full .dt-hero-bg {
 .dt-cols.has-recap .dt-side-poster { max-width: 460px; width: 100%; margin-left: auto; }
 
 /* —— 公众号正文 —— */
-.dt-article { max-width: 741px; }          /* 677 正文 + 两侧 32 白条内边距 */
+.dt-article { max-width: 677px; }
 .dt-article.rc-html { width: 100%; }
 .dt-article .rc-flow { max-width: none; margin: 0; }
 .dt-article .rc-fb { margin: 0; }
@@ -3968,19 +3968,17 @@ html[data-hero-fit="contain"] .program-hero.kv-full .dt-hero-bg {
    公众号正文的版式全在 inline style 里（字号 / 字距 / 行高 / 渐变 / 描边 / 菱形 / 圆角），
    这里只兜三件事：版心宽度、图片不溢出、超长英文不撑破。
    别再加任何修饰——加了就又变成「私自篡改」。 */
-/* 一条整白底，把文案和图片一起兜住——不是一块一块的卡片。
+/* 不铺任何底板，正文和图片直接落在页面的米色原底上（#f7f6f1）。
    微信原文每个 section 都刷 background-color:#fff，公众号页面本身是白底所以看不出来；
-   我们页面底色是米色（#f7f6f1），白块浮上去就成了一段一块的补丁（狗啃一样）。
-   两头一起治：
-   ① 生成时把内联白底全部删掉（tools/wx_html.py 的 WHITE_BG）；
-   ② 这里只留一条白，宽度 = 677 正文 + 左右各 32 内边距 = 741。 */
+   搬过来就成了一段一块的白补丁（狗啃一样）。所以内部白底在生成时就全删了
+   （tools/wx_html.py 的 WHITE_BG），这里也不再加白条——整篇只有一层底：页面自己的。
+   宽度锁 677：公众号在 PC 上的阅读宽度就是它，换了宽度每段换行位置就变了。 */
 .rc-html {
   box-sizing: border-box;
-  width: calc(677px + 64px);
+  width: 677px;
   max-width: 100%;
-  padding: clamp(30px, 3vw, 44px) 32px clamp(36px, 3.4vw, 56px);
-  background: #fff;
-  border-radius: 4px;
+  padding: 0;
+  background: transparent;
   font-size: 17px;
   line-height: 1.75;
   color: rgba(0, 0, 0, .9);
@@ -4028,7 +4026,7 @@ html[data-hero-fit="contain"] .program-hero.kv-full .dt-hero-bg {
   padding-right: clamp(20px, 3.4vw, 56px);
 }
 .dt-cols.has-recap {
-  grid-template-columns: minmax(0, 741px) minmax(320px, 424px);
+  grid-template-columns: minmax(0, 677px) minmax(320px, 424px);
   gap: clamp(28px, 3.4vw, 64px);
 }
 .dt-cols.has-recap .dt-side-poster { max-width: none; width: 100%; margin-left: 0; }
@@ -4055,12 +4053,12 @@ html[data-hero-fit="contain"] .program-hero.kv-full .dt-hero-bg {
 /* ---------- 2026-12-02：按公众号原文量出来的真参数（17px / 1.6 / 两端对齐 / 24px 段距 / 正文 677 宽） ---------- */
 .dt-cols.has-recap {
   /* 741 = 677 正文 + 两侧 32 白条内边距。677 不能动，公众号 PC 阅读宽度就是它 */
-  grid-template-columns: minmax(0, 741px) minmax(320px, 1fr);
+  grid-template-columns: minmax(0, 677px) minmax(320px, 1fr);
   gap: clamp(48px, 6vw, 110px);
   justify-content: space-between;
 }
 .dt-cols.has-recap .dt-side-poster { max-width: 460px; margin-left: auto; }
-.dt-article { max-width: 741px; }
+.dt-article { max-width: 677px; }
 
 .dt-article .rc-fp {
   margin: 0 0 24px;
@@ -4196,7 +4194,7 @@ html[data-hero-fit="contain"] .program-hero.kv-full .dt-hero-bg {
   .rc-html {
     width: auto;
     max-width: none;
-    padding: 24px 18px 32px;
+    padding: 0;
   }
   .dt-cols.has-recap { grid-template-columns: 1fr; gap: 32px; }
 }
