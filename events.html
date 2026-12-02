@@ -5,11 +5,11 @@
   <link rel="icon" type="image/png" href="assets/optimized/logo_favicon.png">
   <title>活动中心 | DSG 数创时代</title>
   <link rel="stylesheet" href="assets/styles.css?v=20b97148cace">
-  <link rel="stylesheet" href="assets/dsg-2026.css?v=20261202cards">
+  <link rel="stylesheet" href="assets/dsg-2026.css?v=20261202cards2">
   <script defer src="assets/alpine.min.js"></script>
   <script src="assets/embedded-data.js?v=20b97148cace"></script>
   <script src="assets/theme.js?v=20261119a"></script>
-  <script src="assets/site.js?v=20b97148cace"></script>
+  <script src="assets/site.js?v=20261202share1"></script>
   <script src="assets/blocks.js?v=20b97148cace"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
 <!-- seo:begin 由 tools/build.py 生成，勿手动修改 -->
@@ -258,33 +258,41 @@
   <div class="ev2-zoom" x-cloak x-show="zoomSrc" @click="closeZoom()" @keydown.escape.window="closeZoom()">
     <img :src="zoomSrc" alt="活动主视觉大图">
   </div>
-  <!-- 转发到微信：摆出来的是公众号里已经发出去的那篇推文本身（标题 + 公众号 + 封面），
-       点条目直接打开微信推文。面板里不出现任何网址，也不给本站链接。 -->
+  <!-- 转发到微信（2026-12-02 第三次重做）
+       这次不再出现任何网址，也不假装"链接会在微信里展开成卡片"。
+       点主按钮＝两件事同时发生：把卡片图放进剪贴板 + 唤起微信（weixin://），
+       面板标题直接写「即将打开微信」，让人知道下一步去的是微信。
+       卡片是离线渲染好的一张图（标题 / 摘要 / 缩略图 / 来源），
+       粘贴到聊天框发出去就是那张卡片，和公众号推文卡片的观感一致。 -->
   <div class="modal share-pop" x-cloak x-show="shareEvent" @click.self="closeShare()" @keydown.escape.window="closeShare()">
     <div class="share-panel">
       <div class="share-head">
-        <div><div class="meta">转发</div><h2>转发到微信</h2></div>
+        <div class="share-brand">
+          <span class="wx-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9.1 4.4c-3.2 0-5.8 2.2-5.8 4.9 0 1.5.8 2.9 2.1 3.8l-.5 1.6 1.9-1c.6.2 1.3.3 2 .3h.4a4.6 4.6 0 0 1-.2-1.3c0-2.6 2.5-4.7 5.6-4.7h.4c-.5-2-2.7-3.6-5.9-3.6zm-2 2.6a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.1 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8z"/><path d="M15 9.9c-2.7 0-4.9 1.7-4.9 3.9s2.2 3.9 4.9 3.9c.6 0 1.1-.1 1.6-.2l1.6.8-.4-1.3c1.1-.7 1.9-1.9 1.9-3.2 0-2.2-2.2-3.9-4.7-3.9zm-1.6 2.2a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3.3 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/></svg>
+          </span>
+          <div>
+            <div class="meta">分享至微信</div>
+            <h2>即将打开微信</h2>
+          </div>
+        </div>
         <button class="close" @click="closeShare()" aria-label="关闭">×</button>
       </div>
-      <p class="share-tip" x-text="(shareEvent && hasArticle(shareEvent))
-        ? '这篇推文已经发在公众号上，点开就是微信里的原文，也可以直接转给好友。'
-        : '本场公众号回顾还没发出，先转这条活动卡片：微信里照样展开成带标题和封面的卡片，点开是活动详情。'"></p>
+
+      <p class="share-tip">点下面的绿色按钮：<b>卡片先复制好，微信随即弹出</b>，在聊天窗口按 <b>Ctrl+V</b>（手机长按）发送。发出去的就是这张卡片，不是网址。</p>
 
       <div class="wx-chat">
-        <a class="wx-art" :href="shareEvent ? shareTargetOf(shareEvent) : ''" target="_blank" rel="noopener">
-          <div class="wx-art-txt">
-            <h3 class="wx-art-title" x-text="shareEvent ? wechatTitleOf(shareEvent) : ''"></h3>
-            <div class="wx-art-src"><i></i><span>数创时代 DSG</span></div>
-          </div>
-          <img class="wx-art-cover" :src="shareEvent ? wechatCoverOf(shareEvent) : ''" alt="">
-        </a>
+        <img class="wx-card" :src="shareEvent ? shareCardImage(shareEvent) : ''" alt="微信卡片预览">
       </div>
 
+      <button type="button" class="share-go" @click="copyShareCard()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.1 4.4c-3.2 0-5.8 2.2-5.8 4.9 0 1.5.8 2.9 2.1 3.8l-.5 1.6 1.9-1c.6.2 1.3.3 2 .3h.4a4.6 4.6 0 0 1-.2-1.3c0-2.6 2.5-4.7 5.6-4.7h.4c-.5-2-2.7-3.6-5.9-3.6zm-2 2.6a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.1 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8z"/><path d="M15 9.9c-2.7 0-4.9 1.7-4.9 3.9s2.2 3.9 4.9 3.9c.6 0 1.1-.1 1.6-.2l1.6.8-.4-1.3c1.1-.7 1.9-1.9 1.9-3.2 0-2.2-2.2-3.9-4.7-3.9zm-1.6 2.2a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3.3 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/></svg>
+        复制卡片并打开微信
+      </button>
+
       <p class="share-copied" x-show="shareCopied" x-text="shareCopied"></p>
-      <div class="share-act">
-        <button type="button" class="btn gold" @click="copyShare()"
-                x-text="(shareEvent && hasArticle(shareEvent)) ? '复制推文链接，去微信转发' : '复制活动链接，去微信转发'"></button>
-      </div>
+
+      <p class="share-alt">微信没有自动弹出？<button type="button" class="linkbtn" @click="openWeChat(false)">在这里再打开一次</button></p>
     </div>
   </div>
 

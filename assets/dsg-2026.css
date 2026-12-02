@@ -3567,6 +3567,10 @@ html[lang="en"] .program-hero p {
 /* ============================================================
    活动条目（2026-12-01）：左图右文，三类统一，一条一张
    ============================================================ */
+/* 2026-12-02（锁定）：活动条目的尺寸到此为止，不再接受任何调整。
+   画框 16:9、卡片高度由"画框 + 标题两行 + 信息两行"算死，字号一律写死像素，
+   不再读后台那四个字号档位（--t-card-*）。后台滑杆已置灰，改不动这里。
+   —— 以后即便再换图、再调内容，也不许动这一段的尺寸。 */
 .ev2-list { display: grid; gap: 20px; margin-top: 8px; }
 .ev2 {
   display: grid;
@@ -3610,20 +3614,20 @@ html[lang="en"] .program-hero p {
 .ev2-body { display: flex; flex-direction: column; min-width: 0; padding: 4px 2px 2px; }
 /* 标题固定占两行：标题字数不同的卡片，右侧文字块高度才会一模一样。
    超过两行的按两行显示（第三行起隐藏），不许它把卡片撑高。 */
-.ev2-title { margin: 0; height: calc(2 * 1.45em); overflow: hidden; font-size: calc(clamp(19px, 1.7vw, 24px) * var(--t-card-title, 1)); line-height: 1.45; font-weight: 700; letter-spacing: 0; }
+.ev2-title { margin: 0; height: calc(2 * 1.45em); overflow: hidden; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; font-weight: 700; letter-spacing: 0; }
 .ev2-title a { color: var(--ink); text-decoration: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .ev2-title a:hover { color: var(--gold); }
 .ev2-ln { display: block; }
 
 /* 两个信息行（时间 / 地点）固定占两行高度：文字长短不同的卡片，
    右边文字块高度才完全一致，卡片也就一样高。 */
-.ev2-facts { display: grid; gap: 9px; height: calc(2 * 1.5 * 14.5px * var(--t-card-text, 1) + 9px); overflow: hidden; margin-top: clamp(18px, 2.2vw, 30px); }
+.ev2-facts { display: grid; gap: 9px; height: 52.5px; overflow: hidden; margin-top: clamp(18px, 2.2vw, 30px); }
 /* 信息行统一深色字（原来是灰蓝 #4b5563，看着发虚） */
-.ev2-fact { display: flex; align-items: center; gap: 8px; font-size: calc(14.5px * var(--t-card-text, 1)); line-height: 1.5; color: #1a1d21; }
+.ev2-fact { display: flex; align-items: center; gap: 8px; font-size: 14.5px; line-height: 1.5; color: #1a1d21; }
 .ev2-ic { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: #7f8891; stroke-width: 1.6; }
 
 .ev2-act { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: auto; padding-top: clamp(20px, 2.4vw, 32px); }
-.ev2-btn { height: 44px; padding: 0 30px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: calc(15px * var(--t-card-btn, 1)); line-height: 1; border: 1px solid transparent; white-space: nowrap; }
+.ev2-btn { height: 44px; padding: 0 30px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; border: 1px solid transparent; white-space: nowrap; }
 /* 2026-12-01 第三次改：已结束按钮从「浅灰底灰字」改成实心灰底白字（对着用户给的参考站改的），
    灰底浅一档会看不清字，所以取 #90969d，白字对比够用、整体仍是"已结束"的中性灰。 */
 .ev2-btn.is-ended { background: #8a9098; color: #fff; border-color: #8a9098; cursor: default; font-weight: 500; }
@@ -3633,7 +3637,7 @@ html[lang="en"] .program-hero p {
 /* 分享：眼睛 + 文字 + 微信图标本来分三段，现在是一个整体链接——
    整块可点、鼠标变手、悬停一起变色、两个图标同时放大。
    放大是因为原来 13px 太小，用户看不清那是什么。 */
-.ev2-share { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; font: inherit; font-size: calc(15.5px * var(--t-card-share, 1)); line-height: 1; color: #1a1d21; cursor: pointer; transition: color .18s ease; }
+.ev2-share { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; font: inherit; font-size: 15.5px; line-height: 1; color: #1a1d21; cursor: pointer; transition: color .18s ease; }
 .ev2-eye { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: #7f8891; stroke-width: 1.6; transition: transform .18s ease, stroke .18s ease; }
 .ev2-wx { width: 36px; height: 36px; border-radius: 11px; background: #e9f6ec; display: grid; place-items: center; transition: transform .18s ease, background .18s ease; }
 .ev2-wx svg { width: 20px; height: 20px; fill: #22a45d; }
@@ -3648,7 +3652,7 @@ html[lang="en"] .program-hero p {
 
 @media (max-width: 900px) {
   .ev2 { grid-template-columns: minmax(0, 1fr); padding: 14px; gap: 16px; }
-  .ev2-title { font-size: calc(19px * var(--t-card-title, 1)); }
+  .ev2-title { font-size: 19px; }
   .ev2-facts { margin-top: 14px; }
   .ev2-act { padding-top: 16px; gap: 10px; }
   /* 手机上按钮和分享会各占一行：分享仍然靠右，不跟按钮挤在一起 */
@@ -3659,27 +3663,40 @@ html[lang="en"] .program-hero p {
 .dsg-toast { position: fixed; left: 50%; bottom: 42px; transform: translate(-50%, 12px); background: rgba(17, 20, 24, .92); color: #fff; font-size: 13.5px; line-height: 1.5; padding: 10px 18px; border-radius: 999px; z-index: 200; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; max-width: 82vw; }
 .dsg-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
-/* 转发面板（2026-12-01 第二次做）：不再打印任何网址，直接摆出
-   「公众号推文条目」本身——标题 + 来源 + 封面，点它就进微信看这篇推文。
-   面板底色做成微信聊天窗口的灰，条目像一条已经发出去的消息。 */
+/* 转发面板（2026-12-02 第三次）：做成"微信入口"，不是一个链接弹窗。
+   顶部微信绿标识 + 「即将打开微信」，中间摆真正会被粘贴出去的那张卡片图，
+   底部只有一个主按钮：复制卡片并打开微信。全篇不出现任何网址。 */
 .share-pop { display: flex; align-items: center; justify-content: center; padding: 24px; }
-.share-panel { width: min(520px, 94vw); background: #fff; border-radius: 18px; padding: 22px 22px 18px; box-shadow: 0 30px 80px rgba(0, 0, 0, .28); }
-.share-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.share-head h2 { margin: 4px 0 0; font-size: 19px; line-height: 1.4; letter-spacing: 0; }
-.share-tip { margin: 10px 0 12px; font-size: 13px; line-height: 1.7; color: #6b7280; }
-.wx-chat { background: #ededed; border-radius: 10px; padding: 14px 12px; display: flex; justify-content: flex-end; }
-.wx-art { width: 100%; max-width: 400px; display: grid; grid-template-columns: minmax(0, 1fr) 62px; gap: 12px; align-items: stretch; padding: 12px; background: #fff; border: 1px solid #e8e8e8; border-radius: 6px; text-decoration: none; transition: background .16s, border-color .16s; }
-a.wx-art:hover { background: #fbfbfb; border-color: #d9d9d9; }
-.wx-art-txt { display: flex; flex-direction: column; min-width: 0; }
-.wx-art-title { margin: 0; font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: 0; color: #191919; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.wx-art-src { margin-top: auto; padding-top: 8px; display: flex; align-items: center; gap: 5px; font-size: 12px; line-height: 1.4; color: #9b9b9b; }
-.wx-art-src i { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, #d9bc86, #b8934f); flex: 0 0 auto; }
-.wx-art-cover { width: 62px; height: 62px; object-fit: cover; border-radius: 4px; background: #f2f3f5; display: block; }
-.share-act { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-.share-copied { margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: #2f8f4e; }
+.share-panel { width: min(560px, 94vw); background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .3); }
+.share-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px 14px; background: linear-gradient(180deg, #eefaf2, #fff); }
+.share-brand { display: flex; align-items: center; gap: 12px; }
+.wx-logo { width: 44px; height: 44px; border-radius: 13px; background: #07c160; display: grid; place-items: center; flex: 0 0 auto; box-shadow: 0 6px 16px rgba(7, 193, 96, .28); }
+.wx-logo svg { width: 26px; height: 26px; fill: #fff; }
+.share-head h2 { margin: 3px 0 0; font-size: 20px; line-height: 1.35; letter-spacing: 0; }
+.share-tip { margin: 0 22px 14px; font-size: 13px; line-height: 1.75; color: #5b6470; }
+.share-tip b { color: #1a1d21; font-weight: 600; }
+.wx-chat { margin: 0 22px; background: #ededed; border-radius: 12px; padding: 12px; display: flex; }
+.share-go { display: flex; align-items: center; justify-content: center; gap: 9px; width: calc(100% - 44px); margin: 16px 22px 0; height: 50px; border: 0; border-radius: 999px; background: #07c160; color: #fff; font-size: 16px; font-weight: 600; letter-spacing: 0; cursor: pointer; transition: background .16s ease, transform .16s ease; }
+.share-go svg { width: 21px; height: 21px; fill: currentColor; flex: 0 0 auto; }
+.share-go:hover { background: #06ad56; }
+.share-go:active { transform: translateY(1px); }
+.share-copied { margin: 12px 22px 0; font-size: 13px; line-height: 1.6; color: #0f9d58; font-weight: 500; }
+
+/* ============================================================
+   2026-12-02：转发面板改成「卡片图」
+   面板里显示的就是发出去之后微信里的样子，所见即所得；
+   复制的是这张图的字节，粘贴到微信里不会有任何网址。
+   ============================================================ */
+.wx-card { width: 100%; display: block; border-radius: 8px; background: #fff; }
+.share-alt { margin: 12px 22px 20px; font-size: 12.5px; line-height: 1.7; color: #8b939d; text-align: center; }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; font-size: 12.5px; line-height: 1.7; color: #b08d4f; text-decoration: underline; cursor: pointer; text-align: left; }
 @media (max-width: 560px) {
-  .share-panel { padding: 18px 14px 14px; }
-  .share-act .btn { flex: 1 1 100%; }
+  .share-head { padding: 16px 16px 12px; }
+  .share-tip { margin: 0 16px 12px; }
+  .wx-chat { margin: 0 16px; }
+  .share-go { width: calc(100% - 32px); margin: 14px 16px 0; }
+  .share-copied { margin: 10px 16px 0; }
+  .share-alt { margin: 10px 16px 0; }
 }
 
 /* ============================================================

@@ -1512,71 +1512,94 @@
         return isEn ? "Register" : "立即报名";
       },
       /* ------------------------------------------------------------------
-       * 转发到微信（2026-12-01 第三次改）
+       * 转发到微信（2026-12-02 第三次改，定稿）
        * 规则：所有条目一律有「分享至微信」，不分类型、不分场次。
-       * 去处分两种，按数据自动判断，后台粘上链接即切换，前端不用改：
-       *   1) 有公众号推文（wechatUrl）→ 直接指向那篇推文，微信里就是原文卡片；
-       *   2) 推文还没发（活动刚结束、回顾未出）→ 落到站内转发页 e/<活动ID>.html，
-       *      该页 head 里带 og:标题/摘要/封面，微信里照样展开成卡片，点开是详情。
-       * 面板里永不以文字形式打印网址，只给可点的卡片条目。
+       * 剪贴板里只放一张卡片图（标题 / 摘要 / 缩略图 / 来源），
+       * 同时用 weixin:// 唤起微信；面板标题就写「即将打开微信」。
+       * 任何时候都不复制、不显示任何网址 —— file:// 和 github.io 那种一长串
+       * 发给别人既打不开也不像话，这个方案里根本不存在。
        * ---------------------------------------------------------------- */
-      wechatUrlOf(event) {
-        return String((event && event.wechatUrl) || "").trim();
-      },
-      /** 站内转发页：带 og 标签的静态页，供还没有公众号原文的场次兜底 */
-      sharePageOf(event) {
-        if (!event || !event.id) return "";
-        var dir = global.location.pathname.replace(/[^/]*$/, "");
-        return global.location.origin + dir + "e/" + encodeURIComponent(event.id) + ".html";
-      },
-      /** 点「分享至微信」实际打开哪个地址：优先公众号原文，没有就站内转发页 */
-      shareTargetOf(event) {
-        return this.wechatUrlOf(event) || this.sharePageOf(event);
-      },
-      /** 这篇回顾是否已经发在公众号上（决定面板文案与按钮措辞） */
-      hasArticle(event) {
-        return !!this.wechatUrlOf(event);
-      },
-      wechatTitleOf(event) {
-        var t = String((event && event.wechatTitle) || "").trim();
-        return t || this.cardTitleLines(event).join(" ");
-      },
-      wechatCoverOf(event) {
-        var c = String((event && event.wechatCover) || "").trim();
-        if (c) return c;
-        return this.cardImage(event);
-      },
+      /** 打开 / 关闭转发面板。打开时先把卡片字节预取回来，
+          点按钮那一刻不用等，剪贴板写入才不会被浏览器判成"非用户手势"。 */
       openShare(event) {
-        if (!event) return;
-        this.shareEvent = event;
+        this.shareEvent = event || null;
+        this.shareCopied = "";
+        if (event && event.id) { this.loadShareCard(String(event.id)).catch(function () {}); }
+      },
+      closeShare() {
+        this.shareEvent = null;
         this.shareCopied = "";
       },
-      closeShare() { this.shareEvent = null; this.shareCopied = ""; },
-      copyShare() {
-        var e = this.shareEvent;
-        var url = e ? this.shareTargetOf(e) : "";
-        if (!url) return;
-        var official = this.hasArticle(e);
-        var self = this;
-        var ta = global.document.createElement("textarea");
-        ta.value = url; ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
-        global.document.body.appendChild(ta); ta.select();
-        var ok = false;
-        try { ok = global.document.execCommand("copy"); } catch (err) { ok = false; }
-        global.document.body.removeChild(ta);
-        if (!ok && global.navigator && global.navigator.clipboard) {
-          global.navigator.clipboard.writeText(url).then(function () {
-            self.shareCopied = official ? "推文链接已复制，到微信里粘贴就能转发"
-                                        : "活动链接已复制，到微信里粘贴会展开成卡片";
-          }, function () {
-            self.shareCopied = "复制失败，请直接点上面的卡片";
-          });
-          return;
-        }
-        this.shareCopied = ok ? (official ? "推文链接已复制，到微信里粘贴就能转发"
-                                          : "活动链接已复制，到微信里粘贴会展开成卡片")
-                              : "复制失败，请直接点上面的卡片";
+      /** 卡片图：微信里那张卡片的真身（离线渲染好的位图，面板里看到的就是它） */
+      shareCardImage(event) {
+        var id = String((event && event.id) || "").trim();
+        if (!id) return "";
+        return this.siteDir() + "assets/share/cards/" + encodeURIComponent(id) + ".png";
       },
+      siteDir() {
+        return String(global.location.pathname || "").replace(/[^/]*$/, "");
+      },
+      /** 取出这张卡的字节（data URI）。
+          走 .js 而不是直接 fetch 图片：本机 file:// 打开时 fetch 会被拦，
+          脚本标签不会被拦，所以两种环境拿到的是同一份字节。 */
+      loadShareCard(id) {
+        var store = global.DSGShareCards || (global.DSGShareCards = {});
+        if (store[id]) return Promise.resolve(store[id]);
+        var dir = this.siteDir();
+        return new Promise(function (resolve, reject) {
+          var s = global.document.createElement("script");
+          s.src = dir + "assets/share/cards/" + encodeURIComponent(id) + ".js";
+          s.onload = function () { store[id] ? resolve(store[id]) : reject(new Error("empty")); };
+          s.onerror = function () { reject(new Error("load")); };
+          global.document.head.appendChild(s);
+        });
+      },
+      /** 复制卡片图并唤起微信。
+          剪贴板里只有这张图，没有任何网址 —— 粘到聊天框发出去就是卡片本身。 */
+      copyShareCard() {
+        var self = this;
+        var e = this.shareEvent;
+        if (!e) return;
+        var id = String(e.id);
+        this.shareCopied = "正在复制卡片…";
+        this.loadShareCard(id).then(function (uri) {
+          return global.fetch(uri).then(function (r) { return r.blob(); });
+        }).then(function (blob) {
+          if (!global.ClipboardItem || !global.navigator.clipboard || !global.navigator.clipboard.write) {
+            throw new Error("noclip");
+          }
+          return global.navigator.clipboard.write([new global.ClipboardItem({ "image/png": blob })]);
+        }).then(function () {
+          self.shareCopied = "卡片已复制。微信正在打开 —— 在聊天窗口按 Ctrl+V（手机长按）发送。";
+          global.setTimeout(function () { self.openWeChat(true); }, 400);
+        }).catch(function (err) {
+          if (err && err.message === "noclip") {
+            self.shareCopied = "这个浏览器不支持直接复制图片：已为你打开卡片图，右键「复制图片」再粘贴到微信。";
+            global.open(self.shareCardImage(e), "_blank");
+          } else {
+            self.shareCopied = "复制没成功：点一下上面的卡片图，右键「复制图片」再粘贴到微信。";
+          }
+        });
+      },
+      /** 唤起微信：weixin:// 已注册就会把微信窗口提到前面（首次可能弹系统确认框） */
+      openWeChat(auto) {
+        var ok = false;
+        try {
+          var a = global.document.createElement("a");
+          a.href = "weixin://";
+          a.style.display = "none";
+          global.document.body.appendChild(a);
+          a.click();
+          global.document.body.removeChild(a);
+          ok = true;
+        } catch (err) { ok = false; }
+        if (!auto) {
+          this.shareCopied = ok
+            ? "已向系统请求打开微信。没反应就手动切到微信窗口，粘贴即可。"
+            : "没能在浏览器里唤起微信，请手动打开微信窗口，粘贴即可。";
+        }
+      },
+
       zoomImage(src) {
         if (!src) return;
         this.zoomSrc = src;
