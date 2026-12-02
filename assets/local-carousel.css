@@ -1,0 +1,167 @@
+/* ============================================================
+   活动条目轮播（2026-12-02 v4）：轮不轮播由后台决定，线上线下一致。
+
+   v3 变更（用户 12-01 晚的明确要求）：
+     · 箭头挪到条目**外面**，中间留出明确间距，不再压在卡片上
+     · 去掉页码（"3 / 5" 不再显示，DOM 也删了）
+     · 方向恒定，由 local-carousel.js 的克隆式无限循环保证：
+       右箭头＝下一个从右边进来，左箭头＝上一个从左边进来，永不反向
+
+   所有规则挂在 html.is-ev2-carousel 下；某一类在后台把「启用」取消时，
+   JS 会给那个区块加 .is-static —— 下面最后一段就是把它完整还原成
+   原来的上下排列（留白、箭头、横滚全部撤销）。
+   ============================================================ */
+
+html.is-ev2-carousel .ev2-carousel {
+  position: relative;
+  margin-top: 8px;
+  /* 左右这片留白就是给箭头站的位置——离条目远一点，别占着卡片 */
+  padding: 0 132px;
+}
+
+/* 横向轨道：一屏一张，翻到位自动吸附；滚动条隐藏，靠两侧按钮翻页 */
+html.is-ev2-carousel .ev2-list {
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 2px 2px 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+html.is-ev2-carousel .ev2-list::-webkit-scrollbar { display: none; }
+html.is-ev2-carousel .ev2-list.is-drag { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+html.is-ev2-carousel .ev2-list.is-drag .ev2-hit { pointer-events: none; }
+html.is-ev2-carousel .ev2-list.is-drag .ev2 { user-select: none; }
+html.is-ev2-carousel .ev2-list img { -webkit-user-drag: none; user-select: none; }
+
+html.is-ev2-carousel .ev2 {
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* ------------------------------------------------------------
+   纵向模式（axis = y）：一屏一张上下排，箭头挪到上下两端
+   ------------------------------------------------------------ */
+html.is-ev2-carousel[data-ev2-axis="y"] .ev2-carousel { padding: 68px 0; }
+html.is-ev2-carousel[data-ev2-axis="y"] .ev2-list {
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  max-height: 76vh;
+  gap: 16px;
+}
+html.is-ev2-carousel[data-ev2-axis="y"] .ev2 { flex: 0 0 auto; width: 100%; }
+
+/* ------------------------------------------------------------
+   翻页控件：站在左右两侧的留白里，垂直居中
+   ------------------------------------------------------------ */
+html.is-ev2-carousel .ev2-ctrl {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  pointer-events: none;
+}
+html.is-ev2-carousel .ev2-ctrl[hidden] { display: none; }
+
+html.is-ev2-carousel .ev2-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 24, 40, .10);
+  background: #fff;
+  color: #6b7280;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .10);
+  transition: background .18s, color .18s, box-shadow .18s, transform .18s;
+  z-index: 3;
+}
+html.is-ev2-carousel .ev2-nav svg {
+  width: 20px; height: 20px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+/* left / right 的数值＝按钮到留白外沿的距离，留白 116px − 按钮 52px − 32px ≈ 32px 净间距 */
+html.is-ev2-carousel .ev2-nav[data-dir="-1"] { left: 34px; }
+html.is-ev2-carousel .ev2-nav[data-dir="1"] { right: 34px; }
+html.is-ev2-carousel .ev2-nav:hover:not(:disabled) {
+  background: #fff; color: var(--gold);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, .16);
+}
+html.is-ev2-carousel .ev2-nav:active:not(:disabled) { transform: translateY(-50%) scale(.94); }
+html.is-ev2-carousel .ev2-nav:disabled { opacity: .26; cursor: default; box-shadow: none; }
+
+/* 页码已按需求去掉；万一还有残留节点也一律不显示 */
+html.is-ev2-carousel .ev2-count { display: none !important; }
+
+/* 纵向：箭头到上下两端、水平居中 */
+html.is-ev2-carousel[data-ev2-axis="y"] .ev2-nav {
+  top: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+html.is-ev2-carousel[data-ev2-axis="y"] .ev2-nav[data-dir="-1"] { top: 4px; }
+html.is-ev2-carousel[data-ev2-axis="y"] .ev2-nav[data-dir="1"] { top: auto; bottom: 4px; right: auto; }
+html.is-ev2-carousel[data-ev2-axis="y"] .ev2-nav:active:not(:disabled) { transform: translateX(-50%) scale(.94); }
+html.is-ev2-carousel[data-ev2-axis="y"] .ev2-nav svg { transform: rotate(90deg); }
+
+/* 窄屏：留白收窄，箭头跟着缩，间距同比缩小 */
+@media (max-width: 1200px) {
+  html.is-ev2-carousel .ev2-carousel { padding: 0 92px; }
+  html.is-ev2-carousel .ev2-nav { width: 44px; height: 44px; }
+  html.is-ev2-carousel .ev2-nav[data-dir="-1"] { left: 20px; }
+  html.is-ev2-carousel .ev2-nav[data-dir="1"] { right: 20px; }
+}
+
+/* 手机：留白取消，箭头半透明贴着边缘（这个尺寸下没有别的活路） */
+@media (max-width: 900px) {
+  html.is-ev2-carousel .ev2-carousel { padding: 0; }
+  html.is-ev2-carousel .ev2-list { cursor: default; }
+  html.is-ev2-carousel .ev2-nav {
+    width: 40px; height: 40px;
+    background: rgba(255, 255, 255, .86);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  html.is-ev2-carousel .ev2-nav[data-dir="-1"] { left: 8px; }
+  html.is-ev2-carousel .ev2-nav[data-dir="1"] { right: 8px; }
+}
+
+
+/* ------------------------------------------------------------
+   后台把某一类的「启用」取消 → 这一块完全回到原来的上下排列。
+   只影响这一类，其它类型照常轮播。
+   ------------------------------------------------------------ */
+html.is-ev2-carousel .ev2-carousel.is-static { padding: 0; }
+html.is-ev2-carousel .ev2-carousel.is-static .ev2-list {
+  display: grid;
+  gap: 20px;
+  margin-top: 8px;
+  padding: 0;
+  overflow: visible;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  cursor: default;
+}
+html.is-ev2-carousel .ev2-carousel.is-static .ev2 {
+  flex: none;
+  width: auto;
+  max-width: none;
+  scroll-snap-align: none;
+  scroll-snap-stop: normal;
+}
+html.is-ev2-carousel .ev2-carousel.is-static .ev2-ctrl { display: none !important; }
+html.is-ev2-carousel .ev2-carousel.is-static .ev2-list.is-drag { cursor: default; }

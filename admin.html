@@ -7,12 +7,12 @@
   <title>DSG 管理后台</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="DSG 官网内容管理后台，仅限授权人员使用。">
-  <link rel="stylesheet" href="assets/admin.css?v=c5f0a1f044ff">
+  <link rel="stylesheet" href="assets/admin.css?v=b028170965f4">
   <script defer src="assets/alpine.min.js"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
-  <script src="assets/embedded-data.js?v=c5f0a1f044ff"></script>
+  <script src="assets/embedded-data.js?v=b028170965f4"></script>
   <script src="assets/theme.js?v=20261202share"></script>
-  <script src="assets/admin.js?v=c5f0a1f044ff"></script>
+  <script src="assets/admin.js?v=b028170965f4"></script>
 </head>
 <body x-data="dsgAdmin()" x-init="init()" :class="{'nav-open': navOpen}">
   <template x-if="!session.active">
@@ -570,11 +570,12 @@
 
         <section x-show="activeModule==='appearance'" class="manager-layout">
           <!-- 2026-12-01：活动条目轮播（三类分别设置）。
-               仅本机预览生效：上线包不引用 local-carousel.js，线上仍是原来的上下排列。 -->
+               2026-12-02：不再限制「只有本机生效」——这里的设置就是最终效果，
+               勾了「启用」就轮播，取消就恢复上下排列，线上线下一致。 -->
           <div class="tool-panel" x-show="carousel.draft">
             <div class="panel-head">
               <h2>活动条目轮播</h2>
-              <span class="hint">只影响本机预览的活动条目区；上线版本不启用轮播</span>
+              <span class="hint">这里的设置就是最终效果：勾「启用」＝轮播，取消＝上下排列；三类各自独立</span>
             </div>
             <template x-for="cat in [{k:'summit',n:'年度峰会'},{k:'city',n:'城市沙龙'},{k:'elite',n:'精英六人谈'}]" :key="cat.k">
               <div class="carousel-cat">
@@ -621,6 +622,49 @@
                 </div>
               </div>
             </template>
+          </div>
+
+          <!-- 2026-12-02：分享按钮的显隐单独成块。
+               原来塞在「版式令牌」的色板网格最底下，用户找不到，这里挪到最前面。 -->
+          <div class="tool-panel" x-show="theme.draft">
+            <div class="panel-head">
+              <h2>活动条目「分享至：微信」按钮</h2>
+              <span class="hint">总开关管三类；想只留某一类，打开总开关再把不要的关掉</span>
+            </div>
+            <div class="form-grid">
+              <label>
+                活动条目「分享至：微信」按钮
+                <select x-model="theme.draft.share.all" @change="applyTheme()">
+                  <option value="on">显示</option>
+                  <option value="off">全部隐藏</option>
+                </select>
+                <b x-text="theme.draft.share.all === 'off' ? '三类全部隐藏' : '按下面分类'"></b>
+              </label>
+              <label>
+                年度峰会条目
+                <select x-model="theme.draft.share.summit" @change="applyTheme()">
+                  <option value="on">显示</option>
+                  <option value="off">隐藏</option>
+                </select>
+                <b x-text="theme.draft.share.summit === 'off' ? '已隐藏' : '显示'"></b>
+              </label>
+              <label>
+                城市沙龙条目
+                <select x-model="theme.draft.share.city" @change="applyTheme()">
+                  <option value="on">显示</option>
+                  <option value="off">隐藏</option>
+                </select>
+                <b x-text="theme.draft.share.city === 'off' ? '已隐藏' : '显示'"></b>
+              </label>
+              <label>
+                精英六人谈条目
+                <select x-model="theme.draft.share.elite" @change="applyTheme()">
+                  <option value="on">显示</option>
+                  <option value="off">隐藏</option>
+                </select>
+                <b x-text="theme.draft.share.elite === 'off' ? '已隐藏' : '显示'"></b>
+              </label>
+            </div>
           </div>
           <div class="tool-panel">
             <div class="panel-head"><h2>版式令牌</h2></div>
@@ -736,38 +780,7 @@
                 <input type="color" x-model="theme.draft.color.blue" @input="applyTheme()">
                 <b x-text="theme.draft.color.blue"></b>
               </label>
-              <label>
-                活动条目「分享至：微信」按钮
-                <select x-model="theme.draft.share.all" @change="applyTheme()">
-                  <option value="on">显示</option>
-                  <option value="off">全部隐藏</option>
-                </select>
-                <b x-text="theme.draft.share.all === 'off' ? '三类全部隐藏' : '按下面分类'"></b>
-              </label>
-              <label>
-                年度峰会条目
-                <select x-model="theme.draft.share.summit" @change="applyTheme()">
-                  <option value="on">显示</option>
-                  <option value="off">隐藏</option>
-                </select>
-                <b x-text="theme.draft.share.summit === 'off' ? '已隐藏' : '显示'"></b>
-              </label>
-              <label>
-                城市沙龙条目
-                <select x-model="theme.draft.share.city" @change="applyTheme()">
-                  <option value="on">显示</option>
-                  <option value="off">隐藏</option>
-                </select>
-                <b x-text="theme.draft.share.city === 'off' ? '已隐藏' : '显示'"></b>
-              </label>
-              <label>
-                精英六人谈条目
-                <select x-model="theme.draft.share.elite" @change="applyTheme()">
-                  <option value="on">显示</option>
-                  <option value="off">隐藏</option>
-                </select>
-                <b x-text="theme.draft.share.elite === 'off' ? '已隐藏' : '显示'"></b>
-              </label>
+
             </div>
           </div>
           <div class="editor-panel">

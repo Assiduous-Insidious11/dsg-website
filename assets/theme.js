@@ -132,16 +132,46 @@
     return emb && emb.theme && typeof emb.theme === "object" ? emb.theme : null;
   }
 
+  /* 后台「外观」改完存在同源 localStorage 里（还没导出/发布时）。
+     前台把它叠在已发布配置上 —— 后台把分享按钮关了、字号拖了，刷新前台就照做，
+     不用先导出 theme.json 再构建。 */
+  function fromDraft() {
+    try {
+      var raw = global.localStorage.getItem("dsg-admin-theme-v1");
+      var d = raw ? JSON.parse(raw) : null;
+      return d && typeof d === "object" ? d : null;
+    } catch (err) { return null; }
+  }
+
+  function merge(base, over) {
+    if (!over) return base;
+    var out = {};
+    var g, k;
+    for (g in base) out[g] = base[g];
+    for (g in over) {
+      if (over[g] && typeof over[g] === "object" && !Array.isArray(over[g])
+          && base[g] && typeof base[g] === "object") {
+        out[g] = {};
+        for (k in base[g]) out[g][k] = base[g][k];
+        for (k in over[g]) out[g][k] = over[g][k];
+      } else {
+        out[g] = over[g];
+      }
+    }
+    return out;
+  }
+
   function load() {
     var sync = fromEmbedded();
-    if (sync) apply(sync);
+    var draft = fromDraft();
+    if (sync) apply(merge(sync, draft));
     // file:// 下直接双击打开时只认内嵌快照（fetch 会被 CORS 拦，报了也没用）；
     // 线上（http/https）先套快照保证首屏不闪，再拉一次源文件——
     // 后台改完 content/theme.json 后刷新即生效，不必重建内嵌快照。
     if (sync && location.protocol === "file:") return;
     fetch("content/theme.json", { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (cfg) { if (cfg) apply(cfg); })
+      .then(function (cfg) { if (cfg) apply(merge(cfg, fromDraft())); })
       .catch(function () { /* 读不到就沿用已应用的值，不影响渲染 */ });
   }
 

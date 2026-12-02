@@ -1,6 +1,6 @@
 {
   "summit": {
-    "enabled": true,
+    "enabled": false,
     "mode": "auto",
     "axis": "x",
     "step": 1,
