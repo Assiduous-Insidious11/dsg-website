@@ -134,12 +134,17 @@
 
   /* 后台「外观」改完存在同源 localStorage 里（还没导出/发布时）。
      前台把它叠在已发布配置上 —— 后台把分享按钮关了、字号拖了，刷新前台就照做，
-     不用先导出 theme.json 再构建。 */
+     不用先导出 theme.json 再构建。
+
+     2026-12-02：草稿带构建戳。戳对不上＝发布前的旧设置，直接忽略，
+     否则旧草稿会一直盖住新发布的值（「后台改了、线上没变」）。 */
   function fromDraft() {
     try {
       var raw = global.localStorage.getItem("dsg-admin-theme-v1");
-      var d = raw ? JSON.parse(raw) : null;
-      return d && typeof d === "object" ? d : null;
+      var env = raw ? JSON.parse(raw) : null;
+      if (!env || typeof env !== "object" || !env.__stamp || !env.data) return null;
+      if (global.DSG_DATA_STAMP && env.__stamp !== global.DSG_DATA_STAMP) return null;
+      return typeof env.data === "object" ? env.data : null;
     } catch (err) { return null; }
   }
 

@@ -1031,6 +1031,24 @@ function dsgAdmin() {
         return this.clone(fallback);
       }
     },
+    // 2026-12-02：外观 / 轮播这两份草稿带构建戳。发布一次，构建戳就变，
+    // 旧草稿自动作废——不然草稿会一直盖在已发布配置上，出现
+    // 「后台明明取消了轮播，线上还是轮播」。戳对不上就当没有草稿。
+    dataStamp() {
+      return window.DSG_DATA_STAMP || "";
+    },
+    readStampedDraft(key) {
+      const env = this.readJson(key, null);
+      if (!env || typeof env !== "object") return null;
+      if (!env.__stamp || !env.data || typeof env.data !== "object") return null;
+      if (this.dataStamp() && env.__stamp !== this.dataStamp()) return null;
+      return env.data;
+    },
+    writeStampedDraft(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify({ __stamp: this.dataStamp(), data: value }));
+      } catch (err) { /* 隐私模式下忽略 */ }
+    },
     persist() {
       // 2026-11-26：草稿双写。
       // 本地那份保速度、断网也不丢；本机后台模式下再同步一份到服务端，
@@ -1812,7 +1830,7 @@ function dsgAdmin() {
     // 三类（峰会 / 城市沙龙 / 六人谈）各一条配置：是否轮播、自动还是手动、横向还是纵向、
     // 一次滚几张、间隔几秒、到头是否循环。写进 content/carousel.json。
     carouselDefaults() {
-      const one = { enabled: true, mode: "auto", axis: "x", step: 1, interval: 5, loop: true };
+      const one = { enabled: false, mode: "auto", axis: "x", step: 1, interval: 5, loop: true };
       return { summit: Object.assign({}, one), city: Object.assign({}, one), elite: Object.assign({}, one) };
     },
     async loadCarousel() {
@@ -1825,12 +1843,12 @@ function dsgAdmin() {
       } catch (err) { /* ignore */ }
       if (!data && window.DSG_EMBEDDED) data = window.DSG_EMBEDDED.carousel || null;
       this.carousel.data = data || this.carouselDefaults();
-      const saved = this.readJson("dsg-admin-carousel-v1", null);
+      const saved = this.readStampedDraft("dsg-admin-carousel-v1");
       this.carousel.draft = this.clone(saved || this.carousel.data);
       this.normalizeCarouselDraft();
     },
     normalizeCarouselDraft() {
-      const base = { enabled: true, mode: "auto", axis: "x", step: 1, interval: 5, loop: true };
+      const base = { enabled: false, mode: "auto", axis: "x", step: 1, interval: 5, loop: true };
       const d = this.carousel.draft || {};
       ["summit", "city", "elite"].forEach(function (k) {
         d[k] = Object.assign({}, base, d[k] || {});
@@ -1839,7 +1857,7 @@ function dsgAdmin() {
     },
     saveCarousel() {
       this.carousel.dirty = true;
-      try { localStorage.setItem("dsg-admin-carousel-v1", JSON.stringify(this.carousel.draft)); } catch (err) { /* ignore */ }
+      this.writeStampedDraft("dsg-admin-carousel-v1", this.carousel.draft);
       this.saveState = "轮播设置已改，点「发布」后随内容一起生效";
     },
     resetCarousel() {
@@ -1861,7 +1879,7 @@ function dsgAdmin() {
       } catch (err) { /* ignore */ }
       if (!data && window.DSG_EMBEDDED) data = window.DSG_EMBEDDED.theme || null;
       this.theme.data = data || (window.DSGTheme ? window.DSGTheme.defaults : null);
-      const saved = this.readJson("dsg-admin-theme-v1", null);
+      const saved = this.readStampedDraft("dsg-admin-theme-v1");
       this.theme.draft = this.clone(saved || this.theme.data);
       this.normalizeThemeDraft();
       this.applyTheme(false);
@@ -1897,12 +1915,51 @@ function dsgAdmin() {
         d.share[k] = (v === false || v === "off") ? "off" : "on";
       });
     },
+    // 2026-12-02：分享开关收成一个下拉。选一次就把 all + 三类四个键一起定死，
+    // 不会出现「总开关说显示、某一类说隐藏」这种自相矛盾的组合。
+    get shareView() {
+      const s = (this.theme.draft && this.theme.draft.share) || {};
+      const types = ["summit", "city", "elite"];
+      if (s.all === "off") return "all-off";
+      const on = types.filter((k) => s[k] !== "off");
+      if (on.length === 3) return "all-on";
+      if (on.length === 1) return on[0];
+      return "mixed";
+    },
+    get shareViewLabel() {
+      const map = {
+        "all-on": "三类条目都带分享按钮",
+        "all-off": "三类都不显示分享按钮",
+        summit: "只有年度峰会条目带分享按钮",
+        city: "只有城市沙龙条目带分享按钮",
+        elite: "只有精英六人谈条目带分享按钮",
+        mixed: "三类设置不一致，重选一次即统一",
+      };
+      return map[this.shareView] || "";
+    },
+    setShareView(v) {
+      if (!this.theme.draft || v === "mixed") return;
+      const types = ["summit", "city", "elite"];
+      const s = this.theme.draft.share = this.theme.draft.share || {};
+      if (v === "all-off") {
+        s.all = "off";
+        types.forEach((k) => { s[k] = "off"; });
+      } else if (v === "all-on") {
+        s.all = "on";
+        types.forEach((k) => { s[k] = "on"; });
+      } else {
+        s.all = "on";
+        types.forEach((k) => { s[k] = k === v ? "on" : "off"; });
+      }
+      this.applyTheme();
+      this.saveState = "分享按钮显隐已改，点「发布」后随内容一起生效";
+    },
     applyTheme(persist = true) {
       if (!this.theme.draft || !window.DSGTheme) return;
       window.DSGTheme.apply(this.theme.draft);
       if (persist) {
         this.theme.dirty = true;
-        try { localStorage.setItem("dsg-admin-theme-v1", JSON.stringify(this.theme.draft)); } catch (err) { /* ignore */ }
+        this.writeStampedDraft("dsg-admin-theme-v1", this.theme.draft);
         this.saveState = "外观已应用到预览（未导出）";
       }
     },

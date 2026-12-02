@@ -1,22 +1,27 @@
 /* ============================================================
-   本机预览专用（2026-12-01 v3）：活动条目轮播的交互。
-   —— 不上线。发布时 publish.py 会剔掉 events.html 里引用本文件的那一行。
+   活动条目轮播（2026-12-02 起随站上线，线上线下同一套规则）
 
-   这一版按用户 12-01 晚的明确要求重做：
-     · 箭头在条目外面，离卡片有明确间距（不再压住条目）
-     · 去掉 "3 / 5" 页码，不显示
-     · 方向恒定：右箭头永远是「下一个从右边进来」，最后一张之后接着是
-       第一张，从右边滚过来，绝不掉头往回滚；左箭头同理，永远「上一个从左边进来」
-     · 自动轮播，间隔读 content/carousel.json（默认 5 秒），鼠标悬停暂停
+   轮不轮播由后台「外观 → 活动条目轮播」里那一类是否勾「启用」决定：
+   勾了＝滚动展示，取消＝原来的上下排列。前台不再自己判断环境，
+   也不再看 ?carousel=1 这类参数。
 
-   无限循环的做法：把整组卡片在前后各克隆一份，滚动到克隆区后，
-   在动画结束的瞬间把位置平移一整组（视觉上看不出，因为画面完全一样）。
-   这样方向永远是同一个，不会出现"滚到头再倒回去"的观感。
+   配置来源，按优先级：
+     1. 同源 localStorage 里后台刚改的草稿（带当前构建戳才认）
+     2. assets/embedded-data.js 里打包好的 content/carousel.json
+
+   交互细节沿用 12-01 晚的定稿：
+     · 箭头在条目外面，离卡片有明确间距（不压住条目）
+     · 不显示 "3 / 5" 页码
+     · 方向恒定：右箭头永远是「下一个从右边进来」，左箭头永远「上一个从左边进来」
+     · 自动轮播间隔读配置（默认 5 秒），鼠标悬停暂停
+
+   无限循环：把整组卡片前后各克隆一份，滚到克隆区后在动画结束瞬间平移一整组
+   （画面完全一样，看不出来），这样永远不会出现「滚到头再倒回去」。
    ============================================================ */
 (function () {
   "use strict";
 
-  var DEFAULTS = { enabled: true, mode: "auto", axis: "x", step: 1, interval: 5, loop: true };
+  var DEFAULTS = { enabled: false, mode: "auto", axis: "x", step: 1, interval: 5, loop: true };
   var CLONE_CLASS = "is-clone";
 
   function clamp(v, lo, hi) {
@@ -27,11 +32,19 @@
 
   /* 后台「外观 → 活动条目轮播」的草稿存在同源 localStorage 里。
      前台读配置时把它叠在已发布配置之上 —— 后台勾了/取消了，前台刷新就照做，
-     不需要等重新构建。发布后 content/carousel.json 会成为新的底稿。 */
+     不需要等重新构建。
+
+     2026-12-02：草稿外层带构建戳。戳和当前 embedded-data 对不上，说明这是
+     上一次发布前的旧设置，直接丢掉——不然旧草稿会一直盖住新配置，
+     出现「后台取消了轮播、线上还在轮播」。 */
   function adminDraft() {
     try {
       var raw = window.localStorage.getItem("dsg-admin-carousel-v1");
-      return raw ? (JSON.parse(raw) || null) : null;
+      var env = raw ? JSON.parse(raw) : null;
+      if (!env || typeof env !== "object") return null;
+      if (!env.__stamp || !env.data || typeof env.data !== "object") return null;
+      if (window.DSG_DATA_STAMP && env.__stamp !== window.DSG_DATA_STAMP) return null;
+      return env.data;
     } catch (err) { return null; }
   }
 
@@ -43,7 +56,8 @@
     for (k in all[type] || {}) c[k] = all[type][k];
     for (k in ov[type] || {}) c[k] = ov[type][k];
     return {
-      enabled: c.enabled !== false && String(c.enabled) !== "false",
+      /* 没有配置就按「不轮播」处理：宁可上下排列，也不能凭空自己滚起来 */
+      enabled: c.enabled === undefined ? false : (c.enabled !== false && String(c.enabled) !== "false"),
       mode: c.mode === "manual" ? "manual" : "auto",
       axis: c.axis === "y" ? "y" : "x",
       step: clamp(c.step != null ? c.step : DEFAULTS.step, 1, 6),

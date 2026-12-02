@@ -345,6 +345,14 @@ textarea { min-height: 112px; resize: vertical; }
   align-items: start;
 }
 .tool-panel, .editor-panel { padding: 20px; }
+/* 2026-12-02：外观页改成「一列一叠」。一列里几块面板各自排、互不拉高，
+   避免轮播那块很高、分享那块很矮，把版式挤到第二屏。 */
+.appearance-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
 /* 2026-11-26：没选中条目时右侧原来是一片全白（模板没渲染，格子空着），
    看着像页面坏了。给一个说得清的占位，告诉人下一步该点哪里。 */
 .empty-panel {
