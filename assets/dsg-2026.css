@@ -3593,26 +3593,31 @@ html[lang="en"] .program-hero p {
 .ev2-media img { transition: filter .35s ease; }
 .ev2:active { transform: translateY(1px); }
 
-/* 2026-12-02：图片按自身比例完整显示，不裁、不拼、不延伸。
-   前两种做法都翻车：cover 会切掉标题和底部主办单位；
-   contain + 模糊铺底 / 镜像延伸，中间和两边一眼能看出是两块拼的。
-   现在干脆让画框服从图片：图多高，画框就多高，一个像素都不动。 */
-.ev2-media { position: relative; border-radius: 12px; overflow: hidden; background: #eef0f3; cursor: zoom-in; box-shadow: inset 0 0 0 1px rgba(16, 24, 40, .06); }
-.ev2-media.is-empty { aspect-ratio: 16 / 9; cursor: default; background: #f7f8fa; border: 1px dashed #dfe3e8; }
-.ev2-media-in { position: relative; display: block; }
+/* 2026-12-02（第三次）：所有类型、所有条目，画框只此一种尺寸。
+   无论峰会 / 城市沙龙 / 精英六人谈 / 参访，图片位一律 16:9（440×248），
+   图片 object-fit: contain 整张放进去——不裁、不放大、不拼接。
+   KV 本身比例不同的（16:9 / 4:3 / 接近方形），多出来的部分就是卡片自身的白底，
+   不是补上去的画面；三类条目画框大小、卡片高度完全一致。 */
+.ev2-media { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; box-shadow: inset 0 0 0 1px rgba(16, 24, 40, .06); }
+.ev2-media.is-empty { cursor: default; background: #f7f8fa; border: 1px dashed #dfe3e8; }
+.ev2-media-in { position: absolute; inset: 0; display: block; }
 .ev2-media-bg { display: none; }
-.ev2-media img { width: 100%; height: auto; display: block; }
+.ev2-media img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
 .ev2-media-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; color: #9aa3ad; text-align: center; font-size: 12.5px; line-height: 1.6; }
 .ev2-media-ph svg { width: 26px; height: 26px; fill: none; stroke: #b6bec7; stroke-width: 1.5; }
 .ev2-media-ph b { color: #7d8791; font-weight: 600; font-size: 13px; }
 
 .ev2-body { display: flex; flex-direction: column; min-width: 0; padding: 4px 2px 2px; }
-.ev2-title { margin: 0; font-size: calc(clamp(19px, 1.7vw, 24px) * var(--t-card-title, 1)); line-height: 1.45; font-weight: 700; letter-spacing: 0; }
-.ev2-title a { color: var(--ink); text-decoration: none; }
+/* 标题固定占两行：标题字数不同的卡片，右侧文字块高度才会一模一样。
+   超过两行的按两行显示（第三行起隐藏），不许它把卡片撑高。 */
+.ev2-title { margin: 0; height: calc(2 * 1.45em); overflow: hidden; font-size: calc(clamp(19px, 1.7vw, 24px) * var(--t-card-title, 1)); line-height: 1.45; font-weight: 700; letter-spacing: 0; }
+.ev2-title a { color: var(--ink); text-decoration: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .ev2-title a:hover { color: var(--gold); }
 .ev2-ln { display: block; }
 
-.ev2-facts { display: grid; gap: 9px; margin-top: clamp(18px, 2.2vw, 30px); }
+/* 两个信息行（时间 / 地点）固定占两行高度：文字长短不同的卡片，
+   右边文字块高度才完全一致，卡片也就一样高。 */
+.ev2-facts { display: grid; gap: 9px; height: calc(2 * 1.5 * 14.5px * var(--t-card-text, 1) + 9px); overflow: hidden; margin-top: clamp(18px, 2.2vw, 30px); }
 /* 信息行统一深色字（原来是灰蓝 #4b5563，看着发虚） */
 .ev2-fact { display: flex; align-items: center; gap: 8px; font-size: calc(14.5px * var(--t-card-text, 1)); line-height: 1.5; color: #1a1d21; }
 .ev2-ic { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: #7f8891; stroke-width: 1.6; }
