@@ -147,7 +147,8 @@
       "供应链安全市场专家"
     ],
     "docGuestTitle": "参会嘉宾",
-    "poster": ""
+    "poster": "",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2024-ELITE-02",
@@ -290,7 +291,8 @@
       "统一企业数字化中心 CTO"
     ],
     "docGuestTitle": "参会嘉宾",
-    "poster": ""
+    "poster": "",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2024-ELITE-03",
@@ -435,7 +437,8 @@
       "亚士集团 采购部供应商管理组负责人"
     ],
     "docGuestTitle": "参会嘉宾",
-    "poster": ""
+    "poster": "",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2024-ELITE-04",
@@ -577,7 +580,8 @@
       "苏宁易购 架构副总监/数据中心副总监"
     ],
     "docGuestTitle": "参会嘉宾",
-    "poster": ""
+    "poster": "",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2024-ELITE-05",
@@ -721,7 +725,8 @@
       "上海金隐润吉企业咨询 总经理"
     ],
     "docGuestTitle": "参会嘉宾",
-    "poster": ""
+    "poster": "",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2024-ELITE-10",
@@ -871,7 +876,8 @@
     ],
     "docGuestTitle": "参会嘉宾",
     "poster": "assets/photos/EVT-2024-ELITE-10/poster.webp",
-    "kvImage": "assets/photos/EVT-2024-ELITE-10/kv.webp"
+    "kvImage": "assets/photos/EVT-2024-ELITE-10/kv.webp",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2024-ELITE-06",
@@ -1019,7 +1025,8 @@
     ],
     "docGuestTitle": "参会嘉宾",
     "poster": "assets/photos/EVT-2024-ELITE-06/poster.webp",
-    "kvImage": "assets/photos/EVT-2024-ELITE-06/kv.webp"
+    "kvImage": "assets/photos/EVT-2024-ELITE-06/kv.webp",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2024-ELITE-07",
@@ -1166,7 +1173,8 @@
     ],
     "docGuestTitle": "参会嘉宾",
     "poster": "assets/photos/EVT-2024-ELITE-07/poster.webp",
-    "kvImage": "assets/photos/EVT-2024-ELITE-07/kv.webp"
+    "kvImage": "assets/photos/EVT-2024-ELITE-07/kv.webp",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2024-ELITE-08",
@@ -1310,7 +1318,8 @@
       "上海金融科技产业联盟  副秘书长"
     ],
     "docGuestTitle": "参会嘉宾",
-    "poster": ""
+    "poster": "",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2024-ELITE-09",
@@ -1459,7 +1468,8 @@
       "现场照片"
     ],
     "docGuestTitle": "参会嘉宾",
-    "poster": ""
+    "poster": "",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2024-ELITE-11",
@@ -1612,7 +1622,8 @@
       "威富 -- 营销负责人"
     ],
     "docGuestTitle": "参会嘉宾",
-    "poster": ""
+    "poster": "",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-12",
@@ -1760,7 +1771,8 @@
       "现场照片"
     ],
     "docGuestTitle": "参会嘉宾",
-    "poster": ""
+    "poster": "",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-13",
@@ -1909,7 +1921,8 @@
       "现场照片"
     ],
     "docGuestTitle": "参会嘉宾",
-    "poster": ""
+    "poster": "",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-14",
@@ -2061,7 +2074,8 @@
       "博世  数字化总监"
     ],
     "docGuestTitle": "参会嘉宾",
-    "poster": ""
+    "poster": "",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-15",
@@ -2213,7 +2227,8 @@
       "颖通集团  CIO"
     ],
     "docGuestTitle": "参会嘉宾",
-    "poster": ""
+    "poster": "",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-16",
@@ -2371,7 +2386,8 @@
       "现场照片"
     ],
     "docGuestTitle": "参会嘉宾",
-    "poster": ""
+    "poster": "",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-17",
@@ -2547,7 +2563,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-18",
@@ -2699,7 +2716,8 @@
       "上海菱重 IT主管"
     ],
     "docGuestTitle": "参会嘉宾",
-    "poster": ""
+    "poster": "",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-19",
@@ -2867,7 +2885,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-20",
@@ -3036,7 +3055,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-21",
@@ -3203,7 +3223,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-22",
@@ -3377,7 +3398,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-23",
@@ -3547,7 +3569,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-24",
@@ -3738,7 +3761,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-25",
@@ -3978,7 +4002,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-26",
@@ -4173,7 +4198,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-27",
@@ -4341,7 +4367,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-28",
@@ -4513,7 +4540,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-29",
@@ -4681,7 +4709,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-30",
@@ -4853,7 +4882,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-31",
@@ -5037,7 +5067,8 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2025-ELITE-31/kv.webp"
+    "kvImage": "assets/photos/EVT-2025-ELITE-31/kv.webp",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-32",
@@ -5224,7 +5255,8 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2025-ELITE-32/kv.webp"
+    "kvImage": "assets/photos/EVT-2025-ELITE-32/kv.webp",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-ELITE-33",
@@ -5409,7 +5441,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2025-VISIT-01",
@@ -5887,7 +5920,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2026-ELITE-35",
@@ -6162,7 +6196,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2026-ELITE-36",
@@ -6413,7 +6448,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2026-VISIT-02",
@@ -7399,7 +7435,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2026-ELITE-38",
@@ -7693,7 +7730,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2026-CITY-GZ-0424",
@@ -8136,7 +8174,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2026-ELITE-40",
@@ -8403,7 +8442,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2026-CITY-SZ-0521",
@@ -9143,7 +9183,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2026-ELITE-42B",
@@ -9401,7 +9442,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2026-ELITE-42A",
@@ -9677,7 +9719,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2026-ELITE-43",
@@ -9948,7 +9991,8 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-ELITE-43/kv.webp"
+    "kvImage": "assets/photos/EVT-2026-ELITE-43/kv.webp",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2026-ELITE-44",
@@ -10225,7 +10269,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2026-FIN",
@@ -10723,7 +10768,8 @@
     "gallery": [],
     "photoCount": 0,
     "hasRealPhoto": false,
-    "heroIsPoster": false
+    "heroIsPoster": false,
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2026-ELITE-47",
@@ -10987,7 +11033,8 @@
     ],
     "docGuestTitle": "演讲嘉宾",
     "poster": "assets/photos/EVT-2026-ELITE-47/poster.webp",
-    "kvImage": "assets/photos/EVT-2026-ELITE-47/kv.webp"
+    "kvImage": "assets/photos/EVT-2026-ELITE-47/kv.webp",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2026-ELITE-46",
@@ -11271,7 +11318,8 @@
         "head": false,
         "note": ""
       }
-    ]
+    ],
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2026-ELITE-47N",
@@ -11520,7 +11568,8 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-ELITE-47N/kv.webp"
+    "kvImage": "assets/photos/EVT-2026-ELITE-47N/kv.webp",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2026-CITY-CQ-1023",
@@ -12007,7 +12056,8 @@
         "note": ""
       }
     ],
-    "kvImage": "assets/photos/EVT-2026-ELITE-48/kv.webp"
+    "kvImage": "assets/photos/EVT-2026-ELITE-48/kv.webp",
+    "cardImage": "assets/photos/_shared/elite-cover.webp"
   },
   {
     "id": "EVT-2026-CITY-SH-1113",
