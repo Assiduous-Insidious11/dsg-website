@@ -11,7 +11,7 @@
   "use strict";
 
   // 缓存版本号：内容更新时同步修改，用于绕过浏览器与 CDN 缓存
-  var CONTENT_VERSION = "2f5422147fc1";
+  var CONTENT_VERSION = "c3a3c77f5ba2";
 
   var CONTENT_FILES = {
     events: "events",
@@ -179,6 +179,13 @@
         aiCases: [], legacyCases: [], pages: [], site: embeddedSite()
       },
       formState: { submitting: false, errors: {}, message: "", ok: false },
+      /* 2026-12-02：详情页正文改成「推文原样搬入」。
+         之前把推文抽象成 h/p/img 几种块再自己写 CSS，结果 PART 编号、
+         渐变横幅、字距字号全走样（沙龙是粉色菱形 + 深蓝斜体描边，
+         金融峰会是橙色渐变带 + 圆形数字，根本套不进一套样式）。
+         这里直接取抓取时清洗过的正文 HTML（已去掉文末名片尾巴、图片已本地化），
+         原样注入，页面只负责给它一块 677px 的版心。 */
+      recapHtml: "",
 
       async init() {
         await this.loadContent();
@@ -187,6 +194,7 @@
            按返回箭头回来，typeFilter 永远是 all，一律掉回「全部活动」的日历视图。
            这里补上调用，返回才能停在原来那一类的条目上。 */
         if (this.page === "events" || this.page === "calendar") this.applyCatFromUrl();
+        if (this.page === "detail") this.loadRecapHtml();
         /* 首页「报名参会」直接跳到详情页并带 #register：
            落地即拉起报名弹层，省掉在详情页再找一次按钮。
            只在带 id 的详情页响应，避免首页 / 活动页被误触发。 */
@@ -904,6 +912,19 @@
         return isEn ? (sp + (sp === 1 ? " speaker" : " speakers")) : sp + " 位分享嘉宾";
       },
       photoWall(event) { return (event && event.gallery) || []; },
+      /** 取当前场次的推文正文（content/recap/<id>.html）。没有就留空，页面退回结构化回顾。 */
+      async loadRecapHtml() {
+        var ev = null;
+        try { ev = this.currentEvent; } catch (e) { ev = null; }
+        var id = (ev && ev.id) || "";
+        if (!id) { this.recapHtml = ""; return; }
+        try {
+          var res = await fetch("content/recap/" + encodeURIComponent(id) + ".html", { cache: "no-cache" });
+          this.recapHtml = res.ok ? await res.text() : "";
+        } catch (e) {
+          this.recapHtml = "";
+        }
+      },
       /* 2026-11-30：活动回顾（已结束场次）。
          原来详情页只有「报名期」那一套字段（时间/流程/嘉宾/海报/照片），
          一场会开完之后最该看的正文（大会概况、案例拆解、训练营、总结共识）
@@ -932,6 +953,7 @@
       },
       /** 有没有可显示的回顾内容：用来决定要不要出这一块、要不要收起右侧照片栏 */
       hasRecap(event) {
+        if (this.recapHtml) return true;
         var r = this.recapOf(event);
         if (r.blocks.length) return true;
         if (r.lead.length) return true;
