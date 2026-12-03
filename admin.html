@@ -7,12 +7,12 @@
   <title>DSG 管理后台</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="DSG 官网内容管理后台，仅限授权人员使用。">
-  <link rel="stylesheet" href="assets/admin.css?v=7d7d35ccfd2c">
+  <link rel="stylesheet" href="assets/admin.css?v=ad1397d5e120">
   <script defer src="assets/alpine.min.js"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
-  <script src="assets/embedded-data.js?v=7d7d35ccfd2c"></script>
-  <script src="assets/theme.js?v=7d7d35ccfd2c"></script>
-  <script src="assets/admin.js?v=7d7d35ccfd2c"></script>
+  <script src="assets/embedded-data.js?v=ad1397d5e120"></script>
+  <script src="assets/theme.js?v=ad1397d5e120"></script>
+  <script src="assets/admin.js?v=ad1397d5e120"></script>
 </head>
 <body x-data="dsgAdmin()" x-init="init()" :class="{'nav-open': navOpen}">
   <template x-if="!session.active">
@@ -819,7 +819,7 @@
             <div class="table-list">
               <template x-for="event in filteredEvents" :key="event.id">
                 <button class="row-item" :class="{active: selected.events && selected.events.id===event.id}" @click="editEvent(event)">
-                  <span><strong x-text="event.title"></strong><small x-text="event.date + ' · ' + event.city + ' · ' + event.status"></small></span>
+                  <span><strong x-text="event.title"></strong><small x-text="event.date + ' · ' + event.city + ' · ' + (event.ctaMode === 'open' ? '报名中' : event.ctaMode === 'ended' ? '已结束' : '自动')"></small></span>
                   <em x-text="event.eyebrow"></em>
                 </button>
               </template>
@@ -840,6 +840,18 @@
               <label>地点<input x-model="selected.events.venue"></label>
               <label>状态<input x-model="selected.events.status"></label>
               <label>发布状态<select x-model="selected.events.publishStatus"><option value="published">已发布（前台可见）</option><option value="review">待审核</option><option value="draft">草稿</option><option value="unlisted">已下架</option></select></label>
+              <!-- 2026-12-03 上线状态：前台那颗按钮的总开关。
+                   一处控制两处显示——活动条目右下角 + 详情页摘要行。
+                   跟日期脱钩：日期过了也能挂「立即报名」（补录、长期开放）；
+                   日期没到也能提前挂「活动已结束」（报名满、延期）。 -->
+              <label class="full">上线状态（前台那颗按钮）
+                <select x-model="selected.events.ctaMode">
+                  <option value="auto">自动 · 按活动日期判断</option>
+                  <option value="open">立即报名 · 金色，可点</option>
+                  <option value="ended">活动已结束 · 灰色，不可点</option>
+                </select>
+                <small class="field-tip">同时决定活动条目和详情页：选「立即报名」不管日期过没过都显示金色报名按钮；选「活动已结束」就显示灰色按钮。留「自动」则按日期走。</small>
+              </label>
               <label>预计人数<input type="number" x-model.number="selected.events.scale.expected.value"></label>
               <label>报名人数<input type="number" x-model.number="selected.events.scale.registered.value"></label>
               <label>签到人数<input type="number" x-model.number="selected.events.scale.checkedIn.value"></label>
@@ -868,9 +880,6 @@
               </div>
               <label class="full">标题分行（一行一句，前台按这个断句排）<textarea rows="2" :value="linesOf(selected.events.titleLines)" @input="setLines(selected.events, 'titleLines', $event.target.value)" placeholder="智造·韧行&#10;2026 DSG 外企制造业 AI 落地与数字化突围沙龙"></textarea></label>
               <label>报名按钮文字<input x-model="selected.events.ctaLabel" placeholder="留空=立即报名"></label>
-              <!-- 2026-12-02：详情页右栏那颗按钮。默认按活动日期自动切：
-                   日期过了＝实心灰「活动已结束」，没到＝立即报名。 -->
-              <label>详情页按钮<select x-model="selected.events.ctaMode"><option value="auto">自动（按活动日期）</option><option value="open">立即报名（开放中）</option><option value="ended">活动已结束（灰）</option></select></label>
               <!-- 2026-12-01：转发到微信只认公众号已经发出去的那篇推文，前台不再给本站地址。
                    这个框空着，前台就不显示「分享至微信」——避免点开是个打不开的按钮。 -->
               <label class="full">微信推文链接（公众号已发布那篇）<input x-model="selected.events.wechatUrl" placeholder="https://mp.weixin.qq.com/s/…"></label>

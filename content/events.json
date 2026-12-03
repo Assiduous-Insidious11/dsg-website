@@ -13629,38 +13629,50 @@
     "thumb": "assets/photos/EVT-2026-CITY-SH-1113/photo-01.webp",
     "docAgenda": [
       {
-        "time": "",
-        "text": "主旨演讲",
+        "time": "13:30–14:00",
+        "text": "签到入场",
+        "head": false,
+        "note": ""
+      },
+      {
+        "time": "14:00–14:30",
+        "text": "开场破冰 & 自我介绍",
+        "head": false,
+        "note": ""
+      },
+      {
+        "time": "14:30–15:00",
+        "text": "《AI 排产还在测试：复杂业务下我们踩过的坑和算过的账》",
+        "head": false,
+        "note": "戴鹏　佐敦涂料 东北亚区域 IT 总监"
+      },
+      {
+        "time": "15:00–15:30",
+        "text": "《AI 时代制造业企业数字化转型实践》",
+        "head": false,
+        "note": "王建国　博世数字化（Bosch Digital）中国区 CTO"
+      },
+      {
+        "time": "15:30–15:50",
+        "text": "茶歇",
+        "head": false,
+        "note": ""
+      },
+      {
+        "time": "15:50–16:50",
+        "text": "AI 实战训练营",
         "head": true,
         "note": ""
       },
       {
         "time": "",
-        "text": "《AI排产还在测试:复杂业务下我们踩过的坑和算过的账》",
-        "head": false,
-        "note": "戴鹏　佐敦涂料东北亚区域IT总监"
-      },
-      {
-        "time": "",
-        "text": "《AI时代制造业企业数字化转型实践》",
-        "head": false,
-        "note": "王建国　博世数字化 中国区CTO"
-      },
-      {
-        "time": "",
-        "text": "AI实战训练营:",
-        "head": true,
-        "note": ""
-      },
-      {
-        "time": "",
-        "text": "A组:《AI排产助手》实战",
+        "text": "A 组《AI 排产助手》实战　·　B 组《AI 采购寻源平台》实战",
         "head": false,
         "note": ""
       },
       {
-        "time": "",
-        "text": "B组:《AI采购寻源平台》实战",
+        "time": "16:50–17:00",
+        "text": "集体合影，自由交流，活动结束",
         "head": false,
         "note": ""
       }
@@ -13902,7 +13914,8 @@
         "publishedAt": "1794564774"
       }
     },
-    "cardImage": "assets/photos/EVT-2026-CITY-SH-1113/kv.webp"
+    "cardImage": "assets/photos/EVT-2026-CITY-SH-1113/kv.webp",
+    "ctaMode": "ended"
   },
   {
     "id": "EVT-2026-CITY-BJ-1124",
@@ -14030,6 +14043,8 @@
       }
     ],
     "kvImage": "assets/photos/EVT-2026-CITY-BJ-1124/kv.webp",
-    "cardImage": "assets/photos/EVT-2026-CITY-BJ-1124/kv.webp"
+    "cardImage": "assets/photos/EVT-2026-CITY-BJ-1124/kv.webp",
+    "ctaMode": "open",
+    "ctaLabel": "立即报名"
   }
 ]

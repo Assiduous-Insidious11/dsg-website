@@ -4198,3 +4198,495 @@ html[data-hero-fit="contain"] .program-hero.kv-full .dt-hero-bg {
   }
   .dt-cols.has-recap { grid-template-columns: 1fr; gap: 32px; }
 }
+
+/* ============================================================
+   2026-12-03：活动详情页「已结束」版式
+   照 Eventbrite 已结束页的骨架排：摘要行（状态 → 标题 → 时间地点 → 说明 → 出口）
+   + 正文 + 右栏信息卡。只作用于已结束场次，未结束场次仍是原来的整屏首屏。
+   票务类信息（票价、票种、报名按钮、报名二维码）在这一版里全部不出现。
+   ============================================================ */
+
+/* —— 摘要行 —— */
+.act-sum {
+  background: var(--paper);
+  padding: clamp(22px, 2.4vw, 34px) 0 clamp(18px, 2vw, 30px);
+  border-bottom: 1px solid rgba(17, 19, 21, .08);
+}
+/* 版心与下方正文用同一套宽度规则，否则摘要区的左缘和正文左缘差 24px */
+.act-sum > .container { width: min(1280px, calc(100% - 96px)); max-width: none; padding-left: 0; padding-right: 0; }
+
+/* 返回按钮原本是深色首屏上的白字胶囊，这里换成浅底深字，否则在米色上几乎看不见 */
+.act-sum .dt-back {
+  color: #4a5058;
+  border-color: rgba(17, 19, 21, .16);
+  background: transparent;
+  margin-bottom: 20px;
+}
+.act-sum .dt-back:hover { color: var(--ink); border-color: var(--gold); background: rgba(184, 146, 74, .08); }
+
+.sum-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: clamp(22px, 3vw, 46px);
+  align-items: start;
+}
+
+.sum-thumb {
+  display: block;
+  border: 1px solid rgba(17, 19, 21, .1);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ece9e2;
+}
+.sum-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+
+.sum-main { min-width: 0; }
+.sum-flags { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.sum-flag {
+  display: inline-flex; align-items: center;
+  height: 24px; padding: 0 10px;
+  border-radius: 4px;
+  background: #eef0f1; color: #5f6670;
+  font-size: 12px; letter-spacing: .04em;
+}
+.sum-cat { font-size: 12px; letter-spacing: .12em; color: var(--gold); }
+
+.sum-main h1 {
+  margin: 0;
+  font-size: clamp(23px, 2.35vw, 33px);
+  line-height: 1.36;
+  font-weight: 600;
+  letter-spacing: -.005em;
+  color: var(--ink);
+  max-width: 22em;
+}
+.sum-main h1 .title-sub { display: none; }
+
+.sum-facts { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 9px; }
+.sum-facts li { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.5; color: #4a5058; }
+.sum-facts svg { width: 17px; height: 17px; flex: 0 0 17px; fill: none; stroke: #99a0a8; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.sum-note { margin: 16px 0 0; font-size: 13.5px; line-height: 1.75; color: #7c848d; }
+.sum-note b { font-weight: 500; color: #5f6670; }
+
+.sum-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.sum-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 46px; padding: 0 26px;
+  border-radius: 999px;
+  font-size: 15px; font-weight: 600; line-height: 1;
+  text-decoration: none;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.sum-btn.is-gold { background: var(--gold); color: #fff; border: 1px solid var(--gold); }
+.sum-btn.is-gold:hover { background: #a67c33; border-color: #a67c33; }
+.sum-btn.is-ghost { background: transparent; color: #3a4048; border: 1px solid rgba(17, 19, 21, .2); font-weight: 500; }
+.sum-btn.is-ghost:hover { border-color: var(--ink); color: var(--ink); }
+
+.sum-org { display: grid; gap: 3px; padding-top: 4px; text-align: left; }
+.sum-org-k { font-size: 11.5px; letter-spacing: .1em; color: #9aa1a9; }
+.sum-org strong { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.sum-org-s { font-size: 11.5px; letter-spacing: .02em; color: #9aa1a9; }
+
+/* —— 会议流程（文本时间轴） —— */
+.dt-flowcard {
+  background: #fff;
+  border: 1px solid rgba(17, 19, 21, .1);
+  border-radius: 8px;
+  padding: 26px clamp(20px, 2.2vw, 32px) 22px;
+  max-width: 677px;
+  margin-bottom: 34px;
+}
+.dfc-h { display: flex; align-items: baseline; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(17, 19, 21, .1); }
+.dfc-h h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: .01em; color: var(--ink); }
+.dfc-n { font-size: 10.5px; letter-spacing: .22em; color: var(--gold); }
+.dfc-list { list-style: none; margin: 4px 0 0; padding: 0; }
+
+.dfc-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(17, 19, 21, .07);
+}
+.dfc-row:last-child { border-bottom: 0; padding-bottom: 4px; }
+.dfc-t { font-size: 13.5px; font-variant-numeric: tabular-nums; letter-spacing: .01em; color: #7c848d; padding-top: 2px; }
+.dfc-x { min-width: 0; }
+.dfc-x-t { display: block; font-size: 15px; line-height: 1.65; color: #2a2f35; }
+.dfc-x-n { display: block; margin-top: 4px; font-style: normal; font-size: 13px; line-height: 1.6; color: #838b94; }
+.dfc-row.is-head .dfc-x-t { font-weight: 600; color: var(--ink); }
+.dfc-row.no-time { grid-template-columns: minmax(0, 1fr); padding-left: 104px; }
+.dfc-row.no-time .dfc-x-t { color: #5b626b; }
+
+/* —— 右栏信息卡 —— */
+.dt-cols .dt-side-info { max-width: 380px; width: 100%; margin-left: auto; position: sticky; top: 96px; }
+.dic {
+  background: #fff;
+  border: 1px solid rgba(17, 19, 21, .1);
+  border-radius: 8px;
+  padding: 22px 22px 20px;
+}
+.dic-flag {
+  display: inline-flex; align-items: center;
+  height: 24px; padding: 0 10px;
+  border-radius: 4px;
+  background: #eef0f1; color: #5f6670;
+  font-size: 12px; letter-spacing: .04em;
+  margin-bottom: 18px;
+}
+.dic-list { margin: 0; padding: 0; display: grid; gap: 0; }
+.dic-row {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(17, 19, 21, .07);
+}
+.dic-row:last-child { border-bottom: 0; }
+.dic-row dt { font-size: 12.5px; color: #9aa1a9; letter-spacing: .04em; }
+.dic-row dd { margin: 0; font-size: 14px; line-height: 1.5; color: #2a2f35; }
+
+.dic-cta {
+  display: flex; align-items: center; justify-content: center;
+  height: 46px; margin-top: 18px;
+  border-radius: 6px;
+  background: var(--gold); color: #fff;
+  font-size: 15px; font-weight: 600;
+  transition: background .18s ease;
+}
+.dic-cta:hover { background: #a67c33; }
+.dic-link {
+  display: block; margin-top: 12px;
+  font-size: 13px; color: #6b727b;
+  text-align: center;
+  border-bottom: 1px solid rgba(17, 19, 21, .12);
+  padding-bottom: 2px;
+}
+.dic-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.dic-note { margin: 14px 0 0; font-size: 11.5px; line-height: 1.7; color: #a3aab2; }
+
+/* —— 手机底部常驻条 —— */
+.dt-bar { display: none; }
+
+@media (max-width: 1080px) {
+  .sum-grid { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+  /* 单栏之后信息卡会掉到正文最后，而摘要区已经承载了同样的字段，这里直接收起 */
+  .dt-cols .dt-side-info { display: none; }
+  .sum-org { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; padding-top: 0; }
+}
+
+@media (max-width: 900px) {
+  .sum-grid { grid-template-columns: 1fr; gap: 20px; }
+  .sum-thumb img { aspect-ratio: 16 / 9; }
+  .sum-main h1 { max-width: none; font-size: clamp(21px, 5.4vw, 26px); }
+  .sum-org { display: none; }
+  .dt-flowcard { max-width: none; padding: 20px 18px 16px; margin-bottom: 26px; }
+  .dfc-row { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 11px 0; }
+  .dfc-row.no-time { padding-left: 96px; }
+  .dt-cols .dt-side-info { max-width: none; position: static; margin: 0; }
+}
+
+@media (max-width: 760px) {
+  .act-sum { padding: 16px 0 22px; }
+  .act-sum > .container { width: 100%; padding-left: 18px; padding-right: 18px; }
+  .act-sum .dt-back { margin-bottom: 14px; font-size: 12.5px; }
+  .sum-facts { margin-top: 14px; gap: 7px; }
+  .sum-facts li { font-size: 14px; }
+  .sum-acts { margin-top: 18px; gap: 10px; }
+  .sum-btn { height: 44px; padding: 0 22px; font-size: 14.5px; }
+  .dfc-row { grid-template-columns: 1fr; gap: 3px; }
+  .dfc-t { padding-top: 0; }
+  .dfc-row.no-time { padding-left: 0; }
+
+  /* 常驻条：只在手机上出现。给正文留出它占的高度，避免压住最后一段。 */
+  .dt-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, .96);
+    border-top: 1px solid rgba(17, 19, 21, .12);
+    box-shadow: 0 -6px 20px rgba(17, 19, 21, .07);
+  }
+  .dt-bar-l { display: grid; gap: 2px; min-width: 0; }
+  .dt-bar-d { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .dt-bar-s { font-size: 11.5px; color: #7c848d; line-height: 1.3; }
+  .dt-bar-btn {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 40px; padding: 0 20px;
+    border-radius: 999px;
+    background: var(--gold); color: #fff;
+    font-size: 14px; font-weight: 600;
+  }
+  /* 常驻条是浮层：留白要留在深色页脚里面，否则页脚下面多出一条米色空白，看着像断掉 */
+  body.page-events:has(.dt-bar) .footer { padding-bottom: 96px; }
+}
+/* 「查看现场回顾」跳到正文而不是流程卡；吸顶导航会遮住标题，这里留出导航高度 */
+#dt-recap { scroll-margin-top: 92px; }
+/* 整份议程都没有时间（案例集锦里的老场次）时，不要给每行留 104px 空列，否则整块右移像缩进错 */
+.dfc-list.no-timeline .dfc-row { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+
+/* ============================================================
+   2026-12-03 第二版：栅格收口 + 上线状态（报名中 / 已结束）
+   一条竖线贯穿全页：所有区块左缘 = 版心左缘，右缘 = 版心右缘。
+   横向上只用两组列宽，摘要区与正文区互为镜像：
+       摘要区   缩略图 440  |  文字 780
+       正文区   正文   780  |  信息卡 440
+   两组的列间距同为 60，440+60+780 = 780+60+440 = 1280 = 版心宽。
+   ============================================================ */
+
+/* —— 摘要区：镜像栅格 —— */
+.act-sum > .container {
+  width: min(1280px, calc(100% - 96px));
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+.sum-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 780px);
+  gap: 60px;
+  align-items: start;
+}
+.sum-thumb { border-radius: 6px; }
+.sum-thumb img { aspect-ratio: 16 / 9; }
+
+/* 标题不再限宽：列宽就是行长，右缘自然齐 */
+.sum-main h1 {
+  max-width: none;
+  font-size: clamp(24px, 2.3vw, 32px);
+  line-height: 1.4;
+}
+.sum-facts, .sum-note, .sum-acts { max-width: none; }
+
+/* —— 状态徽标：两态配色 —— */
+.sum-flag.is-open {
+  background: #f7f1e4;
+  color: #8d6a24;
+}
+.sum-flag.is-ended {
+  background: #eef0f1;
+  color: #5f6670;
+}
+
+/* —— 出口按钮：两态同高同宽基线 —— */
+.sum-btn {
+  min-width: 148px;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+.sum-btn.is-muted {
+  background: #eceef0;
+  color: #6b7280;
+  border: 1px solid #dfe2e5;
+  cursor: default;
+  font-weight: 500;
+}
+.sum-btn.is-muted:hover { background: #eceef0; }
+.sum-btn.is-gold { border: 1px solid var(--gold); }
+
+/* —— 正文区：与摘要区同一套列宽 —— */
+.dt-cols.has-recap {
+  display: grid;
+  grid-template-columns: minmax(0, 780px) minmax(0, 440px);
+  gap: 60px;
+  align-items: start;
+}
+.dt-cols.has-recap .dt-main { min-width: 0; }
+.dt-flowcard { max-width: none; }
+.dt-article { max-width: none; }
+.rc-html { width: 100%; max-width: 100%; }
+.dt-cols .dt-side-info { max-width: none; }
+
+/* 右栏信息卡：440 宽下改成「标签 / 值」两列，行高统一，右缘对齐 */
+.dic { padding: 24px 24px 22px; }
+.dic-flag { margin-bottom: 16px; }
+.dic-row {
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  align-items: baseline;
+}
+.dic-row dt { font-size: 12.5px; letter-spacing: .04em; }
+.dic-row dd { font-size: 14.5px; line-height: 1.55; }
+
+/* —— 1200 以下：列宽同步缩，比例不变 —— */
+@media (max-width: 1320px) {
+  .sum-grid { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 48px; }
+  .dt-cols.has-recap { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 48px; }
+}
+
+/* —— 1080 以下：收成单栏，右栏信息并入摘要区（那里已有同样字段） —— */
+@media (max-width: 1080px) {
+  .sum-grid { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 32px; }
+  .dt-cols.has-recap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .dt-cols .dt-side-info { display: none; }
+  .dt-article { max-width: none; }
+}
+
+@media (max-width: 760px) {
+  .act-sum > .container { width: 100%; padding-left: 18px; padding-right: 18px; }
+  .sum-grid { grid-template-columns: 1fr; gap: 18px; }
+  .sum-main h1 { font-size: clamp(21px, 5.2vw, 26px); line-height: 1.42; }
+  .sum-btn { min-width: 0; flex: 1 1 auto; padding: 0 18px; }
+  .sum-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+}
+
+/* —— 正文区默认也是两栏：主栏 780 + 信息卡 440，与摘要区同宽 —— */
+.dt-cols,
+.dt-cols.has-recap {
+  display: grid;
+  grid-template-columns: minmax(0, 780px) minmax(0, 440px);
+  gap: 60px;
+  align-items: start;
+}
+
+/* 信息卡里的动作：报名中＝金色实心；已结束＝描边次级 */
+.dic-cta {
+  width: 100%;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+.dic-cta.is-quiet {
+  background: transparent;
+  border: 1px solid rgba(17, 19, 21, .18);
+  color: #3a4048;
+  font-weight: 500;
+}
+.dic-cta.is-quiet:hover { background: rgba(17, 19, 21, .04); border-color: rgba(17, 19, 21, .3); }
+.dic-flag.is-open { background: #f7f1e4; color: #8d6a24; }
+.dic-flag.is-ended { background: #eef0f1; color: #5f6670; }
+
+/* 照片：挪进主栏后横向两列，不再是右侧那根 226 的窄条 */
+.dt-photos { margin-top: 36px; }
+.dt-photo-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.dt-photo-stack a { display: block; border-radius: 6px; overflow: hidden; }
+.dt-photo-stack img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+
+@media (max-width: 1320px) {
+  .dt-cols, .dt-cols.has-recap { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 48px; }
+}
+@media (max-width: 1080px) {
+  .dt-cols, .dt-cols.has-recap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .dt-photo-stack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .dt-photo-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+
+/* 禁用态按钮：原来 #eceef0 在米底上几乎看不出边界，像没做完。
+   这里给一层实色底 + 一圈明确描边，字色压到 5:1 以上，一眼能读成「不可点」。 */
+.sum-btn.is-muted {
+  background: #e8eaed;
+  border: 1px solid #d3d7db;
+  color: #5f6670;
+  font-weight: 500;
+}
+.sum-btn.is-muted:hover { background: #e8eaed; border-color: #d3d7db; }
+
+/* 禁用按钮全站同一组色：白卡上（活动条目）和米底上（详情页）都要看得清边界。
+   底 #e6e8ea + 字 #5f6670 = 5.8:1，描边 #d3d7db 让它在两种底上都有轮廓。 */
+.ev2-btn.is-ended,
+.sum-btn.is-muted {
+  background: #e6e8ea;
+  border: 1px solid #d3d7db;
+  color: #5f6670;
+  font-weight: 500;
+}
+
+/* 无推文场次的活动介绍：与信息表同宽，行距按正文走 */
+.dt-lead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #3d434a;
+}
+.dt-block + .dt-block { margin-top: 40px; }
+
+/* 信息表里的「活动流程」小标题：跟表格最后一行拉开，否则像表格多了个错行 */
+.dt-facts + .dt-sub { margin-top: 30px; }
+.dt-sub + .dt-flow { margin-top: 4px; }
+
+/* 常驻条左侧两行都不许换行：1124 的 time 字段带「11月24日（周二）」，
+   整串塞进去会把这两行挤成三行，按钮跟着下压。 */
+.dt-bar-d, .dt-bar-s { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dt-bar-l { min-width: 0; max-width: calc(100% - 132px); }
+
+/* 常驻条改成实心底：半透明会让下面正文的灰字透上来，看着像重影 */
+.dt-bar { background: #fff; }
+
+/* 没有推文的场次：介绍 + 信息表合成一张白卡，与「会议流程」卡同一底色。
+   否则 1113 首块是白卡、1124 首块是裸表，两页看着像两个人在排。 */
+.dt-panel {
+  background: #fff;
+  border: 1px solid rgba(17, 19, 21, .1);
+  border-radius: 8px;
+  padding: 26px clamp(20px, 2.2vw, 32px) 24px;
+}
+.dt-panel .dt-block + .dt-block { margin-top: 30px; }
+.dt-panel .dt-h { margin-bottom: 14px; }
+@media (max-width: 760px) {
+  .dt-panel { padding: 20px 18px 18px; }
+}
+
+/* ============================================================
+   2026-12-03 第三版：整页只留一层底（用户定的口径）
+   「从上滚到底，不要一个个底色块，不要框，只要原底。」
+   所以详情页里凡是「把内容装进一个盒子」的写法全部拆掉——
+   摘要行、会议流程、右栏信息，一律直接落在页面自己的米色底（#f7f6f1）上。
+   层级靠留白、字号、极淡的 1px 行线区分，不靠卡片边框。
+   按钮、底部常驻条是功能件，边界保留。
+   ============================================================ */
+
+/* —— 摘要区：不要独立底板，也不要那条分隔线 —— */
+.act-sum { border-bottom: 0; }
+.act-sum,
+.act-sum > .container { background: transparent; }
+
+/* 缩略图：外框和内圆角都去掉，图自己就是边界 */
+.sum-thumb {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+.sum-thumb img { border-radius: 0; }
+
+/* —— 会议流程：白卡拆成裸排 —— */
+.dt-flowcard {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 46px;
+}
+/* 裸排之后标题与正文之间没有卡片内边距撑着，靠这条淡线分隔 */
+.dfc-h { padding-bottom: 14px; }
+
+/* —— 右栏信息：白卡拆成裸排 —— */
+.dic {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.dic-row { padding: 12px 0; }
+
+/* —— 没有推文的场次：介绍 + 信息表也不再包一张白卡 —— */
+.dt-panel {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+@media (max-width: 760px) {
+  .dt-panel { padding: 0; }
+  .dt-flowcard { margin-bottom: 34px; }
+}
+
+/* —— 图片：不要浅灰占位底，也不要圆角 —— */
+.dt-photos img { border-radius: 0; }
+.dt-photo-stack a { border-radius: 0; }
+.dt-article .rc-fig img,
+.dt-article .rc-strip img { background: transparent; border-radius: 0; }

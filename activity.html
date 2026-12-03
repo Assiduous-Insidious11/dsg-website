@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="assets/optimized/logo_favicon.png">
   <title>活动详情 | DSG 数创时代</title>
-  <link rel="stylesheet" href="assets/styles.css?v=7d7d35ccfd2c">
-  <link rel="stylesheet" href="assets/dsg-2026.css?v=7d7d35ccfd2c">
+  <link rel="stylesheet" href="assets/styles.css?v=ad1397d5e120">
+  <link rel="stylesheet" href="assets/dsg-2026.css?v=ad1397d5e120">
   <script defer src="assets/alpine.min.js"></script>
-  <script src="assets/embedded-data.js?v=7d7d35ccfd2c"></script>
-  <script src="assets/theme.js?v=7d7d35ccfd2c"></script>
-  <script src="assets/site.js?v=7d7d35ccfd2c"></script>
-  <script src="assets/blocks.js?v=7d7d35ccfd2c"></script>
+  <script src="assets/embedded-data.js?v=ad1397d5e120"></script>
+  <script src="assets/theme.js?v=ad1397d5e120"></script>
+  <script src="assets/site.js?v=ad1397d5e120"></script>
+  <script src="assets/blocks.js?v=ad1397d5e120"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
 <!-- seo:begin 由 tools/build.py 生成，勿手动修改 -->
   <meta name="description" content="查看单场 DSG 活动的议程、嘉宾、地点、规模与报名方式。">
@@ -37,50 +37,58 @@
   <header class="site-header"><nav class="nav"><a class="brand" href="index.html"><img src="assets/optimized/logo_full.webp" alt="DSG"></a><div class="nav-links"><a href="index.html">首页</a><div class="nav-item"><a class="active" href="events.html?v=20261119s">活动</a><div class="dropdown"><a href="events.html#calendar">活动日历</a><a href="events-summits.html">年度峰会</a><a href="events-city.html">城市沙龙</a><a href="events-elite-talks.html">精英六人谈</a></div></div><a href="supply-chain-ai.html">供应链AI创新专区</a><a href="insights.html">行业洞察</a><a href="about.html">关于 DSG</a><a href="contact.html">联系我们</a></div><button class="nav-burger" type="button" aria-label="展开菜单" aria-expanded="false"><span></span><span></span><span></span></button><a class="nav-cta" href="contact.html">预约咨询</a><a class="lang-toggle" href="activity-en.html">EN</a></nav></header>
 
   <main>
-    <section class="program-hero" :class="{ 'kv-full': isKvFull(currentEvent) }">
-      <div class="container">
-        <div class="dt-hero-copy">
-          <a class="dt-back" href="events.html" data-dt-back>← 返回活动中心</a>
-          <span class="eyebrow"><span x-text="currentEvent.categoryLabel || currentEvent.eyebrow"></span><template x-if="currentEvent.sessionNo"><span x-text="' · 第 ' + currentEvent.sessionNo + ' 期'"></span></template></span>
-          <h1 x-html="titleHtml(currentEvent.title)"></h1>
-          <!-- 11-06 评审：主题口号、参会人员、活动形式分三类信息，必须分行并加冒号 -->
-          <div class="dt-rows" style="margin-top:20px">
-            <template x-for="r in infoRows(currentEvent)" :key="r.k">
-              <div class="row"><span class="k" x-text="r.k"></span><span class="v" x-text="r.v"></span></div>
-            </template>
-            <div class="row" x-show="!infoRows(currentEvent).length"><span class="k">主题</span><span class="v" x-text="summaryText(currentEvent)"></span></div>
-          </div>
-          <div class="dt-hero-facts">
-            <template x-for="n in keyNumbers(currentEvent)" :key="n.k">
-              <div class="f"><strong x-text="n.v"></strong><span x-text="n.k"></span></div>
-            </template>
-          </div>
-        </div>
-        <div class="program-visual dt-hero-visual" :style="kvBgVar()">
-          <!-- 2026-12-01：首屏背景层。真实元素而不是伪元素——伪元素在部分浏览器上
-               带 filter + file:// 图片时不绘制，改用 div 最稳。 -->
-          <span class="dt-hero-bg" aria-hidden="true"></span>
-          <!-- 2026-11-25：首屏主视觉改用该场活动的正式海报（案例集锦里那张），
-               不再用现场照——现场照带场地灯光、摄像机和侧屏，裁不干净。 -->
-          <!-- 有裁好的横版/方版 KV 就用它；没有则退回整张海报 -->
-          <template x-if="kvOf(currentEvent)">
-            <img class="dt-hero-kv" :src="kvOf(currentEvent)" :alt="currentEvent.title + ' 主视觉'">
-          </template>
-          <template x-if="!kvOf(currentEvent) && posterOf(currentEvent)">
-            <img class="dt-hero-kv" :src="posterOf(currentEvent)" :alt="currentEvent.title + ' 主视觉'">
-          </template>
-          <template x-if="!kvOf(currentEvent) && !posterOf(currentEvent)">
-            <div class="kvx" :class="currentEvent.kvStyle" style="min-height:340px">
-              <div class="kv-top"><span class="kv-type" x-text="currentEvent.categoryLabel"></span><span class="kv-no" x-text="currentEvent.sessionNo ? '第 ' + currentEvent.sessionNo + ' 期' : ''"></span></div>
-              <div>
-                <div class="kv-title" x-text="kvTitle(currentEvent)"></div>
-                <div class="kv-meta"><span x-text="eventDateLabel(currentEvent) + ' · ' + (currentEvent.city || '')"></span></div>
-                
+    <!-- 2026-12-03：详情页统一用「摘要行」版式（照 Eventbrite 详情页骨架）：
+         缩略图 + 状态徽标 + 标题 + 时间地点规模主办 + 一句说明 + 出口按钮。
+         状态由后台「上线状态」控制：报名中＝金色立即报名；已结束＝灰色不可点。
+         整屏 KV 首屏已撤掉——它把标题和时间都压在像素里，手机上读不出来。 -->
+    <section class="act-sum" id="act-sum">
+        <div class="container">
+          <a class="sum-back dt-back" href="events.html" data-dt-back>← 返回活动中心</a>
+          <div class="sum-grid">
+            <a class="sum-thumb" :href="kvOf(currentEvent) || posterOf(currentEvent)" target="_blank" rel="noopener">
+              <img :src="kvOf(currentEvent) || posterOf(currentEvent)" :alt="currentEvent.title">
+            </a>
+            <div class="sum-main">
+              <div class="sum-flags">
+                <span class="sum-flag" :class="entryCta(currentEvent).open ? 'is-open' : 'is-ended'"
+                      x-text="entryCta(currentEvent).open ? '报名中' : '已结束'"></span>
+                <span class="sum-cat" x-text="currentEvent.categoryLabel || currentEvent.typeLabel"></span>
+              </div>
+              <h1 x-text="currentEvent.title"></h1>
+              <ul class="sum-facts">
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+                  <span x-text="endedWhen(currentEvent)"></span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                  <span x-text="placeOf(currentEvent)"></span>
+                </li>
+                <li x-show="scaleText(currentEvent)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="8" r="3"/><path d="M20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4"/></svg>
+                  <span x-text="scaleText(currentEvent)"></span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+                  <span>主办：DSG 数创时代（Digital Service Group）</span>
+                </li>
+              </ul>
+              <p class="sum-note" x-show="!entryCta(currentEvent).open">本场已于 <b x-text="(currentEvent.date || '').replace(/-/g, '.')"></b> 结束。以下为当日实录与回顾。</p>
+              <p class="sum-note" x-show="entryCta(currentEvent).open" x-cloak>席位开放中，报名成功后我们会发送参会确认与到场指引。</p>
+              <div class="sum-acts">
+                <template x-if="entryCta(currentEvent).open">
+                  <button type="button" class="sum-btn is-gold" @click="openRegistration(currentEvent)"
+                          x-text="entryCta(currentEvent).label"></button>
+                </template>
+                <template x-if="!entryCta(currentEvent).open">
+                  <span class="sum-btn is-muted" aria-disabled="true" x-text="entryCta(currentEvent).label"></span>
+                </template>
+                <a class="sum-btn is-ghost" href="#dt-recap" x-show="recapHtml">查看现场回顾</a>
+                <a class="sum-btn is-ghost" href="events.html" x-show="!recapHtml">浏览更多活动</a>
               </div>
             </div>
-          </template>
+          </div>
         </div>
-      </div>
     </section>
 
     <section class="section compact dt-body">
@@ -92,8 +100,30 @@
         <div class="dt-cols" :class="{ 'has-recap': hasRecap(currentEvent) }">
 
           <div class="dt-main">
+            <!-- 2026-12-03：会议流程从活动海报里转录成文本时间轴。
+                 海报是 1080×3016 的长图，缩到栏宽后流程那几行只有 10px 上下，
+                 手机上完全读不了；而且长图里带「扫码优先报名」二维码，已结束就失效。
+                 所以不再贴整张长图，把七段时间轴做成可选中的文本，任何宽度都清楚。 -->
+            <div class="dt-flowcard" x-show="flowRows(currentEvent).length > 1" x-cloak>
+              <div class="dfc-h">
+                <h2>会议流程</h2>
+                <span class="dfc-n">AGENDA</span>
+              </div>
+              <ol class="dfc-list" :class="{ 'no-timeline': !flowRows(currentEvent).some(function (a) { return a.time; }) }">
+                <template x-for="(a, i) in flowRows(currentEvent)" :key="'fl' + i">
+                  <li class="dfc-row" :class="{ 'is-head': a.head, 'no-time': !a.time }">
+                    <span class="dfc-t" x-text="a.time"></span>
+                    <span class="dfc-x">
+                      <span class="dfc-x-t" x-text="a.text"></span>
+                      <em class="dfc-x-n" x-show="a.note" x-text="a.note"></em>
+                    </span>
+                  </li>
+                </template>
+              </ol>
+            </div>
+
             <!-- A0. 有推文正文的场次：整篇 HTML 原样搬入（2026-12-02） -->
-            <div class="dt-article rc-html" x-show="recapHtml" x-html="recapHtml" x-cloak></div>
+            <div class="dt-article rc-html" id="dt-recap" x-show="recapHtml" x-html="recapHtml" x-cloak></div>
 
             <!-- A. 结构化回顾（没有推文 HTML 时才用） -->
             <div class="dt-article" x-show="!recapHtml && recapOf(currentEvent).blocks.length" x-cloak>
@@ -140,7 +170,12 @@
 
             <!-- B. 还没有推文正文的场次：保留原来的信息表 + 嘉宾名单，不留空页 -->
             <template x-if="!recapHtml && !recapOf(currentEvent).blocks.length">
-              <div>
+              <div class="dt-panel">
+                <div class="dt-block" x-show="summaryText(currentEvent)">
+                  <div class="dt-h"><h2>活动介绍</h2></div>
+                  <p class="dt-lead" x-text="summaryText(currentEvent)"></p>
+                </div>
+
                 <div class="dt-block">
                   <div class="dt-h"><h2>活动信息</h2></div>
                   <div class="dt-facts">
@@ -187,45 +222,40 @@
                 </div>
               </div>
             </template>
+
+            <!-- 2026-12-03：照片从第三列挪进主栏末尾。
+                 原来右栏挤了三列（信息表 + 海报 + 照片），到 1024 宽就散架。 -->
+            <div class="dt-photos" x-show="!hasRecap(currentEvent) && photoWall(currentEvent).length" x-cloak>
+              <div class="dt-h"><h2>活动照片</h2></div>
+              <div class="dt-photo-stack">
+                <template x-for="p in photoWall(currentEvent)" :key="'ph' + p">
+                  <a :href="p" target="_blank" rel="noopener"><img :src="p" :alt="currentEvent.title + ' 现场照片'" loading="lazy"></a>
+                </template>
+              </div>
+            </div>
           </div>
 
-          <aside class="dt-side dt-side-poster">
-            <div class="dt-h"><h2>活动海报</h2></div>
-            <template x-if="posterOf(currentEvent)">
-              <a class="dt-poster" :href="posterOf(currentEvent)" target="_blank" rel="noopener">
-                <img :src="posterOf(currentEvent)" :alt="currentEvent.title + ' 活动海报'">
-              </a>
-            </template>
-            <!-- 案例集锦里这些场次只放了现场照、没有海报：这一格用主视觉占位，不留白 -->
-            <template x-if="!posterOf(currentEvent)">
-              <div class="dt-poster dt-poster-kv">
-                <div class="kvx" :class="currentEvent.kvStyle">
-                  <div class="kv-top"><span class="kv-type" x-text="currentEvent.categoryLabel"></span><span class="kv-no" x-text="currentEvent.sessionNo ? '第 ' + currentEvent.sessionNo + ' 期' : ''"></span></div>
-                  <div>
-                    <div class="kv-title" x-text="kvTitle(currentEvent)"></div>
-                    <div class="kv-meta"><span x-text="eventDateLabel(currentEvent) + ' · ' + (currentEvent.city || '')"></span></div>
-                  </div>
-                </div>
-              </div>
-            </template>
-            <!-- 2026-12-02：只留一个按钮，样式与活动条目里的完全一致。
-                 已结束＝实心灰「活动已结束」（不可点）；未开始＝金底「立即报名」。
-                 文案与状态由后台「报名按钮」控制，缺省按活动日期自动判断。 -->
-            <div class="dt-cta">
-              <span class="ev2-btn is-ended dt-cta-btn" x-show="detailCta(currentEvent).disabled" x-text="detailCta(currentEvent).label" aria-disabled="true"></span>
-              <button type="button" class="ev2-btn is-primary dt-cta-btn" x-show="!detailCta(currentEvent).disabled" @click="openRegistration(currentEvent)" x-text="detailCta(currentEvent).label"></button>
+          <aside class="dt-side dt-side-info">
+            <div class="dic">
+              <div class="dic-flag" :class="entryCta(currentEvent).open ? 'is-open' : 'is-ended'"
+                   x-text="entryCta(currentEvent).open ? '报名中' : '已结束'"></div>
+              <dl class="dic-list">
+                <div class="dic-row"><dt>时间</dt><dd x-text="endedWhen(currentEvent)"></dd></div>
+                <div class="dic-row"><dt>地点</dt><dd x-text="placeOf(currentEvent)"></dd></div>
+                <div class="dic-row" x-show="scaleText(currentEvent)"><dt>规模</dt><dd x-text="scaleText(currentEvent)"></dd></div>
+                <div class="dic-row"><dt>主办</dt><dd>DSG 数创时代</dd></div>
+              </dl>
+              <button type="button" class="dic-cta" x-show="entryCta(currentEvent).open"
+                      @click="openRegistration(currentEvent)" x-text="entryCta(currentEvent).label"></button>
+              <a class="dic-cta is-quiet" href="contact.html" x-show="!entryCta(currentEvent).open">预约同类活动</a>
+              <template x-if="posterOf(currentEvent)">
+                <a class="dic-link" :href="posterOf(currentEvent)" target="_blank" rel="noopener">查看完整活动海报 ↗</a>
+              </template>
+              <p class="dic-note">海报为当日存档，含议程与联系方式。</p>
             </div>
           </aside>
 
-          <aside class="dt-side dt-side-photos" x-show="!hasRecap(currentEvent)">
-            <div class="dt-h"><h2>活动照片</h2></div>
-            <div class="dt-photo-stack" x-show="photoWall(currentEvent).length">
-              <template x-for="p in photoWall(currentEvent)" :key="p">
-                <a :href="p" target="_blank" rel="noopener"><img :src="p" :alt="currentEvent.title + ' 现场照片'"></a>
-              </template>
-            </div>
-            <div class="dt-poster-empty" x-show="!photoWall(currentEvent).length">本场照片整理中</div>
-          </aside>
+
         </div>
       </div>
     </section>
@@ -305,6 +335,23 @@
       </div>
     </section>
 
+  <!-- 2026-12-03：手机端底部常驻条（照 Eventbrite 手机端的第二颗按钮）。
+       已结束场次滚到哪都看得见状态和一个出口，不用一路滑到底找按钮。 -->
+  <!-- 2026-12-03：手机常驻条跟着上线状态走，不再固定写「已结束」。
+       已结束＝左边写日期与状态，右边给「查看现场回顾」；报名中＝右边直接给报名按钮。 -->
+  <div class="dt-bar" x-cloak>
+    <div class="dt-bar-l">
+      <span class="dt-bar-d" x-text="(currentEvent.date || '').replace(/-/g, '.')"></span>
+      <span class="dt-bar-s">
+        <span x-text="entryCta(currentEvent).open ? '报名中' : '已结束'"></span> · <span x-text="placeOf(currentEvent)"></span>
+      </span>
+    </div>
+    <button type="button" class="dt-bar-btn" x-show="entryCta(currentEvent).open"
+            @click="openRegistration(currentEvent)" x-text="entryCta(currentEvent).label"></button>
+    <a class="dt-bar-btn" href="#dt-recap" x-show="!entryCta(currentEvent).open && recapHtml">查看回顾</a>
+    <a class="dt-bar-btn" href="events.html" x-show="!entryCta(currentEvent).open && !recapHtml">更多活动</a>
+  </div>
+
   </main>
 
   <footer class="footer"><div class="footer-inner"><div>DSG 活动详情</div><div><a href="events.html?v=20261119s">活动中心</a></div><div class="footer-legal">© 2026 数创时代 DSG 保留所有权利 · <a href="privacy.html">隐私条款</a>
@@ -330,7 +377,7 @@
         <p class="form-message full" x-show="formState.message" x-text="formState.message"></p>
       </form></div></div>
 <script src="assets/dsg-sync.js?v=20260917-eventsync"></script>
-  <script src="assets/nav-blocks.js?v=7d7d35ccfd2c" defer></script>
+  <script src="assets/nav-blocks.js?v=ad1397d5e120" defer></script>
 
   <!-- 2026-11-25：返回箭头由本页自带脚本决定，不再依赖 site.js 版本。
        原因：旧详情页被缓存后，箭头写死 events.html，从任何入口点进来都掉回「全部活动」。

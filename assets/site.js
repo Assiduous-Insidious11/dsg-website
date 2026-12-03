@@ -11,7 +11,7 @@
   "use strict";
 
   // 缓存版本号：内容更新时同步修改，用于绕过浏览器与 CDN 缓存
-  var CONTENT_VERSION = "7d7d35ccfd2c";
+  var CONTENT_VERSION = "ad1397d5e120";
 
   var CONTENT_FILES = {
     events: "events",
@@ -1024,6 +1024,18 @@
         if (!event) return "";
         return this.cityTextOf(event);
       },
+      /* 已结束页显示的时间口径（2026-12-03）
+         日期一律带年份：历史页面被搜到时，只写「11.13」读者分不清是哪一年。
+         time 字段自带日期区间时（如「8月20-21日」）不再重复拼一遍，
+         否则会出现「2026.08.20　8月20-21日」这种同一件事说两遍。 */
+      endedWhen(event) {
+        if (!event) return "";
+        var d = String(event.date || "").replace(/-/g, ".");
+        var t = String(event.time || "").trim();
+        if (!t) return d;
+        if (/\d+\s*[月.\/]\s*\d+/.test(t)) return d.slice(0, 4) + " · " + t;
+        return d + "　" + t;
+      },
       flowRows(event) {
         var doc = (event && event.docAgenda) || [];
         if (doc.length) return doc;
@@ -1538,13 +1550,14 @@
        *   open  强制显示「立即报名」，即使日期已经过了（补录、长期开放）
        *   ended 强制显示「活动已结束」（提前截止）
        * ---------------------------------------------------------------- */
-      detailCta(event) {
+      entryCta(event) {
         var isEn = (document.documentElement.lang || "").toLowerCase() === "en";
         var mode = String((event && event.ctaMode) || "auto").toLowerCase();
         var ended = (mode === "ended") || (mode !== "open" && this.isEventEnded(event));
-        if (ended) return { label: isEn ? "Event ended" : "活动已结束", disabled: true };
-        return { label: this.ctaLabelOf(event), disabled: false };
+        if (ended) return { label: isEn ? "Event ended" : "活动已结束", disabled: true, open: false, state: "ended" };
+        return { label: this.ctaLabelOf(event), disabled: false, open: true, state: "open" };
       },
+      detailCta(event) { return this.entryCta(event); },
       /* ------------------------------------------------------------------
        * 转发到微信（2026-12-02 第四次，定稿）
        * 点条目右下角「分享至：微信」＝ 立刻把这条活动的分享页地址复制到剪贴板，
