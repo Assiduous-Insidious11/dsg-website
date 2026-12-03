@@ -5,7 +5,7 @@
   <link rel="icon" type="image/png" href="assets/optimized/logo_favicon.png">
   <title>活动中心 | DSG 数创时代</title>
   <link rel="stylesheet" href="assets/styles.css?v=65d0e35715cd">
-  <link rel="stylesheet" href="assets/dsg-2026.css?v=65d0e35715cd">
+  <link rel="stylesheet" href="assets/dsg-2026.css?v=20261203a">
   <script defer src="assets/alpine.min.js"></script>
   <script src="assets/embedded-data.js?v=65d0e35715cd"></script>
   <script src="assets/theme.js?v=65d0e35715cd"></script>
@@ -92,6 +92,9 @@
              大标题用「活动日历」（与导航同名），第一个筛选用「全部活动」（视图名），
              两者不重名，标题与筛选不会连着说同一个词。
              眉标按用户要求用 Event Calendar（英文眉标 + 中文标题的做法）。 -->
+        <!-- 2026-12-03：标题 + 类型筛选一起吸顶（.ev-sticky），
+             往下翻活动条目时不消失，随时能换筛选。 -->
+        <div class="ev-sticky">
         <div class="section-head">
           <div>
             <span class="eyebrow">Event Calendar</span>
@@ -107,6 +110,7 @@
           <button class="filter" :class="{active: typeFilter === 'city'}" @click="setTypeFilter('city')">城市沙龙</button>
           <button class="filter" :class="{active: typeFilter === 'elite'}" @click="setTypeFilter('elite')">精英六人谈</button>
         </div>
+        </div><!-- /.ev-sticky -->
 
         <!-- 活动日历：月历。按系统日历的排法——周一起第一列，含前后月补格，
              右上角直接选年选月，不再用「2026/2025/2024」三个并列页签。 -->
@@ -367,5 +371,28 @@
 <link rel="stylesheet" href="assets/local-carousel.css?v=65d0e35715cd">
 <script defer src="assets/local-carousel.js?v=65d0e35715cd"></script>
 <!-- ↑↑↑ 本机预览专用 ↑↑↑ -->
+<script>
+/* 活动日历头部吸顶（2026-12-03）：滚过原位后加 .is-stuck 压缩高度。
+   吸顶的 top 用导航实测高度写入 --nav-h-live——导航在 768 这种宽度会换行变高。 */
+(function () {
+  var bar = document.querySelector('.ev-sticky');
+  var nav = document.querySelector('.site-header');
+  if (!bar) return;
+  var sync = function () {
+    var h = nav ? Math.round(nav.getBoundingClientRect().height) : 73;
+    document.documentElement.style.setProperty('--nav-h-live', h + 'px');
+    bar.classList.toggle('is-stuck', bar.getBoundingClientRect().top <= h + 2);
+  };
+  var raf = 0;
+  var onScroll = function () {
+    if (raf) return;
+    raf = requestAnimationFrame(function () { raf = 0; sync(); });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
+  if ('ResizeObserver' in window && nav) new ResizeObserver(onScroll).observe(nav);
+  sync();
+})();
+</script>
 </body>
 </html>

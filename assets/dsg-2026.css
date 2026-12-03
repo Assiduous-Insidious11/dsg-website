@@ -4943,3 +4943,46 @@ html[data-hero-fit="contain"] .program-hero.kv-full .dt-hero-bg {
   color: #8b939c;
 }
 .dt-fold.is-open .dt-fold-btn:hover { background: none; color: var(--ink); }
+
+/* ============================================================
+   2026-12-03：活动日历区块头部吸顶
+   翻长列表时「活动日历 + 全部活动/年度峰会/城市沙龙/精英六人谈」不消失。
+   top 由 --nav-h-live 决定（events.html 里按导航实测高度写入）。
+   ============================================================ */
+.ev-sticky {
+  position: sticky;
+  top: var(--nav-h-live, 73px);
+  z-index: 40;
+  background: var(--paper);
+  padding-top: 10px;
+  padding-bottom: 6px;
+  margin-top: -10px;
+  box-shadow: 0 1px 0 rgba(17, 19, 21, .06);
+  transition: padding .18s ease, margin .18s ease;
+}
+.ev-sticky .section-head { margin-bottom: 16px; }
+.ev-sticky .ev-filters { margin-bottom: 14px; }
+
+/* 吸顶后压缩：标题缩小、眉标收起 */
+.ev-sticky.is-stuck { padding-top: 8px; padding-bottom: 2px; }
+.ev-sticky.is-stuck .eyebrow { display: none; }
+.ev-sticky.is-stuck .section-head { margin-bottom: 10px; }
+.ev-sticky.is-stuck h2 { margin: 0; font-size: 21px; }
+.ev-sticky.is-stuck .ev-filters { margin-bottom: 8px; }
+
+@media (max-width: 680px) {
+  .ev-sticky { padding-top: 8px; }
+  .ev-sticky .eyebrow { display: none; }
+  .ev-sticky .section-head { margin-bottom: 10px; }
+  .ev-sticky h2 { margin: 0; font-size: 24px; }
+  .ev-sticky .ev-filters {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .ev-sticky .ev-filters::-webkit-scrollbar { display: none; }
+  .ev-sticky .ev-filters .filter { flex: 0 0 auto; width: auto; }
+}
