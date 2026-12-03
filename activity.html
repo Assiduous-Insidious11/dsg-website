@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="assets/optimized/logo_favicon.png">
   <title>活动详情 | DSG 数创时代</title>
-  <link rel="stylesheet" href="assets/styles.css?v=65d0e35715cd">
-  <link rel="stylesheet" href="assets/dsg-2026.css?v=20261203a">
+  <link rel="stylesheet" href="assets/styles.css?v=74fd5e11c72d">
+  <link rel="stylesheet" href="assets/dsg-2026.css?v=74fd5e11c72d">
   <script defer src="assets/alpine.min.js"></script>
-  <script src="assets/embedded-data.js?v=65d0e35715cd"></script>
+  <script src="assets/embedded-data.js?v=74fd5e11c72d"></script>
   <!-- 推文正文内嵌包：本地双击（file://）打开时浏览器不许 fetch 同目录 HTML，
        正文会整块消失；这里用 <script> 把正文塞进来做兜底。 -->
-  <script src="assets/recap-data.js?v=65d0e35715cd"></script>
-  <script src="assets/theme.js?v=65d0e35715cd"></script>
-  <script src="assets/site.js?v=65d0e35715cd"></script>
-  <script src="assets/blocks.js?v=65d0e35715cd"></script>
+  <script src="assets/recap-data.js?v=74fd5e11c72d"></script>
+  <script src="assets/theme.js?v=74fd5e11c72d"></script>
+  <script src="assets/site.js?v=74fd5e11c72d"></script>
+  <script src="assets/blocks.js?v=74fd5e11c72d"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
 <!-- seo:begin 由 tools/build.py 生成，勿手动修改 -->
   <meta name="description" content="查看单场 DSG 活动的议程、嘉宾、地点、规模与报名方式。">
@@ -48,65 +48,100 @@
          ④ 右栏滚动时冻住（sticky），展开海报时自动解冻。
          标题 / 日期 / 地点 / 规模 / 主办不再单独起一段——KV 上全都写着，再排一遍是重复信息；
          但 h1 仍然保留（视觉隐藏），给搜索引擎和读屏软件留一份文字标题。 -->
+    <!-- 2026-12-03 第五版：首屏就是主 KV，不加任何东西垫在上面。
+         用户口径：「不下拉能展示完整 KV、没有任何瑕疵、要清晰」——
+         所以 KV 高度按视口算（见 CSS .dth-kv），原图 1:1 像素显示不放大，
+         比版心窄出来的两边用同一张图的镜像补满，接缝处不留硬边。
+         返回按钮、KV 下方的三栏会务要素带，本轮按要求一并撤掉。 -->
     <section class="dt-hero" id="dt-hero">
       <div class="container">
-        <a class="dt-back dth-back" href="events.html" data-dt-back>← 返回活动中心</a>
         <figure class="dth-kv" :style="kvBgVar()" x-show="kvOf(currentEvent) || posterOf(currentEvent)">
-          <img :src="kvOf(currentEvent) || posterOf(currentEvent)" :alt="currentEvent.title" fetchpriority="high" @load="fitHero($event)">
+          <!-- 2026-12-03 第十版：KV 两侧不再留底色、也不取边缘色带。
+               同一张图铺满整个框架、糊成背景（.dth-kv-bg），清晰那张按原尺寸居中压在
+               上面（.dth-kv-fg）——两边是原图自己的颜色延续，接缝天然没有硬边，
+               而且原图一个像素都没改。 -->
+          <img class="dth-kv-bg" :src="kvOf(currentEvent) || posterOf(currentEvent)" alt="" aria-hidden="true">
+          <img class="dth-kv-fg" :src="kvOf(currentEvent) || posterOf(currentEvent)" :alt="currentEvent.title" fetchpriority="high" @load="fitHero($event)">
         </figure>
         <h1 class="dth-h1" x-text="currentEvent.title"></h1>
       </div>
     </section>
 
-    <section class="dt-brief" x-show="dtFacts(currentEvent).length" x-cloak>
-      <div class="container">
-        <dl class="db-grid">
-          <template x-for="f in dtFacts(currentEvent)" :key="'df' + f.k">
-            <div class="db-item">
-              <dt x-text="f.k"></dt>
-              <dd x-text="f.v"></dd>
-            </div>
-          </template>
-        </dl>
-      </div>
-    </section>
-
+    <!-- 2026-12-03 第六版（私域版专用）：改成单栏编辑式。
+         上一版是双栏（正文 780 + 右栏 440），右栏只有 92px 内容、整页八千多像素，
+         右边一大片空白，看着像没做完。这一版自上而下四段，只有一根左对齐轴：
+         ① 主 KV（上面那段，满宽）
+         ② 会务要素带：状态 + 日期 · 开始时间 + 两颗出口按钮，一行排开
+         ③ 「谁在这个房间里」三格带：定向邀约席位 / 参与人群 / 参与企业
+         ④ 正文单栏 680 居中
+         右栏取消，sticky 冻结跟着取消；海报改成信息带下方就地展开。
+         正文里的「会议流程」时间表按用户要求删掉——流程看海报那一张就够。 -->
     <section class="section compact dt-body">
       <div class="container">
-        <div class="dt-cols" :class="{ 'has-recap': hasRecap(currentEvent) }">
 
-          <div class="dt-main">
+        <div class="dn-bar">
+          <div class="dn-when">
+            <p class="dn-status" x-text="paneStatus(currentEvent)"></p>
+            <p class="dn-date" x-text="paneWhen(currentEvent)"></p>
+          </div>
+          <div class="dn-acts">
+            <template x-if="paneCta(currentEvent).kind === 'register'">
+              <button type="button" class="dn-btn is-primary" @click="openRegistration(currentEvent)"
+                      x-text="paneCta(currentEvent).label"></button>
+            </template>
+            <template x-if="paneCta(currentEvent).kind === 'similar'">
+              <a class="dn-btn is-primary" :href="similarUrl(currentEvent)" x-text="paneCta(currentEvent).label"></a>
+            </template>
+            <!-- 2026-12-03 第八版：海报不再在页面里就地铺开（会把整页顶下去一千多像素），
+                 改成从右边滑出一块覆盖在页面上的抽屉，页面本身不动。 -->
+            <button type="button" class="dn-btn is-quiet" x-show="posterOf(currentEvent)"
+                    @click="togglePoster()" :aria-expanded="posterOpen" aria-controls="dnPosterDrawer">
+              <span>查看议程和完整活动海报</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 会务要素三格：席位 / 人群 / 企业。三个字段都由后台填，缺哪个不出哪一格。
+             2026-12-03 第七版：三格统一成「小标题 + 一行横排条目」的同一套节奏——
+             中格是「行业 · 职级」，右格是企业 logo，两者行高、列距、起始线全部对齐，
+             不再是一格竖排三行、一格横排七个字。格内的说明小字全部删掉。 -->
+        <div class="dn-room" x-show="vipOf(currentEvent) || tagsOf(currentEvent).length || orgsOf(currentEvent).length" x-cloak>
+          <div class="dn-cell" x-show="vipOf(currentEvent)">
+            <p class="dn-k">定向邀约</p>
+            <p class="dn-seat"><span class="dn-n" x-text="vipOf(currentEvent)"></span><em>位 VIP</em></p>
+          </div>
+          <div class="dn-cell" x-show="tagsOf(currentEvent).length">
+            <p class="dn-k">参与人群</p>
+            <ul class="dn-tags">
+              <template x-for="t in tagsOf(currentEvent)" :key="'au' + t"><li x-text="t"></li></template>
+            </ul>
+          </div>
+          <div class="dn-cell" x-show="orgsOf(currentEvent).length">
+            <p class="dn-k">参与企业</p>
+            <div class="dn-orgs">
+              <template x-for="c in orgsOf(currentEvent)" :key="'co' + c.name">
+                <img :src="c.logo" :alt="c.name" :title="c.name" loading="lazy">
+              </template>
+            </div>
+          </div>
+        </div>
+
+          <div class="dt-main dn-main">
             <!-- A0. 有推文正文的场次：折叠成「大会概括」，点开才是全文（2026-12-03 第四版） -->
             <div class="dt-fold" id="dt-recap" x-show="recapHtml" x-cloak :class="{ 'is-open': articleOpen }">
               <div class="dt-article rc-html dt-fold-head" x-html="recapHead"></div>
+              <div class="dt-fold-more" x-show="articleOpen">
+                <!-- 2026-12-03 第六版：这张「会议流程」文本时间表按用户要求删掉，
+                     流程改由信息带那颗「查看议程和完整活动海报」就地展开海报去看。 -->
+                <div class="dt-article rc-html" x-html="recapTail"></div>
+              </div>
+              <!-- 2026-12-03 第五版：按钮挪到整篇最后。折叠时它紧接大会概括（后面的正文是隐藏的），
+                   展开时它就是文末那行「收起全文」——照 Eventbrite 的 Read less 位置。 -->
               <div class="dt-fold-foot" x-show="recapTail">
                 <button type="button" class="dt-fold-btn" @click="toggleArticle()" :aria-expanded="articleOpen">
                   <span x-text="articleOpen ? '收起全文' : '点击阅读全文'"></span>
                   <svg viewBox="0 0 24 24" aria-hidden="true" :class="{ 'is-up': articleOpen }"><path d="M6 9l6 6 6-6"/></svg>
                 </button>
-              </div>
-              <div class="dt-fold-more" x-show="articleOpen">
-                <!-- 会议流程从活动海报里转录成文本时间轴（2026-12-03）：
-                     海报是 1080×3016 的长图，缩到栏宽后流程那几行只有 10px 上下，手机上读不了；
-                     所以整张长图不贴在正文里，流程转录成可选中的文本，海报走右栏「查看完整议程和海报」。 -->
-                <div class="dt-flowcard" x-show="flowRows(currentEvent).length > 1">
-                  <div class="dfc-h">
-                    <h2>会议流程</h2>
-                    <span class="dfc-n">AGENDA</span>
-                  </div>
-                  <ol class="dfc-list" :class="{ 'no-timeline': !flowRows(currentEvent).some(function (a) { return a.time; }) }">
-                    <template x-for="(a, i) in flowRows(currentEvent)" :key="'fl' + i">
-                      <li class="dfc-row" :class="{ 'is-head': a.head, 'no-time': !a.time }">
-                        <span class="dfc-t" x-text="a.time"></span>
-                        <span class="dfc-x">
-                          <span class="dfc-x-t" x-text="a.text"></span>
-                          <em class="dfc-x-n" x-show="a.note" x-text="a.note"></em>
-                        </span>
-                      </li>
-                    </template>
-                  </ol>
-                </div>
-                <div class="dt-article rc-html" x-html="recapTail"></div>
               </div>
             </div>
 
@@ -220,35 +255,6 @@
             </div>
           </div>
 
-          <!-- 右栏：照 Eventbrite 右侧价格盒的排法——先日期、再时段，然后一颗主按钮。
-               地点 / 规模 / 主办全部撤掉（KV 上都有），"预约同类活动"跳 contact 的写法也撤掉：
-               已结束就进同类活动页，未结束就弹报名表，不再往「联系我们」推。 -->
-          <aside class="dt-pane" :class="{ 'is-open-poster': posterOpen }">
-            <div class="dp-when">
-              <p class="dp-date" x-text="paneDate(currentEvent)"></p>
-              <p class="dp-time" x-show="paneTime(currentEvent)" x-text="paneTime(currentEvent)"></p>
-            </div>
-            <div class="dp-acts">
-              <template x-if="paneCta(currentEvent).kind === 'register'">
-                <button type="button" class="dp-btn is-primary" @click="openRegistration(currentEvent)"
-                        x-text="paneCta(currentEvent).label"></button>
-              </template>
-              <template x-if="paneCta(currentEvent).kind === 'similar'">
-                <a class="dp-btn is-primary" :href="similarUrl(currentEvent)" x-text="paneCta(currentEvent).label"></a>
-              </template>
-              <button type="button" class="dp-btn is-quiet" x-show="posterOf(currentEvent)"
-                      @click="togglePoster()" :aria-expanded="posterOpen">
-                <span x-text="posterOpen ? '收起活动海报' : '查看完整议程和海报'"></span>
-              </button>
-            </div>
-            <!-- 海报就地展开在这个窗格下方，不跳新页面；点图可在新窗口看原图 -->
-            <figure class="dp-poster" x-show="posterOpen" x-cloak>
-              <a :href="posterOf(currentEvent)" target="_blank" rel="noopener" title="在新窗口打开原图">
-                <img :src="posterOf(currentEvent)" :alt="currentEvent.title + ' 活动海报'" loading="lazy">
-              </a>
-            </figure>
-          </aside>
-
 
         </div>
       </div>
@@ -329,12 +335,12 @@
       </div>
     </section>
 
-  <!-- 2026-12-03 第四版：手机常驻条＝左「日期 + 时段」右「主按钮」，
-       按钮跟右栏同一个出口（报名 → 报名表；已结束 → 同类活动页），不再固定写「已结束」。 -->
+  <!-- 2026-12-03 第五版：手机常驻条＝左「状态 + 日期·开始时间」两行，右一颗主按钮。
+       两行文字的口径与电脑端右栏完全一致（不带年份、只要日期和开始时间）。 -->
   <div class="dt-bar" x-cloak>
     <div class="dt-bar-l">
-      <span class="dt-bar-d" x-text="(currentEvent.date || '').replace(/-/g, '.')"></span>
-      <span class="dt-bar-s" x-text="paneTime(currentEvent)"></span>
+      <span class="dt-bar-d" x-text="paneStatus(currentEvent)"></span>
+      <span class="dt-bar-s" x-text="paneWhen(currentEvent)"></span>
     </div>
     <button type="button" class="dt-bar-btn" x-show="paneCta(currentEvent).kind === 'register'"
             @click="openRegistration(currentEvent)" x-text="paneCta(currentEvent).label"></button>
@@ -349,6 +355,39 @@
      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">沪ICP备XXXXXXXX号</a> -->
 </div>
   </div></footer>
+  <!-- ============================================================
+       2026-12-03 第八版：活动海报抽屉（私域版专用）
+       原来点「查看议程和完整活动海报」是在信息带下面把整张长图铺开，
+       一张 1080×2722 的图铺到栏宽就是一千四百多像素高，等于把整页顶下去两大屏，
+       看完还得往回滚。改成右侧覆盖式抽屉：
+         · 页面不跳、不新开窗、原页面不动；
+         · 抽屉自己接管滚动，只有内容超高时才出现内部滚动条；
+         · 底部固定一颗「收起」，随时能关；点遮罩、按 Esc 也关。
+       海报仍用裁到「会议流程结束」那一段（poster-agenda.webp），
+       末尾二维码与联系人区块不进页面，原图本身不动。
+       ============================================================ -->
+  <div class="dn-drawer" id="dnPosterDrawer" x-cloak :class="{ 'is-open': posterOpen }"
+       @keydown.escape.window="closePoster()" role="dialog" aria-modal="true" aria-label="活动议程与完整海报"
+       :aria-hidden="posterOpen ? 'false' : 'true'">
+    <div class="dn-drawer-mask" @click="closePoster()"></div>
+    <aside class="dn-drawer-panel">
+      <header class="dn-drawer-head">
+        <div>
+          <p class="dn-drawer-k">AGENDA &amp; POSTER</p>
+          <h2 class="dn-drawer-t">活动议程与海报</h2>
+        </div>
+        <button type="button" class="dn-drawer-x" @click="closePoster()" aria-label="关闭">×</button>
+      </header>
+      <div class="dn-drawer-body">
+        <img class="dn-drawer-img" :src="panePosterOf(currentEvent)"
+             :alt="currentEvent.title + ' 活动议程与海报'" loading="lazy">
+      </div>
+      <footer class="dn-drawer-foot">
+        <button type="button" class="dn-btn is-primary dn-drawer-close" @click="closePoster()">收起</button>
+      </footer>
+    </aside>
+  </div>
+
   <div class="modal" x-cloak x-show="selectedEvent"><div class="modal-panel"><div class="modal-head"><h2 x-text="selectedEvent && selectedEvent.title"></h2><button class="close" @click="closeRegistration()">×</button></div><form class="form-grid lead-form" novalidate @submit.prevent="submitRegistration($event)" @focusin.once="$el.elements.formStartedAt.value = Date.now()">
         <input type="hidden" name="formStartedAt" value="">
         <div class="hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -367,7 +406,7 @@
         <p class="form-message full" x-show="formState.message" x-text="formState.message"></p>
       </form></div></div>
 <script src="assets/dsg-sync.js?v=20260917-eventsync"></script>
-  <script src="assets/nav-blocks.js?v=65d0e35715cd" defer></script>
+  <script src="assets/nav-blocks.js?v=74fd5e11c72d" defer></script>
 
   <!-- 2026-11-25：返回箭头由本页自带脚本决定，不再依赖 site.js 版本。
        原因：旧详情页被缓存后，箭头写死 events.html，从任何入口点进来都掉回「全部活动」。

@@ -13574,6 +13574,7 @@
       ]
     },
     "poster": "assets/photos/EVT-2026-CITY-SH-1113/poster.webp",
+    "posterBrief": "assets/photos/EVT-2026-CITY-SH-1113/poster-agenda.webp",
     "gallery": [
       "assets/photos/EVT-2026-CITY-SH-1113/p01.webp",
       "assets/photos/EVT-2026-CITY-SH-1113/p02.webp",
@@ -13918,18 +13919,17 @@
     "ctaMode": "ended",
     "vipCount": 50,
     "audienceTags": [
-      "制造业 CIO",
-      "IT 总监",
-      "供应链与采购负责人"
+      "行业：制造业 · 科技互联网 · 供应链与采购",
+      "职级：CIO / CDO · 业务一号位 · 总监级以上"
     ],
     "attendeeCompanies": [
-      "佐敦涂料",
-      "博世",
-      "合合信息",
-      "凯纬斯",
-      "福昕",
-      "神州数码",
-      "择仕"
+      { "name": "佐敦涂料", "logo": "assets/logos/jotun.png" },
+      { "name": "博世", "logo": "assets/logos/bosch.png" },
+      { "name": "合合信息", "logo": "assets/logos/intsig.png" },
+      { "name": "凯纬斯", "logo": "assets/logos/kvs.png" },
+      { "name": "福昕", "logo": "assets/logos/foxit.png" },
+      { "name": "神州数码", "logo": "assets/logos/dc.png" },
+      { "name": "择仕", "logo": "assets/logos/versal.png" }
     ]
   },
   {

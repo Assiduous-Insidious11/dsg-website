@@ -1322,13 +1322,28 @@ function dsgAdmin() {
       if (!ev.recap) ev.recap = this.emptyRecap();
       ev.recap.enabled = !(ev.recap.enabled !== false);
     },
-    /* 一行一段 ↔ 数组 */
+    /* 一行一段 ↔ 数组。企业名单支持 { name, logo } 对象：文本框里只写名字，
+       改名时把原来那条的 logo 路径一起带过去，不丢图。 */
     linesOf(list) {
-      return (Array.isArray(list) ? list : []).join("\n");
+      return (Array.isArray(list) ? list : []).map(function (x) {
+        return typeof x === "string" ? x : (x && x.name) || "";
+      }).filter(Boolean).join("\n");
     },
     setLines(obj, key, text) {
       if (!obj) return;
-      obj[key] = String(text || "").split("\n").map((x) => x.trim()).filter(Boolean);
+      var lines = String(text || "").split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+      var old = Array.isArray(obj[key]) ? obj[key] : [];
+      var asObj = old.some(function (x) { return x && typeof x === "object"; });
+      if (!asObj) { obj[key] = lines; return; }
+      var logoOf = {};
+      old.forEach(function (x) { if (x && typeof x === "object" && x.name) logoOf[x.name] = x.logo || ""; });
+      /* 行内可以写「公司名|logo 路径」，路径优先，没写就沿用同名旧记录，避免改字把图弄丢 */
+      obj[key] = lines.map(function (n) {
+        var parts = String(n).split("|");
+        var name = (parts[0] || "").trim();
+        var logo = (parts[1] || "").trim() || logoOf[name] || "";
+        return { name: name, logo: logo };
+      }).filter(function (x) { return x.name; });
     },
     addChapter() {
       const ev = this.selected.events;

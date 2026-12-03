@@ -11,7 +11,7 @@
   "use strict";
 
   // 缓存版本号：内容更新时同步修改，用于绕过浏览器与 CDN 缓存
-  var CONTENT_VERSION = "65d0e35715cd";
+  var CONTENT_VERSION = "74fd5e11c72d";
 
   var CONTENT_FILES = {
     events: "events",
@@ -989,10 +989,22 @@
           if (el) global.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + global.pageYOffset - 108), behavior: "smooth" });
         }
       },
+      /* 2026-12-03 第八版：海报改成右侧抽屉。
+         就地展开会把整页顶下去两大屏（海报 1080×2722，铺到栏宽≈1400px 高），
+         现在开抽屉、锁页面滚动；抽屉自己滚，关掉解锁。 */
       togglePoster() {
-        this.posterOpen = !this.posterOpen;
-        /* 海报展开后右栏会比视口高，sticky 会把下半截钉在屏幕外，
-           所以展开时右栏改回普通流（CSS 里 .dt-pane.is-open-poster）。 */
+        if (this.posterOpen) this.closePoster();
+        else this.openPoster();
+      },
+      openPoster() {
+        if (!this.panePosterOf(this.currentEvent)) return;
+        this.posterOpen = true;
+        document.documentElement.classList.add("is-poster-open");
+        this._posterScrollY = global.pageYOffset || 0;
+      },
+      closePoster() {
+        this.posterOpen = false;
+        document.documentElement.classList.remove("is-poster-open");
       },
       /* 2026-11-30：活动回顾（已结束场次）。
          原来详情页只有「报名期」那一套字段（时间/流程/嘉宾/海报/照片），
@@ -1045,6 +1057,12 @@
       },
       /** 2026-11-25 详情页三栏：整张活动海报（案例集锦原图，不裁切，点开看大图） */
       posterOf(event) { return (event && event.poster) || ""; },
+      /** 2026-12-03：右栏展开用的海报——裁到「会议流程结束」那一段，
+       *  末尾的扫码二维码、商务联系人电话与公众号区块不进页面。
+       *  字段 posterBrief 由后台填，缺了才退回原图。原图本身不动。 */
+      panePosterOf(event) {
+        return (event && event.posterBrief) || this.posterOf(event);
+      },
       /** 首屏主视觉：从海报顶部裁出的横版/方版 KV，专供 banner 用 */
       kvOf(event) { return (event && event.kvImage) || ""; },
       /**
@@ -1642,19 +1660,34 @@
         return { kind: "similar", label: "查看同类活动" };
       },
       /** 同类活动页：按本场类型落到对应的筛选结果（城市沙龙 → 活动页城市沙龙页签） */
+      /* 2026-12-03：去活动中心要直接落在「活动日历」这一块，不能停在首屏。
+         带 #calendar 锚点；cat 只决定进来时预先选中的筛选类型。 */
       similarUrl(event) {
         var t = String((event && (event.type || event.category)) || "").toLowerCase();
-        if (t === "summit" || t === "city" || t === "elite") return "events.html?cat=" + t;
-        return "events.html";
+        if (t === "summit" || t === "city" || t === "elite") return "events.html?cat=" + t + "#calendar";
+        return "events.html#calendar";
       },
-      /** 右栏日期：2026.11.13　周五（带年份，历史页被搜到时不会年份不明） */
-      paneDate(event) {
+      /** 右栏状态（2026-12-03）：活动已结束 / 报名中——与那颗按钮同一判断口径 */
+      paneStatus(event) {
+        return this.entryCta(event).open ? "报名中" : "活动已结束";
+      },
+      /* 右栏日期：11.13（周五）· 13:30
+       *  2026-12-03 用户口径：「第二行不要年份，就日期 + 开始时间」，并给了紧凑写法 11.13(周五)·13:30，
+       *  所以这里输出「月.日（星期）· 开始时刻」，结束时间不放进这一行。 */
+      paneWhen(event) {
         if (!event) return "";
         var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(event.date || ""));
-        if (!m) return String(event.date || "");
-        var wd = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
-        var dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-        return m[1] + "." + m[2] + "." + m[3] + "　" + wd[dt.getDay()];
+        var head;
+        if (m) {
+          var wd = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+          var dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+          head = Number(m[2]) + "." + Number(m[3]) + "（" + wd[dt.getDay()] + "）";
+        } else {
+          head = String(event.date || "");
+        }
+        var t = this.paneTime(event);
+        var start = t ? t.split("–")[0].trim() : "";
+        return start ? head + "·" + start : head;
       },
       /** 右栏时段：只留「13:30 – 17:00」，time 字段里混进来的日期一律丢掉 */
       paneTime(event) {
@@ -1664,30 +1697,74 @@
         var one = /(\d{1,2}:\d{2})/.exec(t);
         return one ? one[1] : "";
       },
-      /* 会务要素：定向邀约 / 参与人群 / 参会企业。
-         三个字段都由后台填，缺哪个就不出哪一行——不编数据凑版面。 */
-      dtFacts(event) {
-        var out = [];
-        if (!event) return out;
-        var vip = Number(event.vipCount || 0);
-        if (vip > 0) out.push({ k: "定向邀约", v: vip + " 位 VIP" });
-        var aud = (event.audienceTags || []).filter(Boolean);
-        if (aud.length) out.push({ k: "参与人群", v: aud.join("、") });
-        var cos = (event.attendeeCompanies || []).filter(Boolean);
-        if (cos.length) out.push({ k: "参会企业", v: cos.join("、") });
-        return out;
+      /* 2026-12-03 第六版：详情页「谁在这个房间里」三格带用的三个取值口。
+         数据全部来自后台（vipCount / audienceTags / attendeeCompanies），
+         缺哪个，页面上就不出哪一格——不编数字、不凑名单。 */
+      vipOf(event) { return Number((event && event.vipCount) || 0) || ""; },
+      tagsOf(event) { return ((event && event.audienceTags) || []).filter(Boolean); },
+      /* 参与企业：后台可以只填名字，也可以填 { name, logo }。
+         归一化成对象数组；没有 logo 的条目不参与 logo 墙（不显示破图占位）。 */
+      orgsOf(event) {
+        return ((event && event.attendeeCompanies) || []).map(function (c) {
+          if (typeof c === "string") return { name: c, logo: "" };
+          return { name: (c && c.name) || "", logo: (c && c.logo) || "" };
+        }).filter(function (c) { return c.name && c.logo; });
       },
+      /* 2026-12-03 第七版：dtFacts 已由三格直排取代，函数删掉，避免以后有人再拿它拼一段文字。 */
       /* 主 KV 铺满版心的方式（2026-12-03 第四版）：
          宽图（≥1.55）直接按比例铺满整条版心，左右自然齐版心线，不打镜像；
          方图 / 竖图铺满就会高出两屏，改成限高居中，两侧用同一张图的镜像补满，
          中间用一层由实到虚的渐变接到页面上——接缝处不留硬边。 */
+      /* 主 KV 与版心的关系（2026-12-03 第五版）：
+         KV 原图 1080 宽、版心 1280，按版心铺满就等于把图放大 1.19 倍，字会发虚——
+         用户明确要求「要清晰」，所以图片按视口高度定尺寸、最大到原生 1080 不放大；
+         比版心窄出来的那两条，用同一张图的镜像补满，再用一层米色薄雾把接缝化掉。
+         判断「窄不窄」要在图片真正排出尺寸之后，所以 load + 下一帧 + resize 各量一次。 */
       fitHero(e) {
         try {
           var img = (e && e.target) || e;
-          if (!img || !img.naturalWidth) return;
-          var r = img.naturalWidth / img.naturalHeight;
+          if (!img || !img.getAttribute) return;
           var fig = img.closest ? img.closest(".dth-kv") : null;
-          if (fig) fig.classList.toggle("is-tall", r < 1.55);
+          if (!fig) return;
+          /* 2026-12-03 第十版：两侧不再取边缘色带（用户否掉了，说还是像空着），
+             改由 CSS 里那张铺满容器的模糊底图去接边——见 .dth-kv-bg。 */
+          var mark = function () {
+            if (!img.naturalWidth) return;
+            var fw = fig.getBoundingClientRect().width;
+            if (!fw) return;
+            var ratio = img.naturalWidth / img.naturalHeight;
+            /* 两个上限取小：① 宽度不超过版心；② 高度不超过「视口可用高」与
+               「版心宽对应的自然高」里更小的那个。由此反推尺寸，容器高度交给图片撑。 */
+            var maxH = Math.min(global.innerHeight - 118, 719);
+            var h = Math.min(fw / ratio, maxH);
+            var w = Math.round(h * ratio);
+            img.style.width = w + "px";
+            img.style.height = "auto";
+            fig.style.setProperty("--kv-w", w + "px");
+            fig.classList.toggle("is-narrow", w < fw - 2);
+          };
+          if (img.naturalWidth) mark();
+          else img.addEventListener("load", mark, { once: true });
+          requestAnimationFrame(mark);
+          if (!global.__dsgKvResize) {
+            global.__dsgKvResize = true;
+            global.addEventListener("resize", function () {
+              var f = document.querySelector(".dth-kv");
+              /* 必须取清晰那张：容器里现在还有一张 .dth-kv-bg 模糊底图 */
+              var i = f && f.querySelector(".dth-kv-fg");
+              if (!f || !i || !i.naturalWidth) return;
+              var fw = f.getBoundingClientRect().width;
+              if (!fw) return;
+              var ratio = i.naturalWidth / i.naturalHeight;
+              var maxH = Math.min(global.innerHeight - 118, 719);
+              var h = Math.min(fw / ratio, maxH);
+              var w = Math.round(h * ratio);
+              i.style.width = w + "px";
+              i.style.height = "auto";
+              f.style.setProperty("--kv-w", w + "px");
+              f.classList.toggle("is-narrow", w < fw - 2);
+            });
+          }
         } catch (err) {}
       },
       /* ------------------------------------------------------------------

@@ -7,12 +7,12 @@
   <title>DSG 管理后台</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="DSG 官网内容管理后台，仅限授权人员使用。">
-  <link rel="stylesheet" href="assets/admin.css?v=65d0e35715cd">
+  <link rel="stylesheet" href="assets/admin.css?v=74fd5e11c72d">
   <script defer src="assets/alpine.min.js"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
-  <script src="assets/embedded-data.js?v=65d0e35715cd"></script>
-  <script src="assets/theme.js?v=65d0e35715cd"></script>
-  <script src="assets/admin.js?v=65d0e35715cd"></script>
+  <script src="assets/embedded-data.js?v=74fd5e11c72d"></script>
+  <script src="assets/theme.js?v=74fd5e11c72d"></script>
+  <script src="assets/admin.js?v=74fd5e11c72d"></script>
 </head>
 <body x-data="dsgAdmin()" x-init="init()" :class="{'nav-open': navOpen}">
   <template x-if="!session.active">
@@ -855,8 +855,8 @@
               <!-- 2026-12-03 会务要素：详情页 KV 下面那条三栏（定向邀约 / 参与人群 / 参会企业）。
                    留空就不显示那一栏，不会出现空标题。 -->
               <label>定向邀约 VIP（位）<input type="number" x-model.number="selected.events.vipCount" placeholder="如 50，留空则不显示"></label>
-              <label class="full">参与人群（每行一个，行业 + 职级）<textarea rows="3" :value="linesOf(selected.events.audienceTags)" @input="setLines(selected.events, 'audienceTags', $event.target.value)" placeholder="制造业 CIO&#10;IT 总监&#10;供应链与采购负责人"></textarea></label>
-              <label class="full">参会企业（每行一个公司名，长短不一时用简称）<textarea rows="4" :value="linesOf(selected.events.attendeeCompanies)" @input="setLines(selected.events, 'attendeeCompanies', $event.target.value)" placeholder="佐敦涂料&#10;博世&#10;合合信息"></textarea></label>
+              <label class="full">参与人群（每行一条，行业 / 职级各占一行）<textarea rows="2" :value="linesOf(selected.events.audienceTags)" @input="setLines(selected.events, 'audienceTags', $event.target.value)" placeholder="行业：制造业 · 科技互联网&#10;职级：CIO / CDO · 业务一号位"></textarea></label>
+              <label class="full">参与企业（每行一家；只写名字就沿用已有 logo，写「名字|assets/logos/xxx.png」可指定）<textarea rows="4" :value="linesOf(selected.events.attendeeCompanies)" @input="setLines(selected.events, 'attendeeCompanies', $event.target.value)" placeholder="佐敦涂料&#10;博世&#10;合合信息|assets/logos/intsig.png"></textarea></label>
               <label>预计人数<input type="number" x-model.number="selected.events.scale.expected.value"></label>
               <label>报名人数<input type="number" x-model.number="selected.events.scale.registered.value"></label>
               <label>签到人数<input type="number" x-model.number="selected.events.scale.checkedIn.value"></label>

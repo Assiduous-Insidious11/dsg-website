@@ -4716,18 +4716,10 @@ html[data-hero-fit="contain"] .program-hero.kv-full .dt-hero-bg {
   .dt-brief > .container { width: 100%; padding-left: 18px; padding-right: 18px; }
 }
 
-/* —— 返回：浅底深字的小胶囊，压在 KV 上方、贴左缘 —— */
-.dt-hero { padding: clamp(16px, 1.8vw, 26px) 0 0; }
-.dth-back {
-  margin-bottom: 14px;
-  padding: 5px 13px 5px 11px;
-  border-color: rgba(17, 19, 21, .16);
-  color: #4a5058;
-  background: transparent;
-}
-.dth-back:hover { color: var(--ink); border-color: var(--gold); background: rgba(184, 146, 74, .08); }
+/* —— 首屏就是 KV：顶上不加任何垫片，不滚动就能看到整幅 —— */
+.dt-hero { padding: 0; }
 
-/* —— 主 KV：一条干净的横带，两端齐版心线 —— */
+/* —— 主 KV：视口高度定尺寸，原图 1:1 不放大，窄出来的两侧打镜像补满 —— */
 .dth-kv {
   position: relative;
   display: flex;
@@ -4737,44 +4729,84 @@ html[data-hero-fit="contain"] .program-hero.kv-full .dt-hero-bg {
   overflow: hidden;
   background: #ece9e2;
   isolation: isolate;
+  /* 高度跟着图走，不写死：写死会在宽屏下留出上下两条空白底。
+     上限 = min(视口可用高, 719)，719 是「版心 1280 宽对应的自然高度」，
+     超过它就会把图放大到比原图还宽。118 = 顶栏 73 + 上下留白。 */
+  height: auto;
+  max-height: min(calc(100vh - 118px), 719px);
+  max-height: min(calc(100svh - 118px), 719px);
 }
-.dth-kv > img {
+/* 清晰那张：按原尺寸居中，压在模糊底图之上 */
+.dth-kv-fg {
   position: relative;
   z-index: 1;
   display: block;
-  width: 100%;
+  /* JS 还没跑时先按视口上限收住，跑完再由 fitHero() 精确写入宽度 */
+  width: auto;
   height: auto;
   max-width: 100%;
+  max-height: min(calc(100vh - 118px), 719px);
+  max-height: min(calc(100svh - 118px), 719px);
 }
-/* 方图 / 竖图：限高居中，两侧补镜像 + 渐隐接线，不留硬边 */
-.dth-kv.is-tall { height: min(74vh, 620px); }
-.dth-kv.is-tall > img { width: auto; height: 100%; }
-.dth-kv.is-tall::before {
-  content: "";
+
+/* 2026-12-03 第十版：两侧补边不再取边缘色带，改成「同一张图铺满框架再糊掉」。
+   KV 原图 1080 宽、版心 1280，中间按 1:1 显示才清晰，两侧各空 100——
+   现在把这张图用 object-fit:cover 铺满整个 .dth-kv，高斯模糊 40px 压成背景，
+   清晰那张居中压在上面。两边呈现的就是原图自身的颜色延续（左边是紫蓝色块，
+   右边是城市天际线），不存在拼接、不会被看出是补的，原图也没改一个像素。
+   inset:-10% 是给模糊取样留余量，否则边缘会糊出一圈透明的浅边。 */
+.dth-kv-bg {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
-  background-image: var(--kv-bg, none);
-  background-size: cover;
-  background-position: center;
-  filter: blur(56px) saturate(1.06);
-  transform: scale(1.18);
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  /* scale 略放大再糊：让两侧拿到的是图里靠里的颜色（左侧紫蓝块、右侧天际线），
+     才看得出两侧在「接」；不放大只糊边缘会是一片近白，等于还是空着。
+     scale 的溢出由 .dth-kv 的 overflow:hidden 裁掉，不会撑破版心。 */
+  transform: scale(1.22);
+  filter: blur(52px) saturate(1.3) brightness(1.02);
+  pointer-events: none;
+  user-select: none;
 }
-/* 镜像层再压一层米色薄雾：让它退成"背景"，不像一张没对齐的图 */
-.dth-kv.is-tall::after {
+
+/* 清晰那张的左右各 18px 淡出，跟模糊底咬在一起，接缝处不会出现一条「清晰→模糊」的分界 */
+.dth-kv.is-narrow .dth-kv-fg {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+}
+
+/* 两侧再压一层由外向内收的米色渐隐：
+   最外侧与页面底色同色，往里 70% 才完全透明，所以 KV 边界不是一条硬线，
+   而是从背景里长出来的。只有图比版心窄时才需要。 */
+.dth-kv.is-narrow::before,
+.dth-kv.is-narrow::after {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: 0;
-  background:
-    linear-gradient(90deg, var(--paper) 0, rgba(247, 246, 241, .38) 16%, rgba(247, 246, 241, .38) 84%, var(--paper) 100%);
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: calc((100% - var(--kv-w, 1080px)) / 2);
   pointer-events: none;
 }
+.dth-kv.is-narrow::before {
+  left: 0;
+  background-image: linear-gradient(90deg, #f7f6f1 0%, rgba(247, 246, 241, .45) 10%, rgba(247, 246, 241, 0) 46%);
+}
+.dth-kv.is-narrow::after {
+  right: 0;
+  background-image: linear-gradient(270deg, #f7f6f1 0%, rgba(247, 246, 241, .45) 10%, rgba(247, 246, 241, 0) 46%);
+}
+
 @media (max-width: 760px) {
-  .dth-kv.is-tall { height: auto; }
-  .dth-kv.is-tall > img { width: 100%; height: auto; }
-  .dth-kv.is-tall::before,
-  .dth-kv.is-tall::after { display: none; }
+  .dth-kv { height: auto; }
+  .dth-kv-fg { width: 100%; height: auto; max-width: 100%; }
+  .dth-kv-bg { filter: blur(26px) saturate(1.06); }
+  .dth-kv.is-narrow::before,
+  .dth-kv.is-narrow::after { display: none; }
 }
 
 /* 标题只留给搜索引擎和读屏软件，视觉上不出声（KV 上已经写着） */
@@ -4827,43 +4859,52 @@ html[data-hero-fit="contain"] .program-hero.kv-full .dt-hero-bg {
 /* —— 两栏：正文压上，右栏窗格冻住 —— */
 .dt-body { padding-top: clamp(30px, 3.2vw, 54px); }
 
-.dt-pane {
-  position: sticky;
-  top: 96px;
-  border-top: 1px solid rgba(17, 19, 21, .12);
+/* 窗格不加边框：整页只留一层米色底，框会把它割成一块独立的小卡 */
+.dt-pane { position: sticky; top: 96px; }
+
+/* 信息块 + 按钮组（2026-12-03 第五版，照 Eventbrite 右侧盒）：
+   左边两行——第一行状态，第二行「11月13日 周五 · 13:30」；
+   右边并排两颗按钮。440 栏宽下按 13px 字号排得下，再大就要换行。 */
+.dp-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 20px 0 24px;
+  border-top: 0;
 }
-.dp-when { padding: 16px 0 20px; }
-.dp-date {
+.dp-info { min-width: 0; }
+.dp-status {
   margin: 0;
-  font-size: clamp(19px, 1.5vw, 21px);
+  font-size: clamp(16px, 1.25vw, 18px);
   font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: .005em;
+  line-height: 1.3;
+  letter-spacing: .01em;
   color: var(--ink);
-  font-variant-numeric: tabular-nums;
 }
-.dp-time {
-  margin: 6px 0 0;
-  font-size: 15px;
-  line-height: 1.5;
+.dp-when {
+  margin: 5px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
   color: #6b727b;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-.dp-acts { display: grid; gap: 10px; }
+.dp-acts { display: flex; align-items: center; gap: 8px; }
 .dp-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 48px;
-  padding: 0 18px;
+  height: 42px;
+  padding: 0 12px;
   border: 0;
   border-radius: 6px;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   transition: background .18s ease, border-color .18s ease, color .18s ease;
 }
@@ -4880,77 +4921,410 @@ html[data-hero-fit="contain"] .program-hero.kv-full .dt-hero-bg {
 /* 海报就地展开在窗格下方；展开后右栏比视口高，sticky 会把下半截钉在屏幕外，
    所以展开时改回普通流，跟着页面一起滚 */
 .dt-pane.is-open-poster { position: static; }
-.dp-poster {
-  margin: 20px 0 0;
-  padding-top: 20px;
-  border-top: 1px solid rgba(17, 19, 21, .1);
-}
+.dp-poster { margin: 22px 0 0; }
 .dp-poster img { display: block; width: 100%; height: auto; }
 
+@media (max-width: 1320px) {
+  .dp-box { gap: 10px; }
+  .dp-btn { font-size: 12.5px; padding: 0 10px; }
+}
 @media (max-width: 1080px) {
   .dt-pane { position: static; order: -1; margin-bottom: 30px; }
-  .dp-when { padding: 14px 0 16px; }
+  /* 窗格移到正文上方后整幅变宽，按钮不必再压字号 */
+  .dp-btn { font-size: 13.5px; padding: 0 16px; height: 42px; }
+  .dp-when { font-size: 14px; }
+}
+@media (max-width: 760px) {
+  .dp-box {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px 0 20px;
+  }
+  .dp-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dp-btn { width: 100%; height: 44px; font-size: 13.5px; }
+  .dp-when { white-space: normal; }
 }
 
 /* —— 大会概括的折叠：只露概括，其余点开再展开 —— */
 .dt-fold { position: relative; }
 .dt-fold-head { position: relative; }
 /* 不做渐隐遮罩：概括最后一句是「以下是本次沙龙的核心内容回顾。」，
-   本来就是引到全文的过渡句，盖掉反而像渲染坏了。直接给一条干净的按钮。 */
-.dt-fold-foot { margin-top: 8px; }
+   本来就是引到全文的过渡句，盖掉反而像渲染坏了。 */
+.dt-fold-foot { margin-top: 6px; }
+/* 一行文字链接，不做带框的整条按钮——照 Eventbrite 那个 Read more / Read less：
+   正文中间横着一条描边胶囊，是整个页面里最扎眼、最像「模板感」的一处小边框。 */
 .dt-fold-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  height: 48px;
-  padding: 0 18px;
-  border: 1px solid rgba(17, 19, 21, .16);
-  border-radius: 6px;
-  background: transparent;
-  color: #2a2f35;
+  gap: 6px;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #8d6a24;
   font-family: inherit;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: .02em;
   cursor: pointer;
-  transition: border-color .18s ease, background .18s ease, color .18s ease;
+  transition: color .18s ease;
 }
-.dt-fold-btn:hover { border-color: var(--gold); color: var(--ink); background: rgba(184, 146, 74, .06); }
+.dt-fold-btn:hover { color: var(--ink); }
 .dt-fold-btn svg {
-  width: 16px; height: 16px;
+  width: 15px; height: 15px;
   fill: none;
-  stroke: #8b939c;
+  stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: transform .2s ease;
 }
 .dt-fold-btn svg.is-up { transform: rotate(180deg); }
-/* 展开之后它就从「一整条按钮」退回成一行小字：正文中间不该横着一条杠 */
+/* 展开后它落在文末，不再抢眼：浅灰小字 */
 .dt-fold.is-open .dt-fold-btn {
-  width: auto;
-  height: auto;
-  padding: 0;
-  margin: 24px 0 30px;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  justify-content: flex-start;
+  margin: 26px 0 30px;
   font-size: 13.5px;
   font-weight: 400;
   color: #8b939c;
 }
-.dt-fold.is-open .dt-fold-btn:hover { background: none; color: var(--ink); }
+.dt-fold.is-open .dt-fold-btn:hover { color: var(--ink); }
+
 
 /* ============================================================
-   2026-12-03：活动日历区块头部吸顶
+   2026-12-03 第六版（私域版详情页）：单栏编辑式
+   上一版双栏（正文 780 + 右栏 440）右栏只有 92px 内容，整页八千多像素，
+   右边空到底。这一版把右栏整个拆掉，改成自上而下四段：
+     ① 主 KV（满宽）
+     ② 会务要素带：状态 / 日期·开始时间 / 两颗出口按钮，一行排开
+     ③ 「谁在这个房间里」三格带：席位 / 人群 / 企业
+     ④ 正文单栏 680 居中
+   分组一律靠留白与 1px 淡线，不加卡片、不加圆角、不加阴影。
+   ============================================================ */
+
+.dt-body > .container {
+  width: min(1280px, calc(100% - 96px));
+  max-width: none;
+  margin: 0 auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* —— ② 会务要素带 —— */
+.dn-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 0 20px;
+  /* 不画横线：下面三格带顶上已经有一条，两条相距 38px 会变成两根平行线 */
+  border-bottom: 0;
+}
+.dn-when { min-width: 0; }
+.dn-status {
+  margin: 0;
+  font-size: clamp(16px, 1.2vw, 18px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+.dn-date {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #6b727b;
+  font-variant-numeric: tabular-nums;
+}
+.dn-acts { display: flex; align-items: center; gap: 8px; flex: none; }
+.dn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+.dn-btn.is-primary { background: var(--gold); color: #fff; }
+.dn-btn.is-primary:hover { background: #a67c33; }
+.dn-btn.is-quiet {
+  background: transparent;
+  border: 1px solid rgba(17, 19, 21, .18);
+  color: #3a4048;
+  font-weight: 500;
+}
+.dn-btn.is-quiet:hover { border-color: var(--ink); color: var(--ink); }
+
+/* —— 海报抽屉（2026-12-03 第八版）——
+   原来的就地展开会把整页顶下去两大屏，改成从右侧覆盖滑出的抽屉：
+   页面本身不位移、不跳转；抽屉头部与底部固定，中间段落自己滚动，
+   只有内容比屏幕高时才出现内部滚动条。 */
+html.is-poster-open { overflow: hidden; }
+
+/* 开关状态：关着时彻底不可点、不进 Tab；留 .26s 延迟再隐藏，让滑出动画播完 */
+.dn-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear .26s;
+}
+.dn-drawer.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+.dn-drawer-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 19, 21, .42);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.dn-drawer.is-open .dn-drawer-mask { opacity: 1; }
+.dn-drawer-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(600px, 100vw);
+  height: 100%;
+  background: var(--paper);
+  box-shadow: -18px 0 60px rgba(17, 19, 21, .22);
+  transform: translateX(100%);
+  transition: transform .26s cubic-bezier(.22, .61, .36, 1);
+}
+.dn-drawer.is-open .dn-drawer-panel { transform: translateX(0); }
+
+/* 头部：编号 + 标题 + 关闭 */
+.dn-drawer-head {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 26px 16px;
+  border-bottom: 1px solid rgba(17, 19, 21, .1);
+  background: var(--paper);
+}
+.dn-drawer-k {
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  line-height: 1;
+  letter-spacing: .18em;
+  color: #9aa0a8;
+}
+.dn-drawer-t {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.dn-drawer-x {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin-top: 2px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #6b727b;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+}
+.dn-drawer-x:hover { background: rgba(17, 19, 21, .06); color: var(--ink); }
+
+/* 中间：只这一段滚。overscroll-behavior 防止滑到底把背后页面带走 */
+.dn-drawer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 26px 26px;
+}
+.dn-drawer-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* 底部：左侧留一个「看原图」，右侧一颗「收起」 */
+/* 底部只留「收起」一颗，右对齐——2026-12-03 用户要求去掉左侧「在新窗口看原图」 */
+.dn-drawer-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 14px 26px;
+  border-top: 1px solid rgba(17, 19, 21, .1);
+  background: var(--paper);
+}
+.dn-drawer-close { min-width: 132px; }
+
+@media (max-width: 760px) {
+  .dn-drawer-panel { width: 100vw; }
+  .dn-drawer-head { padding: 16px 18px 12px; }
+  .dn-drawer-t { font-size: 17px; }
+  .dn-drawer-body { padding: 14px 16px 18px; }
+  .dn-drawer-foot { padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .dn-drawer-close { min-width: 112px; }
+}
+
+/* 手机上「收起」通栏，拇指够得到 */
+@media (max-width: 600px) {
+  .dn-drawer-close { width: 100%; min-width: 0; height: 44px; }
+}
+
+/* —— ③ 三格带：席位 / 人群 / 企业 ——
+   2026-12-03 第七版：中格「行业 · 职级」与右格企业 logo 用同一套横排节奏
+   （行高 24、列距 26、起线一致），格内说明小字全部去掉。 */
+.dn-room {
+  display: grid;
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.02fr) minmax(0, 1.5fr);
+  margin-top: 34px;
+  border-top: 1px solid rgba(17, 19, 21, .1);
+}
+.dn-cell {
+  padding: 22px 30px 6px 0;
+  border-right: 1px solid rgba(17, 19, 21, .08);
+  min-width: 0;
+}
+.dn-cell + .dn-cell { padding-left: 30px; }
+.dn-cell:last-child { border-right: 0; padding-right: 0; }
+.dn-k {
+  margin: 0 0 12px;
+  font-size: 11.5px;
+  line-height: 1;
+  letter-spacing: .16em;
+  color: #111315;
+}
+.dn-seat { margin: 0; display: flex; align-items: baseline; gap: 7px; }
+.dn-n {
+  font-size: 44px;
+  font-weight: 500;
+  line-height: .92;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.dn-seat em {
+  font-style: normal;
+  font-size: 13px;
+  letter-spacing: .02em;
+  color: #111315;
+}
+.dn-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 26px;
+  min-height: 24px;
+}
+.dn-tags li { font-size: 14px; line-height: 24px; color: #111315; }
+/* 参与企业：4 列等宽网格，logo 在格内等比缩放并居中——
+   每个 logo 的列中心、行距完全一致，第一行 4 家、第二行 3 家，左边缘对齐。 */
+.dn-orgs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 12px 16px;
+  min-height: 24px;
+}
+.dn-orgs img {
+  display: block;
+  max-width: 100%;
+  max-height: 22px;
+  width: auto;
+  height: auto;
+}
+
+/* —— ④ 正文：单栏 680 居中 —— */
+.dn-main {
+  max-width: 680px;
+  margin: 62px auto 0;
+}
+
+@media (max-width: 1080px) {
+  .dn-room { grid-template-columns: minmax(0, .74fr) minmax(0, 1fr) minmax(0, 1.42fr); }
+  .dn-cell { padding-right: 20px; }
+  .dn-cell + .dn-cell { padding-left: 20px; }
+}
+
+/* 平板及以下：三格并排会把中格文字挤成两行、右格 logo 挤成三行，改成竖排一格一行 */
+@media (max-width: 900px) {
+  .dn-room { grid-template-columns: 1fr; margin-top: 28px; }
+  .dn-cell,
+  .dn-cell + .dn-cell {
+    padding: 16px 0;
+    border-right: 0;
+    border-bottom: 1px solid rgba(17, 19, 21, .07);
+  }
+  .dn-cell:last-child { border-bottom: 0; padding-bottom: 0; }
+  .dn-k { margin-bottom: 10px; }
+  /* 竖排后整行都归这一格：仍是等宽网格，只是列数减少，logo 依旧按列居中 */
+  .dn-orgs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 12px; }
+  .dn-orgs img { max-height: 20px; }
+}
+
+@media (max-width: 760px) {
+  .dt-body > .container { width: 100%; padding-left: 18px; padding-right: 18px; }
+  .dn-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding-bottom: 16px;
+  }
+  /* 手机上「状态 + 日期」由底部常驻条负责，这里不再重复一遍 */
+  .dn-when { display: none; }
+  .dn-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dn-btn { width: 100%; height: 44px; font-size: 13.5px; }
+  .dn-room { grid-template-columns: 1fr; margin-top: 26px; }
+  .dn-cell,
+  .dn-cell + .dn-cell {
+    padding: 16px 0;
+    border-right: 0;
+    border-bottom: 1px solid rgba(17, 19, 21, .07);
+  }
+  .dn-cell:last-child { border-bottom: 0; padding-bottom: 0; }
+  .dn-n { font-size: 40px; }
+  .dn-tags { gap: 4px 20px; }
+  .dn-tags li { font-size: 13.5px; }
+  .dn-orgs { gap: 10px 20px; }
+  .dn-orgs img { height: 20px; }
+  .dn-main { margin-top: 34px; }
+}
+
+/* ============================================================
+   2026-12-03：活动日历区块头部吸顶（用户要求，两个版本都上）
    翻长列表时「活动日历 + 全部活动/年度峰会/城市沙龙/精英六人谈」不消失。
-   top 由 --nav-h-live 决定（events.html 里按导航实测高度写入）。
+   导航条本身不吸顶，所以 top 取 0；底色铺满，避免条目从字缝里透出来。
    ============================================================ */
 .ev-sticky {
   position: sticky;
+  /* 站点导航自己是 sticky top:0，吸顶要停在它下面；
+     导航高度随断点变化（768 会换行变高），所以由 events.html 的脚本实测后写进 --nav-h-live */
   top: var(--nav-h-live, 73px);
   z-index: 40;
   background: var(--paper);
@@ -4958,17 +5332,13 @@ html[data-hero-fit="contain"] .program-hero.kv-full .dt-hero-bg {
   padding-bottom: 6px;
   margin-top: -10px;
   box-shadow: 0 1px 0 rgba(17, 19, 21, .06);
-  transition: padding .18s ease, margin .18s ease;
 }
+/* 2026-12-03：从活动详情页点「查看同类活动」带 #calendar 进来时，
+   锚点要停在吸顶导航下面，不能被导航压住标题。 */
+#calendar { scroll-margin-top: calc(var(--nav-h-live, 73px) + 4px); }
+
 .ev-sticky .section-head { margin-bottom: 16px; }
 .ev-sticky .ev-filters { margin-bottom: 14px; }
-
-/* 吸顶后压缩：标题缩小、眉标收起 */
-.ev-sticky.is-stuck { padding-top: 8px; padding-bottom: 2px; }
-.ev-sticky.is-stuck .eyebrow { display: none; }
-.ev-sticky.is-stuck .section-head { margin-bottom: 10px; }
-.ev-sticky.is-stuck h2 { margin: 0; font-size: 21px; }
-.ev-sticky.is-stuck .ev-filters { margin-bottom: 8px; }
 
 @media (max-width: 680px) {
   .ev-sticky { padding-top: 8px; }
@@ -4985,4 +5355,17 @@ html[data-hero-fit="contain"] .program-hero.kv-full .dt-hero-bg {
   }
   .ev-sticky .ev-filters::-webkit-scrollbar { display: none; }
   .ev-sticky .ev-filters .filter { flex: 0 0 auto; width: auto; }
+}
+/* 吸顶后压缩：标题缩小、眉标收起，避免 200 多像素的头部一直压着日历。
+   .is-stuck 由 events.html 末尾的哨兵脚本按是否已吸顶来加。 */
+.ev-sticky { transition: padding .18s ease, margin .18s ease; }
+.ev-sticky.is-stuck { padding-top: 8px; padding-bottom: 2px; }
+.ev-sticky.is-stuck .eyebrow { display: none; }
+.ev-sticky.is-stuck .section-head { margin-bottom: 10px; }
+.ev-sticky.is-stuck h2 { margin: 0; font-size: 21px; }
+.ev-sticky.is-stuck .ev-filters { margin-bottom: 8px; }
+
+@media (max-width: 600px) {
+  .dn-orgs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px 10px; }
+  .dn-orgs img { max-height: 19px; }
 }
