@@ -7,12 +7,12 @@
   <title>DSG 管理后台</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="DSG 官网内容管理后台，仅限授权人员使用。">
-  <link rel="stylesheet" href="assets/admin.css?v=ad1397d5e120">
+  <link rel="stylesheet" href="assets/admin.css?v=65d0e35715cd">
   <script defer src="assets/alpine.min.js"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
-  <script src="assets/embedded-data.js?v=ad1397d5e120"></script>
-  <script src="assets/theme.js?v=ad1397d5e120"></script>
-  <script src="assets/admin.js?v=ad1397d5e120"></script>
+  <script src="assets/embedded-data.js?v=65d0e35715cd"></script>
+  <script src="assets/theme.js?v=65d0e35715cd"></script>
+  <script src="assets/admin.js?v=65d0e35715cd"></script>
 </head>
 <body x-data="dsgAdmin()" x-init="init()" :class="{'nav-open': navOpen}">
   <template x-if="!session.active">
@@ -819,7 +819,7 @@
             <div class="table-list">
               <template x-for="event in filteredEvents" :key="event.id">
                 <button class="row-item" :class="{active: selected.events && selected.events.id===event.id}" @click="editEvent(event)">
-                  <span><strong x-text="event.title"></strong><small x-text="event.date + ' · ' + event.city + ' · ' + (event.ctaMode === 'open' ? '报名中' : event.ctaMode === 'ended' ? '已结束' : '自动')"></small></span>
+                  <span><strong x-text="event.title"></strong><small x-text="event.date + ' · ' + event.city + ' · ' + (event.ctaMode === 'open' ? '立即报名' : event.ctaMode === 'ended' ? '同类活动' : '自动')"></small></span>
                   <em x-text="event.eyebrow"></em>
                 </button>
               </template>
@@ -840,18 +840,23 @@
               <label>地点<input x-model="selected.events.venue"></label>
               <label>状态<input x-model="selected.events.status"></label>
               <label>发布状态<select x-model="selected.events.publishStatus"><option value="published">已发布（前台可见）</option><option value="review">待审核</option><option value="draft">草稿</option><option value="unlisted">已下架</option></select></label>
-              <!-- 2026-12-03 上线状态：前台那颗按钮的总开关。
-                   一处控制两处显示——活动条目右下角 + 详情页摘要行。
+              <!-- 2026-12-03 上线状态：前台右栏那颗主按钮的总开关。
+                   一处控制两处显示——活动条目 + 详情页右栏窗格。
                    跟日期脱钩：日期过了也能挂「立即报名」（补录、长期开放）；
-                   日期没到也能提前挂「活动已结束」（报名满、延期）。 -->
+                   日期没到也能提前切成「查看同类活动」（报名满、延期）。 -->
               <label class="full">上线状态（前台那颗按钮）
                 <select x-model="selected.events.ctaMode">
                   <option value="auto">自动 · 按活动日期判断</option>
-                  <option value="open">立即报名 · 金色，可点</option>
-                  <option value="ended">活动已结束 · 灰色，不可点</option>
+                  <option value="open">立即报名 · 金色，点击弹出报名表</option>
+                  <option value="ended">查看同类活动 · 点击进这一类的活动列表</option>
                 </select>
-                <small class="field-tip">同时决定活动条目和详情页：选「立即报名」不管日期过没过都显示金色报名按钮；选「活动已结束」就显示灰色按钮。留「自动」则按日期走。</small>
+                <small class="field-tip">同时决定活动条目和详情页右栏：选「立即报名」不管日期过没过都显示金色报名按钮，点击弹出报名表；选「查看同类活动」则该场不再接受报名，按钮改为进入同类活动列表。留「自动」则按日期走。</small>
               </label>
+              <!-- 2026-12-03 会务要素：详情页 KV 下面那条三栏（定向邀约 / 参与人群 / 参会企业）。
+                   留空就不显示那一栏，不会出现空标题。 -->
+              <label>定向邀约 VIP（位）<input type="number" x-model.number="selected.events.vipCount" placeholder="如 50，留空则不显示"></label>
+              <label class="full">参与人群（每行一个，行业 + 职级）<textarea rows="3" :value="linesOf(selected.events.audienceTags)" @input="setLines(selected.events, 'audienceTags', $event.target.value)" placeholder="制造业 CIO&#10;IT 总监&#10;供应链与采购负责人"></textarea></label>
+              <label class="full">参会企业（每行一个公司名，长短不一时用简称）<textarea rows="4" :value="linesOf(selected.events.attendeeCompanies)" @input="setLines(selected.events, 'attendeeCompanies', $event.target.value)" placeholder="佐敦涂料&#10;博世&#10;合合信息"></textarea></label>
               <label>预计人数<input type="number" x-model.number="selected.events.scale.expected.value"></label>
               <label>报名人数<input type="number" x-model.number="selected.events.scale.registered.value"></label>
               <label>签到人数<input type="number" x-model.number="selected.events.scale.checkedIn.value"></label>

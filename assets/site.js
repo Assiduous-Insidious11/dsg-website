@@ -11,7 +11,7 @@
   "use strict";
 
   // 缓存版本号：内容更新时同步修改，用于绕过浏览器与 CDN 缓存
-  var CONTENT_VERSION = "ad1397d5e120";
+  var CONTENT_VERSION = "65d0e35715cd";
 
   var CONTENT_FILES = {
     events: "events",
@@ -186,6 +186,11 @@
          这里直接取抓取时清洗过的正文 HTML（已去掉文末名片尾巴、图片已本地化），
          原样注入，页面只负责给它一块 677px 的版心。 */
       recapHtml: "",
+      /* 2026-12-03 第四版：把推文切成两段——折叠前（大会概括）与折叠后（全文） */
+      recapHead: "",
+      recapTail: "",
+      articleOpen: false,
+      posterOpen: false,
 
       async init() {
         await this.loadContent();
@@ -917,13 +922,77 @@
         var ev = null;
         try { ev = this.currentEvent; } catch (e) { ev = null; }
         var id = (ev && ev.id) || "";
-        if (!id) { this.recapHtml = ""; return; }
+        if (!id) { this.setRecapHtml(""); return; }
         try {
           var res = await fetch("content/recap/" + encodeURIComponent(id) + ".html", { cache: "no-cache" });
-          this.recapHtml = res.ok ? await res.text() : "";
+          this.setRecapHtml(res.ok ? await res.text() : "");
         } catch (e) {
-          this.recapHtml = "";
+          this.setRecapHtml("");
         }
+        /* 本地双击（file://）打开时 fetch 被浏览器拦下，正文会是空的；
+           assets/recap-data.js 里带着同一份正文，这里直接取它兜底。 */
+        if (!this.recapHtml && global.DSG_RECAP && global.DSG_RECAP[id]) {
+          this.setRecapHtml(global.DSG_RECAP[id]);
+        }
+      },
+
+      /* ------------------------------------------------------------------
+       * 2026-12-03 第四版：推文正文切成「折叠前 / 折叠后」两段
+       * 折叠态只露「大会概括」这一块（标题 + 几段话），点「点击阅读全文」
+       * 才把标杆案例、训练营、总结一路展开到文末。
+       * 切点找第二个大标题（推文里每个大标题都是 font-size:24px），
+       * 再往回剥掉紧贴切点的那几张图——概括末尾常跟一张大图，
+       * 带着它折叠态会高过一屏，「折叠」就变成「折叠了个寂寞」。
+       * 找不到第二个标题（老推文、别家排版）就整篇直出，不做折叠。
+       * ---------------------------------------------------------------- */
+      setRecapHtml(html) {
+        this.recapHtml = html || "";
+        var parts = this.splitRecap(this.recapHtml);
+        this.recapHead = parts.head;
+        this.recapTail = parts.tail;
+        this.articleOpen = false;
+      },
+      splitRecap(html) {
+        if (!html) return { head: "", tail: "" };
+        var doc = null;
+        try {
+          doc = new DOMParser().parseFromString('<div id="__rc">' + html + "</div>", "text/html");
+        } catch (e) { return { head: html, tail: "" }; }
+        var root = doc && doc.getElementById("__rc");
+        if (!root) return { head: html, tail: "" };
+        /* 抓回来的推文外面还套着一层 div，真正要切的是它里面的顶层小节 */
+        var host = root;
+        if (root.children.length === 1 && root.firstElementChild.tagName === "DIV") host = root.firstElementChild;
+        var blocks = Array.prototype.slice.call(host.children);
+        if (blocks.length < 4) return { head: html, tail: "" };
+        var isHead = function (el) { return /font-size:\s*24px/.test(el.innerHTML || ""); };
+        var h0 = -1;
+        for (var i = 0; i < blocks.length; i += 1) { if (isHead(blocks[i])) { h0 = i; break; } }
+        if (h0 < 0) return { head: html, tail: "" };
+        /* 从第一个大标题往后走，直到撞上「下一个小标题」或「一张图」为止：
+           那一块就是折叠线的位置。概括正段落留在外面，配图和后面的章节收进去，
+           折叠态高度才压得住一屏。 */
+        var cut = h0 + 1;
+        while (cut < blocks.length && !isHead(blocks[cut]) && !blocks[cut].querySelector("img")) cut += 1;
+        if (cut < 2 || cut >= blocks.length) return { head: html, tail: "" };
+        var head = "", tail = "";
+        blocks.slice(0, cut).forEach(function (b) { head += b.outerHTML; });
+        blocks.slice(cut).forEach(function (b) { tail += b.outerHTML; });
+        return { head: head, tail: tail };
+      },
+      toggleArticle() {
+        this.articleOpen = !this.articleOpen;
+        /* 收起时把视口拉回折叠区顶部：全文有近万像素高，
+           不收回到头，按完「收起」人还停在半空，看着像没反应。 */
+        if (!this.articleOpen) {
+          var el = document.getElementById("dt-recap");
+          if (el) global.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + global.pageYOffset - 108), behavior: "smooth" });
+        }
+      },
+      togglePoster() {
+        this.posterOpen = !this.posterOpen;
+        /* 海报展开后右栏会比视口高，sticky 会把下半截钉在屏幕外，
+           所以展开时右栏改回普通流（CSS 里 .dt-pane.is-open-poster）。 */
       },
       /* 2026-11-30：活动回顾（已结束场次）。
          原来详情页只有「报名期」那一套字段（时间/流程/嘉宾/海报/照片），
@@ -1558,6 +1627,69 @@
         return { label: this.ctaLabelOf(event), disabled: false, open: true, state: "open" };
       },
       detailCta(event) { return this.entryCta(event); },
+
+      /* ------------------------------------------------------------------
+       * 2026-12-03 第四版：详情页右栏「时间 + 出口」窗格
+       * 照 Eventbrite 的右侧价格盒：先日期、再时段，然后一颗主按钮。
+       * 主按钮只有两种形态，跟后台「上线状态」联动：
+       *   open  → 立即报名（弹出报名表，不跳「联系我们」）
+       *   ended → 查看同类活动（进这一类的活动条目页）
+       * 地点 / 规模 / 主办不再单列——KV 上已经写了，再排一遍是重复信息。
+       * ---------------------------------------------------------------- */
+      paneCta(event) {
+        var c = this.entryCta(event);
+        if (c.open) return { kind: "register", label: c.label };
+        return { kind: "similar", label: "查看同类活动" };
+      },
+      /** 同类活动页：按本场类型落到对应的筛选结果（城市沙龙 → 活动页城市沙龙页签） */
+      similarUrl(event) {
+        var t = String((event && (event.type || event.category)) || "").toLowerCase();
+        if (t === "summit" || t === "city" || t === "elite") return "events.html?cat=" + t;
+        return "events.html";
+      },
+      /** 右栏日期：2026.11.13　周五（带年份，历史页被搜到时不会年份不明） */
+      paneDate(event) {
+        if (!event) return "";
+        var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(event.date || ""));
+        if (!m) return String(event.date || "");
+        var wd = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+        var dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        return m[1] + "." + m[2] + "." + m[3] + "　" + wd[dt.getDay()];
+      },
+      /** 右栏时段：只留「13:30 – 17:00」，time 字段里混进来的日期一律丢掉 */
+      paneTime(event) {
+        var t = String((event && event.time) || "");
+        var r = /(\d{1,2}:\d{2})\s*[-–~至]\s*(\d{1,2}:\d{2})/.exec(t);
+        if (r) return r[1] + " – " + r[2];
+        var one = /(\d{1,2}:\d{2})/.exec(t);
+        return one ? one[1] : "";
+      },
+      /* 会务要素：定向邀约 / 参与人群 / 参会企业。
+         三个字段都由后台填，缺哪个就不出哪一行——不编数据凑版面。 */
+      dtFacts(event) {
+        var out = [];
+        if (!event) return out;
+        var vip = Number(event.vipCount || 0);
+        if (vip > 0) out.push({ k: "定向邀约", v: vip + " 位 VIP" });
+        var aud = (event.audienceTags || []).filter(Boolean);
+        if (aud.length) out.push({ k: "参与人群", v: aud.join("、") });
+        var cos = (event.attendeeCompanies || []).filter(Boolean);
+        if (cos.length) out.push({ k: "参会企业", v: cos.join("、") });
+        return out;
+      },
+      /* 主 KV 铺满版心的方式（2026-12-03 第四版）：
+         宽图（≥1.55）直接按比例铺满整条版心，左右自然齐版心线，不打镜像；
+         方图 / 竖图铺满就会高出两屏，改成限高居中，两侧用同一张图的镜像补满，
+         中间用一层由实到虚的渐变接到页面上——接缝处不留硬边。 */
+      fitHero(e) {
+        try {
+          var img = (e && e.target) || e;
+          if (!img || !img.naturalWidth) return;
+          var r = img.naturalWidth / img.naturalHeight;
+          var fig = img.closest ? img.closest(".dth-kv") : null;
+          if (fig) fig.classList.toggle("is-tall", r < 1.55);
+        } catch (err) {}
+      },
       /* ------------------------------------------------------------------
        * 转发到微信（2026-12-02 第四次，定稿）
        * 点条目右下角「分享至：微信」＝ 立刻把这条活动的分享页地址复制到剪贴板，

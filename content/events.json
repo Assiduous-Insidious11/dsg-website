@@ -13915,7 +13915,22 @@
       }
     },
     "cardImage": "assets/photos/EVT-2026-CITY-SH-1113/kv.webp",
-    "ctaMode": "ended"
+    "ctaMode": "ended",
+    "vipCount": 50,
+    "audienceTags": [
+      "制造业 CIO",
+      "IT 总监",
+      "供应链与采购负责人"
+    ],
+    "attendeeCompanies": [
+      "佐敦涂料",
+      "博世",
+      "合合信息",
+      "凯纬斯",
+      "福昕",
+      "神州数码",
+      "择仕"
+    ]
   },
   {
     "id": "EVT-2026-CITY-BJ-1124",

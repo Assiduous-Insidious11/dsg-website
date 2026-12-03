@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="assets/optimized/logo_favicon.png">
   <title>活动详情 | DSG 数创时代</title>
-  <link rel="stylesheet" href="assets/styles.css?v=ad1397d5e120">
-  <link rel="stylesheet" href="assets/dsg-2026.css?v=ad1397d5e120">
+  <link rel="stylesheet" href="assets/styles.css?v=65d0e35715cd">
+  <link rel="stylesheet" href="assets/dsg-2026.css?v=65d0e35715cd">
   <script defer src="assets/alpine.min.js"></script>
-  <script src="assets/embedded-data.js?v=ad1397d5e120"></script>
-  <script src="assets/theme.js?v=ad1397d5e120"></script>
-  <script src="assets/site.js?v=ad1397d5e120"></script>
-  <script src="assets/blocks.js?v=ad1397d5e120"></script>
+  <script src="assets/embedded-data.js?v=65d0e35715cd"></script>
+  <!-- 推文正文内嵌包：本地双击（file://）打开时浏览器不许 fetch 同目录 HTML，
+       正文会整块消失；这里用 <script> 把正文塞进来做兜底。 -->
+  <script src="assets/recap-data.js?v=65d0e35715cd"></script>
+  <script src="assets/theme.js?v=65d0e35715cd"></script>
+  <script src="assets/site.js?v=65d0e35715cd"></script>
+  <script src="assets/blocks.js?v=65d0e35715cd"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
 <!-- seo:begin 由 tools/build.py 生成，勿手动修改 -->
   <meta name="description" content="查看单场 DSG 活动的议程、嘉宾、地点、规模与报名方式。">
@@ -37,93 +40,75 @@
   <header class="site-header"><nav class="nav"><a class="brand" href="index.html"><img src="assets/optimized/logo_full.webp" alt="DSG"></a><div class="nav-links"><a href="index.html">首页</a><div class="nav-item"><a class="active" href="events.html?v=20261119s">活动</a><div class="dropdown"><a href="events.html#calendar">活动日历</a><a href="events-summits.html">年度峰会</a><a href="events-city.html">城市沙龙</a><a href="events-elite-talks.html">精英六人谈</a></div></div><a href="supply-chain-ai.html">供应链AI创新专区</a><a href="insights.html">行业洞察</a><a href="about.html">关于 DSG</a><a href="contact.html">联系我们</a></div><button class="nav-burger" type="button" aria-label="展开菜单" aria-expanded="false"><span></span><span></span><span></span></button><a class="nav-cta" href="contact.html">预约咨询</a><a class="lang-toggle" href="activity-en.html">EN</a></nav></header>
 
   <main>
-    <!-- 2026-12-03：详情页统一用「摘要行」版式（照 Eventbrite 详情页骨架）：
-         缩略图 + 状态徽标 + 标题 + 时间地点规模主办 + 一句说明 + 出口按钮。
-         状态由后台「上线状态」控制：报名中＝金色立即报名；已结束＝灰色不可点。
-         整屏 KV 首屏已撤掉——它把标题和时间都压在像素里，手机上读不出来。 -->
-    <section class="act-sum" id="act-sum">
-        <div class="container">
-          <a class="sum-back dt-back" href="events.html" data-dt-back>← 返回活动中心</a>
-          <div class="sum-grid">
-            <a class="sum-thumb" :href="kvOf(currentEvent) || posterOf(currentEvent)" target="_blank" rel="noopener">
-              <img :src="kvOf(currentEvent) || posterOf(currentEvent)" :alt="currentEvent.title">
-            </a>
-            <div class="sum-main">
-              <div class="sum-flags">
-                <span class="sum-flag" :class="entryCta(currentEvent).open ? 'is-open' : 'is-ended'"
-                      x-text="entryCta(currentEvent).open ? '报名中' : '已结束'"></span>
-                <span class="sum-cat" x-text="currentEvent.categoryLabel || currentEvent.typeLabel"></span>
-              </div>
-              <h1 x-text="currentEvent.title"></h1>
-              <ul class="sum-facts">
-                <li>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
-                  <span x-text="endedWhen(currentEvent)"></span>
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-                  <span x-text="placeOf(currentEvent)"></span>
-                </li>
-                <li x-show="scaleText(currentEvent)">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="8" r="3"/><path d="M20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4"/></svg>
-                  <span x-text="scaleText(currentEvent)"></span>
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
-                  <span>主办：DSG 数创时代（Digital Service Group）</span>
-                </li>
-              </ul>
-              <p class="sum-note" x-show="!entryCta(currentEvent).open">本场已于 <b x-text="(currentEvent.date || '').replace(/-/g, '.')"></b> 结束。以下为当日实录与回顾。</p>
-              <p class="sum-note" x-show="entryCta(currentEvent).open" x-cloak>席位开放中，报名成功后我们会发送参会确认与到场指引。</p>
-              <div class="sum-acts">
-                <template x-if="entryCta(currentEvent).open">
-                  <button type="button" class="sum-btn is-gold" @click="openRegistration(currentEvent)"
-                          x-text="entryCta(currentEvent).label"></button>
-                </template>
-                <template x-if="!entryCta(currentEvent).open">
-                  <span class="sum-btn is-muted" aria-disabled="true" x-text="entryCta(currentEvent).label"></span>
-                </template>
-                <a class="sum-btn is-ghost" href="#dt-recap" x-show="recapHtml">查看现场回顾</a>
-                <a class="sum-btn is-ghost" href="events.html" x-show="!recapHtml">浏览更多活动</a>
-              </div>
+    <!-- 2026-12-03 第四版（私域版专用）：照 Eventbrite 活动页骨架重排，自上而下只有四段——
+         ① 主 KV：整幅、居中、无外框，左右缘就落在版心线上（KV 原生 16:9，铺满 1280 版心
+            正好是 1280×720，不需要左右打镜像；比版心窄的图才需要补镜像，这里用不上）。
+         ② 会务要素：定向邀约 / 参与人群 / 参会企业（后台填，缺就不出）。
+         ③ 两栏：左「大会概括（折叠）→ 点开看全文」｜右「日期与时段 + 出口按钮」。
+         ④ 右栏滚动时冻住（sticky），展开海报时自动解冻。
+         标题 / 日期 / 地点 / 规模 / 主办不再单独起一段——KV 上全都写着，再排一遍是重复信息；
+         但 h1 仍然保留（视觉隐藏），给搜索引擎和读屏软件留一份文字标题。 -->
+    <section class="dt-hero" id="dt-hero">
+      <div class="container">
+        <a class="dt-back dth-back" href="events.html" data-dt-back>← 返回活动中心</a>
+        <figure class="dth-kv" :style="kvBgVar()" x-show="kvOf(currentEvent) || posterOf(currentEvent)">
+          <img :src="kvOf(currentEvent) || posterOf(currentEvent)" :alt="currentEvent.title" fetchpriority="high" @load="fitHero($event)">
+        </figure>
+        <h1 class="dth-h1" x-text="currentEvent.title"></h1>
+      </div>
+    </section>
+
+    <section class="dt-brief" x-show="dtFacts(currentEvent).length" x-cloak>
+      <div class="container">
+        <dl class="db-grid">
+          <template x-for="f in dtFacts(currentEvent)" :key="'df' + f.k">
+            <div class="db-item">
+              <dt x-text="f.k"></dt>
+              <dd x-text="f.v"></dd>
             </div>
-          </div>
-        </div>
+          </template>
+        </dl>
+      </div>
     </section>
 
     <section class="section compact dt-body">
       <div class="container">
-        <!-- 2026-12-02：详情页正文改成「公众号推文 + 右侧海报」两栏。
-             左边＝推文正文（大会概括 → 小节 → 段落 → 配图 → 下一节），
-             右边＝活动海报，右边缘与左边正文的左边缘一起对齐到版心。
-             原来那张「内容（主题·时间·地点 / 活动流程）」表已删——与海报重复。 -->
         <div class="dt-cols" :class="{ 'has-recap': hasRecap(currentEvent) }">
 
           <div class="dt-main">
-            <!-- 2026-12-03：会议流程从活动海报里转录成文本时间轴。
-                 海报是 1080×3016 的长图，缩到栏宽后流程那几行只有 10px 上下，
-                 手机上完全读不了；而且长图里带「扫码优先报名」二维码，已结束就失效。
-                 所以不再贴整张长图，把七段时间轴做成可选中的文本，任何宽度都清楚。 -->
-            <div class="dt-flowcard" x-show="flowRows(currentEvent).length > 1" x-cloak>
-              <div class="dfc-h">
-                <h2>会议流程</h2>
-                <span class="dfc-n">AGENDA</span>
+            <!-- A0. 有推文正文的场次：折叠成「大会概括」，点开才是全文（2026-12-03 第四版） -->
+            <div class="dt-fold" id="dt-recap" x-show="recapHtml" x-cloak :class="{ 'is-open': articleOpen }">
+              <div class="dt-article rc-html dt-fold-head" x-html="recapHead"></div>
+              <div class="dt-fold-foot" x-show="recapTail">
+                <button type="button" class="dt-fold-btn" @click="toggleArticle()" :aria-expanded="articleOpen">
+                  <span x-text="articleOpen ? '收起全文' : '点击阅读全文'"></span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" :class="{ 'is-up': articleOpen }"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
               </div>
-              <ol class="dfc-list" :class="{ 'no-timeline': !flowRows(currentEvent).some(function (a) { return a.time; }) }">
-                <template x-for="(a, i) in flowRows(currentEvent)" :key="'fl' + i">
-                  <li class="dfc-row" :class="{ 'is-head': a.head, 'no-time': !a.time }">
-                    <span class="dfc-t" x-text="a.time"></span>
-                    <span class="dfc-x">
-                      <span class="dfc-x-t" x-text="a.text"></span>
-                      <em class="dfc-x-n" x-show="a.note" x-text="a.note"></em>
-                    </span>
-                  </li>
-                </template>
-              </ol>
+              <div class="dt-fold-more" x-show="articleOpen">
+                <!-- 会议流程从活动海报里转录成文本时间轴（2026-12-03）：
+                     海报是 1080×3016 的长图，缩到栏宽后流程那几行只有 10px 上下，手机上读不了；
+                     所以整张长图不贴在正文里，流程转录成可选中的文本，海报走右栏「查看完整议程和海报」。 -->
+                <div class="dt-flowcard" x-show="flowRows(currentEvent).length > 1">
+                  <div class="dfc-h">
+                    <h2>会议流程</h2>
+                    <span class="dfc-n">AGENDA</span>
+                  </div>
+                  <ol class="dfc-list" :class="{ 'no-timeline': !flowRows(currentEvent).some(function (a) { return a.time; }) }">
+                    <template x-for="(a, i) in flowRows(currentEvent)" :key="'fl' + i">
+                      <li class="dfc-row" :class="{ 'is-head': a.head, 'no-time': !a.time }">
+                        <span class="dfc-t" x-text="a.time"></span>
+                        <span class="dfc-x">
+                          <span class="dfc-x-t" x-text="a.text"></span>
+                          <em class="dfc-x-n" x-show="a.note" x-text="a.note"></em>
+                        </span>
+                      </li>
+                    </template>
+                  </ol>
+                </div>
+                <div class="dt-article rc-html" x-html="recapTail"></div>
+              </div>
             </div>
-
-            <!-- A0. 有推文正文的场次：整篇 HTML 原样搬入（2026-12-02） -->
-            <div class="dt-article rc-html" id="dt-recap" x-show="recapHtml" x-html="recapHtml" x-cloak></div>
 
             <!-- A. 结构化回顾（没有推文 HTML 时才用） -->
             <div class="dt-article" x-show="!recapHtml && recapOf(currentEvent).blocks.length" x-cloak>
@@ -235,24 +220,33 @@
             </div>
           </div>
 
-          <aside class="dt-side dt-side-info">
-            <div class="dic">
-              <div class="dic-flag" :class="entryCta(currentEvent).open ? 'is-open' : 'is-ended'"
-                   x-text="entryCta(currentEvent).open ? '报名中' : '已结束'"></div>
-              <dl class="dic-list">
-                <div class="dic-row"><dt>时间</dt><dd x-text="endedWhen(currentEvent)"></dd></div>
-                <div class="dic-row"><dt>地点</dt><dd x-text="placeOf(currentEvent)"></dd></div>
-                <div class="dic-row" x-show="scaleText(currentEvent)"><dt>规模</dt><dd x-text="scaleText(currentEvent)"></dd></div>
-                <div class="dic-row"><dt>主办</dt><dd>DSG 数创时代</dd></div>
-              </dl>
-              <button type="button" class="dic-cta" x-show="entryCta(currentEvent).open"
-                      @click="openRegistration(currentEvent)" x-text="entryCta(currentEvent).label"></button>
-              <a class="dic-cta is-quiet" href="contact.html" x-show="!entryCta(currentEvent).open">预约同类活动</a>
-              <template x-if="posterOf(currentEvent)">
-                <a class="dic-link" :href="posterOf(currentEvent)" target="_blank" rel="noopener">查看完整活动海报 ↗</a>
-              </template>
-              <p class="dic-note">海报为当日存档，含议程与联系方式。</p>
+          <!-- 右栏：照 Eventbrite 右侧价格盒的排法——先日期、再时段，然后一颗主按钮。
+               地点 / 规模 / 主办全部撤掉（KV 上都有），"预约同类活动"跳 contact 的写法也撤掉：
+               已结束就进同类活动页，未结束就弹报名表，不再往「联系我们」推。 -->
+          <aside class="dt-pane" :class="{ 'is-open-poster': posterOpen }">
+            <div class="dp-when">
+              <p class="dp-date" x-text="paneDate(currentEvent)"></p>
+              <p class="dp-time" x-show="paneTime(currentEvent)" x-text="paneTime(currentEvent)"></p>
             </div>
+            <div class="dp-acts">
+              <template x-if="paneCta(currentEvent).kind === 'register'">
+                <button type="button" class="dp-btn is-primary" @click="openRegistration(currentEvent)"
+                        x-text="paneCta(currentEvent).label"></button>
+              </template>
+              <template x-if="paneCta(currentEvent).kind === 'similar'">
+                <a class="dp-btn is-primary" :href="similarUrl(currentEvent)" x-text="paneCta(currentEvent).label"></a>
+              </template>
+              <button type="button" class="dp-btn is-quiet" x-show="posterOf(currentEvent)"
+                      @click="togglePoster()" :aria-expanded="posterOpen">
+                <span x-text="posterOpen ? '收起活动海报' : '查看完整议程和海报'"></span>
+              </button>
+            </div>
+            <!-- 海报就地展开在这个窗格下方，不跳新页面；点图可在新窗口看原图 -->
+            <figure class="dp-poster" x-show="posterOpen" x-cloak>
+              <a :href="posterOf(currentEvent)" target="_blank" rel="noopener" title="在新窗口打开原图">
+                <img :src="posterOf(currentEvent)" :alt="currentEvent.title + ' 活动海报'" loading="lazy">
+              </a>
+            </figure>
           </aside>
 
 
@@ -335,21 +329,17 @@
       </div>
     </section>
 
-  <!-- 2026-12-03：手机端底部常驻条（照 Eventbrite 手机端的第二颗按钮）。
-       已结束场次滚到哪都看得见状态和一个出口，不用一路滑到底找按钮。 -->
-  <!-- 2026-12-03：手机常驻条跟着上线状态走，不再固定写「已结束」。
-       已结束＝左边写日期与状态，右边给「查看现场回顾」；报名中＝右边直接给报名按钮。 -->
+  <!-- 2026-12-03 第四版：手机常驻条＝左「日期 + 时段」右「主按钮」，
+       按钮跟右栏同一个出口（报名 → 报名表；已结束 → 同类活动页），不再固定写「已结束」。 -->
   <div class="dt-bar" x-cloak>
     <div class="dt-bar-l">
       <span class="dt-bar-d" x-text="(currentEvent.date || '').replace(/-/g, '.')"></span>
-      <span class="dt-bar-s">
-        <span x-text="entryCta(currentEvent).open ? '报名中' : '已结束'"></span> · <span x-text="placeOf(currentEvent)"></span>
-      </span>
+      <span class="dt-bar-s" x-text="paneTime(currentEvent)"></span>
     </div>
-    <button type="button" class="dt-bar-btn" x-show="entryCta(currentEvent).open"
-            @click="openRegistration(currentEvent)" x-text="entryCta(currentEvent).label"></button>
-    <a class="dt-bar-btn" href="#dt-recap" x-show="!entryCta(currentEvent).open && recapHtml">查看回顾</a>
-    <a class="dt-bar-btn" href="events.html" x-show="!entryCta(currentEvent).open && !recapHtml">更多活动</a>
+    <button type="button" class="dt-bar-btn" x-show="paneCta(currentEvent).kind === 'register'"
+            @click="openRegistration(currentEvent)" x-text="paneCta(currentEvent).label"></button>
+    <a class="dt-bar-btn" x-show="paneCta(currentEvent).kind === 'similar'"
+       :href="similarUrl(currentEvent)" x-text="paneCta(currentEvent).label"></a>
   </div>
 
   </main>
@@ -377,7 +367,7 @@
         <p class="form-message full" x-show="formState.message" x-text="formState.message"></p>
       </form></div></div>
 <script src="assets/dsg-sync.js?v=20260917-eventsync"></script>
-  <script src="assets/nav-blocks.js?v=ad1397d5e120" defer></script>
+  <script src="assets/nav-blocks.js?v=65d0e35715cd" defer></script>
 
   <!-- 2026-11-25：返回箭头由本页自带脚本决定，不再依赖 site.js 版本。
        原因：旧详情页被缓存后，箭头写死 events.html，从任何入口点进来都掉回「全部活动」。

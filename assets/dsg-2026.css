@@ -4690,3 +4690,256 @@ html[data-hero-fit="contain"] .program-hero.kv-full .dt-hero-bg {
 .dt-photo-stack a { border-radius: 0; }
 .dt-article .rc-fig img,
 .dt-article .rc-strip img { background: transparent; border-radius: 0; }
+
+/* ============================================================
+   2026-12-03 第四版（私域版详情页）：主 KV 回到最上方
+   用户口径原话：
+     「最上方就是一块主 KV，人家怎么放的你就怎么放，中间、边框干净、
+       左右都要整列对齐。KV 尺寸够就够了，不够两边打镜像，渐变接上。」
+     「下方 sales end soon / share / like 这些不要了，跟 KV 重复的也不要了。」
+   于是整页只剩四段：主 KV → 会务要素 → 两栏（大会概括折叠 / 全文 ｜ 时间+出口）
+   → 手机常驻条。标题、日期、地点、规模、主办都不再单独占一段。
+   ============================================================ */
+
+/* —— 版心：与正文区同一套宽度（1280，两侧各 48） —— */
+.dt-hero, .dt-brief { width: 100%; }
+.dt-hero > .container,
+.dt-brief > .container {
+  width: min(1280px, calc(100% - 96px));
+  max-width: none;
+  margin: 0 auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+@media (max-width: 760px) {
+  .dt-hero > .container,
+  .dt-brief > .container { width: 100%; padding-left: 18px; padding-right: 18px; }
+}
+
+/* —— 返回：浅底深字的小胶囊，压在 KV 上方、贴左缘 —— */
+.dt-hero { padding: clamp(16px, 1.8vw, 26px) 0 0; }
+.dth-back {
+  margin-bottom: 14px;
+  padding: 5px 13px 5px 11px;
+  border-color: rgba(17, 19, 21, .16);
+  color: #4a5058;
+  background: transparent;
+}
+.dth-back:hover { color: var(--ink); border-color: var(--gold); background: rgba(184, 146, 74, .08); }
+
+/* —— 主 KV：一条干净的横带，两端齐版心线 —— */
+.dth-kv {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  overflow: hidden;
+  background: #ece9e2;
+  isolation: isolate;
+}
+.dth-kv > img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+/* 方图 / 竖图：限高居中，两侧补镜像 + 渐隐接线，不留硬边 */
+.dth-kv.is-tall { height: min(74vh, 620px); }
+.dth-kv.is-tall > img { width: auto; height: 100%; }
+.dth-kv.is-tall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--kv-bg, none);
+  background-size: cover;
+  background-position: center;
+  filter: blur(56px) saturate(1.06);
+  transform: scale(1.18);
+}
+/* 镜像层再压一层米色薄雾：让它退成"背景"，不像一张没对齐的图 */
+.dth-kv.is-tall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(90deg, var(--paper) 0, rgba(247, 246, 241, .38) 16%, rgba(247, 246, 241, .38) 84%, var(--paper) 100%);
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .dth-kv.is-tall { height: auto; }
+  .dth-kv.is-tall > img { width: 100%; height: auto; }
+  .dth-kv.is-tall::before,
+  .dth-kv.is-tall::after { display: none; }
+}
+
+/* 标题只留给搜索引擎和读屏软件，视觉上不出声（KV 上已经写着） */
+.dth-h1 {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* —— 会务要素：定向邀约 / 参与人群 / 参会企业 —— */
+.dt-brief { padding: clamp(22px, 2.2vw, 32px) 0 0; }
+.db-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 230px) minmax(0, 1fr) minmax(0, 1.2fr);
+  margin: 0;
+  border-top: 1px solid rgba(17, 19, 21, .1);
+}
+.db-item {
+  padding: 15px 24px 0 0;
+  border-right: 1px solid rgba(17, 19, 21, .08);
+}
+.db-item + .db-item { padding-left: 24px; }
+.db-item:last-child { border-right: 0; padding-right: 0; }
+.db-item dt { font-size: 11.5px; letter-spacing: .16em; color: #99a0a8; }
+.db-item dd { margin: 7px 0 0; font-size: 15px; line-height: 1.65; color: #2a2f35; }
+@media (max-width: 1080px) {
+  .db-grid { grid-template-columns: minmax(0, 200px) minmax(0, 1fr) minmax(0, 1fr); }
+  .db-item { padding-right: 18px; }
+  .db-item + .db-item { padding-left: 18px; }
+}
+@media (max-width: 760px) {
+  .db-grid { grid-template-columns: 1fr; }
+  /* 手机上标签独占一行，值拿满整栏宽度——否则「供应链与采购负责人」
+     会被 72px 的标签列挤出一个孤零零的「人」字。 */
+  .db-item,
+  .db-item + .db-item {
+    display: block;
+    padding: 12px 0;
+    border-right: 0;
+    border-bottom: 1px solid rgba(17, 19, 21, .07);
+  }
+  .db-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .db-item dt { letter-spacing: .1em; }
+  .db-item dd { margin: 5px 0 0; font-size: 14.5px; line-height: 1.6; }
+}
+
+/* —— 两栏：正文压上，右栏窗格冻住 —— */
+.dt-body { padding-top: clamp(30px, 3.2vw, 54px); }
+
+.dt-pane {
+  position: sticky;
+  top: 96px;
+  border-top: 1px solid rgba(17, 19, 21, .12);
+}
+.dp-when { padding: 16px 0 20px; }
+.dp-date {
+  margin: 0;
+  font-size: clamp(19px, 1.5vw, 21px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: .005em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.dp-time {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #6b727b;
+  font-variant-numeric: tabular-nums;
+}
+.dp-acts { display: grid; gap: 10px; }
+.dp-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+.dp-btn.is-primary { background: var(--gold); color: #fff; }
+.dp-btn.is-primary:hover { background: #a67c33; }
+.dp-btn.is-quiet {
+  background: transparent;
+  border: 1px solid rgba(17, 19, 21, .18);
+  color: #3a4048;
+  font-weight: 500;
+}
+.dp-btn.is-quiet:hover { border-color: var(--ink); color: var(--ink); }
+
+/* 海报就地展开在窗格下方；展开后右栏比视口高，sticky 会把下半截钉在屏幕外，
+   所以展开时改回普通流，跟着页面一起滚 */
+.dt-pane.is-open-poster { position: static; }
+.dp-poster {
+  margin: 20px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(17, 19, 21, .1);
+}
+.dp-poster img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 1080px) {
+  .dt-pane { position: static; order: -1; margin-bottom: 30px; }
+  .dp-when { padding: 14px 0 16px; }
+}
+
+/* —— 大会概括的折叠：只露概括，其余点开再展开 —— */
+.dt-fold { position: relative; }
+.dt-fold-head { position: relative; }
+/* 不做渐隐遮罩：概括最后一句是「以下是本次沙龙的核心内容回顾。」，
+   本来就是引到全文的过渡句，盖掉反而像渲染坏了。直接给一条干净的按钮。 */
+.dt-fold-foot { margin-top: 8px; }
+.dt-fold-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 48px;
+  padding: 0 18px;
+  border: 1px solid rgba(17, 19, 21, .16);
+  border-radius: 6px;
+  background: transparent;
+  color: #2a2f35;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+.dt-fold-btn:hover { border-color: var(--gold); color: var(--ink); background: rgba(184, 146, 74, .06); }
+.dt-fold-btn svg {
+  width: 16px; height: 16px;
+  fill: none;
+  stroke: #8b939c;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .2s ease;
+}
+.dt-fold-btn svg.is-up { transform: rotate(180deg); }
+/* 展开之后它就从「一整条按钮」退回成一行小字：正文中间不该横着一条杠 */
+.dt-fold.is-open .dt-fold-btn {
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 24px 0 30px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  justify-content: flex-start;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #8b939c;
+}
+.dt-fold.is-open .dt-fold-btn:hover { background: none; color: var(--ink); }
