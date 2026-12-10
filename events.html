@@ -139,7 +139,7 @@
           </div>
           <div class="syscal-grid">
             <template x-for="cell in calCells" :key="cell.key">
-              <div class="syscal-cell" :class="{ outside: cell.outside, today: cell.today }">
+              <div class="syscal-cell" :class="{ outside: cell.outside, today: cell.today, 'has-ev': cell.events.length }" @click="window.innerWidth <= 820 && cell.events.length && openDayPanel(cell)">
                 <span class="sc-day" x-text="cell.day"></span>
                 <div class="sc-evs">
                   <template x-for="e in cell.events" :key="e.id">

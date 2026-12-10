@@ -1799,6 +1799,10 @@ button.sc-more:hover { color: var(--gold); text-decoration: underline; }
     background: var(--gold);
     text-indent: -9999px;
   }
+  /* 2026-12-10：手机格子里放不下标题，改为点格子弹出当天清单（完整标题）。
+     圆点只作数量标记，不接收点击，点击统一交给格子。 */
+  .sc-ev { pointer-events: none; }
+  .syscal-cell.has-ev { cursor: pointer; }
   .sc-ev.city { background: var(--teal); }
   .sc-ev.elite { background: #6b5bd2; }
   .sc-more {
