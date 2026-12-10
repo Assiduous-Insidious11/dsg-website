@@ -142,7 +142,7 @@
               <div class="syscal-cell" :class="{ outside: cell.outside, today: cell.today }">
                 <span class="sc-day" x-text="cell.day"></span>
                 <div class="sc-evs">
-                  <template x-for="e in cell.events.slice(0, 2)" :key="e.id">
+                  <template x-for="e in cell.events" :key="e.id">
                     <!-- 2026-12-01：日历里的活动不再直连详情。
                          点一下先切到这一类、滚到上面的条目区并把那一条点亮，
                          用户再点条目才进详情。 -->
@@ -150,7 +150,6 @@
                       <span x-text="e.title"></span>
                     </button>
                   </template>
-                  <button type="button" class="sc-more" x-show="cell.events.length > 2" @click="openDayPanel(cell)" x-text="'+' + (cell.events.length - 2)"></button>
                 </div>
               </div>
             </template>

@@ -1760,10 +1760,11 @@ html[lang="en"] .hero h1 {
   transition: background .15s ease;
 }
 .sc-ev > span {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  /* 2026-12-10：活动主题必须完整显示，取消两行截断 */
+  display: block;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
 }
 .sc-ev:hover { background: #efe9d8; }
 .sc-ev.city { border-left-color: var(--teal); background: #eef7f6; }
