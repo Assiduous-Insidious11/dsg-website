@@ -5370,6 +5370,20 @@ html.is-poster-open { overflow: hidden; }
 .ev-sticky.is-stuck h2 { margin: 0; font-size: 21px; }
 .ev-sticky.is-stuck .ev-filters { margin-bottom: 8px; }
 
+/* 2026-12-10：吸顶条退让（修「吸顶遮挡」）。
+   活动的「全部活动」视图里，月历就是页面最后一个区块，文档不够长——
+   滚到底时吸顶条仍钉在导航下方，把月历卡片顶部连同「2026 年 8 月」整行压住，
+   桌面实测吃掉 115～185px、手机 76px，且再也滚不动、看不到。
+   吸顶本来是为长列表服务的；当它开始压住下方日历（或单类条目区）时就退回文档流，
+   把整块内容让出来。位置退回文档流不影响任何布局，只是取消位移，所以不会跳。
+   状态由 events.html 末尾的哨兵脚本按「是否压住下方区块」来加。
+   退让时整条一起收走（visibility: hidden 仍占文档流位置，不改布局，
+   否则会在导航下方留一排被裁掉一半的筛选按钮残影）。 */
+.ev-sticky.is-parked {
+  position: static;
+  visibility: hidden;
+}
+
 @media (max-width: 600px) {
   .dn-orgs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px 10px; }
   .dn-orgs img { max-height: 19px; }
