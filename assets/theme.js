@@ -46,6 +46,102 @@
     heroBase: "--hero-base", darkBase: "--dark-base", onDark: "--on-dark"
   };
 
+  var LOCKED_LAYOUT_CSS = `
+@media (min-width: 861px) {
+  :root {
+    --page-max: 1760px;
+    --gutter: 72px;
+    --page-w: min(1760px, calc(100% - 144px));
+    --site-max: 1760px;
+    --site-pad: 72px;
+  }
+  .site-header, .hero, .section, .about-hero, .about-overview,
+  .innovation-leadership, .program-hero, .footer {
+    width: min(1760px, calc(100% - 144px)) !important;
+    max-width: 1760px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .site-header > .nav {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 72px !important;
+    padding-right: 72px !important;
+  }
+  .container {
+    width: min(1760px, calc(100% - 144px)) !important;
+    max-width: 1760px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 72px !important;
+    padding-right: 72px !important;
+  }
+  .section > .container,
+  .program-hero > .container, .about-overview > .container,
+  .innovation-leadership > .container, .dt-body > .container {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 72px !important;
+    padding-right: 72px !important;
+  }
+  .hero > .hero-inner {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 72px !important;
+  }
+  .act-sum > .container, .dt-brief > .container, .ev-banner > .container {
+    width: min(1760px, calc(100% - 144px)) !important;
+    max-width: 1760px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 72px !important;
+    padding-right: 72px !important;
+  }
+  .footer {
+    padding-left: 72px !important;
+    padding-right: 72px !important;
+  }
+  .footer-inner {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+`;
+
+  function injectLockedLayout() {
+    var inject = function (doc) {
+      try {
+        if (!doc || !doc.head || !doc.createElement) return;
+        if (doc.getElementById("dsg-locked-layout")) return;
+        var style = doc.createElement("style");
+        style.id = "dsg-locked-layout";
+        style.setAttribute("data-source", "theme.js");
+        style.textContent = LOCKED_LAYOUT_CSS;
+        doc.head.appendChild(style);
+      } catch (e) { /* 注入失败时保留原页面，不影响脚本其它逻辑 */ }
+    };
+
+    inject(document);
+    document.addEventListener("DOMContentLoaded", function () {
+      var frame = document.getElementById("finFrame");
+      if (!frame) return;
+      inject(frame.contentDocument);
+      frame.addEventListener("load", function () {
+        inject(frame.contentDocument);
+      });
+    });
+  }
+
   function num(v, fallback) {
     var n = Number(v);
     return isFinite(n) && n > 0 ? n : fallback;
@@ -181,5 +277,6 @@
   }
 
   global.DSGTheme = { apply: apply, load: load, defaults: DEFAULT };
+  injectLockedLayout();
   load();
 })(window);
