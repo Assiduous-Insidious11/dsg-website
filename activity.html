@@ -40,7 +40,7 @@
   <meta name="twitter:title" content="活动详情 | DSG 数创时代">
   <meta name="twitter:description" content="查看单场 DSG 活动的议程、嘉宾、地点、规模与报名方式。">
   <meta name="twitter:image" content="https://www.dsgcorp.cn/assets/optimized/module-home-v2.webp">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "数创时代 DSG", "alternateName": "Digital Service Group", "url": "https://www.dsgcorp.cn", "logo": "https://www.dsgcorp.cn/assets/logo_full.png", "email": "jason.huang@dsgcorp.cn", "telephone": "+86 189 1635 8954", "address": {"@type": "PostalAddress", "streetAddress": "上海市徐汇区钦州北路1066号70号楼3楼"}}, {"@type": "WebSite", "name": "数创时代 DSG", "url": "https://www.dsgcorp.cn", "inLanguage": "zh-CN"}, {"@type": "WebPage", "name": "活动详情 | DSG 数创时代", "url": "https://www.dsgcorp.cn/activity.html", "isPartOf": {"@type": "WebSite", "name": "数创时代 DSG", "url": "https://www.dsgcorp.cn"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "数创时代 DSG", "alternateName": "Digital Service Group", "url": "https://www.dsgcorp.cn", "logo": "https://www.dsgcorp.cn/assets/logo_full.png", "email": "jason.huang@dsgcorp.cn", "telephone": "+86 189 1635 8954", "address": {"@type": "PostalAddress", "streetAddress": "上海市徐汇区钦州北路1066号70号楼3楼"}}, {"@type": "WebSite", "name": "数创时代 DSG", "url": "https://www.dsgcorp.cn", "inLanguage": "zh-CN"}, {"@type": "WebPage", "name": "活动详情 | DSG 数创时代", "url": "https://www.dsgcorp.cn/activity.html", "isPartOf": {"@type": "WebSite", "url": "https://www.dsgcorp.cn"}}]}</script>
 <!-- seo:end -->
 </head>
 <body x-data="dsgApp('detail')" class="page-events">
@@ -323,10 +323,10 @@
           <div class="rc-summary">
             <div class="rc-ch-head"><h3 x-text="currentEvent.recap.summary.title || '大会总结'"></h3></div>
             <div class="rc-lead">
-              <template x-for="(p, i) in currentEvent.recap.summary.paras" :key="'sp' + i"><p x-text="p"></p></template>
+              <template x-for="(p, i) in (currentEvent.recap.summary.paras || [])" :key="'sp' + i"><p x-text="p"></p></template>
             </div>
             <ol class="rc-points" x-show="(currentEvent.recap.summary.points || []).length">
-              <template x-for="(pt, i) in currentEvent.recap.summary.points" :key="'pt' + i">
+              <template x-for="(pt, i) in (currentEvent.recap.summary.points || [])" :key="'pt' + i">
                 <li><span class="rc-pt-no" x-text="String(i + 1).padStart(2, '0')"></span><span x-text="pt"></span></li>
               </template>
             </ol>
