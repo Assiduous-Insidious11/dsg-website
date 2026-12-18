@@ -135,10 +135,20 @@
     document.addEventListener("DOMContentLoaded", function () {
       var frame = document.getElementById("finFrame");
       if (!frame) return;
-      inject(frame.contentDocument);
+      var timer = setInterval(function () {
+        try {
+          var doc = frame.contentDocument;
+          if (doc && doc.head && doc.body) {
+            inject(doc);
+            clearInterval(timer);
+          }
+        } catch (e) { /* 跨域或尚未可访问时继续等 */ }
+      }, 100);
       frame.addEventListener("load", function () {
-        inject(frame.contentDocument);
+        try { inject(frame.contentDocument); } catch (e) { /* 忽略 */ }
+        clearInterval(timer);
       });
+      setTimeout(function () { clearInterval(timer); }, 15000);
     });
   }
 
