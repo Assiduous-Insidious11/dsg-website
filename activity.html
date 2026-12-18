@@ -501,38 +501,5 @@
     document.body.appendChild(f);
   })();
   </script>
-
-  <!-- 2026-12-18：只对当前金融峰会链接的 iframe 页面收缩左右版心。
-       参照本地 DSG Website Upgrade 活动页：最大 1760px、左右各 72px。 -->
-  <script>
-  (function () {
-    if (document.documentElement.getAttribute("data-view") !== "summit") return;
-    var CSS = "\n@media (min-width: 861px) {\n" +
-      "  .site-header{width:min(1760px,calc(100% - 144px))!important;max-width:1760px!important;margin-left:auto!important;margin-right:auto!important}\n" +
-      "  .nav{width:100%!important;max-width:none!important;padding-left:72px!important;padding-right:72px!important}\n" +
-      "  .footer{width:min(1760px,calc(100% - 144px))!important;max-width:1760px!important;margin-left:auto!important;margin-right:auto!important;padding-left:72px!important;padding-right:72px!important}\n" +
-      "  .footer-inner{width:100%!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important}\n" +
-      "}\n";
-    function inject(doc) {
-      try {
-        if (!doc || !doc.head || !doc.createElement || doc.getElementById("dsg-fin-layout-lock")) return;
-        var s = doc.createElement("style");
-        s.id = "dsg-fin-layout-lock";
-        s.textContent = CSS;
-        doc.head.appendChild(s);
-      } catch (e) {}
-    }
-    var f = document.getElementById("finFrame");
-    if (!f) return;
-    var timer = setInterval(function () {
-      try {
-        var doc = f.contentDocument;
-        if (doc && doc.head && doc.body) { inject(doc); clearInterval(timer); }
-      } catch (e) {}
-    }, 100);
-    f.addEventListener("load", function () { inject(f.contentDocument); clearInterval(timer); });
-    setTimeout(function () { clearInterval(timer); }, 15000);
-  })();
-  </script>
 </body>
 </html>
