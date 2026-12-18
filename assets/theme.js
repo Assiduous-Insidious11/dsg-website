@@ -48,14 +48,7 @@
 
   var LOCKED_LAYOUT_CSS = `
 @media (min-width: 861px) {
-  :root {
-    --page-max: 1760px;
-    --gutter: 72px;
-    --page-w: min(1760px, calc(100% - 144px));
-    --site-max: 1760px;
-    --site-pad: 72px;
-  }
-  /* 顶栏、导航保持原样，不参与收缩。 */
+  /* 顶栏、导航保持原样，不参与收缩；这里只收缩内容区与页脚。 */
   .hero, .section, .about-hero, .about-overview,
   .innovation-leadership, .program-hero, .footer {
     width: min(1760px, calc(100% - 144px)) !important;
