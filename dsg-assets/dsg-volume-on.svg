@@ -1,0 +1,11 @@
+<svg width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip_dsg_volume_on)">
+<path d="M27 0C41.91 0 54 12.09 54 27C54 41.91 41.91 54 27 54C12.09 54 0 41.91 0 27C0 12.09 12.09 0 27 0Z" fill="black" fill-opacity="0.2"/>
+<path d="M27 0.5C41.64 0.5 53.5 12.36 53.5 27C53.5 41.64 41.64 53.5 27 53.5C12.36 53.5 0.5 41.64 0.5 27C0.5 12.36 12.36 0.5 27 0.5Z" stroke="white" stroke-opacity="0.1"/>
+<path d="M18 23H22L29 18V36L22 31H18V23Z" fill="white"/>
+<path d="M33 21C35.5 23.5 35.5 30.5 33 33M37 18C41 22 41 32 37 36" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<defs>
+<clipPath id="clip_dsg_volume_on"><rect width="54" height="54" fill="white"/></clipPath>
+</defs>
+</svg>
