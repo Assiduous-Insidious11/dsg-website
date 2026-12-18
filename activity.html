@@ -40,7 +40,7 @@
   <meta name="twitter:title" content="活动详情 | DSG 数创时代">
   <meta name="twitter:description" content="查看单场 DSG 活动的议程、嘉宾、地点、规模与报名方式。">
   <meta name="twitter:image" content="https://www.dsgcorp.cn/assets/optimized/module-home-v2.webp">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "数创时代 DSG", "alternateName": "Digital Service Group", "url": "https://www.dsgcorp.cn", "logo": "https://www.dsgcorp.cn/assets/logo_full.png", "email": "jason.huang@dsgcorp.cn", "telephone": "+86 189 1635 8954", "address": {"@type": "PostalAddress", "streetAddress": "上海市徐汇区钦州北路1066号70号楼3楼"}}, {"@type": "WebSite", "name": "数创时代 DSG", "url": "https://www.dsgcorp.cn", "inLanguage": "zh-CN"}, {"@type": "WebPage", "name": "活动详情 | DSG 数创时代", "url": "https://www.dsgcorp.cn/activity.html", "isPartOf": {"@type": "WebSite", "url": "https://www.dsgcorp.cn"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "数创时代 DSG", "alternateName": "Digital Service Group", "url": "https://www.dsgcorp.cn", "logo": "https://www.dsgcorp.cn/assets/logo_full.png", "email": "jason.huang@dsgcorp.cn", "telephone": "+86 189 1635 8954", "address": {"@type": "PostalAddress", "streetAddress": "上海市徐汇区钦州北路1066号70号楼3楼"}}, {"@type": "WebSite", "name": "数创时代 DSG", "url": "https://www.dsgcorp.cn", "inLanguage": "zh-CN"}, {"@type": "WebPage", "name": "活动详情 | DSG 数创时代", "url": "https://www.dsgcorp.cn/activity.html", "isPartOf": {"@type": "WebSite", "name": "数创时代 DSG", "url": "https://www.dsgcorp.cn"}}]}</script>
 <!-- seo:end -->
 </head>
 <body x-data="dsgApp('detail')" class="page-events">
@@ -323,10 +323,10 @@
           <div class="rc-summary">
             <div class="rc-ch-head"><h3 x-text="currentEvent.recap.summary.title || '大会总结'"></h3></div>
             <div class="rc-lead">
-              <template x-for="(p, i) in (currentEvent.recap.summary.paras || [])" :key="'sp' + i"><p x-text="p"></p></template>
+              <template x-for="(p, i) in currentEvent.recap.summary.paras" :key="'sp' + i"><p x-text="p"></p></template>
             </div>
             <ol class="rc-points" x-show="(currentEvent.recap.summary.points || []).length">
-              <template x-for="(pt, i) in (currentEvent.recap.summary.points || [])" :key="'pt' + i">
+              <template x-for="(pt, i) in currentEvent.recap.summary.points" :key="'pt' + i">
                 <li><span class="rc-pt-no" x-text="String(i + 1).padStart(2, '0')"></span><span x-text="pt"></span></li>
               </template>
             </ol>
@@ -374,7 +374,7 @@
        末尾二维码与联系人区块不进页面，原图本身不动。
        ============================================================ -->
   <div class="dn-drawer" id="dnPosterDrawer" x-cloak :class="{ 'is-open': posterOpen }"
-       @keydown.escape.window="closePoster()" role="dialog" aria-modal="true" aria-label="活动议程与完整海报"
+       @keydown.escape.window="closePoster()" role="dialog" aria-modal="true" aria-label="活动议程与海报"
        :aria-hidden="posterOpen ? 'false' : 'true'">
     <div class="dn-drawer-mask" @click="closePoster()"></div>
     <aside class="dn-drawer-panel">
@@ -499,6 +499,39 @@
     f.setAttribute("title", "第四届 DSG 金融领袖峰会");
     f.src = "activity-fin.html";  /* 不传 ?id=，让母版走内嵌默认活动，否则它会 replace 到 events.html */
     document.body.appendChild(f);
+  })();
+  </script>
+
+  <!-- 2026-12-18：只对当前金融峰会链接的 iframe 页面收缩左右版心。
+       参照本地 DSG Website Upgrade 活动页：最大 1760px、左右各 72px。 -->
+  <script>
+  (function () {
+    if (document.documentElement.getAttribute("data-view") !== "summit") return;
+    var CSS = "\n@media (min-width: 861px) {\n" +
+      "  .site-header{width:min(1760px,calc(100% - 144px))!important;max-width:1760px!important;margin-left:auto!important;margin-right:auto!important}\n" +
+      "  .nav{width:100%!important;max-width:none!important;padding-left:72px!important;padding-right:72px!important}\n" +
+      "  .footer{width:min(1760px,calc(100% - 144px))!important;max-width:1760px!important;margin-left:auto!important;margin-right:auto!important;padding-left:72px!important;padding-right:72px!important}\n" +
+      "  .footer-inner{width:100%!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important}\n" +
+      "}\n";
+    function inject(doc) {
+      try {
+        if (!doc || !doc.head || !doc.createElement || doc.getElementById("dsg-fin-layout-lock")) return;
+        var s = doc.createElement("style");
+        s.id = "dsg-fin-layout-lock";
+        s.textContent = CSS;
+        doc.head.appendChild(s);
+      } catch (e) {}
+    }
+    var f = document.getElementById("finFrame");
+    if (!f) return;
+    var timer = setInterval(function () {
+      try {
+        var doc = f.contentDocument;
+        if (doc && doc.head && doc.body) { inject(doc); clearInterval(timer); }
+      } catch (e) {}
+    }, 100);
+    f.addEventListener("load", function () { inject(f.contentDocument); clearInterval(timer); });
+    setTimeout(function () { clearInterval(timer); }, 15000);
   })();
   </script>
 </body>
