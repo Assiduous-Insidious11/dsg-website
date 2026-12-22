@@ -1425,9 +1425,8 @@ textarea { min-height: 112px; resize: vertical; }
   .nav-item { flex-wrap: wrap; }
   .nav-item > a { height: auto; padding: 8px 0px; }
   .nav-item::after { display: none; }
-  .nav-item.dropdown-open { flex: 0 0 100%; }
-  .nav-item.dropdown-open > .dropdown { display: block; position: static; flex: 0 0 100%; width: 100%; min-width: 0px; margin: 4px 0px 10px; padding: 4px 0px; opacity: 1; visibility: visible; border: 1px solid var(--line); box-shadow: none; white-space: normal; }
-  .nav-item.dropdown-open > .dropdown a { padding: 10px 14px; }
+  .nav-item:hover .dropdown, .nav-item:focus-within .dropdown { display: block; position: static; flex: 0 0 100%; width: 100%; min-width: 0px; margin: 4px 0px 10px; padding: 4px 0px; opacity: 1; visibility: visible; border: 1px solid var(--line); box-shadow: none; white-space: normal; }
+  .nav-item:hover .dropdown a, .nav-item:focus-within .dropdown a { padding: 10px 14px; }
 }
 @media (max-width: 920px) {
   .nav-cta { display: inline-flex; margin-left: auto; min-height: 36px; padding: 0px 12px; font-size: 12px; }

@@ -1281,13 +1281,12 @@ textarea { min-height: 112px; resize: vertical; }
   .surface-dark > .container { padding: 0 28px; }
 }
 
-/* 681–920px：无汉堡按钮，点「活动」展开二级菜单，避免子项被横滑裁掉 */
+/* 681–920px：与电脑端一致，悬停展开二级菜单，不依赖点击 */
 @media (min-width: 681px) and (max-width: 920px) {
   .nav-item { flex-wrap: wrap; }
   .nav-item > a { height: auto; padding: 8px 0; }
   .nav-item::after { display: none; }
-  .nav-item.dropdown-open { flex: 0 0 100%; }
-  .nav-item.dropdown-open > .dropdown {
+  .nav-item:hover .dropdown, .nav-item:focus-within .dropdown {
     display: block;
     position: static;
     flex: 0 0 100%;
@@ -1301,7 +1300,7 @@ textarea { min-height: 112px; resize: vertical; }
     box-shadow: none;
     white-space: normal;
   }
-  .nav-item.dropdown-open > .dropdown a { padding: 10px 14px; }
+  .nav-item:hover .dropdown a, .nav-item:focus-within .dropdown a { padding: 10px 14px; }
 }
 
 @media (max-width: 620px) {
