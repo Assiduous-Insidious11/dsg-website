@@ -33,13 +33,13 @@
     {
       "id": "events",
       "label": "活动",
-      "href": "events.html",
+      "href": "#",
       "visible": true,
       "children": [
         {
-          "id": "events-calendar",
-          "label": "活动日历",
-          "href": "events.html#calendar",
+          "id": "events-center",
+          "label": "活动中心",
+          "href": "events.html",
           "visible": true
         },
         {
@@ -58,6 +58,12 @@
           "id": "events-elite-talks",
           "label": "精英六人谈",
           "href": "events-elite-talks.html",
+          "visible": true
+        },
+        {
+          "id": "partners",
+          "label": "合作伙伴",
+          "href": "partners.html",
           "visible": true
         }
       ]

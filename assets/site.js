@@ -1963,6 +1963,22 @@
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       return;
     }
+    // 「活动」下拉触发器：电脑端悬停展开、点击不跳转；手机端点击展开二级菜单
+    var ddLink = e.target.closest ? e.target.closest(".nav-item > a") : null;
+    if (ddLink && ddLink.getAttribute("href") === "#") {
+      e.preventDefault();
+      var ddItem = ddLink.closest(".nav-item");
+      if (ddItem && window.matchMedia && window.matchMedia("(min-width: 681px) and (max-width: 920px)").matches) {
+        var wasOpen = ddItem.classList.contains("dropdown-open");
+        Array.prototype.forEach.call(document.querySelectorAll(".nav-item.dropdown-open"), function (n) { n.classList.remove("dropdown-open"); });
+        if (!wasOpen) ddItem.classList.add("dropdown-open");
+      }
+    }
+    if (e.target.closest && e.target.closest(".dropdown a")) {
+      Array.prototype.forEach.call(document.querySelectorAll(".nav-item.dropdown-open"), function (n) { n.classList.remove("dropdown-open"); });
+    } else if (!e.target.closest || !e.target.closest(".nav-item")) {
+      Array.prototype.forEach.call(document.querySelectorAll(".nav-item.dropdown-open"), function (n) { n.classList.remove("dropdown-open"); });
+    }
     if (!header.classList.contains("nav-open")) return;
     // 点了抽屉里的链接就收起
     if (e.target.closest && e.target.closest(".nav-links a")) { close(header, header.querySelector(".nav-burger")); return; }

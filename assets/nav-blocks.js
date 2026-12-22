@@ -88,7 +88,8 @@
       if (link) {
         link.textContent = item.label || "";
         link.setAttribute("href", item.href || "index.html");
-        link.classList.toggle("active", plain(item.href) === file);
+        var childHit = (item.children || []).some(function (c) { return c && plain(c.href) === file; });
+        link.classList.toggle("active", plain(item.href) === file || (plain(item.href) === "#" && childHit));
       }
 
       var dd = node.classList && node.classList.contains("nav-item") ? node.querySelector(".dropdown") : null;
@@ -253,6 +254,11 @@
       try { if (res[1]) applyBlocks(res[1]); } catch (e) { /* 静默 */ }
     });
   }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(".nav-item > a");
+    if (a && a.getAttribute("href") === "#") e.preventDefault();
+  });
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
