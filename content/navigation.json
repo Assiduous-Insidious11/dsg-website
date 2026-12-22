@@ -1,1 +1,93 @@
-ewogICJfY29tbWVudCI6ICLliY3lj7Dpobbpg6jlr7zoiKrnmoTllK/kuIDmlbDmja7mupDjgILlkI7lj7DjgIzlr7zoiKroj5zljZXjgI3mqKHlnZfor7vlhpnov5nku73mlofku7bvvJvliY3lj7AgYXNzZXRzL25hdi1ibG9ja3MuanMg5Zyo6L+Q6KGM5pe25oyJ5a6D5pS55YaZ5a+86Iiq77yM5pyq5Y+R5biD5pS55Yqo5LiN5b2x5ZON6K6/5a6i44CCbmF2U3R5bGU9dGV4dCDkuLrlvZPliY3nur/kuIrnmoTmloflrZfoj5zljZXvvIxidXR0b24g5Li65oyJ6ZKu5byP6I+c5Y2V44CC5a+86Iiq5a2X5L2T5LiO5a2X5Y+35YaZ5q275ZyoIENTU++8jOWQjuWPsOWPque7meaWh+Wtl++8jOS4jee7meWtl+WPt+OAgiIsCiAgInVwZGF0ZWRBdCI6ICIyMDI2LTExLTI1IiwKICAibmF2U3R5bGUiOiAidGV4dCIsCiAgIm5hdlN0eWxlT3B0aW9ucyI6IFsKICAgIHsKICAgICAgInZhbHVlIjogInRleHQiLAogICAgICAibGFiZWwiOiAi5paH5a2X6I+c5Y2V77yI5b2T5YmN57q/5LiK77yJIgogICAgfSwKICAgIHsKICAgICAgInZhbHVlIjogImJ1dHRvbiIsCiAgICAgICJsYWJlbCI6ICLmjInpkq7lvI/oj5zljZUiCiAgICB9CiAgXSwKICAic2hvd0xhbmdTd2l0Y2giOiBmYWxzZSwKICAibGFuZ1N3aXRjaCI6IHsKICAgICJsYWJlbCI6ICJFTiIsCiAgICAiaHJlZiI6ICJpbmRleC1lbi5odG1sIgogIH0sCiAgImN0YSI6IHsKICAgICJsYWJlbCI6ICLpooTnuqblkqjor6IiLAogICAgImhyZWYiOiAiY29udGFjdC5odG1sIiwKICAgICJ2aXNpYmxlIjogdHJ1ZQogIH0sCiAgIml0ZW1zIjogWwogICAgewogICAgICAiaWQiOiAiaG9tZSIsCiAgICAgICJsYWJlbCI6ICLpppbpobUiLAogICAgICAiaHJlZiI6ICJpbmRleC5odG1sIiwKICAgICAgInZpc2libGUiOiB0cnVlLAogICAgICAiY2hpbGRyZW4iOiBbXQogICAgfSwKICAgIHsKICAgICAgImlkIjogImV2ZW50cyIsCiAgICAgICJsYWJlbCI6ICLmtLvliqgiLAogICAgICAiaHJlZiI6ICIjIiwKICAgICAgInZpc2libGUiOiB0cnVlLAogICAgICAiY2hpbGRyZW4iOiBbCiAgICAgICAgewogICAgICAgICAgImlkIjogImV2ZW50cy1jZW50ZXIiLAogICAgICAgICAgImxhYmVsIjogIua0u+WKqOS4reW/gyIsCiAgICAgICAgICAiaHJlZiI6ICJldmVudHMuaHRtbCIsCiAgICAgICAgICAidmlzaWJsZSI6IHRydWUKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJldmVudHMtc3VtbWl0cyIsCiAgICAgICAgICAibGFiZWwiOiAi5bm05bqm5bOw5LyaIiwKICAgICAgICAgICJocmVmIjogImV2ZW50cy1zdW1taXRzLmh0bWwiLAogICAgICAgICAgInZpc2libGUiOiB0cnVlCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAiZXZlbnRzLWNpdHkiLAogICAgICAgICAgImxhYmVsIjogIuWfjuW4guaymem+mSIsCiAgICAgICAgICAiaHJlZiI6ICJldmVudHMtY2l0eS5odG1sIiwKICAgICAgICAgICJ2aXNpYmxlIjogdHJ1ZQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogImV2ZW50cy1lbGl0ZS10YWxrcyIsCiAgICAgICAgICAibGFiZWwiOiAi57K+6Iux5YWt5Lq66LCIIiwKICAgICAgICAgICJocmVmIjogImV2ZW50cy1lbGl0ZS10YWxrcy5odG1sIiwKICAgICAgICAgICJ2aXNpYmxlIjogdHJ1ZQogICAgICAgIH0gICAgICBdCiAgICB9LAogICAgewogICAgICAiaWQiOiAic3VwcGx5LWNoYWluLWFpIiwKICAgICAgImxhYmVsIjogIuS+m+W6lOmTvkFJ5Yib5paw5LiT5Yy6IiwKICAgICAgImhyZWYiOiAic3VwcGx5LWNoYWluLWFpLmh0bWwiLAogICAgICAidmlzaWJsZSI6IHRydWUsCiAgICAgICJjaGlsZHJlbiI6IFtdCiAgICB9LAogICAgewogICAgICAiaWQiOiAiaW5zaWdodHMiLAogICAgICAibGFiZWwiOiAi6KGM5Lia5rSe5a+fIiwKICAgICAgImhyZWYiOiAiaW5zaWdodHMuaHRtbCIsCiAgICAgICJ2aXNpYmxlIjogdHJ1ZSwKICAgICAgImNoaWxkcmVuIjogW10KICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJhYm91dCIsCiAgICAgICJsYWJlbCI6ICLlhbPkuo4gRFNHIiwKICAgICAgImhyZWYiOiAiYWJvdXQuaHRtbCIsCiAgICAgICJ2aXNpYmxlIjogdHJ1ZSwKICAgICAgImNoaWxkcmVuIjogW10KICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJjb250YWN0IiwKICAgICAgImxhYmVsIjogIuiBlOezu+aIkeS7rCIsCiAgICAgICJocmVmIjogImNvbnRhY3QuaHRtbCIsCiAgICAgICJ2aXNpYmxlIjogdHJ1ZSwKICAgICAgImNoaWxkcmVuIjogW10KICAgIH0KICBdCn0K
+{
+  "_comment": "前台顶部导航的唯一数据源。后台「导航菜单」模块读写这份文件；前台 assets/nav-blocks.js 在运行时按它改写导航，未发布改动不影响访客。navStyle=text 为当前线上的文字菜单，button 为按钮式菜单。导航字体与字号写死在 CSS，后台只给文字，不给字号。",
+  "updatedAt": "2026-11-25",
+  "navStyle": "text",
+  "navStyleOptions": [
+    {
+      "value": "text",
+      "label": "文字菜单（当前线上）"
+    },
+    {
+      "value": "button",
+      "label": "按钮式菜单"
+    }
+  ],
+  "showLangSwitch": false,
+  "langSwitch": {
+    "label": "EN",
+    "href": "index-en.html"
+  },
+  "cta": {
+    "label": "预约咨询",
+    "href": "contact.html",
+    "visible": true
+  },
+  "items": [
+    {
+      "id": "home",
+      "label": "首页",
+      "href": "index.html",
+      "visible": true,
+      "children": []
+    },
+    {
+      "id": "events",
+      "label": "活动",
+      "href": "#",
+      "visible": true,
+      "children": [
+        {
+          "id": "events-center",
+          "label": "活动中心",
+          "href": "events.html",
+          "visible": true
+        },
+        {
+          "id": "events-summits",
+          "label": "年度峰会",
+          "href": "events-summits.html",
+          "visible": true
+        },
+        {
+          "id": "events-city",
+          "label": "城市沙龙",
+          "href": "events-city.html",
+          "visible": true
+        },
+        {
+          "id": "events-elite-talks",
+          "label": "精英六人谈",
+          "href": "events-elite-talks.html",
+          "visible": true
+        }      ]
+    },
+    {
+      "id": "supply-chain-ai",
+      "label": "供应链AI创新专区",
+      "href": "supply-chain-ai.html",
+      "visible": true,
+      "children": []
+    },
+    {
+      "id": "insights",
+      "label": "行业洞察",
+      "href": "insights.html",
+      "visible": true,
+      "children": []
+    },
+    {
+      "id": "about",
+      "label": "关于 DSG",
+      "href": "about.html",
+      "visible": true,
+      "children": []
+    },
+    {
+      "id": "contact",
+      "label": "联系我们",
+      "href": "contact.html",
+      "visible": true,
+      "children": []
+    }
+  ]
+}
