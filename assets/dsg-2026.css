@@ -3320,7 +3320,15 @@ html[lang="en"] .program-hero p {
    依据 11-25 评审会：真实会议照片、图不能太大、焦点应落在数字上、
    标题去标点、数字逐条跳上来并涨数。旧 .ev-banner 保留未删（已无引用）。
    ============================================================ */
-.evh{position:relative;background:#0d182d;color:#fff;overflow:hidden}
+.evh{
+  position:relative;
+  /* 2026-12-18：首屏底板与首页 .hero、下方 .section 用同一条外框规则。
+     之前这里没设宽度，深色底板通栏；内容虽然居中，整块仍比首页版心宽一圈。
+     现在底板本身也收进版心并居中，内容宽度仍由内层 .container 决定。 */
+  width:min(var(--site-max),calc(100% - (var(--site-pad) * 2)));
+  margin:0 auto;
+  background:#0d182d;color:#fff;overflow:hidden;
+}
 .evh .container{
   display:block;
   padding-top:clamp(40px,4.4vw,70px);
@@ -3417,25 +3425,23 @@ html[lang="en"] .program-hero p {
 }
 
 /* ============================================================
-   2026-11-30 活动页左右边界对齐（改的是首屏，不是日历区）
+   2026-11-30 活动页左右边界对齐；2026-12-18 补上首屏外框
 
-   量出来的事实：全站正文左边缘在 136（导航 logo、首页/洞察页标题都在 136），
-   因为 .section 先按 min(--site-max, 100%-144px) 收一次、内部 .container
-   再补 64px 内边距；而首屏 .evh 直接挂在 .container 上，只收了一次，
-   左边缘落在 100 —— 比全站多出 36px，右边缘同样多出 36px。
-   所以首屏比下面「活动日历」宽出去一圈，两块的左右两条线都对不上。
+   首页 .hero 与每个 .section 都先按 min(--site-max, 100%-2×--site-pad)
+   收成居中的版心（1920 下 1760，左右各留 80；1440 下 1296，左右各留 72），
+   再由内层 .container 的 --page-w 与 gutter 排正文。
+   活动页下方日历已走这套规则；首屏 .evh 原来是通栏，只收内层，漏了外框，
+   所以深色底板从视口最左铺到最右，没有首页那样的两侧纸色留白。
 
-   做法：给首屏的 .container 补上 .section 那层宽度约束，
-   内容回到 136–1304，与导航、与下面的标题/筛选/日历卡片、与全站其他页同线。
-   只影响 .evh 这一块，不动 .container / .section 全局规则。
+   做法：.evh 本身采用与首页 .hero / .section 相同的外框规则。
+   内层 .container 不能再按“父级的 100% - 144px”二次收窄，
+   只保留自己的 --page-w（大屏 1368 居中）并允许贴合父级宽度；
+   正文仍与导航、日历、页脚同线（1920 下 340–1580，1440 下 136–1304）。
+   只影响 .evh，不动首页 .hero、.section、导航、页脚及旧的 .ev-banner。
    ============================================================ */
-.evh > .container,
+.evh > .container { max-width:100%; }
 .ev-banner > .container{
-  /* 只加最大宽度，不改 width（仍是 .container 的 --page-w + 64px 内边距）：
-     窄屏时 1296 把内容压到 136–1304，与 .section 一致；
-     大屏时 --page-w 只有 1368，max-width 不再生效，内容 340–1580，也与 .section 一致。
-     英文版 events-en.html 还在用旧的 .ev-banner 首屏，同一条规则一并加上，
-     免得两边首屏和下面的活动日历错开不同的距离。 */
+  /* 英文版 events-en.html 仍用旧的 .ev-banner 通栏首屏，原约束保留。 */
   max-width: min(var(--site-max), calc(100% - (var(--site-pad) * 2)));
 }
 
