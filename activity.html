@@ -1194,8 +1194,8 @@ img { display: block; max-width: 100%; }
 .nav-links a:hover, .nav-links a.active { color: var(--ink); }
 .nav-links a:hover, .nav-links a.active { text-decoration-line: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .nav-links a.active { font-weight: 900; color: rgb(12, 15, 17); }
-.nav-item { position: relative; display: flex; align-items: center; align-self: stretch; }
-.nav-item > a { display: inline-flex; align-items: center; height: 100%; padding: 0; }
+.nav-item { position: relative; display: flex; align-items: center; align-self: stretch; flex-shrink: 0; white-space: nowrap; }
+.nav-item > a { display: inline-flex; align-items: center; height: 100%; padding: 0; white-space: nowrap; }
 .nav-item > a::after { display: inline-block; content: ""; width: 6px; height: 6px; margin: -3px 0 0 7px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); transition: transform .2s ease; }
 .nav-item:hover > a::after, .nav-item:focus-within > a::after { transform: rotate(225deg) translate(-2px, -2px); }
 .nav-item::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; }

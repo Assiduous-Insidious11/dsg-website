@@ -81,8 +81,8 @@ button, input, textarea, select { font: inherit; }
   font-weight: 900;
   color: #0c0f11;
 }
-.nav-item { position: relative; display: flex; align-items: center; align-self: stretch; }
-.nav-item > a { display: inline-flex; align-items: center; height: 100%; padding: 0; }
+.nav-item { position: relative; display: flex; align-items: center; align-self: stretch; flex-shrink: 0; white-space: nowrap; }
+.nav-item > a { display: inline-flex; align-items: center; height: 100%; padding: 0; white-space: nowrap; }
 .nav-item > a::after {
   display: inline-block;
   content: "";
