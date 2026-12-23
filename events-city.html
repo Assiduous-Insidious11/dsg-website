@@ -9,7 +9,7 @@
   <script src="assets/prototype-site.js?v=20260601-history3"></script>
 </head>
 <body x-data="dsgApp('city')">
-  <header class="site-header"><nav class="nav"><a class="brand" href="index.html"><img src="assets/logo_full.png" alt="DSG"></a><div class="nav-links"><a href="index.html">首页</a><div class="nav-item"><a class="active" href="events.html">活动</a><div class="dropdown"><a href="events-summits.html">年度峰会</a><a href="events-city.html">城市会议</a><a href="events-elite-talks.html">精英六人谈</a></div></div><a href="supply-chain-ai.html">供应链AI创新专区</a><a href="insights.html">行业洞察</a><a href="about.html">关于 DSG</a><a href="contact.html">联系我们</a></div><a class="nav-cta" href="contact.html">预约咨询</a><a class="lang-toggle" href="events-city-en.html">EN</a></nav></header>
+  <header class="site-header"><nav class="nav"><a class="brand" href="index.html"><img src="assets/logo_full.png" alt="DSG"></a><div class="nav-links"><a href="index.html">首页</a><div class="nav-item"><a class="active" href="#">活动</a><div class="dropdown"><a href="events.html">活动中心</a><a href="events-summits.html">年度峰会</a><a href="events-city.html">城市会议</a><a href="events-elite-talks.html">精英六人谈</a></div></div><a href="supply-chain-ai.html">供应链AI创新专区</a><a href="insights.html">行业洞察</a><a href="about.html">关于 DSG</a><a href="contact.html">联系我们</a></div><a class="nav-cta" href="contact.html">预约咨询</a><a class="lang-toggle" href="events-city-en.html">EN</a></nav></header>
 
   <main>
     <section class="program-hero">
@@ -21,6 +21,7 @@
           <div class="program-stats">
             <article><strong>100+</strong><span>城市会议活动目标</span></article>
             <article><strong>50人</strong><span>典型城市沙龙规模</span></article>
+            <article><strong>10条</strong><span>已整理城市案例</span></article>
           </div>
         </div>
         <div class="program-visual"><img src="assets/module-city-v2.png" alt="城市会议现场"></div>
@@ -58,6 +59,22 @@
       </div>
     </section>
 
+    <section class="section compact">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">Cases</span><h2>城市沙龙历史案例</h2></div><p>从飞书案例库整理出的城市站和主题沙龙，后续可以逐条补充照片、会后报告和嘉宾观点。</p></div>
+        <div class="case-mini-grid">
+          <template x-for="item in recentCasesByCategory('城市沙龙', 6)" :key="item.id">
+            <article class="case-mini">
+              <div class="meta" x-text="item.dateText + ' · ' + item.city + ' · ' + item.format"></div>
+              <h3 x-text="item.title"></h3>
+              <p x-text="item.topic"></p>
+              <div class="tag-row"><span class="tag" x-text="item.audience"></span></div>
+              <ul><template x-for="point in item.highlights.slice(0, 2)"><li x-text="point"></li></template></ul>
+            </article>
+          </template>
+        </div>
+      </div>
+    </section>
 
     <section class="section surface-white compact">
       <div class="container">

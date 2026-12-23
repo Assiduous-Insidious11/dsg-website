@@ -9,7 +9,7 @@
   <script src="assets/prototype-site.js?v=20260601-history3"></script>
 </head>
 <body x-data="dsgApp('elite')">
-  <header class="site-header"><nav class="nav"><a class="brand" href="index.html"><img src="assets/logo_full.png" alt="DSG"></a><div class="nav-links"><a href="index.html">首页</a><div class="nav-item"><a class="active" href="events.html">活动</a><div class="dropdown"><a href="events-summits.html">年度峰会</a><a href="events-city.html">城市会议</a><a href="events-elite-talks.html">精英六人谈</a></div></div><a href="supply-chain-ai.html">供应链AI创新专区</a><a href="insights.html">行业洞察</a><a href="about.html">关于 DSG</a><a href="contact.html">联系我们</a></div><a class="nav-cta" href="contact.html">预约咨询</a><a class="lang-toggle" href="events-elite-talks-en.html">EN</a></nav></header>
+  <header class="site-header"><nav class="nav"><a class="brand" href="index.html"><img src="assets/logo_full.png" alt="DSG"></a><div class="nav-links"><a href="index.html">首页</a><div class="nav-item"><a class="active" href="#">活动</a><div class="dropdown"><a href="events.html">活动中心</a><a href="events-summits.html">年度峰会</a><a href="events-city.html">城市会议</a><a href="events-elite-talks.html">精英六人谈</a></div></div><a href="supply-chain-ai.html">供应链AI创新专区</a><a href="insights.html">行业洞察</a><a href="about.html">关于 DSG</a><a href="contact.html">联系我们</a></div><a class="nav-cta" href="contact.html">预约咨询</a><a class="lang-toggle" href="events-elite-talks-en.html">EN</a></nav></header>
 
   <main>
     <section class="program-hero">
@@ -21,6 +21,7 @@
           <div class="program-stats">
             <article><strong>6-15人</strong><span>小范围闭门交流</span></article>
             <article><strong>每周四</strong><span>常规排班节奏</span></article>
+            <article><strong>4条</strong><span>已整理闭门案例</span></article>
           </div>
         </div>
         <div class="program-visual"><img src="assets/module-elite-v2.png" alt="精英六人谈闭门现场"></div>
@@ -64,7 +65,40 @@
       </div>
     </section>
 
+    <section class="section compact">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">Closed-door Cases</span><h2>闭门会历史案例</h2></div><p>这些案例来自飞书案例库，保留主题、参会对象、讨论问题和典型参会方，适合后续沉淀为洞察文章。</p></div>
+        <div class="case-mini-grid">
+          <template x-for="item in recentCasesByCategory('精英六人谈', 6)" :key="item.id">
+            <article class="case-mini">
+              <div class="meta" x-text="item.dateText + ' · ' + item.city + ' · ' + item.format"></div>
+              <h3 x-text="item.title"></h3>
+              <p x-text="item.topic"></p>
+              <ul><template x-for="point in item.highlights"><li x-text="point"></li></template></ul>
+            </article>
+          </template>
+        </div>
+      </div>
+    </section>
 
+    <section class="section surface-white compact">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">Enterprise Visit</span><h2>走进企业系列</h2></div><p>走访沙龙与精英六人谈逻辑相近，适合组织行业 CIO 到真实企业场景中交流。</p></div>
+        <div class="showcase-grid">
+          <template x-for="item in visitCases" :key="item.id">
+            <article class="showcase-card">
+              <img src="assets/module-elite-v2.png" :alt="item.title">
+              <div class="showcase-body">
+                <div class="meta" x-text="item.dateText + ' · ' + item.city + ' · ' + item.format"></div>
+                <h3 x-text="item.title"></h3>
+                <p x-text="item.topic"></p>
+                <div class="tag-row"><span class="tag" x-text="item.audience"></span></div>
+              </div>
+            </article>
+          </template>
+        </div>
+      </div>
+    </section>
 
     <section class="section compact">
       <div class="container">

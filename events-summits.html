@@ -9,7 +9,7 @@
   <script src="assets/prototype-site.js?v=20260601-history3"></script>
 </head>
 <body x-data="dsgApp('summits')">
-  <header class="site-header"><nav class="nav"><a class="brand" href="index.html"><img src="assets/logo_full.png" alt="DSG"></a><div class="nav-links"><a href="index.html">首页</a><div class="nav-item"><a class="active" href="events.html">活动</a><div class="dropdown"><a href="events-summits.html">年度峰会</a><a href="events-city.html">城市会议</a><a href="events-elite-talks.html">精英六人谈</a></div></div><a href="supply-chain-ai.html">供应链AI创新专区</a><a href="insights.html">行业洞察</a><a href="about.html">关于 DSG</a><a href="contact.html">联系我们</a></div><a class="nav-cta" href="contact.html">预约咨询</a><a class="lang-toggle" href="events-summits-en.html">EN</a></nav></header>
+  <header class="site-header"><nav class="nav"><a class="brand" href="index.html"><img src="assets/logo_full.png" alt="DSG"></a><div class="nav-links"><a href="index.html">首页</a><div class="nav-item"><a class="active" href="#">活动</a><div class="dropdown"><a href="events.html">活动中心</a><a href="events-summits.html">年度峰会</a><a href="events-city.html">城市会议</a><a href="events-elite-talks.html">精英六人谈</a></div></div><a href="supply-chain-ai.html">供应链AI创新专区</a><a href="insights.html">行业洞察</a><a href="about.html">关于 DSG</a><a href="contact.html">联系我们</a></div><a class="nav-cta" href="contact.html">预约咨询</a><a class="lang-toggle" href="events-summits-en.html">EN</a></nav></header>
 
   <main>
     <section class="program-hero">
@@ -47,7 +47,7 @@
 
     <section class="section surface-white compact">
       <div class="container">
-        <div class="section-head"><div><span class="eyebrow">Upcoming</span><h2>未开始的年度峰会</h2></div><p>只展示接下来可以报名或招商的峰会。</p></div>
+        <div class="section-head"><div><span class="eyebrow">Upcoming</span><h2>未开始的年度峰会</h2></div><p>只展示接下来可以报名或招商的峰会，已执行活动进入下方往期案例。</p></div>
         <div class="showcase-grid">
           <template x-for="event in upcomingEventsByType('summit')" :key="event.id">
             <article class="showcase-card">
@@ -65,6 +65,25 @@
       </div>
     </section>
 
+    <section class="section compact">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">Archive</span><h2>往期峰会与资料沉淀</h2></div><p>保留近三年的大会入口，后续可以绑定会后报告、嘉宾视频、现场照片和下载资料。</p></div>
+        <div class="showcase-grid">
+          <template x-for="item in recentCasesByCategory('峰会', 4)" :key="item.id">
+            <article class="showcase-card">
+              <img :src="item.title.includes('金融') || item.title.includes('科产融') ? 'assets/2024FDS.jpg' : 'assets/2024SIE.jpg'" :alt="item.title">
+              <div class="showcase-body">
+                <div class="meta" x-text="item.dateText + ' · ' + item.city + ' · ' + item.format"></div>
+                <h3 x-text="item.title"></h3>
+                <p x-text="item.topic"></p>
+                <div class="tag-row"><span class="tag">会后报告</span><span class="tag">现场照片</span><span class="tag">嘉宾观点</span></div>
+                <ul><template x-for="point in item.highlights"><li x-text="point"></li></template></ul>
+              </div>
+            </article>
+          </template>
+        </div>
+      </div>
+    </section>
 
     <section class="section surface-white compact">
       <div class="container">
