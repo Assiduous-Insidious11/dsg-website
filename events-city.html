@@ -21,7 +21,6 @@
           <div class="program-stats">
             <article><strong>100+</strong><span>城市会议活动目标</span></article>
             <article><strong>50人</strong><span>典型城市沙龙规模</span></article>
-            <article><strong>10条</strong><span>已整理城市案例</span></article>
           </div>
         </div>
         <div class="program-visual"><img src="assets/module-city-v2.png" alt="城市会议现场"></div>
@@ -59,22 +58,6 @@
       </div>
     </section>
 
-    <section class="section compact">
-      <div class="container">
-        <div class="section-head"><div><span class="eyebrow">Cases</span><h2>城市沙龙历史案例</h2></div><p>从飞书案例库整理出的城市站和主题沙龙，后续可以逐条补充照片、会后报告和嘉宾观点。</p></div>
-        <div class="case-mini-grid">
-          <template x-for="item in recentCasesByCategory('城市沙龙', 6)" :key="item.id">
-            <article class="case-mini">
-              <div class="meta" x-text="item.dateText + ' · ' + item.city + ' · ' + item.format"></div>
-              <h3 x-text="item.title"></h3>
-              <p x-text="item.topic"></p>
-              <div class="tag-row"><span class="tag" x-text="item.audience"></span></div>
-              <ul><template x-for="point in item.highlights.slice(0, 2)"><li x-text="point"></li></template></ul>
-            </article>
-          </template>
-        </div>
-      </div>
-    </section>
 
     <section class="section surface-white compact">
       <div class="container">

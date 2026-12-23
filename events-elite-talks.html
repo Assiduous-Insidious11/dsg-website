@@ -21,7 +21,6 @@
           <div class="program-stats">
             <article><strong>6-15人</strong><span>小范围闭门交流</span></article>
             <article><strong>每周四</strong><span>常规排班节奏</span></article>
-            <article><strong>4条</strong><span>已整理闭门案例</span></article>
           </div>
         </div>
         <div class="program-visual"><img src="assets/module-elite-v2.png" alt="精英六人谈闭门现场"></div>
@@ -65,40 +64,7 @@
       </div>
     </section>
 
-    <section class="section compact">
-      <div class="container">
-        <div class="section-head"><div><span class="eyebrow">Closed-door Cases</span><h2>闭门会历史案例</h2></div><p>这些案例来自飞书案例库，保留主题、参会对象、讨论问题和典型参会方，适合后续沉淀为洞察文章。</p></div>
-        <div class="case-mini-grid">
-          <template x-for="item in recentCasesByCategory('精英六人谈', 6)" :key="item.id">
-            <article class="case-mini">
-              <div class="meta" x-text="item.dateText + ' · ' + item.city + ' · ' + item.format"></div>
-              <h3 x-text="item.title"></h3>
-              <p x-text="item.topic"></p>
-              <ul><template x-for="point in item.highlights"><li x-text="point"></li></template></ul>
-            </article>
-          </template>
-        </div>
-      </div>
-    </section>
 
-    <section class="section surface-white compact">
-      <div class="container">
-        <div class="section-head"><div><span class="eyebrow">Enterprise Visit</span><h2>走进企业系列</h2></div><p>走访沙龙与精英六人谈逻辑相近，适合组织行业 CIO 到真实企业场景中交流。</p></div>
-        <div class="showcase-grid">
-          <template x-for="item in visitCases" :key="item.id">
-            <article class="showcase-card">
-              <img src="assets/module-elite-v2.png" :alt="item.title">
-              <div class="showcase-body">
-                <div class="meta" x-text="item.dateText + ' · ' + item.city + ' · ' + item.format"></div>
-                <h3 x-text="item.title"></h3>
-                <p x-text="item.topic"></p>
-                <div class="tag-row"><span class="tag" x-text="item.audience"></span></div>
-              </div>
-            </article>
-          </template>
-        </div>
-      </div>
-    </section>
 
     <section class="section compact">
       <div class="container">
