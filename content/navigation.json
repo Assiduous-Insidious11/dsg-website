@@ -50,7 +50,7 @@
         },
         {
           "id": "events-city",
-          "label": "城市沙龙",
+          "label": "城市会议",
           "href": "events-city.html",
           "visible": true
         },
