@@ -94,7 +94,7 @@
              眉标按用户要求用 Event Calendar（英文眉标 + 中文标题的做法）。 -->
         <!-- 2026-12-03：标题 + 类型筛选一起吸顶（.ev-sticky），
              往下翻活动条目时不消失，随时能换筛选。导航本身不吸顶，所以 top 取 0。 -->
-        <div class="ev-sticky">
+        <div class="ev-sticky" style="position:static">
         <div class="section-head">
           <div>
             <span class="eyebrow">Event Calendar</span>
@@ -370,47 +370,6 @@
 <link rel="stylesheet" href="assets/local-carousel.css?v=74fd5e11c72d">
 <script defer src="assets/local-carousel.js?v=74fd5e11c72d"></script>
 <!-- ↑↑↑ 本机预览专用 ↑↑↑ -->
-<script>
-/* 活动日历头部吸顶（2026-12-03）：滚过原位后加 .is-stuck 压缩高度。
-   吸顶的 top 用导航实测高度写入 --nav-h-live——导航在 768 这种宽度会换行变高，
-   写死 73px 会留一条缝让内容从缝里透出来。 */
-(function () {
-  var bar = document.querySelector('.ev-sticky');
-  var nav = document.querySelector('.site-header');
-  if (!bar) return;
-  var sync = function () {
-    var h = nav ? Math.round(nav.getBoundingClientRect().height) : 73;
-    document.documentElement.style.setProperty('--nav-h-live', h + 'px');
-    bar.classList.toggle('is-stuck', bar.getBoundingClientRect().top <= h + 2);
-    /* 2026-12-10：吸顶退让（修「吸顶遮挡」）。
-       「全部活动」视图下月历就是最后一个区块，文档不够长：吸顶条一钉住，
-       月历卡片顶部连同「2026 年 8 月」那一行就被压在下面，滚到底也露不出来
-       （桌面实测最多少看 185px，手机 76px）。
-       判据是几何压盖：下方区块顶边低于「导航底 + 吸顶条高」，说明吸顶条开始吃内容了，
-       就让它退回文档流把屏幕让出来。退让只取消位移、不改文档流占位，所以不会跳。
-       用 2px / 6px 两个阈值做迟滞，边界上不会来回抖。 */
-    var guard = document.querySelector('.syscal');
-    if (!guard || !guard.offsetHeight) guard = document.querySelector('.cat-block');
-    if (guard && guard.offsetHeight) {
-      var limit = h + bar.offsetHeight;
-      var gTop = guard.getBoundingClientRect().top;
-      var parked = bar.classList.contains('is-parked');
-      if (parked ? gTop > limit + 6 : gTop < limit - 2) {
-        bar.classList.toggle('is-parked', !parked);
-      }
-    }
-  };
-  var raf = 0;
-  var onScroll = function () {
-    if (raf) return;
-    raf = requestAnimationFrame(function () { raf = 0; sync(); });
-  };
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll, { passive: true });
-  if ('ResizeObserver' in window && nav) new ResizeObserver(onScroll).observe(nav);
-  sync();
-})();
-</script>
 <script>
 /* 活动日历落点（2026-12-03）：从详情页「查看同类活动」进来带 #calendar，
    要直接停在「活动日历」这一块，不是首屏。
