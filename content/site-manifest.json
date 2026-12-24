@@ -1,6 +1,6 @@
 {
   "_comment": "由 tools/check_site.py 自动生成：记录每个前台页面的真实文件名、站内入链数与能否从首页走到。后台据此显示状态，不再手写页面清单。",
-  "generatedAt": "2026-12-24 17:55",
+  "generatedAt": "2026-12-24 21:42",
   "counts": {
     "zh": 22,
     "en": 13
@@ -270,11 +270,11 @@
   "deadlinks": [
     {
       "from": "activity.bak-1210-1020.html",
-      "to": "session.html"
+      "to": "events-calendar.html"
     },
     {
       "from": "activity.bak-1210-1020.html",
-      "to": "events-calendar.html"
+      "to": "session.html"
     }
   ]
 }

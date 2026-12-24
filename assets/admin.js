@@ -863,13 +863,32 @@ function dsgAdmin() {
         this.publish.busy = false;
       }
     },
-    async publishLocal(payload) {
-      const res = await fetch("/api/publish", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const d = await res.json().catch(() => ({}));
+    async publishLocal(payload, attempt = 0) {
+      // 2026-12-24：本机后台服务被安全软件打断时会自己重启（几秒）。出现下面两种情况说明它正在重启：
+      //   · 请求直接断掉（fetch 抛错，进程刚好退出）
+      //   · 返回 restarting 标记
+      // 等新进程起来后自动重发这同一份发布内容，最多重发 2 次，用户不用再点一次。
+      let d = {};
+      try {
+        const res = await fetch("/api/publish", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        d = await res.json().catch(() => ({}));
+      } catch (err) {
+        if (attempt < 2) {
+          this.saveState = "后台服务正在自动重启，约 10 秒后自动重发，不用你操作…";
+          await new Promise((r) => setTimeout(r, 10000));
+          return await this.publishLocal(payload, attempt + 1);
+        }
+        throw err;
+      }
+      if (!d.ok && d.restarting && attempt < 2) {
+        this.saveState = "后台服务正在自动重启，约 10 秒后自动重发，不用你操作…";
+        await new Promise((r) => setTimeout(r, 10000));
+        return await this.publishLocal(payload, attempt + 1);
+      }
       if (!d.ok) {
         this.saveState = "发布失败：" + (d.error || "服务返回异常") + (d.tail ? " / " + d.tail.join(" ") : "");
         this.publish.error = (d.error || "本机发布服务返回异常") + (d.tail ? "：" + d.tail.join(" ") : "");
