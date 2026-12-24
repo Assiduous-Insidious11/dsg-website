@@ -11,7 +11,7 @@
   "use strict";
 
   // 缓存版本号：内容更新时同步修改，用于绕过浏览器与 CDN 缓存
-  var CONTENT_VERSION = "74fd5e11c72d";
+  var CONTENT_VERSION = "5a9e43e68945";
 
   var CONTENT_FILES = {
     events: "events",
@@ -1965,9 +1965,9 @@
     }
     // 「活动」下拉触发器：悬停展开菜单，点击不跳转且不产生点击动作
     var ddLink = e.target.closest ? e.target.closest(".nav-item > a") : null;
-    if (ddLink && ddLink.getAttribute("href") === "#") e.preventDefault();
+    if (ddLink && ddLink.getAttribute("href") === "#") { e.preventDefault(); return; }
     if (!header.classList.contains("nav-open")) return;
-    // 点了抽屉里的链接就收起
+    // 点了抽屉里的链接就收起（「活动」触发器无点击动作，抽屉保持展开）
     if (e.target.closest && e.target.closest(".nav-links a")) { close(header, header.querySelector(".nav-burger")); return; }
     // 点外面也收起
     if (!e.target.closest(".nav")) close(header, header.querySelector(".nav-burger"));

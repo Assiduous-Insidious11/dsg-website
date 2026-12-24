@@ -33,13 +33,13 @@
     {
       "id": "events",
       "label": "活动",
-      "href": "#",
+      "href": "events.html",
       "visible": true,
       "children": [
         {
-          "id": "events-center",
-          "label": "活动中心",
-          "href": "events.html",
+          "id": "events-calendar",
+          "label": "活动日历",
+          "href": "events.html#calendar",
           "visible": true
         },
         {
@@ -50,7 +50,7 @@
         },
         {
           "id": "events-city",
-          "label": "城市会议",
+          "label": "城市沙龙",
           "href": "events-city.html",
           "visible": true
         },
@@ -59,7 +59,8 @@
           "label": "精英六人谈",
           "href": "events-elite-talks.html",
           "visible": true
-        }      ]
+        }
+      ]
     },
     {
       "id": "supply-chain-ai",

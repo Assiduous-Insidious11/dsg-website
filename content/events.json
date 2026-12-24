@@ -1,5 +1,102 @@
 [
   {
+    "id": "EVT-2026-7496",
+    "urlName": "evt-2026-7496",
+    "type": "city",
+    "typeLabel": "城市沙龙",
+    "category": "city",
+    "categoryLabel": "城市沙龙",
+    "eyebrow": "城市沙龙",
+    "title": "新会议活动",
+    "date": "2026-12-15",
+    "dateText": "",
+    "time": "14:00-17:00",
+    "city": "上海",
+    "venue": "活动场地待确认",
+    "status": "报名中",
+    "organizerRole": "主办",
+    "scale": {
+      "expected": {
+        "value": 100,
+        "status": "estimated",
+        "note": "",
+        "provenance": {
+          "sourceFile": null,
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      },
+      "registered": {
+        "value": null,
+        "status": "pending",
+        "note": "",
+        "provenance": {
+          "sourceFile": null,
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      },
+      "checkedIn": {
+        "value": null,
+        "status": "pending",
+        "note": "",
+        "provenance": {
+          "sourceFile": null,
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      },
+      "onlineViews": {
+        "value": null,
+        "status": "pending",
+        "note": "",
+        "provenance": {
+          "sourceFile": null,
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      },
+      "reach": {
+        "value": null,
+        "status": "pending",
+        "note": "",
+        "provenance": {
+          "sourceFile": null,
+          "verifiedBy": null,
+          "verifiedOn": null
+        }
+      }
+    },
+    "heroImage": "assets/module-city-v2.png",
+    "cardImage": "",
+    "titleLines": [],
+    "ctaLabel": "",
+    "wechatUrl": "",
+    "wechatTitle": "",
+    "wechatCover": "",
+    "summary": "请填写活动摘要。",
+    "tags": [
+      "城市沙龙"
+    ],
+    "agenda": [
+      "主题分享",
+      "案例拆解",
+      "圆桌交流"
+    ],
+    "language": "zh-CN",
+    "translationStatus": "missing",
+    "registrationOpen": true,
+    "gallery": [],
+    "publishStatus": "published",
+    "contentQuality": "edited",
+    "approvedBy": null,
+    "seo": {
+      "title": "新会议活动 | DSG 数创时代",
+      "description": "",
+      "keywords": []
+    }
+  },
+  {
     "id": "EVT-2024-ELITE-01",
     "urlName": "evt-2024-elite-01",
     "title": "精英六人谈·采购：采购高管职级发展的选择性",
@@ -13574,7 +13671,6 @@
       ]
     },
     "poster": "assets/photos/EVT-2026-CITY-SH-1113/poster.webp",
-    "posterBrief": "assets/photos/EVT-2026-CITY-SH-1113/poster-agenda.webp",
     "gallery": [
       "assets/photos/EVT-2026-CITY-SH-1113/p01.webp",
       "assets/photos/EVT-2026-CITY-SH-1113/p02.webp",
@@ -13630,306 +13726,181 @@
     "thumb": "assets/photos/EVT-2026-CITY-SH-1113/photo-01.webp",
     "docAgenda": [
       {
-        "time": "13:30–14:00",
-        "text": "签到入场",
-        "head": false,
-        "note": ""
-      },
-      {
-        "time": "14:00–14:30",
-        "text": "开场破冰 & 自我介绍",
-        "head": false,
-        "note": ""
-      },
-      {
-        "time": "14:30–15:00",
-        "text": "《AI 排产还在测试：复杂业务下我们踩过的坑和算过的账》",
-        "head": false,
-        "note": "戴鹏　佐敦涂料 东北亚区域 IT 总监"
-      },
-      {
-        "time": "15:00–15:30",
-        "text": "《AI 时代制造业企业数字化转型实践》",
-        "head": false,
-        "note": "王建国　博世数字化（Bosch Digital）中国区 CTO"
-      },
-      {
-        "time": "15:30–15:50",
-        "text": "茶歇",
-        "head": false,
-        "note": ""
-      },
-      {
-        "time": "15:50–16:50",
-        "text": "AI 实战训练营",
+        "time": "",
+        "text": "主旨演讲",
         "head": true,
         "note": ""
       },
       {
         "time": "",
-        "text": "A 组《AI 排产助手》实战　·　B 组《AI 采购寻源平台》实战",
+        "text": "《AI排产还在测试:复杂业务下我们踩过的坑和算过的账》",
+        "head": false,
+        "note": "戴鹏　佐敦涂料东北亚区域IT总监"
+      },
+      {
+        "time": "",
+        "text": "《AI时代制造业企业数字化转型实践》",
+        "head": false,
+        "note": "王建国　博世数字化 中国区CTO"
+      },
+      {
+        "time": "",
+        "text": "AI实战训练营:",
+        "head": true,
+        "note": ""
+      },
+      {
+        "time": "",
+        "text": "A组:《AI排产助手》实战",
         "head": false,
         "note": ""
       },
       {
-        "time": "16:50–17:00",
-        "text": "集体合影，自由交流，活动结束",
+        "time": "",
+        "text": "B组:《AI采购寻源平台》实战",
         "head": false,
         "note": ""
       }
     ],
     "kvImage": "assets/photos/EVT-2026-CITY-SH-1113/kv.webp",
     "recap": {
-      "enabled": true,
-      "blocks": [
+      "lead": [
+        "2026年11月13日，上海——由 DSG 数创时代主办的「智造·韧行」DSG 外企制造业 AI 落地与数字化突围沙龙今日在沪成功举办。",
+        "面对全球化背景下总部降本目标与本地敏捷创新的平衡难题，生产端 AI 转型早已从「可选项」变为制造企业的「必答题」。但排产模型难对接真实产线、多系统数据割裂、复合型人才短缺、跨境数据合规边界模糊等「最后一公里」堵点，始终是外企制造落地路上的现实阻碍。",
+        "本次闭门沙龙摒弃空泛概念，邀请佐敦涂料 IT 总监、博世数字化 CTO，全程以标杆案例 + 分组实战训练营的形式，直击外企制造业 AI 落地痛点，全程围绕项目难点、指标测算与 ROI 评估展开，为制造业 CIO 与技术管理者呈现了一场可复用、能落地的实战交流盛宴。"
+      ],
+      "chapters": [
         {
-          "type": "h",
-          "text": "大会概括",
-          "icon": "assets/images/rc-ico-robot.webp"
+          "title": "标杆案例拆解",
+          "lead": [],
+          "items": [
+            {
+              "no": "01",
+              "name": "戴鹏",
+              "org": "佐敦涂料",
+              "role": "东北亚区域 IT 总监",
+              "talk": "《AI 辅助业务决策 - Jotun 粉末涂料排产为例》",
+              "paras": [
+                "佐敦涂料东北亚区域 IT 总监戴鹏带来《AI 辅助业务决策 - Jotun 粉末涂料排产为例》的主题分享。",
+                "作为化工涂料领域的典型场景，粉末涂料生产长期面临品类繁杂、订单波动大、产线切换成本高的共性难题。戴总在会上分享，AI 排产的核心瓶颈从来不是模型精度，而是对生产现场隐性规则的深度适配，以及与一线生产流程的无缝融合，为同类化工制造企业的排产数字化提供了可参考的实战样本。"
+              ],
+              "photos": [
+                "assets/photos/EVT-2026-CITY-SH-1113/p01.webp",
+                "assets/photos/EVT-2026-CITY-SH-1113/p02.webp"
+              ]
+            },
+            {
+              "no": "02",
+              "name": "王建国",
+              "org": "博世数字化（Bosch Digital）",
+              "role": "中国区 CTO",
+              "talk": "《AI 时代制造业企业数字化转型实践》",
+              "paras": [
+                "博世数字化（Bosch Digital）中国区 CTO 王建国以《AI 时代制造业企业数字化转型实践》为题，分享了全球制造龙头的数字化转型全景思路。",
+                "王总从架构设计、场景落地、组织能力三个维度展开深度分享：既覆盖了生产端核心 AI 场景的选型逻辑，也谈及员工桌面 AI 工具的规模化推广，以及工控安全体系的搭建路径。",
+                "作为全球化制造企业的标杆，博世的实践经验也为在场嘉宾解答了「总部标准与本地创新如何平衡」的核心疑问，给出了兼顾跨境合规性与本地敏捷性的转型参考路径。"
+              ],
+              "photos": [
+                "assets/photos/EVT-2026-CITY-SH-1113/p03.webp",
+                "assets/photos/EVT-2026-CITY-SH-1113/p04.webp"
+              ]
+            }
+          ],
+          "note": ""
         },
         {
-          "type": "p",
-          "text": "2026年11月13日，上海——由DSG数创时代主办的[智造·韧行—DSG外企制造业AI落地与数字化突围沙龙今日在沪成功举办。"
-        },
-        {
-          "type": "p",
-          "text": "面对全球化背景下总部降本目标与本地敏捷创新的平衡难题，生产端 AI 转型早已从 “可选项” 变为制造企业的 “必答题”。但排产模型难对接真实产线、多系统数据割裂、复合型人才短缺、跨境数据合规边界模糊等 “最后一公里” 堵点，始终是外企制造落地路上的现实阻碍。"
-        },
-        {
-          "type": "p",
-          "text": "本次闭门沙龙摒弃空泛概念，邀请佐敦涂料IT总监、博世数字化CTO，全程以标杆案例+分组实战训练营的形式，直击外企制造业AI落地痛点，全程围绕项目难点、指标测算与 ROI 评估展开，为制造业 CIO 与技术管理者呈现了一场可复用、能落地的实战交流盛宴。"
-        },
-        {
-          "type": "p",
-          "text": "以下是本次沙龙的核心内容回顾。"
-        },
-        {
-          "type": "img",
-          "src": "assets/photos/EVT-2026-CITY-SH-1113/wx-03.webp"
-        },
-        {
-          "type": "h",
-          "text": "标杆案例拆解",
-          "icon": "assets/images/rc-ico-robot.webp"
-        },
-        {
-          "type": "part",
-          "text": "PART 01"
-        },
-        {
-          "type": "who",
-          "name": "戴鹏",
-          "org": "佐敦涂料 东北亚区域 IT总监"
-        },
-        {
-          "type": "gallery",
-          "images": [
-            "assets/photos/EVT-2026-CITY-SH-1113/wx-05.webp",
-            "assets/photos/EVT-2026-CITY-SH-1113/wx-06.webp"
-          ]
-        },
-        {
-          "type": "hint",
-          "text": "左右滑动查看更多"
-        },
-        {
-          "type": "talk",
-          "text": "《AI辅助业务决策-Jotun粉末涂料排产为例》"
-        },
-        {
-          "type": "p",
-          "text": "佐敦涂料东北亚区域IT总监戴鹏带来《AI 辅助业务决策 - Jotun 粉末涂料排产为例》的主题分享。"
-        },
-        {
-          "type": "p",
-          "text": "作为化工涂料领域的典型场景，粉末涂料生产长期面临品类繁杂、订单波动大、产线切换成本高的共性难题。戴总在会上分享，AI 排产的核心瓶颈从来不是模型精度，而是对生产现场隐性规则的深度适配，以及与一线生产流程的无缝融合，为同类化工制造企业的排产数字化提供了可参考的实战样本。"
-        },
-        {
-          "type": "part",
-          "text": "PART 02"
-        },
-        {
-          "type": "who",
-          "name": "王建国",
-          "org": "博世数字化 中国区CTO"
-        },
-        {
-          "type": "gallery",
-          "images": [
-            "assets/photos/EVT-2026-CITY-SH-1113/wx-07.webp",
-            "assets/photos/EVT-2026-CITY-SH-1113/wx-08.webp"
-          ]
-        },
-        {
-          "type": "hint",
-          "text": "左右滑动查看更多"
-        },
-        {
-          "type": "talk",
-          "text": "《AI时代制造业企业数字化转型实践》"
-        },
-        {
-          "type": "p",
-          "text": "博世数字化（Bosch Digital）中国区 CTO 王建国以《AI 时代制造业企业数字化转型实践》为题，分享了全球制造龙头的数字化转型全景思路。"
-        },
-        {
-          "type": "p",
-          "text": "王总从架构设计、场景落地、组织能力三个维度展开深度分享：既覆盖了生产端核心 AI 场景的选型逻辑，也谈及员工桌面 AI 工具的规模化推广，以及工控安全体系的搭建路径。"
-        },
-        {
-          "type": "p",
-          "text": "作为全球化制造企业的标杆，博世的实践经验也为在场嘉宾解答了 “总部标准与本地创新如何平衡” 的核心疑问，给出了兼顾跨境合规性与本地敏捷性的转型参考路径。"
-        },
-        {
-          "type": "h",
-          "text": "AI实战训练营",
-          "icon": "assets/images/rc-ico-robot.webp"
-        },
-        {
-          "type": "part",
-          "text": "PART 01"
-        },
-        {
-          "type": "talk",
-          "text": "《生产排产AI小助手》"
-        },
-        {
-          "type": "gallery",
-          "images": [
-            "assets/photos/EVT-2026-CITY-SH-1113/wx-10.webp",
-            "assets/photos/EVT-2026-CITY-SH-1113/wx-11.webp"
-          ]
-        },
-        {
-          "type": "hint",
-          "text": "左右滑动查看更多"
-        },
-        {
-          "type": "talk",
-          "text": "《AI实战训练营-分组讨论》"
-        },
-        {
-          "type": "p",
-          "text": "茶歇交流过后，本次沙龙特设的 “AI实战训练营” 将现场氛围推向高潮。全场嘉宾按赛道与场景分为两组，围绕两大高频业务场景展开沉浸式研讨："
-        },
-        {
-          "type": "p",
-          "text": "A组《生产排产AI小助手》（组长：郭强）：聚焦排产场景的轻量化落地，围绕小批量多品种订单适配、异常工况快速响应、一线人员易用性等问题展开头脑风暴，输出了从 “辅助人工排产” 切入、逐步深化替代的分步落地路径。"
-        },
-        {
-          "type": "part",
-          "text": "PART 02"
-        },
-        {
-          "type": "talk",
-          "text": "《AI采购寻源平台》"
-        },
-        {
-          "type": "gallery",
-          "images": [
-            "assets/photos/EVT-2026-CITY-SH-1113/wx-12.webp",
-            "assets/photos/EVT-2026-CITY-SH-1113/wx-13.webp"
-          ]
-        },
-        {
-          "type": "hint",
-          "text": "左右滑动查看更多"
-        },
-        {
-          "type": "p",
-          "text": "B组《AI采购寻源平台》"
-        },
-        {
-          "type": "p",
-          "text": "（组长：顾卫东）：针对采购端的数字化痛点，探讨供应商数据整合、成本智能测算、供应链风险预警等场景的 AI 落地方案，同步交流了外企采购合规框架下的 AI 工具选型与推进思路。"
-        },
-        {
-          "type": "p",
-          "text": "一小时的深度研讨中，各组嘉宾结合自身企业的业务现状碰撞思路，把抽象的 AI 概念转化为了可推进、可验证的具体动作。"
-        },
-        {
-          "type": "h",
-          "text": "大会总结",
-          "icon": "assets/images/rc-ico-robot.webp"
-        },
-        {
-          "type": "gallery",
-          "images": [
-            "assets/photos/EVT-2026-CITY-SH-1113/wx-15.webp",
-            "assets/photos/EVT-2026-CITY-SH-1113/wx-16.webp",
-            "assets/photos/EVT-2026-CITY-SH-1113/wx-17.webp",
-            "assets/photos/EVT-2026-CITY-SH-1113/wx-18.webp"
-          ]
-        },
-        {
-          "type": "hint",
-          "text": "左右滑动查看更多"
-        },
-        {
-          "type": "p",
-          "text": "本次沙龙全程围绕 “落地” 二字展开，在场嘉宾也在交流中形成了多项行业共识："
-        },
-        {
-          "type": "p",
-          "text": "AI 落地的核心瓶颈不在技术本身，而在业务场景的精准适配与组织能力的同步升级；"
-        },
-        {
-          "type": "p",
-          "text": "对外企制造而言，数据安全、跨境合规是 AI 转型不可逾越的底线，也是所有方案设计的前置条件；"
-        },
-        {
-          "type": "p",
-          "text": "从单点高频场景切入，用可量化的业务价值验证效果，再逐步扩大覆盖范围，是当前阶段更稳妥的转型路径。"
-        },
-        {
-          "type": "p",
-          "text": "感谢以下支持单位/合作伙伴的支持！"
-        },
-        {
-          "type": "img",
-          "src": "assets/photos/EVT-2026-CITY-SH-1113/wx-19.webp"
-        },
-        {
-          "type": "hr"
-        },
-        {
-          "type": "p",
-          "text": "[智造·韧行]—DSG外企制造业AI落地与数字化突围沙龙"
-        },
-        {
-          "type": "p",
-          "text": "主办：DSG数创时代"
-        },
-        {
-          "type": "p",
-          "text": "合作：合合信息、凯纬斯、福昕、神州数码、择仕"
-        },
-        {
-          "type": "p",
-          "text": "2026年11月13日·上海"
+          "title": "AI 实战训练营",
+          "lead": [
+            "茶歇交流过后，本次沙龙特设的「AI 实战训练营」将现场氛围推向高潮。全场嘉宾按赛道与场景分为两组，围绕两大高频业务场景展开沉浸式研讨："
+          ],
+          "items": [
+            {
+              "no": "01",
+              "name": "郭强",
+              "org": "",
+              "role": "A 组组长",
+              "talk": "《生产排产 AI 小助手》",
+              "paras": [
+                "聚焦排产场景的轻量化落地，围绕小批量多品种订单适配、异常工况快速响应、一线人员易用性等问题展开头脑风暴，输出了从「辅助人工排产」切入、逐步深化替代的分步落地路径。"
+              ],
+              "photos": [
+                "assets/photos/EVT-2026-CITY-SH-1113/p01.webp",
+                "assets/photos/EVT-2026-CITY-SH-1113/p03.webp"
+              ]
+            },
+            {
+              "no": "02",
+              "name": "顾卫东",
+              "org": "",
+              "role": "B 组组长",
+              "talk": "《AI 采购寻源平台》",
+              "paras": [
+                "针对采购端的数字化痛点，探讨供应商数据整合、成本智能测算、供应链风险预警等场景的 AI 落地方案，同步交流了外企采购合规框架下的 AI 工具选型与推进思路。"
+              ],
+              "photos": [
+                "assets/photos/EVT-2026-CITY-SH-1113/p02.webp",
+                "assets/photos/EVT-2026-CITY-SH-1113/p04.webp"
+              ]
+            }
+          ],
+          "note": "一小时的深度研讨中，各组嘉宾结合自身企业的业务现状碰撞思路，把抽象的 AI 概念转化为了可推进、可验证的具体动作。"
         }
       ],
-      "source": {
-        "url": "https://mp.weixin.qq.com/s/fOwMdg0H1PDzLjZUF0K0Bw",
-        "title": "外企制造做AI，为什么总卡在落地这一步？| 这场闭门沙龙一次聊透了",
-        "publishedAt": "1794564774"
+      "summary": {
+        "title": "大会总结",
+        "paras": [
+          "本次沙龙全程围绕「落地」二字展开，在场嘉宾也在交流中形成了多项行业共识："
+        ],
+        "points": [
+          "AI 落地的核心瓶颈不在技术本身，而在业务场景的精准适配与组织能力的同步升级；",
+          "对外企制造而言，数据安全、跨境合规是 AI 转型不可逾越的底线，也是所有方案设计的前置条件；",
+          "从单点高频场景切入，用可量化的业务价值验证效果，再逐步扩大覆盖范围，是当前阶段更稳妥的转型路径。"
+        ],
+        "photos": [
+          "assets/photos/EVT-2026-CITY-SH-1113/p01.webp",
+          "assets/photos/EVT-2026-CITY-SH-1113/p02.webp",
+          "assets/photos/EVT-2026-CITY-SH-1113/p03.webp",
+          "assets/photos/EVT-2026-CITY-SH-1113/p04.webp"
+        ]
       }
     },
     "cardImage": "assets/photos/EVT-2026-CITY-SH-1113/kv.webp",
     "ctaMode": "ended",
+    "posterBrief": "assets/photos/EVT-2026-CITY-SH-1113/poster-agenda.webp",
     "vipCount": 50,
     "audienceTags": [
       "行业：制造业 · 科技互联网 · 供应链与采购",
       "职级：CIO / CDO · 业务一号位 · 总监级以上"
     ],
     "attendeeCompanies": [
-      { "name": "佐敦涂料", "logo": "assets/logos/jotun.png" },
-      { "name": "博世", "logo": "assets/logos/bosch.png" },
-      { "name": "合合信息", "logo": "assets/logos/intsig.png" },
-      { "name": "凯纬斯", "logo": "assets/logos/kvs.png" },
-      { "name": "福昕", "logo": "assets/logos/foxit.png" },
-      { "name": "神州数码", "logo": "assets/logos/dc.png" },
-      { "name": "择仕", "logo": "assets/logos/versal.png" }
+      {
+        "name": "佐敦涂料",
+        "logo": "assets/logos/jotun.png"
+      },
+      {
+        "name": "博世",
+        "logo": "assets/logos/bosch.png"
+      },
+      {
+        "name": "合合信息",
+        "logo": "assets/logos/intsig.png"
+      },
+      {
+        "name": "凯纬斯",
+        "logo": "assets/logos/kvs.png"
+      },
+      {
+        "name": "福昕",
+        "logo": "assets/logos/foxit.png"
+      },
+      {
+        "name": "神州数码",
+        "logo": "assets/logos/dc.png"
+      },
+      {
+        "name": "择仕",
+        "logo": "assets/logos/versal.png"
+      }
     ]
   },
   {
@@ -14059,7 +14030,7 @@
     ],
     "kvImage": "assets/photos/EVT-2026-CITY-BJ-1124/kv.webp",
     "cardImage": "assets/photos/EVT-2026-CITY-BJ-1124/kv.webp",
-    "ctaMode": "open",
+    "ctaMode": "auto",
     "ctaLabel": "立即报名"
   }
 ]

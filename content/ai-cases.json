@@ -1,5 +1,14 @@
 [
   {
+    "title": "新供应链AI案例",
+    "industry": "行业",
+    "pain": "排产难，难在哪？",
+    "product": "AI解决方案",
+    "value": "请填写业务价值。",
+    "video": "视频演示",
+    "image": "assets/module-supply-ai-v2.png"
+  },
+  {
     "title": "新能源企业供应风险预警",
     "industry": "新能源",
     "pain": "多级供应商信息分散，风险信号滞后，采购与生产计划难以及时联动。",

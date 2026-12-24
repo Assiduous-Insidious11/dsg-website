@@ -1292,7 +1292,7 @@ textarea { min-height: 112px; resize: vertical; }
     flex: 0 0 100%;
     width: 100%;
     min-width: 0;
-    margin: 4px 0 10px;
+    margin: 0 0 10px;
     padding: 4px 0;
     opacity: 1;
     visibility: visible;

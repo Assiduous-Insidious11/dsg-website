@@ -8,16 +8,16 @@
   <script>(function(){try{var q=new URLSearchParams(location.search||"");if((q.get("id")||"").toUpperCase()==="EVT-2026-FIN"){document.documentElement.setAttribute("data-view","summit");}}catch(e){}})();</script>
   <link rel="icon" type="image/png" href="assets/optimized/logo_favicon.png">
   <title>活动详情 | DSG 数创时代</title>
-  <link rel="stylesheet" href="assets/styles.css?v=74fd5e11c72d">
-  <link rel="stylesheet" href="assets/dsg-2026.css?v=74fd5e11c72d">
+  <link rel="stylesheet" href="assets/styles.css?v=5a9e43e68945">
+  <link rel="stylesheet" href="assets/dsg-2026.css?v=5a9e43e68945">
   <script defer src="assets/alpine.min.js"></script>
-  <script src="assets/embedded-data.js?v=74fd5e11c72d"></script>
+  <script src="assets/embedded-data.js?v=5a9e43e68945"></script>
   <!-- 推文正文内嵌包：本地双击（file://）打开时浏览器不许 fetch 同目录 HTML，
        正文会整块消失；这里用 <script> 把正文塞进来做兜底。 -->
-  <script src="assets/recap-data.js?v=74fd5e11c72d"></script>
-  <script src="assets/theme.js?v=74fd5e11c72d"></script>
-  <script src="assets/site.js?v=74fd5e11c72d"></script>
-  <script src="assets/blocks.js?v=74fd5e11c72d"></script>
+  <script src="assets/recap-data.js?v=5a9e43e68945"></script>
+  <script src="assets/theme.js?v=5a9e43e68945"></script>
+  <script src="assets/site.js?v=5a9e43e68945"></script>
+  <script src="assets/blocks.js?v=5a9e43e68945"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
 <style>
 /* ================================================================
@@ -869,7 +869,7 @@ html[data-view="summit"] body > *:not(#finFrame) { display: none !important; }
         <p class="form-message full" x-show="formState.message" x-text="formState.message"></p>
       </form></div></div>
 <script src="assets/dsg-sync.js?v=20260917-eventsync"></script>
-  <script src="assets/nav-blocks.js?v=74fd5e11c72d" defer></script>
+  <script src="assets/nav-blocks.js?v=5a9e43e68945" defer></script>
 
   <!-- 2026-11-25：返回箭头由本页自带脚本决定，不再依赖 site.js 版本。
        原因：旧详情页被缓存后，箭头写死 events.html，从任何入口点进来都掉回「全部活动」。
@@ -1421,12 +1421,19 @@ textarea { min-height: 112px; resize: vertical; }
   .nav-item { flex: 0 0 auto; }
   .dropdown { display: none; }
 }
-@media (max-width: 920px) {
+@media (min-width: 681px) and (max-width: 920px) {
   .nav-item { flex-wrap: wrap; }
   .nav-item > a { height: auto; padding: 8px 0px; }
   .nav-item::after { display: none; }
-  .nav-item:hover .dropdown, .nav-item:focus-within .dropdown { display: block; position: static; flex: 0 0 100%; width: 100%; min-width: 0px; margin: 4px 0px 10px; padding: 4px 0px; opacity: 1; visibility: visible; border: 1px solid var(--line); box-shadow: none; white-space: normal; }
+  .nav-item:hover .dropdown, .nav-item:focus-within .dropdown { display: block; position: static; flex: 0 0 100%; width: 100%; min-width: 0px; margin: 0px 0px 10px; padding: 4px 0px; opacity: 1; visibility: visible; border: 1px solid var(--line); box-shadow: none; white-space: normal; }
   .nav-item:hover .dropdown a, .nav-item:focus-within .dropdown a { padding: 10px 14px; }
+}
+@media (max-width: 680px) {
+  .nav-item { flex-wrap: wrap; }
+  .nav-item > a { height: auto; padding: 8px 0px; }
+  .nav-item::after { display: none; }
+  .dropdown { display: block; position: static; flex: 0 0 100%; width: 100%; min-width: 0px; margin: 0px 0px 8px; padding: 4px 0px; opacity: 1; visibility: visible; border: 1px solid var(--line); box-shadow: none; white-space: normal; }
+  .dropdown a { padding: 8px 12px; }
 }
 @media (max-width: 920px) {
   .nav-cta { display: inline-flex; margin-left: auto; min-height: 36px; padding: 0px 12px; font-size: 12px; }
@@ -2001,31 +2008,31 @@ html.is-session, body.is-session { overflow: hidden; }
   #speakerZone .col-sm-6{flex:0 0 auto;width:50%}
 
   /* 板块底色按需求改为白色；其余 padding/层级/背景图均按模板原值 */
-  #speakerZone.TechWorldConvenes_as{padding:4% 0 8% 0;background-size:cover;background-position:center;position:relative;z-index:1;overflow:hidden;background-color:#f7f6f1}
-  #speakerZone .TechGGBg_as{position:absolute;z-index:0;left:0;top:0;overflow:hidden;width:100%;height:100%}
-  #speakerZone .SpeakerSection_as{position:relative;margin:4% 0 0 0}
-  #speakerZone .II_SpeakerSection_as{padding:4% 0}
-  #speakerZone.TechWorldConvenes_as .II_SpeakerSection_as{padding-top:2%}
-  #speakerZone .II_SpeakerSection_as .row .col-lg-3.col-md-3.col-sm-6.col-xs-12{width:20%;margin-bottom:1.4%}
+  #speakerZone.dsg-tech-world{padding:4% 0 8% 0;background-size:cover;background-position:center;position:relative;z-index:1;overflow:hidden;background-color:#f7f6f1}
+  #speakerZone .dsg-tech-bg{position:absolute;z-index:0;left:0;top:0;overflow:hidden;width:100%;height:100%}
+  #speakerZone .dsg-speaker-zone{position:relative;margin:4% 0 0 0}
+  #speakerZone .dsg-speaker-list{padding:4% 0}
+  #speakerZone.dsg-tech-world .dsg-speaker-list{padding-top:2%}
+  #speakerZone .dsg-speaker-list .row .col-lg-3.col-md-3.col-sm-6.col-xs-12{width:20%;margin-bottom:1.4%}
 
   /* 全局规则：h1-h6 font-family/weight */
   #speakerZone h1,#speakerZone h2,#speakerZone h3,#speakerZone h4,#speakerZone h5,#speakerZone h6{font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;font-weight:500}
-  #speakerZone .MainHeading_as_II h2{color:#fff;font-size:4vw;font-weight:600;text-transform:uppercase;line-height:.95;margin-bottom:1vw;padding-bottom:0.55vw}
-  #speakerZone.TechWorldConvenes_as .MainHeading_as_II h2{font-size:3vw;}
-  #speakerZone .MainHeading_as_II span{color:#fff;font-size:2vw;line-height:1.5;position:relative;font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;}
-  #speakerZone .MainHeading_as_II color{color:#fff;background:#f85601;font-size:2vw;padding:.1vw 1vw .4vw 1vw;line-height:normal;border-radius:13px;-webkit-transform:rotate(-4deg) scale(1);-ms-transform:rotate(-4deg) scale(1);transform:rotate(-4deg) scale(1);display:inline-block;-webkit-transform-origin:center;-ms-transform-origin:center;transform-origin:center;-moz-transform:rotate(-4deg) scale(1);-o-transform:rotate(-4deg) scale(1)}
+  #speakerZone .dsg-main-heading-2 h2{color:#fff;font-size:4vw;font-weight:600;text-transform:uppercase;line-height:.95;margin-bottom:1vw;padding-bottom:0.55vw}
+  #speakerZone.dsg-tech-world .dsg-main-heading-2 h2{font-size:3vw;}
+  #speakerZone .dsg-main-heading-2 span{color:#fff;font-size:2vw;line-height:1.5;position:relative;font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;}
+  #speakerZone .dsg-main-heading-2 color{color:#fff;background:#f85601;font-size:2vw;padding:.1vw 1vw .4vw 1vw;line-height:normal;border-radius:13px;-webkit-transform:rotate(-4deg) scale(1);-ms-transform:rotate(-4deg) scale(1);transform:rotate(-4deg) scale(1);display:inline-block;-webkit-transform-origin:center;-ms-transform-origin:center;transform-origin:center;-moz-transform:rotate(-4deg) scale(1);-o-transform:rotate(-4deg) scale(1)}
   /* uk-animation-slide-bottom 动画 */
-#speakerZone [class*=uk-animation-],.WorldsBiggest_as [class*=uk-animation-]{animation:.5s ease-out both}
-#speakerZone .uk-animation-slide-bottom,.WorldsBiggest_as .uk-animation-slide-bottom{animation-name:uk-fade,uk-slide-bottom}
+#speakerZone [class*=uk-animation-],.dsg-worlds-biggest [class*=uk-animation-]{animation:.5s ease-out both}
+#speakerZone .uk-animation-slide-bottom,.dsg-worlds-biggest .uk-animation-slide-bottom{animation-name:uk-fade,uk-slide-bottom}
   @keyframes uk-fade{0%{opacity:0}100%{opacity:1}}
   @keyframes uk-slide-bottom{0%{transform:translateY(100%)}100%{transform:translateY(0)}}
-  /* .MainHeading_as_II color.AnimateHighlight_as + HighlightPop_as 关键帧 */
-#speakerZone .MainHeading_as_II color.AnimateHighlight_as,.WorldsBiggest_as .MainHeading_as_II color.AnimateHighlight_as {
--webkit-animation: HighlightPop_as .8s cubic-bezier(.175, .885, .32, 1.3);
-      animation: HighlightPop_as .8s cubic-bezier(.175, .885, .32, 1.3)
+  /* .dsg-main-heading-2 color.dsg-anim-highlight + dsg-highlight-pop 关键帧 */
+#speakerZone .dsg-main-heading-2 color.dsg-anim-highlight,.dsg-worlds-biggest .dsg-main-heading-2 color.dsg-anim-highlight {
+-webkit-animation: dsg-highlight-pop .8s cubic-bezier(.175, .885, .32, 1.3);
+      animation: dsg-highlight-pop .8s cubic-bezier(.175, .885, .32, 1.3)
   }
 
-  @-webkit-keyframes HighlightPop_as {
+  @-webkit-keyframes dsg-highlight-pop {
       0% {
           opacity: 0;
           -webkit-transform: rotate(-18deg) scale(.2) translateY(-60px);
@@ -2068,7 +2075,7 @@ html.is-session, body.is-session { overflow: hidden; }
       }
   }
 
-  @keyframes HighlightPop_as {
+  @keyframes dsg-highlight-pop {
       0% {
           opacity: 0;
           -webkit-transform: rotate(-18deg) scale(.2) translateY(-60px);
@@ -2112,28 +2119,28 @@ html.is-session, body.is-session { overflow: hidden; }
   }
 
 
-  #speakerZone .II_SpeakerCard_as{position:relative;width:100%;height:23vw;min-height:250px;max-height:460px;overflow:hidden;border:1px solid #321b16;border-radius:.4vw;background:#fff;isolation:isolate}
-  #speakerZone .II_SpeakerPhoto_as{position:absolute;top:3%;left:0;z-index:1;width:100%;height:90%;object-fit:cover;object-position:center 20%;border-radius:0;transform:translate(0,0);transition:top .7s cubic-bezier(.22,.8,.25,1),left .7s cubic-bezier(.22,.8,.25,1),width .7s cubic-bezier(.22,.8,.25,1),height .7s cubic-bezier(.22,.8,.25,1),border-radius .7s ease;will-change:top,left,width,height}
-  #speakerZone .II_SpeakerCard_as:after{content:"";position:absolute;transition:opacity .3s ease;background:linear-gradient(0deg,rgba(0,10,19,1) 0%,rgb(0 10 19 / 84%) 26%,rgb(0 10 19 / 0%) 50%,rgb(0 10 19 / 0%) 75%,rgba(0,10,19,0) 100%);z-index:1;top:0;left:0;width:100%;height:100%}
-  #speakerZone .II_SpeakerInfo_as{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:7%;transition:opacity .25s ease,transform .4s ease}
-  #speakerZone .II_SpeakerName_as{margin:0 0 1.3%;font-size:.80vw;font-weight:400;line-height:1.25;color:#fff3ec}
-  #speakerZone .II_SpeakerRole_as{margin:0 0 3%;font-size:1vw;line-height:normal;color:#c2b5ae;text-transform:uppercase}
-  #speakerZone p.II_SpeakerRole_as color,
-  #speakerZone p.II_SpeakerBioRole_as color{display:block;font-weight:700;color:#fcff34}
-  #speakerZone .II_SpeakerTag_as{align-self:flex-start;border:1px solid #64271e;border-radius:99px;padding:1.2% 3%;font-size:.48vw;line-height:1.2;color:#f56a53;background:#1b0c09}
-  #speakerZone .II_SpeakerBio_as{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;padding:7%;background:#050505;opacity:0;pointer-events:none;transition:opacity .45s ease .12s}
-  #speakerZone .II_SpeakerBioHeader_as{display:flex;align-items:center;gap:4%;padding-left:18%;padding-bottom:5%;border-bottom:1px solid #241512}
-  #speakerZone .II_SpeakerBioName_as{margin:0 0 1%;font-size:.70vw;line-height:1.2;font-weight:700;color:#fff3ec}
-  #speakerZone .II_SpeakerBioRole_as{margin:0;font-size:.88vw;line-height:1.3;color:#b9aaa2;text-transform:uppercase}
-  #speakerZone .II_SpeakerQuestion_as{margin:2% 0 1%;font-size:.75vw;line-height:1.4;color:#d4c4bb}
-  #speakerZone .II_SpeakerDescription_as{margin:0;min-height:5.7em;font-size:.87vw;line-height:1.55;color:#f0e4dd;white-space:pre-wrap}
+  #speakerZone .dsg-speaker-card{position:relative;width:100%;height:23vw;min-height:250px;max-height:460px;overflow:hidden;border:1px solid #321b16;border-radius:.4vw;background:#fff;isolation:isolate}
+  #speakerZone .dsg-speaker-photo{position:absolute;top:3%;left:0;z-index:1;width:100%;height:90%;object-fit:cover;object-position:center 20%;border-radius:0;transform:translate(0,0);transition:top .7s cubic-bezier(.22,.8,.25,1),left .7s cubic-bezier(.22,.8,.25,1),width .7s cubic-bezier(.22,.8,.25,1),height .7s cubic-bezier(.22,.8,.25,1),border-radius .7s ease;will-change:top,left,width,height}
+  #speakerZone .dsg-speaker-card:after{content:"";position:absolute;transition:opacity .3s ease;background:linear-gradient(0deg,rgba(0,10,19,1) 0%,rgb(0 10 19 / 84%) 26%,rgb(0 10 19 / 0%) 50%,rgb(0 10 19 / 0%) 75%,rgba(0,10,19,0) 100%);z-index:1;top:0;left:0;width:100%;height:100%}
+  #speakerZone .dsg-speaker-info{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:7%;transition:opacity .25s ease,transform .4s ease}
+  #speakerZone .dsg-speaker-name{margin:0 0 1.3%;font-size:.80vw;font-weight:400;line-height:1.25;color:#fff3ec}
+  #speakerZone .dsg-speaker-role{margin:0 0 3%;font-size:1vw;line-height:normal;color:#c2b5ae;text-transform:uppercase}
+  #speakerZone p.dsg-speaker-role color,
+  #speakerZone p.dsg-speaker-bio-role color{display:block;font-weight:700;color:#fcff34}
+  #speakerZone .dsg-speaker-tag{align-self:flex-start;border:1px solid #64271e;border-radius:99px;padding:1.2% 3%;font-size:.48vw;line-height:1.2;color:#f56a53;background:#1b0c09}
+  #speakerZone .dsg-speaker-bio{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;padding:7%;background:#050505;opacity:0;pointer-events:none;transition:opacity .45s ease .12s}
+  #speakerZone .dsg-speaker-bio-head{display:flex;align-items:center;gap:4%;padding-left:18%;padding-bottom:5%;border-bottom:1px solid #241512}
+  #speakerZone .dsg-speaker-bio-name{margin:0 0 1%;font-size:.70vw;line-height:1.2;font-weight:700;color:#fff3ec}
+  #speakerZone .dsg-speaker-bio-role{margin:0;font-size:.88vw;line-height:1.3;color:#b9aaa2;text-transform:uppercase}
+  #speakerZone .dsg-speaker-question{margin:2% 0 1%;font-size:.75vw;line-height:1.4;color:#d4c4bb}
+  #speakerZone .dsg-speaker-desc{margin:0;min-height:5.7em;font-size:.87vw;line-height:1.55;color:#f0e4dd;white-space:pre-wrap}
   /* 中文简介较长：仅将简介区做成无滚动条的自动内滚区，颜色/字号/DOM 均保持模板原值 */
-  #speakerZone .II_SpeakerDescription_as{min-height:0;flex:0 0 auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
-  #speakerZone .II_SpeakerDescription_as::-webkit-scrollbar{width:0;height:0;display:none}
-  #speakerZone .II_SpeakerTags_as{display:flex;gap:2%;flex-wrap:wrap;margin-top:4%}
-  #speakerZone .II_SpeakerTags_as span{padding:1.5% 3%;border-radius:3px;background:#751c04;color:#ffffff;font-size:.56vw}
-  #speakerZone .II_SpeakerButton_as{margin-top:auto;width:100%;padding:3.4% 2%;border:0;border-radius:.3vw;background:#fff;color:#130806;text-align:center;text-decoration:none;font-size:.62vw;font-weight:700;line-height:1.2;display:none}
-  #speakerZone .II_SpeakerButton_as:hover{background:#ff6a53;color:#130806}
+  #speakerZone .dsg-speaker-desc{min-height:0;flex:0 0 auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
+  #speakerZone .dsg-speaker-desc::-webkit-scrollbar{width:0;height:0;display:none}
+  #speakerZone .dsg-speaker-tags{display:flex;gap:2%;flex-wrap:wrap;margin-top:4%}
+  #speakerZone .dsg-speaker-tags span{padding:1.5% 3%;border-radius:3px;background:#751c04;color:#ffffff;font-size:.56vw}
+  #speakerZone .dsg-speaker-btn{margin-top:auto;width:100%;padding:3.4% 2%;border:0;border-radius:.3vw;background:#fff;color:#130806;text-align:center;text-decoration:none;font-size:.62vw;font-weight:700;line-height:1.2;display:none}
+  #speakerZone .dsg-speaker-btn:hover{background:#ff6a53;color:#130806}
   /* Conference Overview — MAIN STAGE：概览文字与一行轮播 */
   /* Conference Overview — .gx-stages 源模板原值 */
   #speakerZone .gx-stages{position:relative;z-index:2;padding:3% 0;background:transparent}
@@ -2141,15 +2148,15 @@ html.is-session, body.is-session { overflow: hidden; }
   #speakerZone .gx-stage-text p{color:#000;font-size:1.3vw;margin:0 0 1rem}
   #speakerZone .gx-stage-text strong{font-weight:700}
   /* 数字统计模块样式 */
-  .StatsSection_as .auto-container{position:relative;z-index:1;width:82%;margin:0 auto}
-  .StatsSection_as .justify-content-center{justify-content:center!important}
-  .StatsSection_as{position:relative;padding:4% 0 4% 0}
-  .BackgroundTitle_as{position:absolute;top:50%;left:50%;-webkit-transform:translate(-50%,-50%);-ms-transform:translate(-50%,-50%);transform:translate(-50%,-50%);font-size:16vw;font-weight:800;text-transform:uppercase;white-space:nowrap;pointer-events:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;line-height:1;letter-spacing:.08em;font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;background:-webkit-gradient(linear,left bottom,left top,from(rgba(240,240,240,0)),color-stop(25%,rgba(240,240,240,0)),color-stop(50%,rgba(240,240,240,.9)),color-stop(76%,rgba(240,240,240,1)),to(rgba(240,240,240,1)));background:-o-linear-gradient(bottom,rgba(240,240,240,0) 0,rgba(240,240,240,0) 25%,rgba(240,240,240,.9) 50%,rgba(240,240,240,1) 76%,rgba(240,240,240,1) 100%);background:linear-gradient(360deg,rgba(240,240,240,0) 0,rgba(240,240,240,0) 25%,rgba(240,240,240,.9) 50%,rgba(240,240,240,1) 76%,rgba(240,240,240,1) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;-moz-transform:translate(-50%,-50%);-o-transform:translate(-50%,-50%)}
-  .StatItem_as{position:relative;z-index:2;text-align:center}
-  .StatItem_as h2{font-size:3.2vw;font-weight:600;color:#000;margin-bottom:1%;line-height:1;font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif !important}
-  .StatItem_as h2 .Plus_as{color:#000}
-  .StatItem_as h2 span{color:#11cbe6;font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif !important;color:#000}
-  .StatItem_as p{margin:0;font-size:1.2vw;color:#333;font-weight:300;font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif}
+  .dsg-stats-block .auto-container{position:relative;z-index:1;width:82%;margin:0 auto}
+  .dsg-stats-block .justify-content-center{justify-content:center!important}
+  .dsg-stats-block{position:relative;padding:4% 0 4% 0}
+  .dsg-bg-title{position:absolute;top:50%;left:50%;-webkit-transform:translate(-50%,-50%);-ms-transform:translate(-50%,-50%);transform:translate(-50%,-50%);font-size:16vw;font-weight:800;text-transform:uppercase;white-space:nowrap;pointer-events:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;line-height:1;letter-spacing:.08em;font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;background:-webkit-gradient(linear,left bottom,left top,from(rgba(240,240,240,0)),color-stop(25%,rgba(240,240,240,0)),color-stop(50%,rgba(240,240,240,.9)),color-stop(76%,rgba(240,240,240,1)),to(rgba(240,240,240,1)));background:-o-linear-gradient(bottom,rgba(240,240,240,0) 0,rgba(240,240,240,0) 25%,rgba(240,240,240,.9) 50%,rgba(240,240,240,1) 76%,rgba(240,240,240,1) 100%);background:linear-gradient(360deg,rgba(240,240,240,0) 0,rgba(240,240,240,0) 25%,rgba(240,240,240,.9) 50%,rgba(240,240,240,1) 76%,rgba(240,240,240,1) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;-moz-transform:translate(-50%,-50%);-o-transform:translate(-50%,-50%)}
+  .dsg-stat-item{position:relative;z-index:2;text-align:center}
+  .dsg-stat-item h2{font-size:3.2vw;font-weight:600;color:#000;margin-bottom:1%;line-height:1;font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif !important}
+  .dsg-stat-item h2 .dsg-plus{color:#000}
+  .dsg-stat-item h2 span{color:#11cbe6;font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif !important;color:#000}
+  .dsg-stat-item p{margin:0;font-size:1.2vw;color:#333;font-weight:300;font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif}
   /* bootstrap.min.css 列宽与原值 */
   .StastMainContianer .row{--bs-gutter-x:1.5rem;--bs-gutter-y:0;display:flex;flex-wrap:wrap;margin-top:calc(-1 * var(--bs-gutter-y));margin-right:calc(-.5 * var(--bs-gutter-x));margin-left:calc(-.5 * var(--bs-gutter-x))}
   .StastMainContianer .row>*{flex-shrink:0;width:100%;max-width:100%;padding-right:calc(var(--bs-gutter-x) * .5);padding-left:calc(var(--bs-gutter-x) * .5);margin-top:var(--bs-gutter-y)}
@@ -2157,47 +2164,47 @@ html.is-session, body.is-session { overflow: hidden; }
   .StastMainContianer .col-md-3{flex:0 0 auto;width:25%}
   /* 响应式覆盖 */
   @media(max-width:767px){
-    .StatsSection_as{padding:8% 0 8% 0;background:#fff}
-    .BackgroundTitle_as{font-size:24vw}
-    .StatItem_as h2{font-size:2rem}
-    .StatItem_as p{font-size:.9rem}
+    .dsg-stats-block{padding:8% 0 8% 0;background:#fff}
+    .dsg-bg-title{font-size:24vw}
+    .dsg-stat-item h2{font-size:2rem}
+    .dsg-stat-item p{font-size:.9rem}
   }
   @media(max-width:991px){
-    .StatsSection_as .StastMainContianer .col-md-2,.StatsSection_as .StastMainContianer .col-md-3{width:50%}
-    .BackgroundTitle_as{font-size:17vw;top:18%}
+    .dsg-stats-block .StastMainContianer .col-md-2,.dsg-stats-block .StastMainContianer .col-md-3{width:50%}
+    .dsg-bg-title{font-size:17vw;top:18%}
   }
   #speakerZone .FiveItemcarousel{margin:0;padding:0}
   #speakerZone .FiveItemcarousel .owl-item{margin-right:10px}
-  #speakerZone .FiveItemcarousel .II_SpeakerCard_as{width:100%}
+  #speakerZone .FiveItemcarousel .dsg-speaker-card{width:100%}
   @media(max-width:767px){
     #speakerZone .gx-stage-text p{font-size:14px;margin:0 0 8px}
   }
-  #speakerZone .II_SpeakerCard_as:hover .II_SpeakerPhoto_as,#speakerZone .II_SpeakerCard_as:focus-within .II_SpeakerPhoto_as{top:3%;left:3%;width:2.5vw;height:2.5vw;border-radius:50%;z-index:4;border:1px solid #ffffff42;object-fit:cover}
-  #speakerZone .II_SpeakerCard_as:hover:after,#speakerZone .II_SpeakerCard_as:focus-within:after{opacity:0;transition:opacity .3s ease}
-  #speakerZone .II_SpeakerCard_as:hover .II_SpeakerInfo_as,#speakerZone .II_SpeakerCard_as:focus-within .II_SpeakerInfo_as{opacity:0;transform:translateY(5%)}
-  #speakerZone .II_SpeakerCard_as:hover .II_SpeakerBio_as,#speakerZone .II_SpeakerCard_as:focus-within .II_SpeakerBio_as{opacity:1;pointer-events:auto}
-  #speakerZone .II_SpeakerBio_as.IsTyping_as .II_SpeakerDescription_as{border-right:1px solid #f4513b}
+  #speakerZone .dsg-speaker-card:hover .dsg-speaker-photo,#speakerZone .dsg-speaker-card:focus-within .dsg-speaker-photo{top:3%;left:3%;width:2.5vw;height:2.5vw;border-radius:50%;z-index:4;border:1px solid #ffffff42;object-fit:cover}
+  #speakerZone .dsg-speaker-card:hover:after,#speakerZone .dsg-speaker-card:focus-within:after{opacity:0;transition:opacity .3s ease}
+  #speakerZone .dsg-speaker-card:hover .dsg-speaker-info,#speakerZone .dsg-speaker-card:focus-within .dsg-speaker-info{opacity:0;transform:translateY(5%)}
+  #speakerZone .dsg-speaker-card:hover .dsg-speaker-bio,#speakerZone .dsg-speaker-card:focus-within .dsg-speaker-bio{opacity:1;pointer-events:auto}
+  #speakerZone .dsg-speaker-bio.dsg-is-typing .dsg-speaker-desc{border-right:1px solid #f4513b}
 
   @media only screen and (max-width:767px){
     #speakerZone .auto-container{width:94%!important;margin:0 auto}
-    #speakerZone.TechWorldConvenes_as .MainHeading_as_II h2{font-size:6.4vw}
-    #speakerZone .MainHeading_as_II h2{font-size:7vw}
-    #speakerZone .MainHeading_as_II span{font-size:16px;display:block;margin-bottom:8px}
-    #speakerZone .MainHeading_as_II color{font-size:16px;padding:2px 10px 2px 10px}
-    #speakerZone.TechWorldConvenes_as .MainHeading_as_II h2{font-size:24px;line-height:normal}
-    #speakerZone .II_SpeakerSection_as .row .col-lg-3.col-md-3.col-sm-6.col-xs-12{width:50%;margin-bottom:3%}
-    #speakerZone .II_SpeakerDescription_as{font-size:10.1px}
-    #speakerZone .II_SpeakerName_as{font-size:12px;line-height:normal}
-    #speakerZone .II_SpeakerRole_as{font-size:14px}
-    #speakerZone .II_SpeakerTag_as{font-size:9px}
-    #speakerZone .II_SpeakerCard_as:hover .II_SpeakerPhoto_as,#speakerZone .II_SpeakerCard_as:focus-within .II_SpeakerPhoto_as{width:30px;height:30px}
-    #speakerZone .II_SpeakerBioName_as{font-size:9px}
-    #speakerZone .II_SpeakerQuestion_as{font-size:11px}
-    #speakerZone .II_SpeakerTags_as span{font-size:8px;margin-bottom:1%;margin-top:3%}
-    #speakerZone .II_SpeakerBioRole_as{font-size:9px}
-    #speakerZone .II_SpeakerCard_as{min-height:300px}
-    #speakerZone .II_SpeakerPhoto_as{height:69%}
-    #speakerZone .II_SpeakerCard_as:after{top:inherit!important;bottom:0;left:0;height:100%;background:linear-gradient(0deg,rgba(0,10,19,1) 0%,rgb(0 10 19) 26%,rgb(0 10 19 / 60%) 50%,rgb(0 10 19 / 0%) 75%,rgba(0,10,19,0) 100%)}
+    #speakerZone.dsg-tech-world .dsg-main-heading-2 h2{font-size:6.4vw}
+    #speakerZone .dsg-main-heading-2 h2{font-size:7vw}
+    #speakerZone .dsg-main-heading-2 span{font-size:16px;display:block;margin-bottom:8px}
+    #speakerZone .dsg-main-heading-2 color{font-size:16px;padding:2px 10px 2px 10px}
+    #speakerZone.dsg-tech-world .dsg-main-heading-2 h2{font-size:24px;line-height:normal}
+    #speakerZone .dsg-speaker-list .row .col-lg-3.col-md-3.col-sm-6.col-xs-12{width:50%;margin-bottom:3%}
+    #speakerZone .dsg-speaker-desc{font-size:10.1px}
+    #speakerZone .dsg-speaker-name{font-size:12px;line-height:normal}
+    #speakerZone .dsg-speaker-role{font-size:14px}
+    #speakerZone .dsg-speaker-tag{font-size:9px}
+    #speakerZone .dsg-speaker-card:hover .dsg-speaker-photo,#speakerZone .dsg-speaker-card:focus-within .dsg-speaker-photo{width:30px;height:30px}
+    #speakerZone .dsg-speaker-bio-name{font-size:9px}
+    #speakerZone .dsg-speaker-question{font-size:11px}
+    #speakerZone .dsg-speaker-tags span{font-size:8px;margin-bottom:1%;margin-top:3%}
+    #speakerZone .dsg-speaker-bio-role{font-size:9px}
+    #speakerZone .dsg-speaker-card{min-height:300px}
+    #speakerZone .dsg-speaker-photo{height:69%}
+    #speakerZone .dsg-speaker-card:after{top:inherit!important;bottom:0;left:0;height:100%;background:linear-gradient(0deg,rgba(0,10,19,1) 0%,rgb(0 10 19) 26%,rgb(0 10 19 / 60%) 50%,rgb(0 10 19 / 0%) 75%,rgba(0,10,19,0) 100%)}
   }
 
   #dsgEditor{display:none;position:fixed;top:0;right:0;width:min(420px,100vw);height:100vh;
@@ -2221,26 +2228,26 @@ html.is-session, body.is-session { overflow: hidden; }
   #dsgEditor .ed-status{padding:0 24px 24px;font-size:12px;color:rgba(255,255,255,.7);min-height:18px}
 
   /* 参会企业板块 */
-  section.WorldsBiggest_as{padding:4% 0 3% 0}
-  .WorldsBiggest_as .auto-container{position:relative;width:82%;margin:0 auto}
+  section.dsg-worlds-biggest{padding:4% 0 3% 0}
+  .dsg-worlds-biggest .auto-container{position:relative;width:82%;margin:0 auto}
   .text-black{--bs-black-rgb:0,0,0;color:rgba(var(--bs-black-rgb),1)!important}
   .text-center{text-align:center!important}
-  .MainHeading_as_III h2{font-size:4vw;line-height:5vw;color:#000}
-  .MainHeading_as_II span{color:#fff;font-size:2vw;position:relative;font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif}
-  .MainHeading_as_II color{color:#fff;background:#f85601;font-size:2vw;padding:.1vw 1vw .4vw 1vw;line-height:normal;border-radius:13px;-webkit-transform:rotate(-4deg) scale(1);-ms-transform:rotate(-4deg) scale(1);transform:rotate(-4deg) scale(1);display:inline-block;-webkit-transform-origin:center;-ms-transform-origin:center;transform-origin:center;-moz-transform:rotate(-4deg) scale(1);-o-transform:rotate(-4deg) scale(1)}
-  .MainHeading_as_II.MainHeading_as_III span{margin-top:-3%;display:block;-webkit-transform:rotate(3deg);-ms-transform:rotate(3deg);transform:rotate(3deg);-moz-transform:rotate(3deg);-o-transform:rotate(3deg)}
-.MainHeading_as_III p{font-weight:300;font-size:2vw;margin-top:.4%;font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif}
-.LogosCarousel_as{margin:2% 0 2% 0}
+  .dsg-main-heading-3 h2{font-size:4vw;line-height:5vw;color:#000}
+  .dsg-main-heading-2 span{color:#fff;font-size:2vw;position:relative;font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif}
+  .dsg-main-heading-2 color{color:#fff;background:#f85601;font-size:2vw;padding:.1vw 1vw .4vw 1vw;line-height:normal;border-radius:13px;-webkit-transform:rotate(-4deg) scale(1);-ms-transform:rotate(-4deg) scale(1);transform:rotate(-4deg) scale(1);display:inline-block;-webkit-transform-origin:center;-ms-transform-origin:center;transform-origin:center;-moz-transform:rotate(-4deg) scale(1);-o-transform:rotate(-4deg) scale(1)}
+  .dsg-main-heading-2.dsg-main-heading-3 span{margin-top:-3%;display:block;-webkit-transform:rotate(3deg);-ms-transform:rotate(3deg);transform:rotate(3deg);-moz-transform:rotate(3deg);-o-transform:rotate(3deg)}
+.dsg-main-heading-3 p{font-weight:300;font-size:2vw;margin-top:.4%;font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif}
+.dsg-logos-carousel{margin:2% 0 2% 0}
 /* 中文标题行高填满，橙条下移使其完整可读 */
-.WorldsBiggest_as .MainHeading_as_II.MainHeading_as_III h2{margin-bottom:24px}
-.WorldsBiggest_as .MainHeading_as_II.MainHeading_as_III span{margin-top:0;-webkit-transform:none;-ms-transform:none;transform:none;-moz-transform:none;-o-transform:none}
-  .ScaleHeading_as{color:#fff;font-size:5.5vw;font-weight:900;text-transform:uppercase;line-height:.95;margin-bottom:1vw}
-  h2.ScaleHeading_as img{width:48%}
+.dsg-worlds-biggest .dsg-main-heading-2.dsg-main-heading-3 h2{margin-bottom:24px}
+.dsg-worlds-biggest .dsg-main-heading-2.dsg-main-heading-3 span{margin-top:0;-webkit-transform:none;-ms-transform:none;transform:none;-moz-transform:none;-o-transform:none}
+  .dsg-scale-heading{color:#fff;font-size:5.5vw;font-weight:900;text-transform:uppercase;line-height:.95;margin-bottom:1vw}
+  h2.dsg-scale-heading img{width:48%}
   @media(max-width:767px){
-    .MainHeading_as_III h2{font-size:8.6vw;line-height:normal}
-    .MainHeading_as_II.MainHeading_as_III span color{font-size:16px;padding:2px 10px 2px 10px}
-    .MainHeading_as_III p{font-size:18px}
-.ScaleHeading_as{font-size:11vw;text-align:center}
+    .dsg-main-heading-3 h2{font-size:8.6vw;line-height:normal}
+    .dsg-main-heading-2.dsg-main-heading-3 span color{font-size:16px;padding:2px 10px 2px 10px}
+    .dsg-main-heading-3 p{font-size:18px}
+.dsg-scale-heading{font-size:11vw;text-align:center}
 }
 /* 峰会页页脚：沿用官网 footer 视觉 */
 footer.dsg-footer{width:100%;background:#0d0f10;color:rgba(255,255,255,.72);padding:42px 4vw;font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.6}
@@ -2296,74 +2303,74 @@ body.mk-body{background:#f7f6f1}
   </div>
 </div>
 
-<section id="speakerZone" class="TechWorldConvenes_as pb-0">
-<img alt="" src="SpeakerBanner_warm.png" class="TechGGBg_as TechGGBg_as_IIII">
+<section id="speakerZone" class="dsg-tech-world pb-0">
+<img alt="" src="SpeakerBanner_warm.png" class="dsg-tech-bg dsg-tech-bg-4">
 <div class="auto-container">
-<div class="SpeakerSection_as">
-<div class="MainHeading_as_II text-center">
-<h2 class="ScaleHeading_as mb-0 text-black" uk-scrollspy="cls: uk-animation-slide-bottom; delay: 300; repeat: true" style="opacity: 0;">第四届 DSG 金融领袖峰会</h2>
+<div class="dsg-speaker-zone">
+<div class="dsg-main-heading-2 text-center">
+<h2 class="dsg-scale-heading mb-0 text-black" uk-scrollspy="cls: uk-animation-slide-bottom; delay: 300; repeat: true" style="opacity: 0;">第四届 DSG 金融领袖峰会</h2>
 <span>
-<color class="AnimateHighlight_as">FINANCIAL LEADERSHIP SUMMIT</color>
+<color class="dsg-anim-highlight">FINANCIAL LEADERSHIP SUMMIT</color>
 </span>
 </div>
 <div class="gx-stages"><div class="gx-stage text-center"><div class="gx-stage-text">
 <p data-field="overview1">当前区域银行及各类金融机构正面临净息差持续收窄、优质信贷资产稀缺与存量博弈的三重压力。在这一关键转折期，金融机构亟需<strong>业务为本、回归本土经营根基</strong>，通过升级智能化风控与精准信贷能力，并借助 AI Agent、大模型等前沿数智工具重塑零售与对公全流程经营体系。</p>
 <p data-field="overview2">本届峰会创新采用<strong>“上海闭门深度研讨 + 银行场景金融实地游学”</strong>的联动模式，汇聚银行、证券、保险及外资金融机构领导，共同探讨“AI+场景+风控”的差异化突围路径。</p>
 </div></div></div>
-<section class="II_SpeakerSection_as"><div class="FiveItemcarousel owl-carousel">
-<article class="II_SpeakerCard_as" tabindex="0" aria-label="Hover to read II_Speaker biography"><img class="II_SpeakerPhoto_as" src="dsg-speaker-portraits/speaker-10.png" alt="郭强"> <div class="II_SpeakerInfo_as"> <h2 class="II_SpeakerName_as">郭强</h2> <p class="II_SpeakerRole_as">创始人 <color>DSG数创时代</color></p> <span class="II_SpeakerTag_as d-none">DSG数创时代</span> </div> <div class="II_SpeakerBio_as"> <div class="II_SpeakerBioHeader_as"> <div><h3 class="II_SpeakerBioName_as">郭强</h3><p class="II_SpeakerBioRole_as">创始人 <color>DSG数创时代</color></p></div> </div> <p class="II_SpeakerQuestion_as">› 谁是郭强？</p> <p class="II_SpeakerDescription_as" data-text="数创时代DSG创始人"></p> <div class="II_SpeakerTags_as"><span></span><span>DSG数创时代</span></div> <a class="II_SpeakerButton_as" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
-<article class="II_SpeakerCard_as" tabindex="0" aria-label="Hover to read II_Speaker biography"><img class="II_SpeakerPhoto_as" src="dsg-speaker-portraits/speaker-03.png" alt="查晓隽"> <div class="II_SpeakerInfo_as"> <h2 class="II_SpeakerName_as">查晓隽</h2> <p class="II_SpeakerRole_as">金融科技部副总经理兼研发测试中心副总经理 <color>上海农村商业银行</color></p> <span class="II_SpeakerTag_as d-none">上海农村商业银行</span> </div> <div class="II_SpeakerBio_as"> <div class="II_SpeakerBioHeader_as"> <div><h3 class="II_SpeakerBioName_as">查晓隽</h3><p class="II_SpeakerBioRole_as">金融科技部副总经理兼研发测试中心副总经理 <color>上海农村商业银行</color></p></div> </div> <p class="II_SpeakerQuestion_as">› 谁是查晓隽？</p> <p class="II_SpeakerDescription_as" data-text="上海农村商业银行&#10;金融科技部副总经理&#10;研发测试中心副总经理"></p> <p class="II_SpeakerQuestion_as">主论坛</p> <p class="II_SpeakerDescription_as" data-text="演讲主题：《农村金融机构敏捷化智能化研发管理体系》"></p> <div class="II_SpeakerTags_as"><span></span><span>上海农村商业银行</span></div> <a class="II_SpeakerButton_as" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
-<article class="II_SpeakerCard_as" tabindex="0" aria-label="Hover to read II_Speaker biography"><img class="II_SpeakerPhoto_as" src="dsg-speaker-portraits/speaker-08.png" alt="杨超庆"> <div class="II_SpeakerInfo_as"> <h2 class="II_SpeakerName_as">杨超庆</h2> <p class="II_SpeakerRole_as">副总裁&amp;CIO <color>北京久胜云数科技有限公司</color></p> <span class="II_SpeakerTag_as d-none">北京久胜云数科技有限公司</span> </div> <div class="II_SpeakerBio_as"> <div class="II_SpeakerBioHeader_as"> <div><h3 class="II_SpeakerBioName_as">杨超庆</h3><p class="II_SpeakerBioRole_as">副总裁&amp;CIO <color>北京久胜云数科技有限公司</color></p></div> </div> <p class="II_SpeakerQuestion_as">› 谁是杨超庆？</p> <p class="II_SpeakerDescription_as" data-text="北京久胜云数科技有限公司&#10;副总裁&amp;CIO"></p> <p class="II_SpeakerQuestion_as">主论坛</p> <p class="II_SpeakerDescription_as" data-text="演讲主题：《AI Native时代IT系统新范式》"></p> <div class="II_SpeakerTags_as"><span></span><span>北京久胜云数科技有限公司</span></div> <a class="II_SpeakerButton_as" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
-<article class="II_SpeakerCard_as" tabindex="0" aria-label="Hover to read II_Speaker biography"><img class="II_SpeakerPhoto_as" src="dsg-speaker-portraits/speaker-09.png" alt="陈敏"> <div class="II_SpeakerInfo_as"> <h2 class="II_SpeakerName_as">陈敏</h2> <p class="II_SpeakerRole_as">智能解决方案事业部 银行业解决方案负责人 <color>合合信息</color></p> <span class="II_SpeakerTag_as d-none">合合信息</span> </div> <div class="II_SpeakerBio_as"> <div class="II_SpeakerBioHeader_as"> <div><h3 class="II_SpeakerBioName_as">陈敏</h3><p class="II_SpeakerBioRole_as">智能解决方案事业部 银行业解决方案负责人 <color>合合信息</color></p></div> </div> <p class="II_SpeakerQuestion_as">› 谁是陈敏？</p> <p class="II_SpeakerDescription_as" data-text="合合信息智能解决方案事业部&#10;银行业解决方案负责人"></p> <p class="II_SpeakerQuestion_as">主论坛</p> <p class="II_SpeakerDescription_as" data-text="演讲主题：《构建可信AI业务底座：从复杂文档理解到场景智能体落地》"></p> <div class="II_SpeakerTags_as"><span></span><span>合合信息</span></div> <a class="II_SpeakerButton_as" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
-<article class="II_SpeakerCard_as" tabindex="0" aria-label="Hover to read II_Speaker biography"><img class="II_SpeakerPhoto_as" src="dsg-speaker-portraits/speaker-05.png" alt="林炳贤"> <div class="II_SpeakerInfo_as"> <h2 class="II_SpeakerName_as">林炳贤</h2> <p class="II_SpeakerRole_as">科技发展部副总经理 <color>厦门国际银行</color></p> <span class="II_SpeakerTag_as d-none">厦门国际银行</span> </div> <div class="II_SpeakerBio_as"> <div class="II_SpeakerBioHeader_as"> <div><h3 class="II_SpeakerBioName_as">林炳贤</h3><p class="II_SpeakerBioRole_as">科技发展部副总经理 <color>厦门国际银行</color></p></div> </div> <p class="II_SpeakerQuestion_as">› 谁是林炳贤？</p> <p class="II_SpeakerDescription_as" data-text="厦门国际银行&#10;总行科技管理部助理总经理&#10;数字化转型与创新中心主任"></p> <p class="II_SpeakerQuestion_as">主论坛</p> <p class="II_SpeakerDescription_as" data-text="演讲主题：《业技深度融合—场景金融提质增效》"></p> <div class="II_SpeakerTags_as"><span></span><span>厦门国际银行</span></div> <a class="II_SpeakerButton_as" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
-<article class="II_SpeakerCard_as" tabindex="0" aria-label="Hover to read II_Speaker biography"><img class="II_SpeakerPhoto_as" src="dsg-speaker-portraits/speaker-12.png" alt="田清明"> <div class="II_SpeakerInfo_as"> <h2 class="II_SpeakerName_as">田清明</h2> <p class="II_SpeakerRole_as">资深银行业数字化转型专家 <color>&nbsp;</color></p> <span class="II_SpeakerTag_as d-none"></span> </div> <div class="II_SpeakerBio_as"> <div class="II_SpeakerBioHeader_as"> <div><h3 class="II_SpeakerBioName_as">田清明</h3><p class="II_SpeakerBioRole_as">资深银行业数字化转型专家 <color>&nbsp;</color></p></div> </div> <p class="II_SpeakerQuestion_as">› 谁是田清明？</p> <p class="II_SpeakerDescription_as" data-text="资深银行业数字化转型专家&#10;《区域性银行数字化转型》&#10;两本畅销书作者"></p> <p class="II_SpeakerQuestion_as">主论坛</p> <p class="II_SpeakerDescription_as" data-text="·演讲主题：《中小银行业务转型的关键：产业金融与AI》&#10;·亮点：产业金融思维框架、AI落地方式、五个AI应用节点、生态整合角色"></p> <div class="II_SpeakerTags_as"><span></span><span></span></div> <a class="II_SpeakerButton_as" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
-<article class="II_SpeakerCard_as" tabindex="0" aria-label="Hover to read II_Speaker biography"><img class="II_SpeakerPhoto_as" src="dsg-speaker-portraits/speaker-01.png" alt="任荣"> <div class="II_SpeakerInfo_as"> <h2 class="II_SpeakerName_as">任荣</h2> <p class="II_SpeakerRole_as">数据管理应用部总经理助理 <color>国泰海通</color></p> <span class="II_SpeakerTag_as d-none">国泰海通</span> </div> <div class="II_SpeakerBio_as"> <div class="II_SpeakerBioHeader_as"> <div><h3 class="II_SpeakerBioName_as">任荣</h3><p class="II_SpeakerBioRole_as">数据管理应用部总经理助理 <color>国泰海通</color></p></div> </div> <p class="II_SpeakerQuestion_as">› 谁是任荣？</p> <p class="II_SpeakerDescription_as" data-text="国泰海通&#10;数据管理应用部&#10;总经理助理"></p> <p class="II_SpeakerQuestion_as">证券&amp;保险科技专场</p> <p class="II_SpeakerDescription_as" data-text="圆桌讨论：《2026 金融IT与数据演进：研发效能、信创国产化与合规的“既要又要”》"></p> <div class="II_SpeakerTags_as"><span></span><span>国泰海通</span></div> <a class="II_SpeakerButton_as" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
-<article class="II_SpeakerCard_as" tabindex="0" aria-label="Hover to read II_Speaker biography"><img class="II_SpeakerPhoto_as" src="dsg-speaker-portraits/speaker-04.png" alt="赵岩"> <div class="II_SpeakerInfo_as"> <h2 class="II_SpeakerName_as">赵岩</h2> <p class="II_SpeakerRole_as">副总经理 <color>国华人寿</color></p> <span class="II_SpeakerTag_as d-none">国华人寿</span> </div> <div class="II_SpeakerBio_as"> <div class="II_SpeakerBioHeader_as"> <div><h3 class="II_SpeakerBioName_as">赵岩</h3><p class="II_SpeakerBioRole_as">副总经理 <color>国华人寿</color></p></div> </div> <p class="II_SpeakerQuestion_as">› 谁是赵岩？</p> <p class="II_SpeakerDescription_as" data-text="特邀演讲嘉宾&#10;国华人寿&#10;副总经理"></p> <p class="II_SpeakerQuestion_as">证券&amp;保险科技专场</p> <p class="II_SpeakerDescription_as" data-text="圆桌讨论：《AI从试点走向规模化：证券、资管与保险的场景选择、数据治理与ROI》"></p> <div class="II_SpeakerTags_as"><span></span><span>国华人寿</span></div> <a class="II_SpeakerButton_as" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
-<article class="II_SpeakerCard_as" tabindex="0" aria-label="Hover to read II_Speaker biography"><img class="II_SpeakerPhoto_as" src="dsg-speaker-portraits/speaker-02.png" alt="朱才才"> <div class="II_SpeakerInfo_as"> <h2 class="II_SpeakerName_as">朱才才</h2> <p class="II_SpeakerRole_as">数据团队负责人 <color>光大证券</color></p> <span class="II_SpeakerTag_as d-none">光大证券</span> </div> <div class="II_SpeakerBio_as"> <div class="II_SpeakerBioHeader_as"> <div><h3 class="II_SpeakerBioName_as">朱才才</h3><p class="II_SpeakerBioRole_as">数据团队负责人 <color>光大证券</color></p></div> </div> <p class="II_SpeakerQuestion_as">› 谁是朱才才？</p> <p class="II_SpeakerDescription_as" data-text="光大证券&#10;数据负责人"></p> <p class="II_SpeakerQuestion_as">证券&amp;保险科技专场</p> <p class="II_SpeakerDescription_as" data-text="圆桌讨论：《2026 金融IT与数据演进：研发效能、信创国产化与合规的“既要又要”》"></p> <div class="II_SpeakerTags_as"><span></span><span>光大证券</span></div> <a class="II_SpeakerButton_as" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
-<article class="II_SpeakerCard_as" tabindex="0" aria-label="Hover to read II_Speaker biography"><img class="II_SpeakerPhoto_as" src="dsg-speaker-portraits/speaker-07.png" alt="韩泽原"> <div class="II_SpeakerInfo_as"> <h2 class="II_SpeakerName_as">韩泽原</h2> <p class="II_SpeakerRole_as">品牌中心总经理 <color>e签宝</color></p> <span class="II_SpeakerTag_as d-none">e签宝</span> </div> <div class="II_SpeakerBio_as"> <div class="II_SpeakerBioHeader_as"> <div><h3 class="II_SpeakerBioName_as">韩泽原</h3><p class="II_SpeakerBioRole_as">品牌中心总经理 <color>e签宝</color></p></div> </div> <p class="II_SpeakerQuestion_as">› 谁是韩泽原？</p> <p class="II_SpeakerDescription_as" data-text="e签宝&#10;品牌中心总经理"></p> <p class="II_SpeakerQuestion_as">证券&amp;保险科技专场</p> <p class="II_SpeakerDescription_as" data-text="演讲主题：《坚守本体权责，构建金融智能合约合规新范式》"></p> <div class="II_SpeakerTags_as"><span></span><span>e签宝</span></div> <a class="II_SpeakerButton_as" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
-<article class="II_SpeakerCard_as" tabindex="0" aria-label="Hover to read II_Speaker biography"><img class="II_SpeakerPhoto_as" src="dsg-speaker-portraits/speaker-06.png" alt="曹刚"> <div class="II_SpeakerInfo_as"> <h2 class="II_SpeakerName_as">曹刚</h2> <p class="II_SpeakerRole_as">行业解决方案总监 <color>网易智企</color></p> <span class="II_SpeakerTag_as d-none">网易智企</span> </div> <div class="II_SpeakerBio_as"> <div class="II_SpeakerBioHeader_as"> <div><h3 class="II_SpeakerBioName_as">曹刚</h3><p class="II_SpeakerBioRole_as">行业解决方案总监 <color>网易智企</color></p></div> </div> <p class="II_SpeakerQuestion_as">› 谁是曹刚？</p> <p class="II_SpeakerDescription_as" data-text="网易智企&#10;行业解决方案总监"></p> <p class="II_SpeakerQuestion_as">证券&amp;保险科技专场</p> <p class="II_SpeakerDescription_as" data-text="演讲主题：《别急着造第101个Agent——多Agent 时代：与其多造一个，不如先管好已有的一百个》"></p> <div class="II_SpeakerTags_as"><span></span><span>网易智企</span></div> <a class="II_SpeakerButton_as" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
-<article class="II_SpeakerCard_as" tabindex="0" aria-label="Hover to read II_Speaker biography"><img class="II_SpeakerPhoto_as" src="dsg-speaker-portraits/speaker-13.png" alt="何秉卫"> <div class="II_SpeakerInfo_as"> <h2 class="II_SpeakerName_as">何秉卫</h2> <p class="II_SpeakerRole_as">数据架构师 <color>太保科技</color></p> <span class="II_SpeakerTag_as d-none">太保科技</span> </div> <div class="II_SpeakerBio_as"> <div class="II_SpeakerBioHeader_as"> <div><h3 class="II_SpeakerBioName_as">何秉卫</h3><p class="II_SpeakerBioRole_as">数据架构师 <color>太保科技</color></p></div> </div> <p class="II_SpeakerQuestion_as">› 谁是何秉卫？</p> <p class="II_SpeakerDescription_as" data-text="太保科技&#10;数据库架构师"></p> <p class="II_SpeakerQuestion_as">证券&amp;保险科技专场</p> <p class="II_SpeakerDescription_as" data-text="演讲主题：《金融核心系统国产数据库改造与“指南针”评估落地实战》"></p> <div class="II_SpeakerTags_as"><span></span><span>太保科技</span></div> <a class="II_SpeakerButton_as" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
-<article class="II_SpeakerCard_as" tabindex="0" aria-label="Hover to read II_Speaker biography"><img class="II_SpeakerPhoto_as" src="dsg-speaker-portraits/speaker-11.png" alt="蔡家洋"> <div class="II_SpeakerInfo_as"> <h2 class="II_SpeakerName_as">蔡家洋</h2> <p class="II_SpeakerRole_as">副总经理 <color>苏州旺惠邻科技</color></p> <span class="II_SpeakerTag_as d-none">苏州旺惠邻科技</span> </div> <div class="II_SpeakerBio_as"> <div class="II_SpeakerBioHeader_as"> <div><h3 class="II_SpeakerBioName_as">蔡家洋</h3><p class="II_SpeakerBioRole_as">副总经理 <color>苏州旺惠邻科技</color></p></div> </div> <p class="II_SpeakerQuestion_as">› 谁是蔡家洋？</p> <p class="II_SpeakerDescription_as" data-text="苏州珏惠邻科技&#10;副总经理"></p> <p class="II_SpeakerQuestion_as">AI专题闭门会</p> <p class="II_SpeakerDescription_as" data-text="演讲主题：《以金融温度筑就邻里幸福生态》"></p> <div class="II_SpeakerTags_as"><span></span><span>苏州旺惠邻科技</span></div> <a class="II_SpeakerButton_as" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
+<section class="dsg-speaker-list"><div class="FiveItemcarousel owl-carousel">
+<article class="dsg-speaker-card" tabindex="0" aria-label="点击查看演讲嘉宾简介"><img class="dsg-speaker-photo" src="dsg-speaker-portraits/speaker-10.png" alt="郭强"> <div class="dsg-speaker-info"> <h2 class="dsg-speaker-name">郭强</h2> <p class="dsg-speaker-role">创始人 <color>DSG数创时代</color></p> <span class="dsg-speaker-tag d-none">DSG数创时代</span> </div> <div class="dsg-speaker-bio"> <div class="dsg-speaker-bio-head"> <div><h3 class="dsg-speaker-bio-name">郭强</h3><p class="dsg-speaker-bio-role">创始人 <color>DSG数创时代</color></p></div> </div> <p class="dsg-speaker-question">› 谁是郭强？</p> <p class="dsg-speaker-desc" data-text="数创时代DSG创始人"></p> <div class="dsg-speaker-tags"><span></span><span>DSG数创时代</span></div> <a class="dsg-speaker-btn" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
+<article class="dsg-speaker-card" tabindex="0" aria-label="点击查看演讲嘉宾简介"><img class="dsg-speaker-photo" src="dsg-speaker-portraits/speaker-03.png" alt="查晓隽"> <div class="dsg-speaker-info"> <h2 class="dsg-speaker-name">查晓隽</h2> <p class="dsg-speaker-role">金融科技部副总经理兼研发测试中心副总经理 <color>上海农村商业银行</color></p> <span class="dsg-speaker-tag d-none">上海农村商业银行</span> </div> <div class="dsg-speaker-bio"> <div class="dsg-speaker-bio-head"> <div><h3 class="dsg-speaker-bio-name">查晓隽</h3><p class="dsg-speaker-bio-role">金融科技部副总经理兼研发测试中心副总经理 <color>上海农村商业银行</color></p></div> </div> <p class="dsg-speaker-question">› 谁是查晓隽？</p> <p class="dsg-speaker-desc" data-text="上海农村商业银行&#10;金融科技部副总经理&#10;研发测试中心副总经理"></p> <p class="dsg-speaker-question">主论坛</p> <p class="dsg-speaker-desc" data-text="演讲主题：《农村金融机构敏捷化智能化研发管理体系》"></p> <div class="dsg-speaker-tags"><span></span><span>上海农村商业银行</span></div> <a class="dsg-speaker-btn" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
+<article class="dsg-speaker-card" tabindex="0" aria-label="点击查看演讲嘉宾简介"><img class="dsg-speaker-photo" src="dsg-speaker-portraits/speaker-08.png" alt="杨超庆"> <div class="dsg-speaker-info"> <h2 class="dsg-speaker-name">杨超庆</h2> <p class="dsg-speaker-role">副总裁&amp;CIO <color>北京久胜云数科技有限公司</color></p> <span class="dsg-speaker-tag d-none">北京久胜云数科技有限公司</span> </div> <div class="dsg-speaker-bio"> <div class="dsg-speaker-bio-head"> <div><h3 class="dsg-speaker-bio-name">杨超庆</h3><p class="dsg-speaker-bio-role">副总裁&amp;CIO <color>北京久胜云数科技有限公司</color></p></div> </div> <p class="dsg-speaker-question">› 谁是杨超庆？</p> <p class="dsg-speaker-desc" data-text="北京久胜云数科技有限公司&#10;副总裁&amp;CIO"></p> <p class="dsg-speaker-question">主论坛</p> <p class="dsg-speaker-desc" data-text="演讲主题：《AI Native时代IT系统新范式》"></p> <div class="dsg-speaker-tags"><span></span><span>北京久胜云数科技有限公司</span></div> <a class="dsg-speaker-btn" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
+<article class="dsg-speaker-card" tabindex="0" aria-label="点击查看演讲嘉宾简介"><img class="dsg-speaker-photo" src="dsg-speaker-portraits/speaker-09.png" alt="陈敏"> <div class="dsg-speaker-info"> <h2 class="dsg-speaker-name">陈敏</h2> <p class="dsg-speaker-role">智能解决方案事业部 银行业解决方案负责人 <color>合合信息</color></p> <span class="dsg-speaker-tag d-none">合合信息</span> </div> <div class="dsg-speaker-bio"> <div class="dsg-speaker-bio-head"> <div><h3 class="dsg-speaker-bio-name">陈敏</h3><p class="dsg-speaker-bio-role">智能解决方案事业部 银行业解决方案负责人 <color>合合信息</color></p></div> </div> <p class="dsg-speaker-question">› 谁是陈敏？</p> <p class="dsg-speaker-desc" data-text="合合信息智能解决方案事业部&#10;银行业解决方案负责人"></p> <p class="dsg-speaker-question">主论坛</p> <p class="dsg-speaker-desc" data-text="演讲主题：《构建可信AI业务底座：从复杂文档理解到场景智能体落地》"></p> <div class="dsg-speaker-tags"><span></span><span>合合信息</span></div> <a class="dsg-speaker-btn" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
+<article class="dsg-speaker-card" tabindex="0" aria-label="点击查看演讲嘉宾简介"><img class="dsg-speaker-photo" src="dsg-speaker-portraits/speaker-05.png" alt="林炳贤"> <div class="dsg-speaker-info"> <h2 class="dsg-speaker-name">林炳贤</h2> <p class="dsg-speaker-role">科技发展部副总经理 <color>厦门国际银行</color></p> <span class="dsg-speaker-tag d-none">厦门国际银行</span> </div> <div class="dsg-speaker-bio"> <div class="dsg-speaker-bio-head"> <div><h3 class="dsg-speaker-bio-name">林炳贤</h3><p class="dsg-speaker-bio-role">科技发展部副总经理 <color>厦门国际银行</color></p></div> </div> <p class="dsg-speaker-question">› 谁是林炳贤？</p> <p class="dsg-speaker-desc" data-text="厦门国际银行&#10;总行科技管理部助理总经理&#10;数字化转型与创新中心主任"></p> <p class="dsg-speaker-question">主论坛</p> <p class="dsg-speaker-desc" data-text="演讲主题：《业技深度融合—场景金融提质增效》"></p> <div class="dsg-speaker-tags"><span></span><span>厦门国际银行</span></div> <a class="dsg-speaker-btn" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
+<article class="dsg-speaker-card" tabindex="0" aria-label="点击查看演讲嘉宾简介"><img class="dsg-speaker-photo" src="dsg-speaker-portraits/speaker-12.png" alt="田清明"> <div class="dsg-speaker-info"> <h2 class="dsg-speaker-name">田清明</h2> <p class="dsg-speaker-role">资深银行业数字化转型专家 <color>&nbsp;</color></p> <span class="dsg-speaker-tag d-none"></span> </div> <div class="dsg-speaker-bio"> <div class="dsg-speaker-bio-head"> <div><h3 class="dsg-speaker-bio-name">田清明</h3><p class="dsg-speaker-bio-role">资深银行业数字化转型专家 <color>&nbsp;</color></p></div> </div> <p class="dsg-speaker-question">› 谁是田清明？</p> <p class="dsg-speaker-desc" data-text="资深银行业数字化转型专家&#10;《区域性银行数字化转型》&#10;两本畅销书作者"></p> <p class="dsg-speaker-question">主论坛</p> <p class="dsg-speaker-desc" data-text="·演讲主题：《中小银行业务转型的关键：产业金融与AI》&#10;·亮点：产业金融思维框架、AI落地方式、五个AI应用节点、生态整合角色"></p> <div class="dsg-speaker-tags"><span></span><span></span></div> <a class="dsg-speaker-btn" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
+<article class="dsg-speaker-card" tabindex="0" aria-label="点击查看演讲嘉宾简介"><img class="dsg-speaker-photo" src="dsg-speaker-portraits/speaker-01.png" alt="任荣"> <div class="dsg-speaker-info"> <h2 class="dsg-speaker-name">任荣</h2> <p class="dsg-speaker-role">数据管理应用部总经理助理 <color>国泰海通</color></p> <span class="dsg-speaker-tag d-none">国泰海通</span> </div> <div class="dsg-speaker-bio"> <div class="dsg-speaker-bio-head"> <div><h3 class="dsg-speaker-bio-name">任荣</h3><p class="dsg-speaker-bio-role">数据管理应用部总经理助理 <color>国泰海通</color></p></div> </div> <p class="dsg-speaker-question">› 谁是任荣？</p> <p class="dsg-speaker-desc" data-text="国泰海通&#10;数据管理应用部&#10;总经理助理"></p> <p class="dsg-speaker-question">证券&amp;保险科技专场</p> <p class="dsg-speaker-desc" data-text="圆桌讨论：《2026 金融IT与数据演进：研发效能、信创国产化与合规的“既要又要”》"></p> <div class="dsg-speaker-tags"><span></span><span>国泰海通</span></div> <a class="dsg-speaker-btn" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
+<article class="dsg-speaker-card" tabindex="0" aria-label="点击查看演讲嘉宾简介"><img class="dsg-speaker-photo" src="dsg-speaker-portraits/speaker-04.png" alt="赵岩"> <div class="dsg-speaker-info"> <h2 class="dsg-speaker-name">赵岩</h2> <p class="dsg-speaker-role">副总经理 <color>国华人寿</color></p> <span class="dsg-speaker-tag d-none">国华人寿</span> </div> <div class="dsg-speaker-bio"> <div class="dsg-speaker-bio-head"> <div><h3 class="dsg-speaker-bio-name">赵岩</h3><p class="dsg-speaker-bio-role">副总经理 <color>国华人寿</color></p></div> </div> <p class="dsg-speaker-question">› 谁是赵岩？</p> <p class="dsg-speaker-desc" data-text="特邀演讲嘉宾&#10;国华人寿&#10;副总经理"></p> <p class="dsg-speaker-question">证券&amp;保险科技专场</p> <p class="dsg-speaker-desc" data-text="圆桌讨论：《AI从试点走向规模化：证券、资管与保险的场景选择、数据治理与ROI》"></p> <div class="dsg-speaker-tags"><span></span><span>国华人寿</span></div> <a class="dsg-speaker-btn" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
+<article class="dsg-speaker-card" tabindex="0" aria-label="点击查看演讲嘉宾简介"><img class="dsg-speaker-photo" src="dsg-speaker-portraits/speaker-02.png" alt="朱才才"> <div class="dsg-speaker-info"> <h2 class="dsg-speaker-name">朱才才</h2> <p class="dsg-speaker-role">数据团队负责人 <color>光大证券</color></p> <span class="dsg-speaker-tag d-none">光大证券</span> </div> <div class="dsg-speaker-bio"> <div class="dsg-speaker-bio-head"> <div><h3 class="dsg-speaker-bio-name">朱才才</h3><p class="dsg-speaker-bio-role">数据团队负责人 <color>光大证券</color></p></div> </div> <p class="dsg-speaker-question">› 谁是朱才才？</p> <p class="dsg-speaker-desc" data-text="光大证券&#10;数据负责人"></p> <p class="dsg-speaker-question">证券&amp;保险科技专场</p> <p class="dsg-speaker-desc" data-text="圆桌讨论：《2026 金融IT与数据演进：研发效能、信创国产化与合规的“既要又要”》"></p> <div class="dsg-speaker-tags"><span></span><span>光大证券</span></div> <a class="dsg-speaker-btn" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
+<article class="dsg-speaker-card" tabindex="0" aria-label="点击查看演讲嘉宾简介"><img class="dsg-speaker-photo" src="dsg-speaker-portraits/speaker-07.png" alt="韩泽原"> <div class="dsg-speaker-info"> <h2 class="dsg-speaker-name">韩泽原</h2> <p class="dsg-speaker-role">品牌中心总经理 <color>e签宝</color></p> <span class="dsg-speaker-tag d-none">e签宝</span> </div> <div class="dsg-speaker-bio"> <div class="dsg-speaker-bio-head"> <div><h3 class="dsg-speaker-bio-name">韩泽原</h3><p class="dsg-speaker-bio-role">品牌中心总经理 <color>e签宝</color></p></div> </div> <p class="dsg-speaker-question">› 谁是韩泽原？</p> <p class="dsg-speaker-desc" data-text="e签宝&#10;品牌中心总经理"></p> <p class="dsg-speaker-question">证券&amp;保险科技专场</p> <p class="dsg-speaker-desc" data-text="演讲主题：《坚守本体权责，构建金融智能合约合规新范式》"></p> <div class="dsg-speaker-tags"><span></span><span>e签宝</span></div> <a class="dsg-speaker-btn" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
+<article class="dsg-speaker-card" tabindex="0" aria-label="点击查看演讲嘉宾简介"><img class="dsg-speaker-photo" src="dsg-speaker-portraits/speaker-06.png" alt="曹刚"> <div class="dsg-speaker-info"> <h2 class="dsg-speaker-name">曹刚</h2> <p class="dsg-speaker-role">行业解决方案总监 <color>网易智企</color></p> <span class="dsg-speaker-tag d-none">网易智企</span> </div> <div class="dsg-speaker-bio"> <div class="dsg-speaker-bio-head"> <div><h3 class="dsg-speaker-bio-name">曹刚</h3><p class="dsg-speaker-bio-role">行业解决方案总监 <color>网易智企</color></p></div> </div> <p class="dsg-speaker-question">› 谁是曹刚？</p> <p class="dsg-speaker-desc" data-text="网易智企&#10;行业解决方案总监"></p> <p class="dsg-speaker-question">证券&amp;保险科技专场</p> <p class="dsg-speaker-desc" data-text="演讲主题：《别急着造第101个Agent——多Agent 时代：与其多造一个，不如先管好已有的一百个》"></p> <div class="dsg-speaker-tags"><span></span><span>网易智企</span></div> <a class="dsg-speaker-btn" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
+<article class="dsg-speaker-card" tabindex="0" aria-label="点击查看演讲嘉宾简介"><img class="dsg-speaker-photo" src="dsg-speaker-portraits/speaker-13.png" alt="何秉卫"> <div class="dsg-speaker-info"> <h2 class="dsg-speaker-name">何秉卫</h2> <p class="dsg-speaker-role">数据架构师 <color>太保科技</color></p> <span class="dsg-speaker-tag d-none">太保科技</span> </div> <div class="dsg-speaker-bio"> <div class="dsg-speaker-bio-head"> <div><h3 class="dsg-speaker-bio-name">何秉卫</h3><p class="dsg-speaker-bio-role">数据架构师 <color>太保科技</color></p></div> </div> <p class="dsg-speaker-question">› 谁是何秉卫？</p> <p class="dsg-speaker-desc" data-text="太保科技&#10;数据库架构师"></p> <p class="dsg-speaker-question">证券&amp;保险科技专场</p> <p class="dsg-speaker-desc" data-text="演讲主题：《金融核心系统国产数据库改造与“指南针”评估落地实战》"></p> <div class="dsg-speaker-tags"><span></span><span>太保科技</span></div> <a class="dsg-speaker-btn" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
+<article class="dsg-speaker-card" tabindex="0" aria-label="点击查看演讲嘉宾简介"><img class="dsg-speaker-photo" src="dsg-speaker-portraits/speaker-11.png" alt="蔡家洋"> <div class="dsg-speaker-info"> <h2 class="dsg-speaker-name">蔡家洋</h2> <p class="dsg-speaker-role">副总经理 <color>苏州旺惠邻科技</color></p> <span class="dsg-speaker-tag d-none">苏州旺惠邻科技</span> </div> <div class="dsg-speaker-bio"> <div class="dsg-speaker-bio-head"> <div><h3 class="dsg-speaker-bio-name">蔡家洋</h3><p class="dsg-speaker-bio-role">副总经理 <color>苏州旺惠邻科技</color></p></div> </div> <p class="dsg-speaker-question">› 谁是蔡家洋？</p> <p class="dsg-speaker-desc" data-text="苏州珏惠邻科技&#10;副总经理"></p> <p class="dsg-speaker-question">AI专题闭门会</p> <p class="dsg-speaker-desc" data-text="演讲主题：《以金融温度筑就邻里幸福生态》"></p> <div class="dsg-speaker-tags"><span></span><span>苏州旺惠邻科技</span></div> <a class="dsg-speaker-btn" href="#" onclick="return false;">Meet the Speaker →</a> </div> </article>
 </div></section>
 </div>
 </div>
 </section>
-<section class="StatsSection_as">
-<div class="BackgroundTitle_as"> 参会对象 </div>
+<section class="dsg-stats-block">
+<div class="dsg-bg-title"> 参会对象 </div>
 <div class="auto-container position-relative">
 <div class="StastMainContianer">
 <div class="row justify-content-center gy-3">
 <div class="col-md-2">
-<div class="StatItem_as">
-<h2> <span class="Counter_as odometer odometer-auto-theme" data-count="95"><div class="odometer-inside"><span class="odometer-digit"><span class="odometer-digit-spacer">8</span><span class="odometer-digit-inner"><span class="odometer-ribbon"><span class="odometer-ribbon-inner"><span class="odometer-value">0</span></span></span></span></span></div></span><span class="Plus_as">+</span>
+<div class="dsg-stat-item">
+<h2> <span class="dsg-counter odometer odometer-auto-theme" data-count="95"><div class="odometer-inside"><span class="odometer-digit"><span class="odometer-digit-spacer">8</span><span class="odometer-digit-inner"><span class="odometer-ribbon"><span class="odometer-ribbon-inner"><span class="odometer-value">0</span></span></span></span></span></div></span><span class="dsg-plus">+</span>
 </h2>
 <p>参会嘉宾</p>
 </div>
 </div>
 <div class="col-md-2">
-<div class="StatItem_as">
-<h2> <span class="Counter_as odometer odometer-auto-theme" data-count="57"><div class="odometer-inside"><span class="odometer-digit"><span class="odometer-digit-spacer">8</span><span class="odometer-digit-inner"><span class="odometer-ribbon"><span class="odometer-ribbon-inner"><span class="odometer-value">0</span></span></span></span></span></div></span><span class="Plus_as">+</span>
+<div class="dsg-stat-item">
+<h2> <span class="dsg-counter odometer odometer-auto-theme" data-count="57"><div class="odometer-inside"><span class="odometer-digit"><span class="odometer-digit-spacer">8</span><span class="odometer-digit-inner"><span class="odometer-ribbon"><span class="odometer-ribbon-inner"><span class="odometer-value">0</span></span></span></span></span></div></span><span class="dsg-plus">+</span>
 </h2>
 <p>金融机构</p>
 </div>
 </div>
 <div class="col-md-2">
-<div class="StatItem_as">
-<h2> <span class="Counter_as odometer odometer-auto-theme" data-count="31"><div class="odometer-inside"><span class="odometer-digit"><span class="odometer-digit-spacer">8</span><span class="odometer-digit-inner"><span class="odometer-ribbon"><span class="odometer-ribbon-inner"><span class="odometer-value">0</span></span></span></span></span></div></span><span class="Plus_as">+</span>
+<div class="dsg-stat-item">
+<h2> <span class="dsg-counter odometer odometer-auto-theme" data-count="31"><div class="odometer-inside"><span class="odometer-digit"><span class="odometer-digit-spacer">8</span><span class="odometer-digit-inner"><span class="odometer-ribbon"><span class="odometer-ribbon-inner"><span class="odometer-value">0</span></span></span></span></span></div></span><span class="dsg-plus">+</span>
 </h2>
 <p>银行</p>
 </div>
 </div>
 <div class="col-md-2">
-<div class="StatItem_as">
-<h2> <span class="Counter_as odometer odometer-auto-theme" data-count="65"><div class="odometer-inside"><span class="odometer-digit"><span class="odometer-digit-spacer">8</span><span class="odometer-digit-inner"><span class="odometer-ribbon"><span class="odometer-ribbon-inner"><span class="odometer-value">0</span></span></span></span></span></div></span><span class="Plus_as">+</span>
+<div class="dsg-stat-item">
+<h2> <span class="dsg-counter odometer odometer-auto-theme" data-count="65"><div class="odometer-inside"><span class="odometer-digit"><span class="odometer-digit-spacer">8</span><span class="odometer-digit-inner"><span class="odometer-ribbon"><span class="odometer-ribbon-inner"><span class="odometer-value">0</span></span></span></span></span></div></span><span class="dsg-plus">+</span>
 </h2>
 <p>科技/数字化岗位</p>
 </div>
 </div>
 <div class="col-md-3">
-<div class="StatItem_as">
-<h2> <span class="Counter_as odometer odometer-auto-theme" data-count="39"><div class="odometer-inside"><span class="odometer-digit"><span class="odometer-digit-spacer">8</span><span class="odometer-digit-inner"><span class="odometer-ribbon"><span class="odometer-ribbon-inner"><span class="odometer-value">0</span></span></span></span></span></div></span><span class="Plus_as">+</span> </h2>
+<div class="dsg-stat-item">
+<h2> <span class="dsg-counter odometer odometer-auto-theme" data-count="39"><div class="odometer-inside"><span class="odometer-digit"><span class="odometer-digit-spacer">8</span><span class="odometer-digit-inner"><span class="odometer-ribbon"><span class="odometer-ribbon-inner"><span class="odometer-value">0</span></span></span></span></span></div></span><span class="dsg-plus">+</span> </h2>
 <p>高管层</p>
 </div>
 </div>
@@ -2371,16 +2378,16 @@ body.mk-body{background:#f7f6f1}
 </div>
 </div>
 </section>
-<section class="WorldsBiggest_as">
+<section class="dsg-worlds-biggest">
 <div class="auto-container">
-<div class="MainHeading_as_II MainHeading_as_III text-center">
-<h2 class="ScaleHeading_as text-black" uk-scrollspy="cls: uk-animation-slide-bottom; delay: 300; repeat: true" style="opacity: 0;"> 参会企业 </h2>
+<div class="dsg-main-heading-2 dsg-main-heading-3 text-center">
+<h2 class="dsg-scale-heading text-black" uk-scrollspy="cls: uk-animation-slide-bottom; delay: 300; repeat: true" style="opacity: 0;"> 参会企业 </h2>
 <span>
-<color class="AnimateHighlight_as">金融科技的引领者</color>
+<color class="dsg-anim-highlight">金融科技的引领者</color>
 </span>
 </div>
-<div class="owl-carousel FiveLogoCarousel LogosCarousel_as"><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="中原银行" src="dsg-assets/enterprise-logos/中原银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="浙商银行" src="dsg-assets/enterprise-logos/浙商银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="厦门国际银行" src="dsg-assets/enterprise-logos/厦门国际银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="渤海银行" src="dsg-assets/enterprise-logos/渤海银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="华侨银行" src="dsg-assets/enterprise-logos/华侨银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="华宝证券" src="dsg-assets/enterprise-logos/华宝证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="光大证券" src="dsg-assets/enterprise-logos/光大证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="上海银行" src="dsg-assets/enterprise-logos/上海银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="平安银行" src="dsg-assets/enterprise-logos/平安银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="国金证券" src="dsg-assets/enterprise-logos/国金证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="中泰证券" src="dsg-assets/enterprise-logos/中泰证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="北大方正人寿" src="dsg-assets/enterprise-logos/北大方正人寿.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="东方证券" src="dsg-assets/enterprise-logos/东方证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="首都银行" src="dsg-assets/enterprise-logos/首都银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="东吴证券" src="dsg-assets/enterprise-logos/东吴证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="渣打银行" src="dsg-assets/enterprise-logos/渣打银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="BEA东亚银行" src="dsg-assets/enterprise-logos/BEA东亚银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="泸州银行" src="dsg-assets/enterprise-logos/泸州银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="天津银行" src="dsg-assets/enterprise-logos/天津银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="恒丰银行" src="dsg-assets/enterprise-logos/恒丰银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="潍坊银行" src="dsg-assets/enterprise-logos/潍坊银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="华鑫证券" src="dsg-assets/enterprise-logos/华鑫证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="珠海华润银行" src="dsg-assets/enterprise-logos/珠海华润银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="永诚财产保险" src="dsg-assets/enterprise-logos/永诚财产保险.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="廊坊银行" src="dsg-assets/enterprise-logos/廊坊银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="汇丰银行" src="dsg-assets/enterprise-logos/汇丰银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="长江证券" src="dsg-assets/enterprise-logos/长江证券.png" class="img-fluid" loading="lazy"></a></div></div></div>
-<div class="owl-carousel FiveLogoCarousel_II LogosCarousel_as mb-0 owl-rtl"><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="日照银行" src="dsg-assets/enterprise-logos/日照银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="浙江泰隆商业银行" src="dsg-assets/enterprise-logos/浙江泰隆商业银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="杭州银行" src="dsg-assets/enterprise-logos/杭州银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="上海农商银行" src="dsg-assets/enterprise-logos/上海农商银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="上海中期期货" src="dsg-assets/enterprise-logos/上海中期期货.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="鑫元基金" src="dsg-assets/enterprise-logos/鑫元基金.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="申银万国期货" src="dsg-assets/enterprise-logos/申银万国期货.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="江苏常熟农村商业银行" src="dsg-assets/enterprise-logos/江苏常熟农村商业银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="肥东农商银行" src="dsg-assets/enterprise-logos/肥东农商银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="沧州银行" src="dsg-assets/enterprise-logos/沧州银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="上海证券" src="dsg-assets/enterprise-logos/上海证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="中远海运财产保险" src="dsg-assets/enterprise-logos/中远海运财产保险.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="德邦证券" src="dsg-assets/enterprise-logos/德邦证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="工银安盛人寿" src="dsg-assets/enterprise-logos/工银安盛人寿.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="宁波银行" src="dsg-assets/enterprise-logos/宁波银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="大地保险" src="dsg-assets/enterprise-logos/大地保险.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="上银理财" src="dsg-assets/enterprise-logos/上银理财.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="永丰银行" src="dsg-assets/enterprise-logos/永丰银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="友邦人寿" src="dsg-assets/enterprise-logos/友邦人寿.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="摩根士丹利证券" src="dsg-assets/enterprise-logos/摩根士丹利证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="国泰海通证券" src="dsg-assets/enterprise-logos/国泰海通证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="野村东方国际证券" src="dsg-assets/enterprise-logos/野村东方国际证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="富邦华一银行" src="dsg-assets/enterprise-logos/富邦华一银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="中国人寿" src="dsg-assets/enterprise-logos/中国人寿.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="太平洋保险" src="dsg-assets/enterprise-logos/太平洋保险.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="LogoBox_as logoexhib_as"><a><img alt="上海海能证券投资顾问" src="dsg-assets/enterprise-logos/上海海能证券投资顾问.png" class="img-fluid" loading="lazy"></a></div></div></div>
+<div class="owl-carousel FiveLogoCarousel dsg-logos-carousel"><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="中原银行" src="dsg-assets/enterprise-logos/中原银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="浙商银行" src="dsg-assets/enterprise-logos/浙商银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="厦门国际银行" src="dsg-assets/enterprise-logos/厦门国际银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="渤海银行" src="dsg-assets/enterprise-logos/渤海银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="华侨银行" src="dsg-assets/enterprise-logos/华侨银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="华宝证券" src="dsg-assets/enterprise-logos/华宝证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="光大证券" src="dsg-assets/enterprise-logos/光大证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="上海银行" src="dsg-assets/enterprise-logos/上海银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="平安银行" src="dsg-assets/enterprise-logos/平安银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="国金证券" src="dsg-assets/enterprise-logos/国金证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="中泰证券" src="dsg-assets/enterprise-logos/中泰证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="北大方正人寿" src="dsg-assets/enterprise-logos/北大方正人寿.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="东方证券" src="dsg-assets/enterprise-logos/东方证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="首都银行" src="dsg-assets/enterprise-logos/首都银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="东吴证券" src="dsg-assets/enterprise-logos/东吴证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="渣打银行" src="dsg-assets/enterprise-logos/渣打银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="BEA东亚银行" src="dsg-assets/enterprise-logos/BEA东亚银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="泸州银行" src="dsg-assets/enterprise-logos/泸州银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="天津银行" src="dsg-assets/enterprise-logos/天津银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="恒丰银行" src="dsg-assets/enterprise-logos/恒丰银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="潍坊银行" src="dsg-assets/enterprise-logos/潍坊银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="华鑫证券" src="dsg-assets/enterprise-logos/华鑫证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="珠海华润银行" src="dsg-assets/enterprise-logos/珠海华润银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="永诚财产保险" src="dsg-assets/enterprise-logos/永诚财产保险.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="廊坊银行" src="dsg-assets/enterprise-logos/廊坊银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="汇丰银行" src="dsg-assets/enterprise-logos/汇丰银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="长江证券" src="dsg-assets/enterprise-logos/长江证券.png" class="img-fluid" loading="lazy"></a></div></div></div>
+<div class="owl-carousel FiveLogoCarousel_II dsg-logos-carousel mb-0 owl-rtl"><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="日照银行" src="dsg-assets/enterprise-logos/日照银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="浙江泰隆商业银行" src="dsg-assets/enterprise-logos/浙江泰隆商业银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="杭州银行" src="dsg-assets/enterprise-logos/杭州银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="上海农商银行" src="dsg-assets/enterprise-logos/上海农商银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="上海中期期货" src="dsg-assets/enterprise-logos/上海中期期货.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="鑫元基金" src="dsg-assets/enterprise-logos/鑫元基金.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="申银万国期货" src="dsg-assets/enterprise-logos/申银万国期货.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="江苏常熟农村商业银行" src="dsg-assets/enterprise-logos/江苏常熟农村商业银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="肥东农商银行" src="dsg-assets/enterprise-logos/肥东农商银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="沧州银行" src="dsg-assets/enterprise-logos/沧州银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="上海证券" src="dsg-assets/enterprise-logos/上海证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="中远海运财产保险" src="dsg-assets/enterprise-logos/中远海运财产保险.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="德邦证券" src="dsg-assets/enterprise-logos/德邦证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="工银安盛人寿" src="dsg-assets/enterprise-logos/工银安盛人寿.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="宁波银行" src="dsg-assets/enterprise-logos/宁波银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="大地保险" src="dsg-assets/enterprise-logos/大地保险.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="上银理财" src="dsg-assets/enterprise-logos/上银理财.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="永丰银行" src="dsg-assets/enterprise-logos/永丰银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="友邦人寿" src="dsg-assets/enterprise-logos/友邦人寿.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="摩根士丹利证券" src="dsg-assets/enterprise-logos/摩根士丹利证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="国泰海通证券" src="dsg-assets/enterprise-logos/国泰海通证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="野村东方国际证券" src="dsg-assets/enterprise-logos/野村东方国际证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="富邦华一银行" src="dsg-assets/enterprise-logos/富邦华一银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="中国人寿" src="dsg-assets/enterprise-logos/中国人寿.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="太平洋保险" src="dsg-assets/enterprise-logos/太平洋保险.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="上海海能证券投资顾问" src="dsg-assets/enterprise-logos/上海海能证券投资顾问.png" class="img-fluid" loading="lazy"></a></div></div></div>
 </div>
 </section>
 <footer class="dsg-footer"><div class="footer-inner"><div>DSG 活动详情</div><div><a href="events.html?v=20261119s" target="_top">活动中心</a></div><div class="footer-legal">© 2026 数创时代 DSG 保留所有权利 · <a href="privacy.html" target="_top">隐私条款</a></div></div></footer>
@@ -2428,10 +2435,10 @@ D.shell.brandLogo=pick(D.shell.brandLogo,brandImg.getAttribute('src'));
 D.shell.brandAlt=pick(D.shell.brandAlt,brandImg.getAttribute('alt'));
 setAttr(brandImg,'src',D.shell.brandLogo); setAttr(brandImg,'alt',D.shell.brandAlt);
 }
+var navEls=qa('.site-header .nav-links > a, .site-header .nav-item > a');
 qa('.site-header .nav-item > a').forEach(function(a){
   if(a.getAttribute('href')==='#') a.addEventListener('click',function(ev){ ev.preventDefault(); });
 });
-var navEls=qa('.site-header .nav-links > a, .site-header .nav-item > a');
 D.shell.navLinks=D.shell.navLinks||navEls.map(function(a){return {text:a.textContent.trim(),href:a.getAttribute('href')};});
 D.shell.navLinks.forEach(function(it,i){ if(navEls[i]){ setText(navEls[i],it.text); setAttr(navEls[i],'href',it.href); }});
 var dropEls=qa('.site-header .dropdown a');
@@ -2443,18 +2450,18 @@ D.shell.langToggle=D.shell.langToggle||{text:langEl.textContent.trim(),href:lang
 setText(langEl,D.shell.langToggle.text); setAttr(langEl,'href',D.shell.langToggle.href);
 }
 
-var spH2=q('#speakerZone .MainHeading_as_II h2'), spColor=q('#speakerZone .MainHeading_as_II color');
+var spH2=q('#speakerZone .dsg-main-heading-2 h2'), spColor=q('#speakerZone .dsg-main-heading-2 color');
 D.section.heading=pick(D.section.heading,spH2&&spH2.textContent.trim()); setText(spH2,D.section.heading);
 D.section.subheading=pick(D.section.subheading,spColor&&spColor.textContent.trim()); setText(spColor,D.section.subheading);
 var ov1=q('[data-field="overview1"]'), ov2=q('[data-field="overview2"]');
 D.section.overview1=pick(D.section.overview1,ov1&&ov1.innerHTML); setHTML(ov1,D.section.overview1);
 D.section.overview2=pick(D.section.overview2,ov2&&ov2.innerHTML); setHTML(ov2,D.section.overview2);
 
-qa('#speakerZone .II_SpeakerCard_as').forEach(function(card,i){
+qa('#speakerZone .dsg-speaker-card').forEach(function(card,i){
 var s=D.speakers[i]; if(!s) return;
-var img=q('.II_SpeakerPhoto_as',card), nm=q('.II_SpeakerName_as',card), bn=q('.II_SpeakerBioName_as',card);
-var role=q('.II_SpeakerRole_as',card), brole=q('.II_SpeakerBioRole_as',card), tag=q('.II_SpeakerTag_as',card);
-var qs=qa('.II_SpeakerQuestion_as',card), ds=qa('.II_SpeakerDescription_as',card), tags=q('.II_SpeakerTags_as',card);
+var img=q('.dsg-speaker-photo',card), nm=q('.dsg-speaker-name',card), bn=q('.dsg-speaker-bio-name',card);
+var role=q('.dsg-speaker-role',card), brole=q('.dsg-speaker-bio-role',card), tag=q('.dsg-speaker-tag',card);
+var qs=qa('.dsg-speaker-question',card), ds=qa('.dsg-speaker-desc',card), tags=q('.dsg-speaker-tags',card);
 s.name=pick(s.name,nm&&nm.textContent.trim()); setText(nm,s.name); setText(bn,s.name);
 s.photo=pick(s.photo,img&&img.getAttribute('src')); setAttr(img,'src',s.photo);
 s.alt=pick(s.alt,img&&img.getAttribute('alt')); setAttr(img,'alt',s.alt);
@@ -2474,21 +2481,21 @@ ds.forEach(function(p,j){ if(s.descriptions[j]!=null) setAttr(p,'data-text',s.de
 s.tagsHtml=pick(s.tagsHtml,tags&&tags.innerHTML); setHTML(tags,s.tagsHtml);
 });
 
-var bgT=q('.BackgroundTitle_as');
+var bgT=q('.dsg-bg-title');
 D.stats.backgroundTitle=pick(D.stats.backgroundTitle,bgT&&bgT.textContent.trim()); setText(bgT,D.stats.backgroundTitle);
-var statItems=qa('.StatsSection_as .StatItem_as');
+var statItems=qa('.dsg-stats-block .dsg-stat-item');
 D.stats.items=D.stats.items||statItems.map(function(it){
-return {value:q('.Counter_as',it).getAttribute('data-count'),label:q('p',it).textContent.trim()};
+return {value:q('.dsg-counter',it).getAttribute('data-count'),label:q('p',it).textContent.trim()};
 });
 D.stats.items.forEach(function(it,i){
 if(statItems[i]){
-var c=q('.Counter_as',statItems[i]);
+var c=q('.dsg-counter',statItems[i]);
 if(c) setAttr(c,'data-count',it.value);
 setText(q('p',statItems[i]),it.label);
 }
 });
 
-var wbH=q('.WorldsBiggest_as .ScaleHeading_as'), wbC=q('.WorldsBiggest_as .MainHeading_as_II color');
+var wbH=q('.dsg-worlds-biggest .dsg-scale-heading'), wbC=q('.dsg-worlds-biggest .dsg-main-heading-2 color');
 D.logos.heading=pick(D.logos.heading,wbH&&wbH.textContent.trim()); setText(wbH,D.logos.heading);
 D.logos.subheading=pick(D.logos.subheading,wbC&&wbC.textContent.trim()); setText(wbC,D.logos.subheading);
 var rc1=q('.FiveLogoCarousel'), rc2=q('.FiveLogoCarousel_II');
@@ -2685,34 +2692,34 @@ window.DSG_DATA=D;
   function setText(el, v){ if(el && el.textContent !== v) el.textContent = v; }
   function setAttr(el, n, v){ if(el && el.getAttribute(n) !== v) el.setAttribute(n, v); }
 
-  var banner = document.querySelector('img.TechGGBg_as');
+  var banner = document.querySelector('img.dsg-tech-bg');
   setAttr(banner, 'src', D.section.banner);
-  setText(document.querySelector('.ScaleHeading_as'), D.section.heading);
-  setText(document.querySelector('.MainHeading_as_II color'), D.section.subheading);
+  setText(document.querySelector('.dsg-scale-heading'), D.section.heading);
+  setText(document.querySelector('.dsg-main-heading-2 color'), D.section.subheading);
   var ov1El = document.querySelector('[data-field="overview1"]');
   var ov2El = document.querySelector('[data-field="overview2"]');
   if(ov1El && ov1El.innerHTML !== D.section.overview1) ov1El.innerHTML = D.section.overview1;
   if(ov2El && ov2El.innerHTML !== D.section.overview2) ov2El.innerHTML = D.section.overview2;
 
-  var cards = document.querySelectorAll('.II_SpeakerCard_as');
+  var cards = document.querySelectorAll('.dsg-speaker-card');
   for(var i=0;i<cards.length && i<D.speakers.length;i++){
     var c = cards[i], sp = D.speakers[i];
-    var img = c.querySelector('img.II_SpeakerPhoto_as');
+    var img = c.querySelector('img.dsg-speaker-photo');
     setAttr(img, 'src', sp.photo);
     setAttr(img, 'alt', sp.alt);
-    setText(c.querySelector('.II_SpeakerName_as'), sp.name);
-    setText(c.querySelector('.II_SpeakerBioName_as'), sp.name);
+    setText(c.querySelector('.dsg-speaker-name'), sp.name);
+    setText(c.querySelector('.dsg-speaker-bio-name'), sp.name);
     var roleHtml = sp.role + ' <color>' + sp.company + '</color>';
-    var r1 = c.querySelector('p.II_SpeakerRole_as');
-    var r2 = c.querySelector('p.II_SpeakerBioRole_as');
+    var r1 = c.querySelector('p.dsg-speaker-role');
+    var r2 = c.querySelector('p.dsg-speaker-bio-role');
     if(r1 && r1.innerHTML !== roleHtml) r1.innerHTML = roleHtml;
     if(r2 && r2.innerHTML !== roleHtml) r2.innerHTML = roleHtml;
-    setText(c.querySelector('.II_SpeakerTag_as'), sp.tag);
-    var qs = c.querySelectorAll('.II_SpeakerQuestion_as');
+    setText(c.querySelector('.dsg-speaker-tag'), sp.tag);
+    var qs = c.querySelectorAll('.dsg-speaker-question');
     for(var j=0;j<qs.length && j<sp.questions.length;j++) setText(qs[j], sp.questions[j]);
-    var ds = c.querySelectorAll('.II_SpeakerDescription_as');
+    var ds = c.querySelectorAll('.dsg-speaker-desc');
     for(var k=0;k<ds.length && k<sp.descriptions.length;k++) setAttr(ds[k], 'data-text', sp.descriptions[k]);
-    var tg = c.querySelector('.II_SpeakerTags_as');
+    var tg = c.querySelector('.dsg-speaker-tags');
     if(tg && tg.innerHTML !== sp.tagsHtml) tg.innerHTML = sp.tagsHtml;
   }
 })();
@@ -2720,9 +2727,9 @@ window.DSG_DATA=D;
 
 <script>
 /* 嘉宾简介打字机交互 */
-document.querySelectorAll(".II_SpeakerCard_as").forEach((Card) => {
-    const Bio = Card.querySelector(".II_SpeakerBio_as");
-    const Descriptions = Array.from(Card.querySelectorAll(".II_SpeakerDescription_as"));
+document.querySelectorAll(".dsg-speaker-card").forEach((Card) => {
+    const Bio = Card.querySelector(".dsg-speaker-bio");
+    const Descriptions = Array.from(Card.querySelectorAll(".dsg-speaker-desc"));
 
     if (!Bio || !Descriptions.length) return;
 
@@ -2736,7 +2743,7 @@ document.querySelectorAll(".II_SpeakerCard_as").forEach((Card) => {
         window.clearInterval(TypingTimer);
         TypingIndex = 0;
         Descriptions.forEach((D) => (D.textContent = ""));
-        Bio.classList.add("IsTyping_as");
+        Bio.classList.add("dsg-is-typing");
 
         TypingTimer = window.setInterval(() => {
             if (!IsHovering) {
@@ -2756,7 +2763,7 @@ document.querySelectorAll(".II_SpeakerCard_as").forEach((Card) => {
             if (TypingIndex >= TotalLength) {
                 window.clearInterval(TypingTimer);
                 TypingTimer = null;
-                Bio.classList.remove("IsTyping_as");
+                Bio.classList.remove("dsg-is-typing");
             }
         }, 28);
     };
@@ -2765,7 +2772,7 @@ document.querySelectorAll(".II_SpeakerCard_as").forEach((Card) => {
         IsHovering = false;
         window.clearInterval(TypingTimer);
         TypingTimer = null;
-        Bio.classList.remove("IsTyping_as");
+        Bio.classList.remove("dsg-is-typing");
         Descriptions.forEach((D) => (D.textContent = ""));
         TypingIndex = 0;
     };
@@ -2793,16 +2800,16 @@ document.querySelectorAll(".II_SpeakerCard_as").forEach((Card) => {
 <script>
 /* 标题滚动进出视口时重放动画 */
 document.addEventListener("DOMContentLoaded", function () {
-    const colorTargets = document.querySelectorAll(".MainHeading_as_II color");
+    const colorTargets = document.querySelectorAll(".dsg-main-heading-2 color");
     const colorObserver = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.remove("AnimateHighlight_as");
+                    entry.target.classList.remove("dsg-anim-highlight");
                     void entry.target.offsetWidth; // Reflow
-                    entry.target.classList.add("AnimateHighlight_as");
+                    entry.target.classList.add("dsg-anim-highlight");
                 } else {
-                    entry.target.classList.remove("AnimateHighlight_as");
+                    entry.target.classList.remove("dsg-anim-highlight");
                 }
             });
         }, {
@@ -2811,7 +2818,7 @@ document.addEventListener("DOMContentLoaded", function () {
     );
     colorTargets.forEach((target) => colorObserver.observe(target));
 
-    const headingTargets = document.querySelectorAll('.MainHeading_as_II h2[uk-scrollspy]');
+    const headingTargets = document.querySelectorAll('.dsg-main-heading-2 h2[uk-scrollspy]');
     const headingObserver = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
@@ -2917,7 +2924,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     );
 
-    document.querySelectorAll(".Counter_as").forEach((counter) => {
+    document.querySelectorAll(".dsg-counter").forEach((counter) => {
         observer.observe(counter);
     });
 });
