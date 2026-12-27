@@ -7,12 +7,15 @@
   <title>DSG 管理后台</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="DSG 官网内容管理后台，仅限授权人员使用。">
-  <link rel="stylesheet" href="assets/admin.css?v=f14fef5adfd8">
+  <link rel="stylesheet" href="assets/admin.css?v=81d20521f8bc">
+  <link rel="stylesheet" href="assets/admin-summit.css?v=20261227f">
   <script defer src="assets/alpine.min.js"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
-  <script src="assets/embedded-data.js?v=f14fef5adfd8"></script>
-  <script src="assets/theme.js?v=f14fef5adfd8"></script>
-  <script src="assets/admin.js?v=f14fef5adfd8"></script>
+  <script src="assets/embedded-data.js?v=81d20521f8bc"></script>
+  <script src="assets/theme.js?v=81d20521f8bc"></script>
+  <script src="assets/summit-detail-render.js?v=20261227b"></script>
+  <script src="assets/admin-summit.js?v=20261227i"></script>
+  <script src="assets/admin.js?v=81d20521f8bc"></script>
 </head>
 <body x-data="dsgAdmin()" x-init="init()" :class="{'nav-open': navOpen}">
   <template x-if="!session.active">
@@ -51,9 +54,14 @@
         <nav>
           <button :class="{active: activeModule==='dashboard'}" @click="activeModule='dashboard'; navOpen=false">总览</button>
           <template x-for="m in navModules" :key="m.id">
-            <button :class="{active: activeModule===m.id}" @click="activeModule=m.id; navOpen=false">
-              <span x-text="m.label"></span>
-            </button>
+            <div class="nav-group-wrap">
+              <button :class="{active: activeModule===m.id}" @click="activeModule=m.id; navOpen=false">
+                <span x-text="m.label"></span>
+              </button>
+              <button type="button" class="nav-sub-btn" x-show="m.id==='events' && can('events')" :class="{active: activeModule==='summit'}" @click="openSummitAdmin(); navOpen=false">
+                <span>年度峰会发布与维护</span>
+              </button>
+            </div>
           </template>
         </nav>
         <div class="sidebar-foot">
@@ -76,19 +84,19 @@
             <h1 x-text="moduleTitle"></h1>
           </div>
           <div class="top-actions">
-            <div class="undo-group">
+            <div class="undo-group" x-show="activeModule!=='summit'">
               <button type="button" class="icon-btn" @click="undo()" :disabled="!canUndo"
                       :title="canUndo ? '撤销：' + undoLabel : '没有可撤销的操作'">↶</button>
               <button type="button" class="icon-btn" @click="redo()" :disabled="!canRedo"
                       :title="canRedo ? '重做：' + redoLabel : '没有可重做的操作'">↷</button>
             </div>
             <span class="publish-mode" :class="publish.mode" x-text="publishModeLabel"></span>
-            <span class="save-state" :title="saveState" x-text="saveState"></span>
-            <button class="secondary mini" x-show="publish.mode!=='local'" @click="loginOpen = !loginOpen"
+            <span class="save-state" x-show="activeModule!=='summit'" :title="saveState" x-text="saveState"></span>
+            <button class="secondary mini" x-show="publish.mode!=='local' && activeModule!=='summit'" @click="loginOpen = !loginOpen"
                     x-text="ghLogin ? ('账号 ' + ghLogin) : '登录'"></button>
-            <button class="primary" @click="publishToFrontend()" :disabled="publish.busy" x-text="publish.busy ? '发布中…' : '发布上线'"></button>
-            <button class="secondary" @click="exportCurrent()">导出当前模块 JSON</button>
-            <a class="secondary link" href="index.html" target="_blank">查看前台</a>
+            <button class="primary" x-show="activeModule!=='summit'" @click="publishToFrontend()" :disabled="publish.busy" x-text="publish.busy ? '发布中…' : '发布上线'"></button>
+            <button class="secondary" x-show="activeModule!=='summit'" @click="exportCurrent()">导出当前模块 JSON</button>
+            <a class="secondary link" x-show="activeModule!=='summit'" href="index.html" target="_blank">查看前台</a>
           </div>
         </header>
 
@@ -809,6 +817,10 @@
           </div>
         </section>
 
+        <div x-show="activeModule==='events'" class="events-subtabs">
+          <button type="button" class="active">活动列表（全部）</button>
+          <button type="button" @click="openSummitAdmin()">年度峰会发布与维护</button>
+        </div>
         <section x-show="activeModule==='events'" class="manager-layout">
           <div class="tool-panel">
             <div class="panel-head"><h2>会议列表</h2><button class="primary" @click="newEvent()">新增会议</button></div>
@@ -907,7 +919,7 @@
                 </div>
                 <p class="recap-tip">照公众号推文填：大会概况 → 章节（每章若干条：编号 / 姓名 / 公司 / 职务 / 分享题目 / 正文 / 配图）→ 大会总结与共识。<b>每行一段</b>，空行会被忽略；配图一行一个路径，可直接点「用本场现场照自动填」。</p>
 
-                <template x-if="selected.events.recap">
+                <template x-if="selected.events.recap && selected.events.recap.summary">
                   <div class="recap-inner">
                     <label class="full">大会概况（每行一段）<textarea rows="9" :value="linesOf(selected.events.recap.lead)" @input="setLines(selected.events.recap, 'lead', $event.target.value)" placeholder="2026年11月13日，上海——由 DSG 数创时代主办的…"></textarea></label>
 
@@ -985,6 +997,715 @@
             </div>
           </div>
         </section>
+
+        <!-- ================= 年度峰会：单独发布与维护（仅后台，不改前台页面） ================= -->
+        <section x-show="activeModule==='summit'" x-cloak class="summit-admin">
+          <div class="events-subtabs">
+            <button type="button" @click="activeModule='events'">活动列表（全部）</button>
+            <button type="button" class="active">年度峰会发布与维护</button>
+          </div>
+
+          <div class="summit-workspace">
+            <!-- 左侧：年度峰会类型活动列表（参照 Tyovent 状态分桶 + DashQ 活动列表） -->
+            <div class="summit-list-panel">
+              <div class="summit-list-head">
+                <h3>年度峰会列表</h3>
+                <button type="button" class="summit-btn-add" @click="createSummit()">+ 发布新峰会</button>
+              </div>
+              <div class="summit-list-meta">
+                这里是「年度峰会」这一活动类型（type = summit）的专用管理视图，直接读写会议活动列表的同一批活动记录，共 <b x-text="summitCountByStatus('all')"></b> 场。
+              </div>
+              <div class="summit-status-buckets">
+                <button type="button" :class="{active: summit.filterStatus==='all'}" @click="summit.filterStatus='all'" x-text="'全部 ' + summitCountByStatus('all')"></button>
+                <button type="button" :class="{active: summit.filterStatus==='published'}" @click="summit.filterStatus='published'" x-text="'已发布 ' + summitCountByStatus('published')"></button>
+                <button type="button" :class="{active: summit.filterStatus==='draft'}" @click="summit.filterStatus='draft'" x-text="'草稿 ' + summitCountByStatus('draft')"></button>
+                <button type="button" :class="{active: summit.filterStatus==='review'}" @click="summit.filterStatus='review'" x-text="'待审核 ' + summitCountByStatus('review')"></button>
+                <button type="button" :class="{active: summit.filterStatus==='unlisted'}" @click="summit.filterStatus='unlisted'" x-text="'已下架 ' + summitCountByStatus('unlisted')"></button>
+              </div>
+              <input type="text" class="summit-list-search" x-model="summit.keyword" placeholder="搜索峰会标题、城市、ID">
+              <div x-show="summit.loading" style="padding:14px;font-size:13px;color:#5d6670;">正在刷新峰会列表…</div>
+              <div class="summit-ev-list">
+                <template x-for="ev in summitFilteredList()" :key="'summit-ev-' + ev.id">
+                  <div class="summit-ev-card" :class="{active: summit.current && summit.current.id===ev.id}" @click="selectSummit(ev.id)">
+                    <div class="summit-ev-title-row">
+                      <div class="summit-ev-title" x-text="ev.title || '未命名峰会'"></div>
+                      <span class="summit-ev-status" :class="'st-' + (ev.publishStatus || 'draft')" x-text="summitStatusLabel(ev.publishStatus || 'draft')"></span>
+                    </div>
+                    <div class="summit-ev-sub" x-text="(ev.dateText || ev.date || '日期待定') + ' · ' + (ev.city || '城市待定') + (ev.venue ? (' · ' + ev.venue) : '')"></div>
+                    <div class="summit-ev-meta-row">
+                      <code x-text="ev.id"></code>
+                      <span x-text="summitDetailTag(ev)"></span>
+                    </div>
+                    <div class="summit-ev-tools">
+                      <button type="button" class="summit-btn-mini" @click.stop="selectSummit(ev.id)">维护</button>
+                      <button type="button" class="summit-btn-mini" @click.stop="createSummit(ev)" title="以此峰会为模板复制一份新峰会">复制新建</button>
+                      <template x-if="summitIsInLedger(ev) && ev.publishStatus !== 'unlisted'">
+                        <button type="button" class="summit-btn-mini" @click.stop="setSummitStatus(ev, 'unlisted')">下架</button>
+                      </template>
+                      <template x-if="summitIsInLedger(ev) && ev.publishStatus === 'unlisted'">
+                        <button type="button" class="summit-btn-mini" @click.stop="setSummitStatus(ev, 'published')">恢复上架</button>
+                      </template>
+                      <template x-if="!summitIsInLedger(ev)">
+                        <button type="button" class="summit-btn-mini danger" @click.stop="deleteSummitDraft(ev)">删除草稿</button>
+                      </template>
+                    </div>
+                  </div>
+                </template>
+              </div>
+              <div x-show="!summitFilteredList().length" style="padding:18px 8px;color:#66707c;font-size:13px;line-height:1.6;">
+                当前筛选条件下没有年度峰会。可切换上方状态分桶，或点击右上角「+ 发布新峰会」创建。
+              </div>
+            </div>
+
+            <!-- 右侧：当前选中峰会的基础信息 + 四区详情 + 版本快照 -->
+            <div>
+              <div class="summit-panel" x-show="!summit.current && !summit.loading">
+                <p style="margin:0 0 14px;color:#5c6672;">尚未选中年度峰会。请从左侧选择一场已发布或草稿峰会进行维护，或发布一场新峰会。</p>
+                <button type="button" class="summit-btn-add" @click="createSummit()">+ 发布新峰会</button>
+              </div>
+
+              <template x-if="summit.current">
+                <div>
+                  <div class="summit-panel">
+                    <div class="summit-head-bar">
+                      <div class="summit-head-left">
+                        <h2>年度峰会 · 发布与维护</h2>
+                        <div class="summit-lock-tags">
+                          <span x-text="'当前峰会：' + (summit.current.title || '未命名')"></span>
+                          <span x-text="'ID：' + summit.current.id"></span>
+                          <span x-text="'台账状态：' + summitStatusLabel(summit.current.publishStatus || 'draft')"></span>
+                        </div>
+                      </div>
+                      <div class="summit-head-actions">
+                        <button type="button" @click="openSummitPreview()" :disabled="summit.busy">预览效果</button>
+                        <button type="button" @click="openRealSummitFrontend()">打开真实前台 ↗</button>
+                        <button type="button" @click="openPublishedSummitInList(summit.current)">在会议活动列表中查看</button>
+                        <button type="button" @click="saveSummitDraft()" :disabled="summit.busy">保存草稿</button>
+                        <button type="button" x-show="summitIsInLedger(summit.current) && summitIsDirty()" @click="discardSummitChanges()" :disabled="summit.busy">恢复已发布</button>
+                        <button type="button" class="primary" @click="publishSummit()" :disabled="summit.busy" x-text="summit.busy ? '处理中…' : '保存并发布'"></button>
+                      </div>
+                    </div>
+                    <div style="margin-top:12px;">
+                      <span class="summit-state-pill" :class="summitStatusBadge().cls" x-text="summitStatusBadge().text"></span>
+                    </div>
+                    <div class="summit-lock-tags" style="margin-top:10px;">
+                      <span>首屏左侧行结构固定</span>
+                      <span>嘉宾字段/排版/对齐固定（配色动效可调）</span>
+                      <span>数字带自由增减 · 居中对称</span>
+                      <span>底部两行 Logo 滚动</span>
+                    </div>
+                    <div class="summit-status-line" x-show="summit.statusText" :class="'summit-status-' + (summit.statusType || 'info')" x-text="summit.statusText"></div>
+                    <div class="summit-meta-times">
+                      <span>正式台账最近写入时间：<b x-text="summit.ledgerUpdated || '—'"></b></span>
+                      <span>共享草稿最近保存：<b x-text="summit.draftSavedAt || '—'"></b></span>
+                    </div>
+                    <div class="summit-errors" x-show="summit.errors.length" x-ref="summitErrorBox" x-cloak>
+                      <strong>发布前请先处理以下问题（草稿保存不受这些限制）：</strong>
+                      <ul>
+                        <template x-for="(e, ei) in summit.errors" :key="'serr' + ei">
+                          <li x-text="e"></li>
+                        </template>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="summit-panel">
+                    <div class="summit-sec-head">
+                      <h3>〇、活动基础信息与发布状态 <span class="summit-fixed-badge">与「会议活动列表」同一条记录、同一批字段</span></h3>
+                    </div>
+                    <div class="summit-base-banner">
+                      本面板与左侧上方活动列表读写的是同一个活动对象（ID：<b x-text="summit.current.id"></b>）。在这里改标题、日期、地点、报名开关等，切到「活动列表（全部）」立即在同一条记录上体现；「保存草稿」只写入共享草稿库；「保存并发布」更新正式台账并直接执行上线发布（同步站点文件与数据 → git 推送上线仓库 → 等待线上构建并核验线上数据一致），上线版前台 activity.html 读取这份已发布数据渲染，线上核验通过后刷新上线版即生效；推送或上线失败会直接报错，不报假成功。
+                    </div>
+                    <div class="summit-grid-3">
+                      <label class="summit-full">峰会标题（活动列表卡片与活动台账标题）<i class="req-star">*</i><input type="text" x-model="summit.current.title" required></label>
+                      <label>活动日期<i class="req-star">*</i><input type="date" x-model="summit.current.date" required></label>
+                      <label>显示日期（如 3.27 或 8.20-8.21）<input type="text" x-model="summit.current.dateText" placeholder="留空则用活动日期"></label>
+                      <label>活动时间<input type="text" x-model="summit.current.time" placeholder="如 09:00-17:00"></label>
+                      <label>所在城市<i class="req-star">*</i><input type="text" x-model="summit.current.city" required placeholder="上海"></label>
+                      <label>眉标（卡片小标签）<input type="text" x-model="summit.current.eyebrow" placeholder="年度峰会"></label>
+                      <label>台账发布状态
+                        <select x-model="summit.current.publishStatus">
+                          <option value="published">已发布（published）</option>
+                          <option value="draft">草稿（draft）</option>
+                          <option value="review">待审核（review）</option>
+                          <option value="unlisted">已下架（unlisted）</option>
+                        </select>
+                      </label>
+                      <label class="summit-full">活动场地（会场）<i class="req-star">*</i><input type="text" x-model="summit.current.venue" required placeholder="如：上海·……酒店"></label>
+                      <label>业务线<input type="text" x-model="summit.current.businessLine" placeholder="如：金融峰会"></label>
+                      <label>活动进度文字<input type="text" x-model="summit.current.status" placeholder="如：报名中 / 已结束"></label>
+                      <label>报名开关
+                        <select x-model="summit.current.registrationOpen">
+                          <option :value="true">开放报名</option>
+                          <option :value="false">关闭报名</option>
+                        </select>
+                      </label>
+                      <label>前台主按钮状态
+                        <select x-model="summit.current.ctaMode">
+                          <option value="auto">自动 · 按日期判断</option>
+                          <option value="open">立即报名</option>
+                          <option value="ended">查看同类活动</option>
+                        </select>
+                      </label>
+                      <label class="summit-full">卡片主KV（活动列表左侧主图）
+                        <div style="display:flex;gap:8px;align-items:center;margin-top:6px;">
+                          <input type="text" style="margin-top:0;flex:1;" x-model="summit.current.cardImage" placeholder="assets/photos/…">
+                          <button type="button" class="summit-btn-mini" style="height:40px;" @click="uploadSummitCardImage()" :disabled="summit.busy">上传主KV</button>
+                        </div>
+                      </label>
+                      <label class="summit-full">活动摘要<textarea rows="3" x-model="summit.current.summary" placeholder="活动一句话摘要，显示在活动卡片与详情介绍中"></textarea></label>
+                    </div>
+                    <div class="summit-link-row">
+                      <button type="button" class="summit-btn-mini" @click="syncHeroFromBase()">将活动标题 / 眉标 / 日期同步到下方首屏固定槽位</button>
+                      <button type="button" class="summit-btn-mini" @click="openSummitPreview()">预览本场峰会四区详情页</button>
+                    </div>
+                  </div>
+
+              <div class="summit-panel">
+                <div class="summit-sec-head">
+                  <h3>一、首屏维护 <span class="summit-fixed-badge">左侧每一行、每个位置的字段结构固定</span></h3>
+                </div>
+                <div class="summit-hero-layout">
+                  <div class="summit-hero-rows">
+                    <div class="summit-hero-row">
+                      <div class="summit-row-cap"><span>左侧 · 眉标行</span><span class="summit-lock-inline">位置固定</span></div>
+                      <label><input type="text" x-model="summit.form.hero.eyebrow" placeholder="如：数创时代 · 中国中小银行联盟"></label>
+                    </div>
+                    <div class="summit-hero-row">
+                      <div class="summit-row-cap"><span>左侧 · 主标题第 1 行<i class="req-star">*</i></span><span class="summit-lock-inline">位置固定</span></div>
+                      <label><input type="text" x-model="summit.form.hero.headline1" required placeholder="如：第四届 DSG 金融领袖峰会"></label>
+                    </div>
+                    <div class="summit-hero-row">
+                      <div class="summit-row-cap"><span>左侧 · 主标题第 2 行</span><span class="summit-lock-inline">位置固定</span></div>
+                      <label><input type="text" x-model="summit.form.hero.headline2" placeholder="如：暨苏州农商行社区金融游学研讨会"></label>
+                    </div>
+                    <div class="summit-hero-row">
+                      <div class="summit-row-cap"><span>左侧 · 主题行</span><span class="summit-lock-inline">位置固定</span></div>
+                      <label><input type="text" x-model="summit.form.hero.desc" placeholder="如：业务为本 · AI赋能 · 风控筑底"></label>
+                    </div>
+                    <div class="summit-hero-row">
+                      <div class="summit-row-cap"><span>左侧 · 第一日期行（左：日期 / 右：当日主题）</span><span class="summit-lock-inline">位置固定</span></div>
+                      <div class="summit-hero-pair">
+                        <label>日期<input type="text" x-model="summit.form.hero.date1" placeholder="如：2026年8月20日（周四·上海）"></label>
+                        <label>当日主题<input type="text" x-model="summit.form.hero.theme1" placeholder="如：全天峰会 &amp; 闭门思想会"></label>
+                      </div>
+                    </div>
+                    <div class="summit-hero-row">
+                      <div class="summit-row-cap"><span>左侧 · 第二日期行（左：日期 / 右：当日主题）</span><span class="summit-lock-inline">位置固定</span></div>
+                      <div class="summit-hero-pair">
+                        <label>日期<input type="text" x-model="summit.form.hero.date2" placeholder="如：8月21日（周五·苏州）"></label>
+                        <label>当日主题<input type="text" x-model="summit.form.hero.theme2" placeholder="如：苏农银行社区金融实地游学"></label>
+                      </div>
+                    </div>
+                    <div class="summit-hero-row">
+                      <div class="summit-row-cap"><span>左侧 · 报名按钮行</span><span class="summit-lock-inline">位置固定</span></div>
+                      <div class="summit-hero-pair">
+                        <label>按钮文字<input type="text" x-model="summit.form.hero.buttonText" placeholder="立即报名"></label>
+                        <label>按钮链接<input type="text" x-model="summit.form.hero.buttonHref" placeholder="# 或 https://..."></label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="summit-video-stack">
+                    <div class="summit-hero-row">
+                      <div class="summit-row-cap"><span>背景视频预览</span><span class="summit-lock-inline">16:9 固定铺满</span></div>
+                      <video class="summit-video-preview" :key="summit.form.hero.videoSrc" :src="logoImgSrc(summit.form.hero.videoSrc)" :poster="logoImgSrc(summit.form.hero.poster)" muted loop autoplay playsinline controls></video>
+                      <div style="display:flex;flex-direction:column;gap:12px;">
+                        <label>选择背景视频（内置或已上传）
+                          <select x-model="summit.form.hero.videoSrc">
+                            <option :value="summit.form.hero.videoSrc" x-text="summit.form.hero.videoSrc" x-show="!summit.videos.some(v => v.src === summit.form.hero.videoSrc)"></option>
+                            <template x-for="v in summit.videos" :key="v.src">
+                              <option :value="v.src" x-text="v.label"></option>
+                            </template>
+                          </select>
+                        </label>
+                        <label>视频文件路径<i class="req-star">*</i><input type="text" x-model="summit.form.hero.videoSrc" required></label>
+                        <button type="button" class="summit-btn-mini" @click="uploadSummitVideo()" :disabled="summit.busy">上传新背景视频（MP4 / WebM）</button>
+                        <label>封面图路径<input type="text" x-model="summit.form.hero.poster"></label>
+                        <button type="button" class="summit-btn-mini" @click="uploadSummitPoster()" :disabled="summit.busy">上传视频封面图</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. 嘉宾板块 -->
+
+              <div class="summit-panel">
+                <div class="summit-sec-head">
+                  <h3>二、嘉宾板块维护 <span class="summit-fixed-badge">自由新增/删除嘉宾 · 分页浏览不拉长页面 · 字段位置与卡片排版固定</span></h3>
+                  <button type="button" class="summit-btn-add" @click="openSpeakerModalNew()">+ 新增嘉宾</button>
+                </div>
+                <div class="summit-grid-2" style="margin-bottom:18px;">
+                  <label>嘉宾板块主标题<i class="req-star">*</i><input type="text" x-model="summit.form.section.heading" required></label>
+                  <label>橙色条带副标题<i class="req-star">*</i><input type="text" x-model="summit.form.section.subheading" required></label>
+                  <label class="summit-full">下方概述文字 · 第 1 段<textarea rows="3" x-model="summit.form.section.overview1" placeholder="支持 <strong>加粗文字</strong> 标签"></textarea></label>
+                  <label class="summit-full">下方概述文字 · 第 2 段<textarea rows="3" x-model="summit.form.section.overview2" placeholder="支持 <strong>加粗文字</strong> 标签"></textarea></label>
+                </div>
+
+                <div class="dq-root">
+                  <div class="dq-card">
+                    <div class="dq-card-top">
+                      <div>
+                        <h5>嘉宾名单（共 <span x-text="summit.form.speakers.length"></span> 位）</h5>
+                      </div>
+                      <button type="button" class="dq-btn-pill dq-btn-primary" @click="openSpeakerModalNew()">+ 新增嘉宾</button>
+                    </div>
+
+                    <div class="dq-table-tools">
+                      <div class="dq-search-box">
+                        <input type="text" x-model="summit.speakerKeyword" @input="onSpeakerFilterInput()" placeholder="按嘉宾姓名、公司或职务搜索…">
+                      </div>
+                      <label class="dq-len-label"><span class="dq-nowrap">每页显示</span>
+                        <select x-model.number="summit.speakerPageSize" @change="summit.speakerPage = 1">
+                          <option :value="5">5 位</option>
+                          <option :value="10">10 位</option>
+                          <option :value="20">20 位</option>
+                        </select>
+                      </label>
+                    </div>
+
+                    <div class="dq-table-wrap">
+                      <table class="dq-table">
+                        <colgroup>
+                          <col style="width:44px;">
+                          <col style="width:200px;">
+                          <col style="width:136px;">
+                          <col style="width:110px;">
+                          <col style="width:132px;">
+                          <col style="width:234px;">
+                        </colgroup>
+                        <thead>
+                          <tr>
+                            <th>序号</th>
+                            <th>嘉宾</th>
+                            <th>职务</th>
+                            <th>标签</th>
+                            <th>动效与配色</th>
+                            <th>操作</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <template x-for="row in speakerPageItems()" :key="'sp-row-' + row.idx">
+                            <tr>
+                              <td x-text="row.idx + 1"></td>
+                              <td>
+                                <div class="dq-ev-cell">
+                                  <img :src="logoImgSrc(row.sp.photo)" :alt="row.sp.name" class="dq-avatar">
+                                  <div>
+                                    <strong x-text="row.sp.name || '未填写姓名'"></strong>
+                                    <div class="dq-sub" x-text="row.sp.company || '未填写公司/机构'"></div>
+                                  </div>
+                                </div>
+                              </td>
+                              <td x-text="row.sp.role || '—'"></td>
+                              <td><span class="dq-badge" x-text="row.sp.tag || row.sp.company || '—'"></span></td>
+                              <td>
+                                <div class="dq-anim-cell">
+                                  <span class="dq-badge dq-badge-anim" x-text="_speakerAnimLabel(row.sp.anim)"></span>
+                                  <span class="dq-swatches">
+                                    <i :style="'background:' + (row.sp.colorAccent || '#fcff34')" title="高亮色"></i>
+                                    <i :style="'background:' + (row.sp.colorTagBg || '#751c04')" title="标签底色"></i>
+                                    <i :style="'background:' + (row.sp.colorBioBg || '#050505')" title="简介底色"></i>
+                                  </span>
+                                </div>
+                              </td>
+                              <td>
+                                <div class="dq-row-actions">
+                                  <button type="button" class="dq-act dq-act-edit" @click="openSpeakerModalEdit(row.idx)">编辑</button>
+                                  <button type="button" class="dq-act" @click="duplicateSummitSpeaker(row.idx)" title="以此嘉宾为模板复制一份再编辑">复制</button>
+                                  <button type="button" class="dq-act" @click="moveSummitSpeaker(row.idx, -1)" :disabled="row.idx===0" title="上移一位">↑</button>
+                                  <button type="button" class="dq-act" @click="moveSummitSpeaker(row.idx, 1)" :disabled="row.idx===summit.form.speakers.length-1" title="下移一位">↓</button>
+                                  <button type="button" class="dq-act dq-act-del" @click="removeSummitSpeaker(row.idx)">删除</button>
+                                </div>
+                              </td>
+                            </tr>
+                          </template>
+                        </tbody>
+                      </table>
+                      <div x-show="!speakerPageItems().length" class="dq-empty-row">没有匹配的嘉宾，点右上角「+ 新增嘉宾」添加。</div>
+                    </div>
+
+                    <!-- 复刻 DashQ datatable.min.css 的 .dataTables_wrapper 底部条与胶囊分页 -->
+                    <div class="dq-d-footer">
+                      <div class="dq-d-left">
+                        <button type="button" class="dq-btn-pill dq-btn-light" @click="openSpeakerModalNew()">+ 新增一位嘉宾</button>
+                        <span class="dataTables_info" x-text="'显示第 ' + speakerPageRange().start + ' 至 ' + speakerPageRange().end + ' 位，共 ' + speakerPageRange().total + ' 位嘉宾'"></span>
+                      </div>
+                      <div class="dataTables_paginate">
+                        <ul>
+                          <li class="page-item" :class="{disabled: speakerPageRange().page <= 1}"><a class="page-link" href="#" @click.prevent="goSpeakerPage(speakerPageRange().page - 1)">上一页</a></li>
+                          <template x-for="(p, pi) in speakerPageNumbers()" :key="'spg-' + pi">
+                            <li class="page-item" :class="{active: p === speakerPageRange().page, disabled: typeof p !== 'number'}">
+                              <a x-show="typeof p === 'number'" class="page-link" href="#" @click.prevent="goSpeakerPage(p)" x-text="p"></a>
+                              <span x-show="typeof p !== 'number'" class="page-link page-ellipsis">…</span>
+                            </li>
+                          </template>
+                          <li class="page-item" :class="{disabled: speakerPageRange().page >= speakerPageRange().totalPages}"><a class="page-link" href="#" @click.prevent="goSpeakerPage(speakerPageRange().page + 1)">下一页</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. 数字带 -->
+              <div class="summit-panel">
+                <div class="summit-sec-head">
+                  <h3>三、数字带维护 <span class="summit-fixed-badge">数量自由增减（当前 <span x-text="summit.form.stats.items.length"></span> 个）· 自动居中对称 · 原版字号与滚动计数动效固定</span></h3>
+                  <div style="display:flex;gap:8px;">
+                    <button type="button" class="summit-btn-mini" @click="removeSummitStat(summit.form.stats.items.length - 1)" :disabled="!summit.form.stats.items.length">− 减少末位</button>
+                    <button type="button" class="summit-btn-add" @click="addSummitStat()">+ 新增数字</button>
+                  </div>
+                </div>
+
+                <!-- 实时居中对称预览条：等宽弹性列 + justify-content:center，N 为奇数时正中槽位落在版面中轴线上 -->
+                <div class="summit-stat-symbar-wrap">
+                  <div class="summit-stat-symbar">
+                    <template x-for="(it, si) in summit.form.stats.items" :key="'symb-' + si">
+                      <div class="summit-stat-symcell" :class="{ 'is-center': summitStatPosLabel(si) === '正中轴槽位' }" :style="'flex: 0 0 ' + statBandWidthPct() + '%; max-width: ' + statBandWidthPct()">
+                        <strong x-text="(it.value || '0') + (it.suffix != null ? it.suffix : '')"></strong>
+                        <span x-text="it.label || '指标文字'"></span>
+                      </div>
+                    </template>
+                    <div x-show="!summit.form.stats.items.length" class="summit-stat-symempty">当前数字带为空，点击右侧「+ 新增数字」添加</div>
+                  </div>
+                </div>
+
+                <div class="summit-stat-edit-grid">
+                  <template x-for="(it, si) in summit.form.stats.items" :key="'stat-' + si">
+                    <div class="summit-stat-edit-card">
+                      <div class="summit-stat-edit-top">
+                        <b x-text="'槽位 ' + (si + 1)"></b>
+                        <span class="summit-stat-pos-pill" :class="{ mid: summitStatPosLabel(si) === '正中轴槽位' }" x-text="summitStatPosLabel(si)"></span>
+                        <div class="summit-stat-edit-mv">
+                          <button type="button" class="summit-btn-mini" @click="moveSummitStat(si, -1)" :disabled="si===0" title="左移一位">←</button>
+                          <button type="button" class="summit-btn-mini" @click="moveSummitStat(si, 1)" :disabled="si===summit.form.stats.items.length-1" title="右移一位">→</button>
+                          <button type="button" class="summit-btn-mini danger" @click="removeSummitStat(si)" title="删除此数字">×</button>
+                        </div>
+                      </div>
+                      <label>上方数字<i class="req-star">*</i><input type="text" :value="it.value" @input="onSummitStatInput(it, $event)" placeholder="如 95"></label>
+                      <div class="summit-stat-2col">
+                        <label>后缀（可空）<input type="text" x-model="it.suffix" placeholder="如 + / % / 万+"></label>
+                        <label>对应指标文字<i class="req-star">*</i><input type="text" x-model="it.label" placeholder="如：参会嘉宾"></label>
+                      </div>
+                    </div>
+                  </template>
+                  <button type="button" class="summit-stat-add-tile" @click="addSummitStat()">+ 新增数字</button>
+                </div>
+              </div>
+
+              <!-- 4. 参会企业 + Logo 库 -->
+              <div class="summit-panel">
+                <div class="summit-sec-head">
+                  <h3>四、参会企业维护 <span class="summit-fixed-badge">固定两行滚动（一行正向、二行反向）· 每行放谁、放几个全由你定 · Logo 统一 350×150</span></h3>
+                </div>
+                <div class="summit-grid-2" style="margin-bottom:20px;">
+                  <label>参会企业标题<i class="req-star">*</i><input type="text" x-model="summit.form.logos.heading" required placeholder="参会企业"></label>
+                  <label>橙色条带标题<i class="req-star">*</i><input type="text" x-model="summit.form.logos.subheading" required placeholder="金融科技的引领者"></label>
+                </div>
+
+                <!-- 一、两行 Logo 编排区（置顶显示，不再被 Logo 库网格挤到屏外） -->
+                <div class="summit-logo-rows-stack">
+                  <div class="summit-logo-row-panel">
+                    <div class="summit-logo-row-head">
+                      <h4>第一行 Logo（正向滚动 · 当前 <span x-text="summit.form.logos.row1.length"></span> 个）</h4>
+                      <div style="display:flex;gap:8px;">
+                        <button type="button" class="summit-btn-mini" @click="focusLogoSearchForRow(1)">+ 搜索添加到此行</button>
+                        <button type="button" class="summit-btn-mini danger" @click="clearLogoRow(1)" :disabled="!summit.form.logos.row1.length">清空本行</button>
+                      </div>
+                    </div>
+                    <div class="summit-chosen-list">
+                      <template x-for="(item, li) in summit.form.logos.row1" :key="'r1-' + li">
+                        <div class="summit-chosen-item">
+                          <img :src="logoImgSrc(item.src)" :alt="item.name" @click="openLogoPreview(item)" title="点击放大查看 Logo">
+                          <div class="summit-chosen-name" x-text="(li + 1) + '. ' + item.name" :title="item.name"></div>
+                          <div class="summit-chosen-btns">
+                            <button type="button" class="summit-btn-mini" @click="moveLogoInRow(1, li, -1)" :disabled="li===0" title="向左移一位">←</button>
+                            <button type="button" class="summit-btn-mini" @click="moveLogoInRow(1, li, 1)" :disabled="li===summit.form.logos.row1.length-1" title="向右移一位">→</button>
+                            <button type="button" class="summit-btn-mini" @click="moveLogoToOtherRow(1, li)" title="移到第 2 行">转2行</button>
+                            <button type="button" class="summit-btn-mini danger" @click="removeLogoFromRow(1, li)" title="从本行删除">×</button>
+                          </div>
+                        </div>
+                      </template>
+                      <button type="button" class="summit-logo-inline-add" @click="focusLogoSearchForRow(1)">+ 添加</button>
+                    </div>
+                    <div x-show="!summit.form.logos.row1.length" class="summit-row-empty">本行暂无 Logo，点上方「+ 搜索添加到此行」或下方结果卡的「+ 第1行」添加。</div>
+                  </div>
+                  <div class="summit-logo-row-panel">
+                    <div class="summit-logo-row-head">
+                      <h4>第二行 Logo（反向滚动 · 当前 <span x-text="summit.form.logos.row2.length"></span> 个）</h4>
+                      <div style="display:flex;gap:8px;">
+                        <button type="button" class="summit-btn-mini" @click="focusLogoSearchForRow(2)">+ 搜索添加到此行</button>
+                        <button type="button" class="summit-btn-mini danger" @click="clearLogoRow(2)" :disabled="!summit.form.logos.row2.length">清空本行</button>
+                      </div>
+                    </div>
+                    <div class="summit-chosen-list">
+                      <template x-for="(item, li) in summit.form.logos.row2" :key="'r2-' + li">
+                        <div class="summit-chosen-item">
+                          <img :src="logoImgSrc(item.src)" :alt="item.name" @click="openLogoPreview(item)" title="点击放大查看 Logo">
+                          <div class="summit-chosen-name" x-text="(li + 1) + '. ' + item.name" :title="item.name"></div>
+                          <div class="summit-chosen-btns">
+                            <button type="button" class="summit-btn-mini" @click="moveLogoInRow(2, li, -1)" :disabled="li===0" title="向左移一位">←</button>
+                            <button type="button" class="summit-btn-mini" @click="moveLogoInRow(2, li, 1)" :disabled="li===summit.form.logos.row2.length-1" title="向右移一位">→</button>
+                            <button type="button" class="summit-btn-mini" @click="moveLogoToOtherRow(2, li)" title="移到第 1 行">转1行</button>
+                            <button type="button" class="summit-btn-mini danger" @click="removeLogoFromRow(2, li)" title="从本行删除">×</button>
+                          </div>
+                        </div>
+                      </template>
+                      <button type="button" class="summit-logo-inline-add" @click="focusLogoSearchForRow(2)">+ 添加</button>
+                    </div>
+                    <div x-show="!summit.form.logos.row2.length" class="summit-row-empty">本行暂无 Logo，点上方「+ 搜索添加到此行」或下方结果卡的「+ 第2行」添加。</div>
+                  </div>
+                </div>
+
+                <!-- 二、Logo 搜索引擎（本地库 + 全国企业/机构在线检索） -->
+                <div class="summit-logo-lib-zone" id="summitLogoSearchBox">
+                  <div class="summit-logo-search-head">
+                    <h4>Logo 搜索引擎 <span class="summit-fixed-badge" x-text="'本地库已收录 ' + logoTotalCountLabel() + ' 个'"></span></h4>
+                    <button type="button" class="summit-btn-mini" @click="summit.logoShowCustom = !summit.logoShowCustom" x-text="summit.logoShowCustom ? '收起手动上传' : '手动上传 Logo 入库'"></button>
+                  </div>
+
+                  <div class="summit-logo-search-bar">
+                    <input id="summitLogoSearchInput" type="text" class="summit-logo-search" x-model="summit.logoQuery" @input="onLogoQueryInput()" @keydown.enter.prevent="searchLogoLibrary(true)" placeholder="输入任意公司或机构全称/简称/英文名，如：华为、招商银行、国家电网、清华大学…">
+                    <button type="button" class="summit-btn-add" @click="searchLogoLibrary(true)" :disabled="summit.logoOnlineLoading" x-text="summit.logoOnlineLoading ? '全网检索中…' : '全网搜索 Logo'"></button>
+                    <button type="button" class="summit-btn-mini" style="min-height:42px;" @click="searchLogoLibrary(false)">仅查本地库</button>
+                  </div>
+                  <div class="summit-logo-quick-chips">
+                    <span class="dq-quick-label">快捷搜索</span>
+                    <button type="button" class="summit-chip" @click="summit.logoQuery='华为'; searchLogoLibrary(true)">华为</button>
+                    <button type="button" class="summit-chip" @click="summit.logoQuery='招商银行'; searchLogoLibrary(true)">招商银行</button>
+                    <button type="button" class="summit-chip" @click="summit.logoQuery='国家电网'; searchLogoLibrary(true)">国家电网</button>
+                    <button type="button" class="summit-chip" @click="summit.logoQuery='清华大学'; searchLogoLibrary(true)">清华大学</button>
+                    <button type="button" class="summit-chip" @click="summit.logoQuery='腾讯'; searchLogoLibrary(true)">腾讯</button>
+                  </div>
+
+                  <div class="summit-logo-custom-box" x-show="summit.logoShowCustom" x-cloak style="margin-bottom:16px;">
+                    <label>公司全称<input type="text" x-model="summit.logoCustom.fullName" placeholder="如：某某银行股份有限公司"></label>
+                    <label>公司简称<input type="text" x-model="summit.logoCustom.shortName" placeholder="如：某某银行"></label>
+                    <label>其他别名（逗号分隔）<input type="text" x-model="summit.logoCustom.aliases" placeholder="英文简称、股票简称等"></label>
+                    <div style="display:flex;align-items:end;gap:10px;">
+                      <button type="button" class="summit-btn-mini" @click="chooseLogoFile()" style="min-height:38px;">选择 Logo 图片</button>
+                      <span style="font-size:12.5px;color:#5c6672;word-break:break-all;" x-text="summit.logoCustom.fileName || '未选择文件'"></span>
+                    </div>
+                    <label>加入行
+                      <select x-model.number="summit.logoCustom.targetRow">
+                        <option :value="1">第一行</option>
+                        <option :value="2">第二行</option>
+                      </select>
+                    </label>
+                    <div style="display:flex;align-items:end;">
+                      <button type="button" class="summit-btn-add" style="width:100%;" @click="uploadLogoToLibrary()" :disabled="summit.busy">统一 350×150 入库并加入行</button>
+                    </div>
+                  </div>
+
+                  <div x-show="summit.logoOnlineLoading" class="summit-logo-loading">正在全网检索官网原图与高清 Logo 源，统一处理为 350×150 尺寸（约 3–8 秒）…</div>
+
+                  <!-- 在线检索候选 -->
+                  <div class="summit-logo-result-block" x-show="summit.logoOnlineResults.length || (summit.logoOnlineQuery && !summit.logoOnlineLoading)" style="margin-bottom:20px;">
+                    <div class="summit-logo-result-title">
+                      <h5 x-text="'全网搜索结果：' + (summit.logoOnlineQuery || summit.logoQuery) + '（' + summit.logoOnlineResults.length + ' 个候选，点图片可放大核对清晰度）'"></h5>
+                    </div>
+                    <div class="summit-logo-grid">
+                      <template x-for="lg in summit.logoOnlineResults" :key="'ol-' + lg.id">
+                        <div class="summit-logo-card">
+                          <div class="summit-logo-src-row">
+                            <span class="summit-logo-origin" :class="lg.originType === 'official' ? 'is-official' : 'is-web'" x-text="lg.originLabel"></span>
+                          </div>
+                          <div class="summit-logo-thumb-wrap is-clickable" @click="openLogoPreview(lg)" title="点击放大核对 Logo 清晰度"><img class="summit-logo-thumb" :src="logoImgSrc(lg.src)" :alt="lg.name" loading="lazy"></div>
+                          <div class="summit-logo-card-name" x-text="lg.shortName || lg.name"></div>
+                          <div class="summit-logo-card-full" x-text="lg.title || lg.fullName" :title="lg.title || lg.fullName"></div>
+                          <div class="summit-logo-card-btns3 is-two">
+                            <button type="button" class="summit-btn-mini" @click="addLogoToRow(lg, 1)">+ 第一行</button>
+                            <button type="button" class="summit-btn-mini" @click="addLogoToRow(lg, 2)">+ 第二行</button>
+                          </div>
+                        </div>
+                      </template>
+                    </div>
+                    <div x-show="!summit.logoOnlineLoading && !summit.logoOnlineResults.length" style="padding:12px 4px;font-size:13.5px;color:#5c6672;">该关键词暂未抓到合格 Logo 图，建议输入公司全称或英文简称重搜，或点右上角手动上传入库。</div>
+                  </div>
+
+                  <!-- 本地已入库 Logo 结果（分页展示，每页 12 个，不刷屏） -->
+                  <div class="summit-logo-result-block">
+                    <div class="summit-logo-result-title">
+                      <h5 x-text="'本地已入库 Logo（' + (summit.logoQuery ? '关键词「' + summit.logoQuery + '」匹配 ' : '全部 ') + summit.logoResults.length + ' 个）'"></h5>
+                    </div>
+                    <div class="summit-logo-grid">
+                      <template x-for="lg in logoLocalPageItems()" :key="'loc-' + lg.id">
+                        <div class="summit-logo-card">
+                          <div class="summit-logo-thumb-wrap is-clickable" @click="openLogoPreview(lg)" title="点击放大核对 Logo"><img class="summit-logo-thumb" :src="logoImgSrc(lg.src)" :alt="lg.name" loading="lazy"></div>
+                          <div class="summit-logo-card-name" x-text="lg.shortName || lg.name"></div>
+                          <div class="summit-logo-card-full" x-text="lg.fullName || lg.name" :title="lg.fullName || lg.name"></div>
+                          <div class="summit-logo-card-btns3 is-two">
+                            <button type="button" class="summit-btn-mini" @click="addLogoToRow(lg, 1)">+ 第一行</button>
+                            <button type="button" class="summit-btn-mini" @click="addLogoToRow(lg, 2)">+ 第二行</button>
+                          </div>
+                        </div>
+                      </template>
+                    </div>
+                    <div class="dq-root dq-local-pager" x-show="logoLocalTotalPages() > 1">
+                      <div class="dataTables_paginate">
+                        <ul>
+                          <li class="page-item" :class="{disabled: summit.logoLibPage <= 1}"><a class="page-link" href="#" @click.prevent="goLogoLibPage(summit.logoLibPage - 1)">上一页</a></li>
+                          <template x-for="(p, pi) in logoLocalPageNumbers()" :key="'lpg-' + pi">
+                            <li class="page-item" :class="{active: p === summit.logoLibPage, disabled: typeof p !== 'number'}">
+                              <a x-show="typeof p === 'number'" class="page-link" href="#" @click.prevent="goLogoLibPage(p)" x-text="p"></a>
+                              <span x-show="typeof p !== 'number'" class="page-link page-ellipsis">…</span>
+                            </li>
+                          </template>
+                          <li class="page-item" :class="{disabled: summit.logoLibPage >= logoLocalTotalPages()}"><a class="page-link" href="#" @click.prevent="goLogoLibPage(summit.logoLibPage + 1)">下一页</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5. 后台配置版本历史 -->
+
+                  <div class="summit-panel">
+                    <div class="summit-sec-head">
+                      <h3>五、该峰会历史发布版本 <span class="summit-fixed-badge">按活动 ID 独立留存与回退，互不影响其他峰会</span></h3>
+                    </div>
+                    <div x-show="!summit.revisions.length" style="font-size:13.5px;color:#5c6672;">当前峰会还没有发布版本快照；每次点击「保存并发布」都会为这条峰会单独留一份快照。</div>
+                    <div class="summit-rev-list">
+                      <template x-for="rev in summit.revisions" :key="rev.id">
+                        <div class="summit-rev-item">
+                          <span><b x-text="rev.ts"></b> · <span x-text="rev.message"></span> · <span x-text="rev.actor"></span>（<span x-text="rev.id"></span>）</span>
+                          <button type="button" class="summit-btn-mini" @click="rollbackSummitRev(rev)" :disabled="summit.busy">回退到此版</button>
+                        </div>
+                      </template>
+                    </div>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+        </section>
+
+        <!-- 年度峰会后台内实时预览弹窗（iframe srcdoc 内存渲染，不改动前台文件） -->
+        <div x-show="summit.previewOpen" x-cloak class="summit-preview-mask" @keydown.escape.window="if(summit.previewOpen) closeSummitPreview()">
+          <div class="summit-preview-dialog">
+            <div class="summit-preview-top">
+              <strong x-text="'年度峰会详情页预览：' + (summit.current ? (summit.current.title + '（' + summit.current.id + '）') : '') + ' · 后台内渲染，未改前台页面'">年度峰会详情页预览</strong>
+              <div class="summit-preview-top-group">
+                <button type="button" @click="jumpSummitPreview('hero')">首屏</button>
+                <button type="button" @click="jumpSummitPreview('speaker')">嘉宾板块</button>
+                <button type="button" @click="jumpSummitPreview('stats')">数字带</button>
+                <button type="button" @click="jumpSummitPreview('logos')">参会企业</button>
+              </div>
+              <div class="summit-preview-top-group">
+                <button type="button" :class="{active: summit.previewWidth===1440}" @click="summit.previewWidth=1440">桌面</button>
+                <button type="button" :class="{active: summit.previewWidth===1024}" @click="summit.previewWidth=1024">平板</button>
+                <button type="button" :class="{active: summit.previewWidth===390}" @click="summit.previewWidth=390">手机</button>
+                <button type="button" @click="refreshSummitPreview()">刷新预览</button>
+                <button type="button" class="close-btn" @click="closeSummitPreview()">关闭预览</button>
+              </div>
+            </div>
+            <div class="summit-preview-stage">
+              <div class="summit-preview-frame-wrap" :style="'width:' + summit.previewWidth + 'px'">
+                <iframe x-ref="summitPreviewFrame" :srcdoc="summit.previewHtml" style="width:100%;height:100%;border:0;display:block;" title="年度峰会后台实时预览"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 嘉宾新增/编辑弹窗：复刻 DashQ Create_event_Modal DOM 结构与交互（保存草稿态、确认后写入列表） -->
+        <div class="dq-root dq-modal-backdrop" x-show="summit.speakerEditorOpen" x-cloak @click.self="closeSpeakerModal()" @keydown.escape.window="if(summit.speakerEditorOpen) closeSpeakerModal()">
+          <div class="modal-dialog modal-dialog-centered modal-xl" role="dialog" aria-modal="true">
+            <div class="modal-content rounded-5 border-0 shadow">
+              <template x-if="summit.speakerDraft">
+                <div>
+                  <div class="modal-header border-0 px-4 pt-4">
+                    <div>
+                      <h5 class="modal-title mb-1" x-text="summit.speakerDraftIsNew ? '新增嘉宾' : ('编辑嘉宾 #' + (summit.speakerEditorIndex + 1))"></h5>
+                      <p class="small text-muted mb-0">嘉宾资料、头像与动效配色维护（保存后写入当前峰会列表）</p>
+                    </div>
+                    <button type="button" class="btn-close" aria-label="Close" @click="closeSpeakerModal()">×</button>
+                  </div>
+
+                  <div class="modal-body px-4">
+                    <div class="row g-4 dq-modal-grid">
+                      <!-- Left: avatar upload card（DashQ Event Cover border-dashed 卡复刻） -->
+                      <div class="col-lg-4 dq-modal-col-left">
+                        <div class="card rounded-4 border-dashed text-center p-4 h-100">
+                          <img :src="logoImgSrc(summit.speakerDraft.photo)" alt="嘉宾头像" class="dq-modal-avatar img-fluid rounded-4 mb-3">
+                          <button type="button" class="btn btn-light btn-sm rounded-pill dq-up-btn" @click="uploadSummitSpeakerPhoto(summit.speakerDraft)" :disabled="summit.busy">上传头像图片</button>
+                          <p class="small text-muted mt-2 mb-3">Recommended: 200×200</p>
+                          <label>头像路径<i class="req-star">*</i><input type="text" x-model="summit.speakerDraft.photo" placeholder="图片路径"></label>
+                          <label style="margin-top:10px;">选用内置头像库
+                            <select @change="if($event.target.value){ summit.speakerDraft.photo = $event.target.value; $event.target.value=''; }">
+                              <option value="">选择已有头像…</option>
+                              <template x-for="po in speakerPortraitOptions()" :key="'po-' + po.src">
+                                <option :value="po.src" x-text="po.label"></option>
+                              </template>
+                            </select>
+                          </label>
+                        </div>
+                      </div>
+                      <!-- Right: speaker fields（DashQ form 两列网格复刻） -->
+                      <div class="col-lg-8 dq-modal-col-right">
+                        <div class="row g-3 dq-fields-grid">
+                          <label>姓名<i class="req-star">*</i><input type="text" x-model="summit.speakerDraft.name" placeholder="嘉宾姓名"></label>
+                          <label>职务<i class="req-star">*</i><input type="text" x-model="summit.speakerDraft.role" placeholder="如：创始人 / 部门总经理"></label>
+                          <label>公司 / 机构（可空）<input type="text" x-model="summit.speakerDraft.company" placeholder="如：DSG数创时代；可留空"></label>
+                          <label>标签文字<input type="text" x-model="summit.speakerDraft.tag" placeholder="留空则默认使用公司名"></label>
+                          <label>简介引导语<input type="text" x-model="summit.speakerDraft.question" placeholder="留空默认：› 谁是姓名？"></label>
+                          <label>场次标签（可空）<input type="text" x-model="summit.speakerDraft.session" placeholder="如：主论坛 / 专题闭门会"></label>
+                          <label class="dq-col-full">个人简介（第 1 段）<textarea rows="2" x-model="summit.speakerDraft.intro" placeholder="简介正文，支持换行"></textarea></label>
+                          <label class="dq-col-full">演讲主题 / 第 2 段简介（可空）<textarea rows="2" x-model="summit.speakerDraft.topic" placeholder="如：演讲主题：《……》；留空则不显示该槽位"></textarea></label>
+
+                          <div class="dq-col-full summit-style-row">
+                            <div class="summit-color-ctrl"><span>高亮色</span><input type="color" x-model="summit.speakerDraft.colorAccent"></div>
+                            <div class="summit-color-ctrl"><span>标签底色</span><input type="color" x-model="summit.speakerDraft.colorTagBg"></div>
+                            <div class="summit-color-ctrl"><span>简介底色</span><input type="color" x-model="summit.speakerDraft.colorBioBg"></div>
+                            <label class="dq-anim-select-label" style="flex-direction:row;align-items:center;gap:8px;margin-left:auto;"><span class="dq-nowrap">动效</span>
+                              <select x-model="summit.speakerDraft.anim">
+                                <option value="default">原版动效（悬停缩圆头像 + 打字机简介）</option>
+                                <option value="fade-up">入场淡入上浮 + 原版悬停动效</option>
+                                <option value="zoom">入场缩放浮现 + 原版悬停动效</option>
+                                <option value="direct">悬停直接显示简介（关闭打字机）</option>
+                                <option value="none">静态切换（关闭过渡与打字机）</option>
+                              </select>
+                            </label>
+                            <button type="button" class="summit-btn-mini" @click="resetSpeakerColors(summit.speakerDraft)">恢复默认配色</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="dq-modal-err" x-show="summit.speakerModalError" x-text="summit.speakerModalError" x-cloak></div>
+                  </div>
+
+                  <!-- begin::Footer（DashQ Cancel / Save Event 双胶囊按钮复刻） -->
+                  <div class="modal-footer border-0 px-4 pb-4">
+                    <button type="button" class="btn btn-light rounded-pill px-4 dq-cancel-btn" @click="closeSpeakerModal()">取消</button>
+                    <button type="button" class="btn btn-primary rounded-pill px-4 dq-save-btn" @click="saveSpeakerModal()">保存嘉宾</button>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+
+        <!-- Logo 放大核对弹窗（看清清晰度后再决定加入哪一行） -->
+        <div class="dq-root dq-logo-preview-mask" x-show="summit.logoPreviewOpen" x-cloak @click.self="closeLogoPreview()" @keydown.escape.window="if(summit.logoPreviewOpen) closeLogoPreview()">
+          <div class="dq-logo-preview-box">
+            <template x-if="summit.logoPreviewItem">
+              <div>
+                <div class="dq-lp-head">
+                  <strong x-text="(summit.logoPreviewItem.shortName || summit.logoPreviewItem.name) + (summit.logoPreviewItem.originLabel ? ' · ' + summit.logoPreviewItem.originLabel : '')"></strong>
+                  <button type="button" class="summit-btn-mini" @click="closeLogoPreview()">关闭</button>
+                </div>
+                <div class="dq-lp-stage">
+                  <img :src="logoImgSrc(summit.logoPreviewItem.src)" :alt="summit.logoPreviewItem.name">
+                </div>
+                <div class="dq-lp-btns">
+                  <button type="button" class="summit-btn-add" @click="addLogoToRow(summit.logoPreviewItem, 1); closeLogoPreview()">+ 加入第一行</button>
+                  <button type="button" class="summit-btn-add" @click="addLogoToRow(summit.logoPreviewItem, 2); closeLogoPreview()">+ 加入第二行</button>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
 
         <section x-show="activeModule==='ai'" class="manager-layout">
           <div class="tool-panel">

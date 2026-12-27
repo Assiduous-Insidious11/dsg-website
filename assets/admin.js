@@ -32,7 +32,8 @@ function dsgAdmin() {
     { id: "ai-admin", name: "供应链AI管理员", locked: true, permissions: ["dashboard", "ai"], scope: "供应链AI创新专区" }
   ];
 
-  return {
+  const _summitExt = window.dsgSummitAdminMixin ? window.dsgSummitAdminMixin() : {};
+  return Object.assign({
     session: { active: false, roleId: "super-admin" },
     loginRole: "super-admin",
     password: "",
@@ -110,7 +111,7 @@ function dsgAdmin() {
         blocks: "板块管理",
         content: "页面内容",
         history: "版本历史",
-        events: "会议管理",
+        events: "会议活动",
         ai: "供应链AI创新专区",
         insights: "行业洞察",
         policy: "可编辑范围",
@@ -145,13 +146,14 @@ function dsgAdmin() {
       };
     },
     get moduleTitle() {
+      if (this.activeModule === "summit") return "会议活动 · 年度峰会发布与维护";
       const titles = {
         dashboard: "内容与权限总览",
         navigation: "导航菜单（一级 / 二级）",
         blocks: "板块管理（显示、顺序、样式）",
         content: "页面内容（文案、图片与链接）",
         history: "版本历史与操作日志",
-        events: "会议管理",
+        events: "会议活动",
         ai: "供应链AI创新专区管理",
         insights: "行业洞察管理",
         policy: "可编辑范围（后台能力清单）",
@@ -232,6 +234,11 @@ function dsgAdmin() {
       // 登录后开始盯变化（撤销/重做 + 自动存草稿），并拉一次历史
       this.startWatcher();
       this.loadHistory();
+      try {
+        if ((location.hash || "").toLowerCase() === "#summit" || new URLSearchParams(location.search || "").get("module") === "summit") {
+          if (this.openSummitAdmin) await this.openSummitAdmin();
+        }
+      } catch (e) { /* 忽略地址参数异常 */ }
     },
     // 本机已存的角色配置不会自动获得新增模块，这里做一次性补齐：
     // 线索属受限数据，仅补进超级管理员，不影响其他角色的人工授权结果
@@ -2727,5 +2734,5 @@ function dsgAdmin() {
       link.click();
       URL.revokeObjectURL(link.href);
     }
-  };
+  }, _summitExt);
 }
