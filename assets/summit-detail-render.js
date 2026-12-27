@@ -167,7 +167,7 @@
     arr.forEach(function(lg){
       var it = first.cloneNode(true);
       var img = q('img', it);
-      if(img){ setAttr(img, 'src', lg.src); setAttr(img, 'alt', lg.alt || lg.name || ''); img.removeAttribute('srcset'); }
+      if(img){ setAttr(img, 'src', lg.src); setAttr(img, 'alt', lg.alt || lg.name || ''); img.removeAttribute('srcset'); img.setAttribute('loading', 'eager'); }
       frag.appendChild(it);
     });
     box.innerHTML = '';
@@ -191,8 +191,9 @@
 #speakerZone .dsg-speaker-card[data-anim="none"] .dsg-speaker-photo,
 #speakerZone .dsg-speaker-card[data-anim="none"] .dsg-speaker-bio,
 #speakerZone .dsg-speaker-card[data-anim="none"] .dsg-speaker-info{transition:none!important}
-.dsg-logos-carousel .dsg-logo-box{display:flex;align-items:center;justify-content:center}
-.dsg-logos-carousel .dsg-logo-box img{width:100%;height:auto;aspect-ratio:7/3;object-fit:contain}
+.dsg-logos-carousel .dsg-logo-box{display:block;width:100%;aspect-ratio:7/3;position:relative}
+.dsg-logos-carousel .dsg-logo-box a{display:block;width:100%;height:100%;line-height:0}
+.dsg-logos-carousel .dsg-logo-box img{width:100%!important;height:100%!important;max-width:100%;object-fit:contain;display:block}
 .dsg-stats-block .StastMainContianer .row{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:stretch;margin-left:0!important;margin-right:0!important}
 .dsg-stats-block .StastMainContianer .row > .dsg-stat-col{display:flex;flex-direction:column;justify-content:center}
 @media (max-width: 767px){.dsg-stats-block .StastMainContianer .row > .dsg-stat-col{flex:0 0 50%!important;max-width:50%!important}}
@@ -242,7 +243,7 @@ document.addEventListener('click', function(e){
       tpl = tpl.replace("</body>", guardScript + "\n</body>");
     }
 
-    return tpl.split("@@DSG_CLOSE_SCRIPT@@").join("</" + "script>");
+    return tpl.split("@@DSG_CLOSE_SCRIPT@@").join("</" + "script");
   }
 
   /* 拉取后台正式台账里已发布该峰会的 summitDetail：
