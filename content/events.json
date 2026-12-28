@@ -1,23 +1,37 @@
 [
   {
-    "id": "EVT-2026-7496",
-    "urlName": "evt-2026-7496",
-    "type": "city",
-    "typeLabel": "城市沙龙",
-    "category": "city",
-    "categoryLabel": "城市沙龙",
-    "eyebrow": "城市沙龙",
-    "title": "新会议活动",
-    "date": "2026-12-15",
+    "eyebrow": "年度峰会",
+    "date": "2025-09-26",
     "dateText": "",
-    "time": "14:00-17:00",
+    "time": "09:00-17:00",
     "city": "上海",
-    "venue": "活动场地待确认",
+    "venue": "",
     "status": "报名中",
     "organizerRole": "主办",
+    "heroImage": "assets/module-city-v2.png",
+    "cardImage": "",
+    "titleLines": [],
+    "ctaLabel": "立即报名",
+    "summary": "",
+    "tags": [
+      "年度峰会"
+    ],
+    "agenda": [],
+    "language": "zh-CN",
+    "translationStatus": "missing",
+    "registrationOpen": true,
+    "gallery": [],
+    "id": "EVT-2026-1428",
+    "urlName": "dsg-summit-2026-31428",
+    "type": "summit",
+    "typeLabel": "年度峰会",
+    "category": "summit",
+    "categoryLabel": "年度峰会",
+    "title": "2025科产融生态共建创新论坛 暨第三届DSG金融领袖大会",
+    "publishStatus": "draft",
     "scale": {
       "expected": {
-        "value": 100,
+        "value": 300,
         "status": "estimated",
         "note": "",
         "provenance": {
@@ -67,33 +81,47 @@
         }
       }
     },
-    "heroImage": "assets/module-city-v2.png",
-    "cardImage": "",
-    "titleLines": [],
-    "ctaLabel": "",
-    "wechatUrl": "",
-    "wechatTitle": "",
-    "wechatCover": "",
-    "summary": "请填写活动摘要。",
-    "tags": [
-      "城市沙龙"
-    ],
-    "agenda": [
-      "主题分享",
-      "案例拆解",
-      "圆桌交流"
-    ],
-    "language": "zh-CN",
-    "translationStatus": "missing",
-    "registrationOpen": true,
-    "gallery": [],
-    "publishStatus": "published",
-    "contentQuality": "edited",
-    "approvedBy": null,
-    "seo": {
-      "title": "新会议活动 | DSG 数创时代",
-      "description": "",
-      "keywords": []
+    "summitDetail": {
+      "version": 1,
+      "hero": {
+        "eyebrow": "数创时代·重庆富民银行",
+        "headline1": "2025科产融生态共建创新论坛                 ",
+        "headline2": "   暨第三届DSG金融领袖大会",
+        "desc": "零售新格局·创新新金融·共筑新未来",
+        "date1": "2025-09-26",
+        "theme1": "全天峰会 & 闭门思想会 ",
+        "date2": "",
+        "theme2": "",
+        "buttonText": "立即报名",
+        "buttonHref": "#",
+        "videoSrc": "data/summit-media/video-20261228-085855-f555b770f59c4e12f769416a5e09ce82_raw.mp4",
+        "poster": "dsg-summit-hero-poster.jpg",
+        "dateRows": [
+          {
+            "date": "2025-09-26",
+            "theme": "全天峰会 & 闭门思想会 "
+          }
+        ]
+      },
+      "section": {
+        "banner": "SpeakerBanner_warm.png",
+        "heading": "",
+        "subheading": "",
+        "overview1": "",
+        "overview2": "",
+        "overviewList": []
+      },
+      "speakers": [],
+      "stats": {
+        "backgroundTitle": "参会对象",
+        "items": []
+      },
+      "logos": {
+        "heading": "",
+        "subheading": "",
+        "row1": [],
+        "row2": []
+      }
     }
   },
   {
@@ -7791,6 +7819,556 @@
         "title": "2026DSG第三届全球供应链创新与可持续发展高峰论坛圆满落幕！｜创筑链韧・智筑长青，共绘全球供应链新蓝图",
         "publishedAt": "1775128463"
       }
+    },
+    "summitDetail": {
+      "version": 1,
+      "hero": {
+        "eyebrow": "年度峰会",
+        "headline1": "第三届 DSG 全球供应链创新与可持续发展高峰论坛",
+        "headline2": "",
+        "desc": "",
+        "date1": "3.27",
+        "theme1": "",
+        "date2": "",
+        "theme2": "",
+        "buttonText": "立即报名",
+        "buttonHref": "#",
+        "videoSrc": "dsg-summit-hero-web-audio.mp4",
+        "poster": "dsg-summit-hero-poster.jpg"
+      },
+      "section": {
+        "banner": "SpeakerBanner_warm.png",
+        "heading": "第四届 DSG 金融领袖峰会",
+        "subheading": "FINANCIAL LEADERSHIP SUMMIT",
+        "overview1": "当前区域银行及各类金融机构正面临净息差持续收窄、优质信贷资产稀缺与存量博弈的三重压力。在这一关键转折期，金融机构亟需<strong>业务为本、回归本土经营根基</strong>，通过升级智能化风控与精准信贷能力，并借助 AI Agent、大模型等前沿数智工具重塑零售与对公全流程经营体系。",
+        "overview2": "本届峰会创新采用<strong>“上海闭门深度研讨 + 银行场景金融实地游学”</strong>的联动模式，汇聚银行、证券、保险及外资金融机构领导，共同探讨“AI+场景+风控”的差异化突围路径。"
+      },
+      "speakers": [
+        {
+          "city": "",
+          "photo": "dsg-speaker-portraits/speaker-10.png",
+          "tag": "DSG数创时代",
+          "question": "› 谁是郭强？",
+          "intro": "数创时代DSG创始人",
+          "session": "",
+          "topic": "",
+          "colorAccent": "#fcff34",
+          "colorTagBg": "#751c04",
+          "colorBioBg": "#050505",
+          "anim": "default",
+          "alt": "郭强",
+          "name": "郭强",
+          "role": "创始人",
+          "company": "DSG数创时代"
+        },
+        {
+          "city": "",
+          "photo": "dsg-speaker-portraits/speaker-03.png",
+          "tag": "上海农村商业银行",
+          "question": "› 谁是查晓隽？",
+          "intro": "上海农村商业银行\n金融科技部副总经理\n研发测试中心副总经理",
+          "session": "主论坛",
+          "topic": "演讲主题：《农村金融机构敏捷化智能化研发管理体系》",
+          "colorAccent": "#fcff34",
+          "colorTagBg": "#751c04",
+          "colorBioBg": "#050505",
+          "anim": "default",
+          "alt": "查晓隽",
+          "name": "查晓隽",
+          "role": "金融科技部副总经理兼研发测试中心副总经理",
+          "company": "上海农村商业银行"
+        },
+        {
+          "city": "",
+          "photo": "dsg-speaker-portraits/speaker-08.png",
+          "tag": "北京久胜云数科技有限公司",
+          "question": "› 谁是杨超庆？",
+          "intro": "北京久胜云数科技有限公司\n副总裁&CIO",
+          "session": "主论坛",
+          "topic": "演讲主题：《AI Native时代IT系统新范式》",
+          "colorAccent": "#fcff34",
+          "colorTagBg": "#751c04",
+          "colorBioBg": "#050505",
+          "anim": "default",
+          "alt": "杨超庆",
+          "name": "杨超庆",
+          "role": "副总裁&CIO",
+          "company": "北京久胜云数科技有限公司"
+        },
+        {
+          "city": "",
+          "photo": "dsg-speaker-portraits/speaker-09.png",
+          "tag": "合合信息",
+          "question": "› 谁是陈敏？",
+          "intro": "合合信息智能解决方案事业部\n银行业解决方案负责人",
+          "session": "主论坛",
+          "topic": "演讲主题：《构建可信AI业务底座：从复杂文档理解到场景智能体落地》",
+          "colorAccent": "#fcff34",
+          "colorTagBg": "#751c04",
+          "colorBioBg": "#050505",
+          "anim": "default",
+          "alt": "陈敏",
+          "name": "陈敏",
+          "role": "智能解决方案事业部 银行业解决方案负责人",
+          "company": "合合信息"
+        },
+        {
+          "city": "",
+          "photo": "dsg-speaker-portraits/speaker-05.png",
+          "tag": "厦门国际银行",
+          "question": "› 谁是林炳贤？",
+          "intro": "厦门国际银行\n总行科技管理部助理总经理\n数字化转型与创新中心主任",
+          "session": "主论坛",
+          "topic": "演讲主题：《业技深度融合—场景金融提质增效》",
+          "colorAccent": "#fcff34",
+          "colorTagBg": "#751c04",
+          "colorBioBg": "#050505",
+          "anim": "default",
+          "alt": "林炳贤",
+          "name": "林炳贤",
+          "role": "科技发展部副总经理",
+          "company": "厦门国际银行"
+        },
+        {
+          "city": "",
+          "photo": "dsg-speaker-portraits/speaker-12.png",
+          "tag": "",
+          "question": "› 谁是田清明？",
+          "intro": "资深银行业数字化转型专家\n《区域性银行数字化转型》\n两本畅销书作者",
+          "session": "主论坛",
+          "topic": "·演讲主题：《中小银行业务转型的关键：产业金融与AI》\n·亮点：产业金融思维框架、AI落地方式、五个AI应用节点、生态整合角色",
+          "colorAccent": "#fcff34",
+          "colorTagBg": "#751c04",
+          "colorBioBg": "#050505",
+          "anim": "default",
+          "alt": "田清明",
+          "name": "田清明",
+          "role": "资深银行业数字化转型专家",
+          "company": ""
+        },
+        {
+          "city": "",
+          "photo": "dsg-speaker-portraits/speaker-01.png",
+          "tag": "国泰海通",
+          "question": "› 谁是任荣？",
+          "intro": "国泰海通\n数据管理应用部\n总经理助理",
+          "session": "证券&保险科技专场",
+          "topic": "圆桌讨论：《2026 金融IT与数据演进：研发效能、信创国产化与合规的“既要又要”》",
+          "colorAccent": "#fcff34",
+          "colorTagBg": "#751c04",
+          "colorBioBg": "#050505",
+          "anim": "default",
+          "alt": "任荣",
+          "name": "任荣",
+          "role": "数据管理应用部总经理助理",
+          "company": "国泰海通"
+        },
+        {
+          "city": "",
+          "photo": "dsg-speaker-portraits/speaker-04.png",
+          "tag": "国华人寿",
+          "question": "› 谁是赵岩？",
+          "intro": "特邀演讲嘉宾\n国华人寿\n副总经理",
+          "session": "证券&保险科技专场",
+          "topic": "圆桌讨论：《AI从试点走向规模化：证券、资管与保险的场景选择、数据治理与ROI》",
+          "colorAccent": "#fcff34",
+          "colorTagBg": "#751c04",
+          "colorBioBg": "#050505",
+          "anim": "default",
+          "alt": "赵岩",
+          "name": "赵岩",
+          "role": "副总经理",
+          "company": "国华人寿"
+        },
+        {
+          "city": "",
+          "photo": "dsg-speaker-portraits/speaker-02.png",
+          "tag": "光大证券",
+          "question": "› 谁是朱才才？",
+          "intro": "光大证券\n数据负责人",
+          "session": "证券&保险科技专场",
+          "topic": "圆桌讨论：《2026 金融IT与数据演进：研发效能、信创国产化与合规的“既要又要”》",
+          "colorAccent": "#fcff34",
+          "colorTagBg": "#751c04",
+          "colorBioBg": "#050505",
+          "anim": "default",
+          "alt": "朱才才",
+          "name": "朱才才",
+          "role": "数据团队负责人",
+          "company": "光大证券"
+        },
+        {
+          "city": "",
+          "photo": "dsg-speaker-portraits/speaker-07.png",
+          "tag": "e签宝",
+          "question": "› 谁是韩泽原？",
+          "intro": "e签宝\n品牌中心总经理",
+          "session": "证券&保险科技专场",
+          "topic": "演讲主题：《坚守本体权责，构建金融智能合约合规新范式》",
+          "colorAccent": "#fcff34",
+          "colorTagBg": "#751c04",
+          "colorBioBg": "#050505",
+          "anim": "default",
+          "alt": "韩泽原",
+          "name": "韩泽原",
+          "role": "品牌中心总经理",
+          "company": "e签宝"
+        },
+        {
+          "city": "",
+          "photo": "dsg-speaker-portraits/speaker-06.png",
+          "tag": "网易智企",
+          "question": "› 谁是曹刚？",
+          "intro": "网易智企\n行业解决方案总监",
+          "session": "证券&保险科技专场",
+          "topic": "演讲主题：《别急着造第101个Agent——多Agent 时代：与其多造一个，不如先管好已有的一百个》",
+          "colorAccent": "#fcff34",
+          "colorTagBg": "#751c04",
+          "colorBioBg": "#050505",
+          "anim": "default",
+          "alt": "曹刚",
+          "name": "曹刚",
+          "role": "行业解决方案总监",
+          "company": "网易智企"
+        },
+        {
+          "city": "",
+          "photo": "dsg-speaker-portraits/speaker-13.png",
+          "tag": "太保科技",
+          "question": "› 谁是何秉卫？",
+          "intro": "太保科技\n数据库架构师",
+          "session": "证券&保险科技专场",
+          "topic": "演讲主题：《金融核心系统国产数据库改造与“指南针”评估落地实战》",
+          "colorAccent": "#fcff34",
+          "colorTagBg": "#751c04",
+          "colorBioBg": "#050505",
+          "anim": "default",
+          "alt": "何秉卫",
+          "name": "何秉卫",
+          "role": "数据架构师",
+          "company": "太保科技"
+        },
+        {
+          "city": "",
+          "photo": "dsg-speaker-portraits/speaker-11.png",
+          "tag": "苏州旺惠邻科技",
+          "question": "› 谁是蔡家洋？",
+          "intro": "苏州珏惠邻科技\n副总经理",
+          "session": "AI专题闭门会",
+          "topic": "演讲主题：《以金融温度筑就邻里幸福生态》",
+          "colorAccent": "#fcff34",
+          "colorTagBg": "#751c04",
+          "colorBioBg": "#050505",
+          "anim": "default",
+          "alt": "蔡家洋",
+          "name": "蔡家洋",
+          "role": "副总经理",
+          "company": "苏州旺惠邻科技"
+        }
+      ],
+      "stats": {
+        "backgroundTitle": "参会对象",
+        "items": [
+          {
+            "value": "95",
+            "suffix": "+",
+            "label": "参会嘉宾"
+          },
+          {
+            "value": "57",
+            "suffix": "+",
+            "label": "金融机构"
+          },
+          {
+            "value": "31",
+            "suffix": "+",
+            "label": "银行"
+          },
+          {
+            "value": "65",
+            "suffix": "+",
+            "label": "科技/数字化岗位"
+          },
+          {
+            "value": "39",
+            "suffix": "+",
+            "label": "高管层"
+          }
+        ]
+      },
+      "logos": {
+        "heading": "参会企业",
+        "subheading": "金融科技的引领者",
+        "row1": [
+          {
+            "name": "中原银行",
+            "alt": "中原银行",
+            "src": "dsg-assets/enterprise-logos/中原银行.png"
+          },
+          {
+            "name": "浙商银行",
+            "alt": "浙商银行",
+            "src": "dsg-assets/enterprise-logos/浙商银行.png"
+          },
+          {
+            "name": "厦门国际银行",
+            "alt": "厦门国际银行",
+            "src": "dsg-assets/enterprise-logos/厦门国际银行.png"
+          },
+          {
+            "name": "渤海银行",
+            "alt": "渤海银行",
+            "src": "dsg-assets/enterprise-logos/渤海银行.png"
+          },
+          {
+            "name": "华侨银行",
+            "alt": "华侨银行",
+            "src": "dsg-assets/enterprise-logos/华侨银行.png"
+          },
+          {
+            "name": "华宝证券",
+            "alt": "华宝证券",
+            "src": "dsg-assets/enterprise-logos/华宝证券.png"
+          },
+          {
+            "name": "光大证券",
+            "alt": "光大证券",
+            "src": "dsg-assets/enterprise-logos/光大证券.png"
+          },
+          {
+            "name": "上海银行",
+            "alt": "上海银行",
+            "src": "dsg-assets/enterprise-logos/上海银行.png"
+          },
+          {
+            "name": "平安银行",
+            "alt": "平安银行",
+            "src": "dsg-assets/enterprise-logos/平安银行.png"
+          },
+          {
+            "name": "国金证券",
+            "alt": "国金证券",
+            "src": "dsg-assets/enterprise-logos/国金证券.png"
+          },
+          {
+            "name": "中泰证券",
+            "alt": "中泰证券",
+            "src": "dsg-assets/enterprise-logos/中泰证券.png"
+          },
+          {
+            "name": "北大方正人寿",
+            "alt": "北大方正人寿",
+            "src": "dsg-assets/enterprise-logos/北大方正人寿.png"
+          },
+          {
+            "name": "东方证券",
+            "alt": "东方证券",
+            "src": "dsg-assets/enterprise-logos/东方证券.png"
+          },
+          {
+            "name": "首都银行",
+            "alt": "首都银行",
+            "src": "dsg-assets/enterprise-logos/首都银行.png"
+          },
+          {
+            "name": "东吴证券",
+            "alt": "东吴证券",
+            "src": "dsg-assets/enterprise-logos/东吴证券.png"
+          },
+          {
+            "name": "渣打银行",
+            "alt": "渣打银行",
+            "src": "dsg-assets/enterprise-logos/渣打银行.png"
+          },
+          {
+            "name": "BEA东亚银行",
+            "alt": "BEA东亚银行",
+            "src": "dsg-assets/enterprise-logos/BEA东亚银行.png"
+          },
+          {
+            "name": "泸州银行",
+            "alt": "泸州银行",
+            "src": "dsg-assets/enterprise-logos/泸州银行.png"
+          },
+          {
+            "name": "天津银行",
+            "alt": "天津银行",
+            "src": "dsg-assets/enterprise-logos/天津银行.png"
+          },
+          {
+            "name": "恒丰银行",
+            "alt": "恒丰银行",
+            "src": "dsg-assets/enterprise-logos/恒丰银行.png"
+          },
+          {
+            "name": "潍坊银行",
+            "alt": "潍坊银行",
+            "src": "dsg-assets/enterprise-logos/潍坊银行.png"
+          },
+          {
+            "name": "华鑫证券",
+            "alt": "华鑫证券",
+            "src": "dsg-assets/enterprise-logos/华鑫证券.png"
+          },
+          {
+            "name": "珠海华润银行",
+            "alt": "珠海华润银行",
+            "src": "dsg-assets/enterprise-logos/珠海华润银行.png"
+          },
+          {
+            "name": "永诚财产保险",
+            "alt": "永诚财产保险",
+            "src": "dsg-assets/enterprise-logos/永诚财产保险.png"
+          },
+          {
+            "name": "廊坊银行",
+            "alt": "廊坊银行",
+            "src": "dsg-assets/enterprise-logos/廊坊银行.png"
+          },
+          {
+            "name": "汇丰银行",
+            "alt": "汇丰银行",
+            "src": "dsg-assets/enterprise-logos/汇丰银行.png"
+          },
+          {
+            "name": "长江证券",
+            "alt": "长江证券",
+            "src": "dsg-assets/enterprise-logos/长江证券.png"
+          }
+        ],
+        "row2": [
+          {
+            "name": "日照银行",
+            "alt": "日照银行",
+            "src": "dsg-assets/enterprise-logos/日照银行.png"
+          },
+          {
+            "name": "浙江泰隆商业银行",
+            "alt": "浙江泰隆商业银行",
+            "src": "dsg-assets/enterprise-logos/浙江泰隆商业银行.png"
+          },
+          {
+            "name": "杭州银行",
+            "alt": "杭州银行",
+            "src": "dsg-assets/enterprise-logos/杭州银行.png"
+          },
+          {
+            "name": "上海农商银行",
+            "alt": "上海农商银行",
+            "src": "dsg-assets/enterprise-logos/上海农商银行.png"
+          },
+          {
+            "name": "上海中期期货",
+            "alt": "上海中期期货",
+            "src": "dsg-assets/enterprise-logos/上海中期期货.png"
+          },
+          {
+            "name": "鑫元基金",
+            "alt": "鑫元基金",
+            "src": "dsg-assets/enterprise-logos/鑫元基金.png"
+          },
+          {
+            "name": "申银万国期货",
+            "alt": "申银万国期货",
+            "src": "dsg-assets/enterprise-logos/申银万国期货.png"
+          },
+          {
+            "name": "江苏常熟农村商业银行",
+            "alt": "江苏常熟农村商业银行",
+            "src": "dsg-assets/enterprise-logos/江苏常熟农村商业银行.png"
+          },
+          {
+            "name": "肥东农商银行",
+            "alt": "肥东农商银行",
+            "src": "dsg-assets/enterprise-logos/肥东农商银行.png"
+          },
+          {
+            "name": "沧州银行",
+            "alt": "沧州银行",
+            "src": "dsg-assets/enterprise-logos/沧州银行.png"
+          },
+          {
+            "name": "上海证券",
+            "alt": "上海证券",
+            "src": "dsg-assets/enterprise-logos/上海证券.png"
+          },
+          {
+            "name": "中远海运财产保险",
+            "alt": "中远海运财产保险",
+            "src": "dsg-assets/enterprise-logos/中远海运财产保险.png"
+          },
+          {
+            "name": "德邦证券",
+            "alt": "德邦证券",
+            "src": "dsg-assets/enterprise-logos/德邦证券.png"
+          },
+          {
+            "name": "工银安盛人寿",
+            "alt": "工银安盛人寿",
+            "src": "dsg-assets/enterprise-logos/工银安盛人寿.png"
+          },
+          {
+            "name": "宁波银行",
+            "alt": "宁波银行",
+            "src": "dsg-assets/enterprise-logos/宁波银行.png"
+          },
+          {
+            "name": "大地保险",
+            "alt": "大地保险",
+            "src": "dsg-assets/enterprise-logos/大地保险.png"
+          },
+          {
+            "name": "上银理财",
+            "alt": "上银理财",
+            "src": "dsg-assets/enterprise-logos/上银理财.png"
+          },
+          {
+            "name": "永丰银行",
+            "alt": "永丰银行",
+            "src": "dsg-assets/enterprise-logos/永丰银行.png"
+          },
+          {
+            "name": "友邦人寿",
+            "alt": "友邦人寿",
+            "src": "dsg-assets/enterprise-logos/友邦人寿.png"
+          },
+          {
+            "name": "摩根士丹利证券",
+            "alt": "摩根士丹利证券",
+            "src": "dsg-assets/enterprise-logos/摩根士丹利证券.png"
+          },
+          {
+            "name": "国泰海通证券",
+            "alt": "国泰海通证券",
+            "src": "dsg-assets/enterprise-logos/国泰海通证券.png"
+          },
+          {
+            "name": "野村东方国际证券",
+            "alt": "野村东方国际证券",
+            "src": "dsg-assets/enterprise-logos/野村东方国际证券.png"
+          },
+          {
+            "name": "富邦华一银行",
+            "alt": "富邦华一银行",
+            "src": "dsg-assets/enterprise-logos/富邦华一银行.png"
+          },
+          {
+            "name": "中国人寿",
+            "alt": "中国人寿",
+            "src": "dsg-assets/enterprise-logos/中国人寿.png"
+          },
+          {
+            "name": "太平洋保险",
+            "alt": "太平洋保险",
+            "src": "dsg-assets/enterprise-logos/太平洋保险.png"
+          },
+          {
+            "name": "上海海能证券投资顾问",
+            "alt": "上海海能证券投资顾问",
+            "src": "dsg-assets/enterprise-logos/上海海能证券投资顾问.png"
+          }
+        ]
+      }
     }
   },
   {
@@ -11496,7 +12074,6 @@
         "publishedAt": "1787360281"
       }
     },
-    "image": "assets/photos/EVT-2026-FIN/p01.webp",
     "summitDetail": {
       "version": 1,
       "hero": {
@@ -11504,30 +12081,45 @@
         "headline1": "第四届 DSG 金融领袖峰会",
         "headline2": "暨苏州农商行社区金融游学研讨会",
         "desc": "业务为本 · AI赋能 · 风控筑底",
-        "date1": "2026年8月20日（周四·上海）",
-        "theme1": "全天峰会 & 闭门思想会",
-        "date2": "8月21日（周五·苏州）",
-        "theme2": "苏农银行社区金融与“场景普惠”实地游学",
+        "date1": "D1",
+        "theme1": "T1",
+        "date2": "D2",
+        "theme2": "T2",
         "buttonText": "立即报名",
         "buttonHref": "#",
         "videoSrc": "dsg-summit-hero-web-audio.mp4",
-        "poster": "dsg-summit-hero-poster.jpg"
+        "poster": "dsg-summit-hero-poster.jpg",
+        "dateRows": [
+          {
+            "date": "D1",
+            "theme": "T1"
+          },
+          {
+            "date": "D2",
+            "theme": "T2"
+          },
+          {
+            "date": "D3",
+            "theme": "T3"
+          }
+        ]
       },
       "section": {
         "banner": "SpeakerBanner_warm.png",
         "heading": "第四届 DSG 金融领袖峰会",
         "subheading": "Financial Leadership Summit",
-        "overview1": "当前区域银行及各类金融机构正面临净息差持续收窄、优质信贷资产稀缺与存量博弈的三重压力。在这一关键转折期，金融机构亟需<strong>业务为本、回归本土经营根基</strong>，通过升级智能化风控与精准信贷能力，并借助 AI Agent、大模型等前沿数智工具重塑零售与对公全流程经营体系。",
-        "overview2": "本届峰会创新采用<strong>“上海闭门深度研讨 + 银行场景金融实地游学”</strong>的联动模式，汇聚银行、证券、保险及外资金融机构领导，共同探讨“AI+场景+风控”的差异化突围路径。"
+        "overview1": "A",
+        "overview2": "<strong>B</strong>",
+        "overviewList": [
+          "A",
+          "<strong>B</strong>",
+          "C"
+        ]
       },
       "speakers": [
         {
           "city": "",
           "photo": "dsg-speaker-portraits/speaker-10.png",
-          "alt": "郭强",
-          "name": "郭强",
-          "role": "创始人",
-          "company": "DSG数创时代",
           "tag": "DSG数创时代",
           "question": "› 谁是郭强？",
           "intro": "数创时代DSG创始人",
@@ -11536,15 +12128,15 @@
           "colorAccent": "#fcff34",
           "colorTagBg": "#751c04",
           "colorBioBg": "#050505",
-          "anim": "default"
+          "anim": "default",
+          "alt": "郭强",
+          "name": "郭强",
+          "role": "创始人",
+          "company": "DSG数创时代"
         },
         {
           "city": "",
           "photo": "dsg-speaker-portraits/speaker-03.png",
-          "alt": "查晓隽",
-          "name": "查晓隽",
-          "role": "金融科技部副总经理兼研发测试中心副总经理",
-          "company": "上海农村商业银行",
           "tag": "上海农村商业银行",
           "question": "› 谁是查晓隽？",
           "intro": "上海农村商业银行\n金融科技部副总经理\n研发测试中心副总经理",
@@ -11553,15 +12145,15 @@
           "colorAccent": "#fcff34",
           "colorTagBg": "#751c04",
           "colorBioBg": "#050505",
-          "anim": "default"
+          "anim": "default",
+          "alt": "查晓隽",
+          "name": "查晓隽",
+          "role": "金融科技部副总经理兼研发测试中心副总经理",
+          "company": "上海农村商业银行"
         },
         {
           "city": "",
           "photo": "dsg-speaker-portraits/speaker-08.png",
-          "alt": "杨超庆",
-          "name": "杨超庆",
-          "role": "副总裁&CIO",
-          "company": "北京久胜云数科技有限公司",
           "tag": "北京久胜云数科技有限公司",
           "question": "› 谁是杨超庆？",
           "intro": "北京久胜云数科技有限公司\n副总裁&CIO",
@@ -11570,15 +12162,15 @@
           "colorAccent": "#fcff34",
           "colorTagBg": "#751c04",
           "colorBioBg": "#050505",
-          "anim": "default"
+          "anim": "default",
+          "alt": "杨超庆",
+          "name": "杨超庆",
+          "role": "副总裁&CIO",
+          "company": "北京久胜云数科技有限公司"
         },
         {
           "city": "",
           "photo": "dsg-speaker-portraits/speaker-09.png",
-          "alt": "陈敏",
-          "name": "陈敏",
-          "role": "智能解决方案事业部 银行业解决方案负责人",
-          "company": "合合信息",
           "tag": "合合信息",
           "question": "› 谁是陈敏？",
           "intro": "合合信息智能解决方案事业部\n银行业解决方案负责人",
@@ -11587,15 +12179,15 @@
           "colorAccent": "#fcff34",
           "colorTagBg": "#751c04",
           "colorBioBg": "#050505",
-          "anim": "default"
+          "anim": "default",
+          "alt": "陈敏",
+          "name": "陈敏",
+          "role": "智能解决方案事业部 银行业解决方案负责人",
+          "company": "合合信息"
         },
         {
           "city": "",
           "photo": "dsg-speaker-portraits/speaker-05.png",
-          "alt": "林炳贤",
-          "name": "林炳贤",
-          "role": "科技发展部副总经理",
-          "company": "厦门国际银行",
           "tag": "厦门国际银行",
           "question": "› 谁是林炳贤？",
           "intro": "厦门国际银行\n总行科技管理部助理总经理\n数字化转型与创新中心主任",
@@ -11604,15 +12196,15 @@
           "colorAccent": "#fcff34",
           "colorTagBg": "#751c04",
           "colorBioBg": "#050505",
-          "anim": "default"
+          "anim": "default",
+          "alt": "林炳贤",
+          "name": "林炳贤",
+          "role": "科技发展部副总经理",
+          "company": "厦门国际银行"
         },
         {
           "city": "",
           "photo": "dsg-speaker-portraits/speaker-12.png",
-          "alt": "田清明",
-          "name": "田清明",
-          "role": "资深银行业数字化转型专家",
-          "company": "",
           "tag": "",
           "question": "› 谁是田清明？",
           "intro": "资深银行业数字化转型专家\n《区域性银行数字化转型》\n两本畅销书作者",
@@ -11621,15 +12213,15 @@
           "colorAccent": "#fcff34",
           "colorTagBg": "#751c04",
           "colorBioBg": "#050505",
-          "anim": "default"
+          "anim": "default",
+          "alt": "田清明",
+          "name": "田清明",
+          "role": "资深银行业数字化转型专家",
+          "company": ""
         },
         {
           "city": "",
           "photo": "dsg-speaker-portraits/speaker-01.png",
-          "alt": "任荣",
-          "name": "任荣",
-          "role": "数据管理应用部总经理助理",
-          "company": "国泰海通",
           "tag": "国泰海通",
           "question": "› 谁是任荣？",
           "intro": "国泰海通\n数据管理应用部\n总经理助理",
@@ -11638,15 +12230,15 @@
           "colorAccent": "#fcff34",
           "colorTagBg": "#751c04",
           "colorBioBg": "#050505",
-          "anim": "default"
+          "anim": "default",
+          "alt": "任荣",
+          "name": "任荣",
+          "role": "数据管理应用部总经理助理",
+          "company": "国泰海通"
         },
         {
           "city": "",
           "photo": "dsg-speaker-portraits/speaker-04.png",
-          "alt": "赵岩",
-          "name": "赵岩",
-          "role": "副总经理",
-          "company": "国华人寿",
           "tag": "国华人寿",
           "question": "› 谁是赵岩？",
           "intro": "特邀演讲嘉宾\n国华人寿\n副总经理",
@@ -11655,15 +12247,15 @@
           "colorAccent": "#fcff34",
           "colorTagBg": "#751c04",
           "colorBioBg": "#050505",
-          "anim": "default"
+          "anim": "default",
+          "alt": "赵岩",
+          "name": "赵岩",
+          "role": "副总经理",
+          "company": "国华人寿"
         },
         {
           "city": "",
           "photo": "dsg-speaker-portraits/speaker-02.png",
-          "alt": "朱才才",
-          "name": "朱才才",
-          "role": "数据团队负责人",
-          "company": "光大证券",
           "tag": "光大证券",
           "question": "› 谁是朱才才？",
           "intro": "光大证券\n数据负责人",
@@ -11672,15 +12264,15 @@
           "colorAccent": "#fcff34",
           "colorTagBg": "#751c04",
           "colorBioBg": "#050505",
-          "anim": "default"
+          "anim": "default",
+          "alt": "朱才才",
+          "name": "朱才才",
+          "role": "数据团队负责人",
+          "company": "光大证券"
         },
         {
           "city": "",
           "photo": "dsg-speaker-portraits/speaker-07.png",
-          "alt": "韩泽原",
-          "name": "韩泽原",
-          "role": "品牌中心总经理",
-          "company": "e签宝",
           "tag": "e签宝",
           "question": "› 谁是韩泽原？",
           "intro": "e签宝\n品牌中心总经理",
@@ -11689,15 +12281,15 @@
           "colorAccent": "#fcff34",
           "colorTagBg": "#751c04",
           "colorBioBg": "#050505",
-          "anim": "default"
+          "anim": "default",
+          "alt": "韩泽原",
+          "name": "韩泽原",
+          "role": "品牌中心总经理",
+          "company": "e签宝"
         },
         {
           "city": "",
           "photo": "dsg-speaker-portraits/speaker-06.png",
-          "alt": "曹刚",
-          "name": "曹刚",
-          "role": "行业解决方案总监",
-          "company": "网易智企",
           "tag": "网易智企",
           "question": "› 谁是曹刚？",
           "intro": "网易智企\n行业解决方案总监",
@@ -11706,15 +12298,15 @@
           "colorAccent": "#fcff34",
           "colorTagBg": "#751c04",
           "colorBioBg": "#050505",
-          "anim": "default"
+          "anim": "default",
+          "alt": "曹刚",
+          "name": "曹刚",
+          "role": "行业解决方案总监",
+          "company": "网易智企"
         },
         {
           "city": "",
           "photo": "dsg-speaker-portraits/speaker-13.png",
-          "alt": "何秉卫",
-          "name": "何秉卫",
-          "role": "数据架构师",
-          "company": "太保科技",
           "tag": "太保科技",
           "question": "› 谁是何秉卫？",
           "intro": "太保科技\n数据库架构师",
@@ -11723,15 +12315,15 @@
           "colorAccent": "#fcff34",
           "colorTagBg": "#751c04",
           "colorBioBg": "#050505",
-          "anim": "default"
+          "anim": "default",
+          "alt": "何秉卫",
+          "name": "何秉卫",
+          "role": "数据架构师",
+          "company": "太保科技"
         },
         {
           "city": "",
           "photo": "dsg-speaker-portraits/speaker-11.png",
-          "alt": "蔡家洋",
-          "name": "蔡家洋",
-          "role": "副总经理",
-          "company": "苏州旺惠邻科技",
           "tag": "苏州旺惠邻科技",
           "question": "› 谁是蔡家洋？",
           "intro": "苏州珏惠邻科技\n副总经理",
@@ -11740,7 +12332,11 @@
           "colorAccent": "#fcff34",
           "colorTagBg": "#751c04",
           "colorBioBg": "#050505",
-          "anim": "default"
+          "anim": "default",
+          "alt": "蔡家洋",
+          "name": "蔡家洋",
+          "role": "副总经理",
+          "company": "苏州旺惠邻科技"
         }
       ],
       "stats": {
@@ -12046,7 +12642,8 @@
           }
         ]
       }
-    }
+    },
+    "image": "assets/photos/EVT-2026-FIN/p01.webp"
   },
   {
     "id": "EVT-2026-CITY-CQ-0828",

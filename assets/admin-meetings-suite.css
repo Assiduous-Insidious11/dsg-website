@@ -1,0 +1,184 @@
+/* 共享「会议活动」模块样式：8890 排版骨架 + 8899 原生面板与弹窗 */
+[x-cloak] { display: none !important; }
+.ms-suite-root { display: block; color: #101315; font-size: 13px; }
+.ms-list-card { background: #fff; border: 1px solid #ecebe4; border-radius: 14px; padding: 22px 24px 16px; box-shadow: 0 4px 18px rgba(16, 19, 21, 0.03); }
+.ms-cat-row { padding-bottom: 16px; border-bottom: 1px solid #f0efe9; }
+.ms-cat-pills { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.ms-cat-pills button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: #555b62; font-size: 13px; font-weight: 500; cursor: pointer; transition: all .15s; line-height: 1.2; }
+.ms-cat-pills button:hover { background: #f7f6f1; color: #101315; }
+.ms-cat-pills button.active { background: #f5f3ea; border-color: #ddd7c6; color: #101315; font-weight: 600; }
+.ms-count-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: #101315; color: #fff; font-size: 11px; font-weight: 600; }
+.ms-cat-pills button:not(.active) .ms-count-pill { background: #e7e7e2; color: #3d4248; }
+
+.ms-status-row { padding: 14px 0 4px; }
+.ms-status-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ms-status-pills button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: #4d535a; font-size: 13px; cursor: pointer; line-height: 1.2; }
+.ms-status-pills button:hover { background: #f7f6f1; }
+.ms-status-pills button.active { background: #f7f5ec; border-color: #ddd7c6; color: #101315; font-weight: 600; }
+.ms-status-num { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #f0f0ec; color: #555; font-size: 11px; font-weight: 600; }
+.ms-status-pills button.active .ms-status-num { background: #e9e5d6; color: #101315; }
+.ms-status-num.ms-num-green { background: #e5f4ef; color: #2b8a78; }
+.ms-status-num.ms-num-amber { background: #fbf0dc; color: #a57625; }
+
+.ms-toolbar-row { display: flex; gap: 10px; align-items: center; margin: 12px 0 18px; }
+.ms-suite-root .ms-search-input { flex: 1; min-width: 160px; height: 38px; padding: 0 14px; border: 1px solid #e4e4de; border-radius: 8px; background: #fff; font-size: 13px; color: #101315; outline: none; }
+.ms-suite-root .ms-search-input:focus { border-color: #b8924a; }
+.ms-suite-root .ms-status-select { width: 130px; height: 38px; padding: 0 10px; border: 1px solid #e4e4de; border-radius: 8px; background: #fff; font-size: 13px; color: #333; outline: none; }
+.ms-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 16px; border: 1px solid #e2e2dc; border-radius: 8px; background: #fff; color: #101315; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; text-decoration: none; line-height: 1; transition: background .15s; }
+.ms-btn:hover:not(:disabled) { background: #f5f4ef; }
+.ms-btn:disabled { opacity: .55; cursor: not-allowed; }
+.ms-btn-dark { background: #101315 !important; color: #fff !important; border-color: #101315 !important; }
+.ms-btn-dark:hover:not(:disabled) { background: #2a2f35 !important; }
+.ms-btn-danger-ghost { color: #b54a38 !important; border-color: #f0d4cd !important; }
+.ms-btn-link { border-color: transparent; background: transparent; color: #3a5f9a !important; }
+.ms-feedback { margin: -6px 0 12px; padding: 8px 12px; border-radius: 8px; background: #f1f8f5; color: #237a67; font-size: 12.5px; }
+
+.ms-table-wrap { overflow-x: auto; }
+.ms-suite-root table.ms-table { width: 100%; border-collapse: collapse; background: #fff; table-layout: fixed; }
+.ms-suite-root table.ms-table th { text-align: left; font-size: 12.5px; font-weight: 500; color: #6a7077; padding: 10px 12px; border-bottom: 1px solid #eeece6; background: #fff; }
+.ms-suite-root table.ms-table td { padding: 14px 12px; border-bottom: 1px solid #f3f2ed; vertical-align: middle; font-size: 13px; color: #222; background: #fff; }
+.ms-suite-root table.ms-table tbody tr:hover td { background: #fcfcf9; }
+.ms-th-ev { width: 31%; }
+.ms-th-act { width: 21%; }
+.ms-suite-root table.ms-table th:nth-child(2) { width: 10%; }
+.ms-suite-root table.ms-table th:nth-child(3) { width: 11%; }
+.ms-suite-root table.ms-table th:nth-child(4) { width: 10%; }
+.ms-suite-root table.ms-table th:nth-child(5) { width: 11%; }
+.ms-ev-cell { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ms-ev-thumb { width: 66px; height: 44px; object-fit: cover; border-radius: 6px; border: 1px solid #eee; flex: 0 0 auto; background: #f4f4f0; }
+.ms-ev-txt { min-width: 0; }
+.ms-ev-title { font-weight: 600; color: #101315; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ms-ev-id { margin-top: 4px; font-size: 11.5px; color: #8a9096; }
+.ms-type-badge { display: inline-block; padding: 4px 10px; border-radius: 6px; background: #f1f6f6; color: #2f7c79; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.ms-venue { color: #333; line-height: 1.35; }
+.ms-venue-sub { color: #8a9096; font-size: 11.5px; margin-top: 2px; line-height: 1.3; word-break: break-all; }
+.ms-date { color: #555; font-size: 12.5px; }
+.ms-status-badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.ms-st-published { background: #e7f5f1; color: #258570; }
+.ms-st-draft { background: #fbf1dd; color: #a37424; }
+.ms-st-review { background: #eef2fb; color: #4666b5; }
+.ms-st-unlisted { background: #f0f0f0; color: #666; }
+.ms-draft-mini { margin-top: 4px; font-size: 11px; color: #b8862e; }
+.ms-row-actions { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: flex-start; }
+.ms-suite-root button.ms-link { border: none; background: transparent; padding: 2px 0; font-size: 12.5px; color: #222; cursor: pointer; line-height: 1.4; }
+.ms-suite-root button.ms-link:hover { text-decoration: underline; color: #b8924a; }
+.ms-suite-root button.ms-link.ms-link-strong { color: #1d7a7a; font-weight: 600; }
+.ms-suite-root button.ms-link.ms-link-danger { color: #b54a38; background: #fdf1ee; padding: 2px 8px; border-radius: 5px; }
+.ms-empty { text-align: center !important; color: #8a9096 !important; padding: 36px 12px !important; font-size: 13px; }
+.ms-table-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; color: #777; font-size: 12.5px; }
+.ms-pager { display: flex; align-items: center; gap: 10px; }
+.ms-page-btn { height: 30px; padding: 0 12px; border: 1px solid #e5e5df; border-radius: 7px; background: #fff; color: #333; font-size: 12px; cursor: pointer; }
+.ms-page-btn:disabled { opacity: .45; cursor: not-allowed; }
+.ms-page-cur { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; border-radius: 50%; background: #101315; color: #fff; font-size: 12px; }
+
+/* 弹窗外壳 */
+.ms-modal-mask { position: fixed; inset: 0; z-index: 9000; background: rgba(16, 19, 21, 0.48); display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box; }
+.ms-preview-front-mask { z-index: 100002; }
+.ms-modal { background: #f7f6f2; border-radius: 14px; width: min(1120px, 95vw); height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22); border: 1px solid #e5e3da; }
+.ms-modal-wide { width: min(1320px, 96vw); }
+.ms-modal-edit { width: min(1080px, 94vw); }
+.ms-modal-head { background: #fff; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid #ecebe4; flex: 0 0 auto; }
+.ms-head-txt { min-width: 0; }
+.ms-head-right { display: flex; align-items: center; gap: 10px; }
+.ms-modal-title { font-size: 18px; font-weight: 700; color: #101315; line-height: 1.3; }
+.ms-modal-sub { font-size: 12px; color: #8a9096; margin-top: 4px; }
+.ms-close-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #ecebe4; background: #fff; font-size: 22px; color: #444; cursor: pointer; line-height: 30px; text-align: center; padding: 0; flex: 0 0 auto; }
+.ms-close-btn:hover { background: #101315; color: #fff; }
+
+.ms-tabs-bar { background: #fff; padding: 10px 24px 0; display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid #ecebe4; flex: 0 0 auto; }
+.ms-tabs-bar button { border: none; background: transparent; padding: 10px 16px 11px; font-size: 13px; font-weight: 500; color: #5c6268; cursor: pointer; border-bottom: 2.5px solid transparent; }
+.ms-tabs-bar button:hover { color: #101315; }
+.ms-tabs-bar button.active { color: #101315; font-weight: 700; border-bottom-color: #101315; }
+
+.ms-modal-body { flex: 1 1 auto; overflow-y: auto; padding: 18px 24px 24px; box-sizing: border-box; }
+.ms-modal-foot { background: #fff; border-top: 1px solid #ecebe4; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex: 0 0 auto; }
+.ms-foot-status { flex: 1 1 auto; min-width: 0; font-size: 12px; color: #5f666d; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; align-items: center; gap: 12px; }
+.ms-foot-status span { overflow: hidden; text-overflow: ellipsis; }
+.ms-foot-ok, .ms-foot-status.ms-foot-ok { color: #237a67; }
+.ms-foot-error, .ms-foot-status.ms-foot-error { color: #b54a38; }
+.ms-action-list { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; justify-content: flex-end; flex: 0 0 auto; }
+
+.ms-preview-body { flex: 1 1 auto; padding: 0; background: #e8e7e2; overflow: hidden; }
+.ms-preview-frame { width: 100%; height: 100%; border: none; background: #fff; }
+.ms-error-box { background: #fdf1ee; border: 1px solid #f1c9c1; color: #b54a38; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 13px; }
+
+/* 非峰会表单分格（覆盖外层不同后台样式，保证两边一致） */
+.ms-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; align-items: start; }
+.ms-field-wide { grid-column: 1 / -1; }
+.ms-modal-body .ms-form-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #2b3036; width: auto; margin: 0; min-width: 0; }
+.ms-modal-body .ms-form-grid label > small { font-weight: 400; color: #7b8188; font-size: 11.5px; line-height: 1.5; }
+.ms-modal-body .ms-form-grid input[type="text"],
+.ms-modal-body .ms-form-grid input[type="date"],
+.ms-modal-body .ms-form-grid input[type="number"],
+.ms-modal-body .ms-form-grid input:not([type]),
+.ms-modal-body .ms-form-grid select,
+.ms-modal-body .ms-form-grid textarea { width: 100%; box-sizing: border-box; border: 1px solid #dde2e5; border-radius: 8px; padding: 9px 11px; font-size: 13px; color: #101315; background: #fff; font-family: inherit; line-height: 1.45; }
+.ms-modal-body .ms-form-grid textarea { min-height: 74px; resize: vertical; }
+.ms-modal-body .ms-form-grid label:has(input[type="checkbox"]) { flex-direction: row; align-items: center; gap: 8px; }
+.ms-modal-body .ms-form-grid label:has(input[type="checkbox"]) input[type="checkbox"] { width: 16px; height: 16px; margin: 0; }
+.ms-modal-body .ms-form-grid button { cursor: pointer; }
+
+/* 原生峰会面板嵌入页签内时去掉多余外框阴影，保持卡片整洁 */
+.ms-modal-body > div > div > .summit-panel,
+.ms-modal-body .summit-panel { box-shadow: none; }
+@media (max-width: 860px) {
+  .ms-form-grid { grid-template-columns: 1fr; }
+  .ms-modal-foot { flex-direction: column; align-items: stretch; }
+  .ms-action-list { justify-content: flex-end; }
+}
+
+/* 必填 / 选填字段标识 */
+.ms-tag-req, .ms-tag-opt {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 7px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  border-radius: 4px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.ms-tag-req { background: #fdeceb; color: #c0392b; border: 1px solid #f5c2bd; }
+.ms-tag-opt { background: #f2f3f5; color: #606770; border: 1px solid #e3e6ea; }
+.ms-suite-root label > .ms-tag-req, .ms-suite-root label > .ms-tag-opt { margin-left: 0; margin-right: 6px; align-self: flex-start; }
+.ms-date-row-item label, .ms-ov-item textarea { font-family: inherit; }
+
+/* 发布前确认弹窗（置顶于所有编辑弹窗之上） */
+.ms-pub-confirm-mask {
+  position: fixed; inset: 0; z-index: 99999;
+  background: rgba(16, 19, 21, 0.54);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px; box-sizing: border-box;
+}
+.ms-pub-confirm-card {
+  width: min(680px, 95vw); max-height: 88vh; overflow-y: auto;
+  background: #fff; color: #101315; border-radius: 14px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.22);
+  border: 1px solid #ecebe4; font-family: inherit;
+}
+.ms-pub-confirm-head {
+  padding: 18px 24px 14px; border-bottom: 1px solid #ecebe4;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+}
+.ms-pub-confirm-head h3 { margin: 0; font-size: 18px; font-weight: 700; color: #101315; }
+.ms-pub-confirm-head p { margin: 6px 0 0; font-size: 12.5px; color: #6a7077; }
+.ms-pub-confirm-body { padding: 18px 24px 8px; }
+.ms-pub-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; background: #f8f8f5; border: 1px solid #ecebe4; border-radius: 10px; padding: 12px 14px; }
+.ms-pub-info-item { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ms-pub-k { font-size: 11.5px; color: #7b8188; }
+.ms-pub-info-item b { font-size: 13.5px; color: #1b2026; font-weight: 600; word-break: break-word; }
+.ms-pub-scope { margin-top: 12px; font-size: 12.5px; color: #3d4248; }
+.ms-pub-missing-box { margin-top: 14px; background: #fff8ee; border: 1px solid #f5d8a8; border-radius: 10px; padding: 12px 14px; }
+.ms-pub-missing-title { font-size: 13px; color: #8a5a10; font-weight: 600; }
+.ms-pub-missing-list { margin: 8px 0 6px; padding-left: 20px; max-height: 220px; overflow-y: auto; color: #7a4b0c; font-size: 12.5px; line-height: 1.65; }
+.ms-pub-missing-note { font-size: 12px; color: #8a6a3a; line-height: 1.6; }
+.ms-pub-ok-box { margin-top: 14px; background: #eef8f4; border: 1px solid #c6e8dc; border-radius: 10px; padding: 12px 14px; font-size: 13px; color: #237a67; }
+.ms-pub-confirm-foot { padding: 16px 24px 20px; display: flex; justify-content: flex-end; gap: 12px; }
+.ms-pub-confirm-foot .ms-btn { min-width: 110px; height: 38px; padding: 0 18px; border-radius: 8px; border: 1px solid #e2e2dc; background: #fff; cursor: pointer; font-size: 13.5px; font-weight: 600; }
+.ms-pub-confirm-foot .ms-btn-dark { background: #101315 !important; color: #fff !important; border-color: #101315 !important; }
+@media (max-width: 640px) { .ms-pub-info-grid { grid-template-columns: 1fr; } }
+
+.ms-lbl-head { display: block; line-height: 1.4; }
+.ms-lbl-head .ms-tag-req, .ms-lbl-head .ms-tag-opt { display: inline-block; margin-left: 7px; margin-right: 0; vertical-align: 1px; width: auto; }
+.summit-row-cap > span:first-child .ms-tag-req, .summit-row-cap > span:first-child .ms-tag-opt { margin-left: 6px; margin-right: 0; }

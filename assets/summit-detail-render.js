@@ -55,6 +55,37 @@
       stats: { backgroundTitle: (f.stats && f.stats.backgroundTitle) || "参会对象", items: statsItems },
       logos: logosObj
     });
+
+    var rawHero = f.hero || {};
+    var rawSec = f.section || {};
+    var dateRows = [];
+    if (Array.isArray(rawHero.dateRows)) {
+      rawHero.dateRows.forEach(function(r){
+        r = r || {};
+        var d = String(r.date == null ? "" : r.date);
+        var t = String(r.theme == null ? "" : r.theme);
+        if (d.trim() || t.trim()) dateRows.push({ date: d, theme: t });
+      });
+    } else {
+      if (mergedD.hero.date1 || mergedD.hero.theme1) dateRows.push({ date: mergedD.hero.date1 || "", theme: mergedD.hero.theme1 || "" });
+      if (mergedD.hero.date2 || mergedD.hero.theme2) dateRows.push({ date: mergedD.hero.date2 || "", theme: mergedD.hero.theme2 || "" });
+    }
+    var overviewList = [];
+    if (Array.isArray(rawSec.overviewList)) {
+      rawSec.overviewList.forEach(function(v){
+        var s = v == null ? "" : String(v);
+        if (s.trim()) overviewList.push(s);
+      });
+    } else {
+      if (mergedD.section.overview1 && String(mergedD.section.overview1).trim()) overviewList.push(mergedD.section.overview1);
+      if (mergedD.section.overview2 && String(mergedD.section.overview2).trim()) overviewList.push(mergedD.section.overview2);
+    }
+    mergedD.hero.date1 = dateRows.length > 0 ? dateRows[0].date : "";
+    mergedD.hero.theme1 = dateRows.length > 0 ? dateRows[0].theme : "";
+    mergedD.hero.date2 = dateRows.length > 1 ? dateRows[1].date : "";
+    mergedD.hero.theme2 = dateRows.length > 1 ? dateRows[1].theme : "";
+    mergedD.section.overview1 = overviewList.length > 0 ? overviewList[0] : "";
+    mergedD.section.overview2 = overviewList.length > 1 ? overviewList[1] : "";
     var jsonStr = JSON.stringify(mergedD).replace(/</g, "\\u003c");
 
     var prepScript = `
@@ -224,7 +255,7 @@
     var closeToken = "@@DSG_CLOSE_SCRIPT@@";
     var injectBlock =
       closeToken + ">\n<script>\nwindow.__DSG_DETAIL_PREP = " +
-      JSON.stringify({ speakers: speakers }).replace(/</g, "\\u003c") +
+      JSON.stringify({ speakers: speakers, dateRows: dateRows, overviewList: overviewList }).replace(/</g, "\\u003c") +
       ";\n</" + "script>\n<script>\n" + prepScript + "\n</" + "script>\n";
 
     var dataScriptCloseIdx = tpl.indexOf(closeToken, tpl.indexOf("window.DSG_DATA = "));
@@ -243,6 +274,9 @@ document.addEventListener('click', function(e){
       tpl = tpl.replace("</body>", guardScript + "\n</body>");
     }
 
+    var tailScript = "<" + "script>\n" + "(function(){\n  var dateTpl = null, ovTpl = null, lastDateJson = null, lastOvJson = null;\n  function q(s, rt){ return (rt || document).querySelector(s); }\n  function applyDynamicSlots(){\n    var P = window.__DSG_DETAIL_PREP || {};\n    var datesBox = q('.dates');\n    if (datesBox) {\n      if (!dateTpl) dateTpl = q('.date', datesBox);\n      var rows = Array.isArray(P.dateRows) ? P.dateRows : [];\n      var dj = JSON.stringify(rows);\n      if (dateTpl && dj !== lastDateJson) {\n        lastDateJson = dj;\n        var frag = document.createDocumentFragment();\n        rows.forEach(function(row){\n          var node = dateTpl.cloneNode(true);\n          var allD = node.querySelectorAll('[data-field]');\n          for (var i = 0; i < allD.length; i++) allD[i].removeAttribute('data-field');\n          var children = node.children;\n          var dEl = children && children[0] ? children[0] : null;\n          var tEl = q('.d-theme', node) || (children && children.length > 1 ? children[1] : null);\n          if (dEl) dEl.textContent = row.date || '';\n          if (tEl) { tEl.textContent = row.theme || ''; tEl.style.display = row.theme ? '' : 'none'; }\n          frag.appendChild(node);\n        });\n        datesBox.innerHTML = '';\n        datesBox.appendChild(frag);\n        datesBox.style.display = rows.length ? '' : 'none';\n      }\n    }\n    var ovBox = q('.gx-stage-text');\n    if (ovBox) {\n      if (!ovTpl) ovTpl = q('p', ovBox);\n      var ovs = Array.isArray(P.overviewList) ? P.overviewList : [];\n      var oj = JSON.stringify(ovs);\n      if (ovTpl && oj !== lastOvJson) {\n        lastOvJson = oj;\n        var ofrag = document.createDocumentFragment();\n        ovs.forEach(function(html){\n          var p = ovTpl.cloneNode(false);\n          p.removeAttribute('data-field');\n          p.innerHTML = html || '';\n          ofrag.appendChild(p);\n        });\n        ovBox.innerHTML = '';\n        ovBox.appendChild(ofrag);\n      }\n    }\n  }\n  applyDynamicSlots();\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyDynamicSlots);\n  window.addEventListener('load', applyDynamicSlots);\n  setTimeout(applyDynamicSlots, 80);\n  setTimeout(applyDynamicSlots, 500);\n})();" + "\n</" + "script>";
+
+    tpl = tpl.replace("</body>", tailScript + "\n</body>");
     return tpl.split("@@DSG_CLOSE_SCRIPT@@").join("</" + "script");
   }
 

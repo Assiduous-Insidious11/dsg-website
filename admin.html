@@ -7,15 +7,17 @@
   <title>DSG 管理后台</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="DSG 官网内容管理后台，仅限授权人员使用。">
-  <link rel="stylesheet" href="assets/admin.css?v=05fe7444115d">
+  <link rel="stylesheet" href="assets/admin.css?v=f903d3b88272">
   <link rel="stylesheet" href="assets/admin-summit.css?v=20261227f">
+  <link rel="stylesheet" href="assets/admin-meetings-suite.css?v=20261228c">
   <script defer src="assets/alpine.min.js"></script>
   <script src="assets/forms.js?v=20260917-eventsync"></script>
-  <script src="assets/embedded-data.js?v=05fe7444115d"></script>
-  <script src="assets/theme.js?v=05fe7444115d"></script>
-  <script src="assets/summit-detail-render.js?v=20261227c"></script>
+  <script src="assets/embedded-data.js?v=f903d3b88272"></script>
+  <script src="assets/theme.js?v=f903d3b88272"></script>
+  <script src="assets/summit-detail-render.js?v=20261228b"></script>
   <script src="assets/admin-summit.js?v=20261227i"></script>
-  <script src="assets/admin.js?v=05fe7444115d"></script>
+  <script src="assets/admin.js?v=f903d3b88272"></script>
+  <script src="assets/admin-meetings-suite.js?v=20261228f"></script>
 </head>
 <body x-data="dsgAdmin()" x-init="init()" :class="{'nav-open': navOpen}">
   <template x-if="!session.active">
@@ -57,9 +59,6 @@
             <div class="nav-group-wrap">
               <button :class="{active: activeModule===m.id}" @click="activeModule=m.id; navOpen=false">
                 <span x-text="m.label"></span>
-              </button>
-              <button type="button" class="nav-sub-btn" x-show="m.id==='events' && can('events')" :class="{active: activeModule==='summit'}" @click="openSummitAdmin(); navOpen=false">
-                <span>年度峰会发布与维护</span>
               </button>
             </div>
           </template>
@@ -817,288 +816,111 @@
           </div>
         </section>
 
-        <div x-show="activeModule==='events'" class="events-subtabs">
-          <button type="button" class="active">活动列表（全部）</button>
-          <button type="button" @click="openSummitAdmin()">年度峰会发布与维护</button>
-        </div>
-        <section x-show="activeModule==='events'" class="manager-layout">
-          <div class="tool-panel">
-            <div class="panel-head"><h2>会议列表</h2><button class="primary" @click="newEvent()">新增会议</button></div>
-            <div class="filters">
-              <input x-model="filters.events" placeholder="搜索标题、城市、标签">
-              <select x-model="eventTypeFilter"><option value="all">全部类型</option><option value="summit">年度峰会</option><option value="city">城市沙龙</option><option value="elite">精英六人谈</option></select>
-            </div>
-            <div class="table-list">
-              <template x-for="event in filteredEvents" :key="event.id">
-                <button class="row-item" :class="{active: selected.events && selected.events.id===event.id}" @click="editEvent(event)">
-                  <span><strong x-text="event.title"></strong><small x-text="event.date + ' · ' + event.city + ' · ' + (event.ctaMode === 'open' ? '立即报名' : event.ctaMode === 'ended' ? '同类活动' : '自动')"></small></span>
-                  <em x-text="event.eyebrow"></em>
-                </button>
-              </template>
-            </div>
-          </div>
-          <template x-if="selected.events">
-          <form class="editor-panel" @submit.prevent="saveEvent()">
-            <div class="panel-head"><h2>编辑会议</h2><button class="danger" type="button" @click="deleteEvent()">删除</button></div>
-            <div class="form-grid">
-              <label>标题<input x-model="selected.events.title" required></label>
-              <label>类型<select x-model="selected.events.type" @change="syncEventType(selected.events)"><option value="summit">年度峰会</option><option value="city">城市沙龙</option><option value="elite">精英六人谈</option></select></label>
-              <label>分类标签<input x-model="selected.events.categoryLabel" placeholder="显示在活动卡片上的小标签，默认同类型"></label>
-              <label>报名开关<select x-model="selected.events.registrationOpen"><option :value="true">开放报名</option><option :value="false">关闭报名</option></select></label>
-              <label>日期<input type="date" x-model="selected.events.date"></label>
-              <label>显示日期<input x-model="selected.events.dateText" placeholder="如 3.21-22"></label>
-              <label>时间<input x-model="selected.events.time"></label>
-              <label>城市<input x-model="selected.events.city"></label>
-              <label>地点<input x-model="selected.events.venue"></label>
-              <label>状态<input x-model="selected.events.status"></label>
-              <label>发布状态<select x-model="selected.events.publishStatus"><option value="published">已发布（前台可见）</option><option value="review">待审核</option><option value="draft">草稿</option><option value="unlisted">已下架</option></select></label>
-              <!-- 2026-12-03 上线状态：前台右栏那颗主按钮的总开关。
-                   一处控制两处显示——活动条目 + 详情页右栏窗格。
-                   跟日期脱钩：日期过了也能挂「立即报名」（补录、长期开放）；
-                   日期没到也能提前切成「查看同类活动」（报名满、延期）。 -->
-              <label class="full">上线状态（前台那颗按钮）
-                <select x-model="selected.events.ctaMode">
-                  <option value="auto">自动 · 按活动日期判断</option>
-                  <option value="open">立即报名 · 金色，点击弹出报名表</option>
-                  <option value="ended">查看同类活动 · 点击进这一类的活动列表</option>
-                </select>
-                <small class="field-tip">同时决定活动条目和详情页右栏：选「立即报名」不管日期过没过都显示金色报名按钮，点击弹出报名表；选「查看同类活动」则该场不再接受报名，按钮改为进入同类活动列表。留「自动」则按日期走。</small>
-              </label>
-              <!-- 2026-12-03 会务要素：详情页 KV 下面那条三栏（定向邀约 / 参与人群 / 参会企业）。
-                   留空就不显示那一栏，不会出现空标题。 -->
-              <label>定向邀约 VIP（位）<input type="number" x-model.number="selected.events.vipCount" placeholder="如 50，留空则不显示"></label>
-              <label class="full">参与人群（每行一条，行业 / 职级各占一行）<textarea rows="2" :value="linesOf(selected.events.audienceTags)" @input="setLines(selected.events, 'audienceTags', $event.target.value)" placeholder="行业：制造业 · 科技互联网&#10;职级：CIO / CDO · 业务一号位"></textarea></label>
-              <label class="full">参与企业（每行一家；只写名字就沿用已有 logo，写「名字|assets/logos/xxx.png」可指定）<textarea rows="4" :value="linesOf(selected.events.attendeeCompanies)" @input="setLines(selected.events, 'attendeeCompanies', $event.target.value)" placeholder="佐敦涂料&#10;博世&#10;合合信息|assets/logos/intsig.png"></textarea></label>
-              <label>预计人数<input type="number" x-model.number="selected.events.scale.expected.value"></label>
-              <label>报名人数<input type="number" x-model.number="selected.events.scale.registered.value"></label>
-              <label>签到人数<input type="number" x-model.number="selected.events.scale.checkedIn.value"></label>
-              <label>线上观看<input type="number" x-model.number="selected.events.scale.onlineViews.value"></label>
-              <label>宣传触达<input type="number" x-model.number="selected.events.scale.reach.value"></label>
-              <label class="full">数字口径说明<input x-model="selected.events.scale.expected.note" placeholder="如：来自签到系统导出，核对人 XXX"></label>
-              <label>来源文件<input x-model="selected.events.scale.expected.provenance.sourceFile"></label>
-              <label>核对人<input x-model="selected.events.scale.expected.provenance.verifiedBy"></label>
-              <label>核对日期<input type="date" x-model="selected.events.scale.expected.provenance.verifiedOn"></label>
-              <label>批准人<input x-model="selected.events.approvedBy"></label>
-              <label class="full">主图（16:9 横图，详情页用）<input x-model="selected.events.image" placeholder="assets/photos/…"><button type="button" class="secondary upload-btn" @click="pickImage('hero')">上传主图</button></label>
-              <!-- 2026-12-01 活动条目改版：卡片左图单独一张（主KV），
-                   不跟详情页主图混用——KV 换图时详情页的首图不受影响。 -->
-              <label class="full">卡片主KV（活动条目左侧那张，建议 16:9）<input x-model="selected.events.cardImage" placeholder="assets/photos/EVT-xxx/kv.webp"><button type="button" class="secondary upload-btn" @click="pickImage('card')">上传KV</button></label>
-              <!-- 2026-12-02：卡片图的预览。没传封面时和前台完全一样——
-                   画框里只放 DSG 图标，不写任何文字。 -->
-              <div class="full kv-shot">
-                <div class="kv-frame" :class="{ 'is-empty': !selected.events.cardImage }">
-                  <template x-if="selected.events.cardImage">
-                    <img :src="selected.events.cardImage" alt="卡片主KV预览">
-                  </template>
-                  <template x-if="!selected.events.cardImage">
-                    <img src="assets/optimized/logo_full.webp" alt="DSG 数创时代">
-                  </template>
-                </div>
+        <!-- DSG_MEETINGS_SUITE_START -->
+        <section x-show="activeModule==='events'" class="ms-suite-root" x-init="msInit()">
+          <div class="ms-list-card">
+            <div class="ms-cat-row">
+              <div class="ms-cat-pills">
+                <button type="button" :class="{active: ms.cat==='all'}" @click="msSetCat('all')">全部活动 <span class="ms-count-pill" x-text="msCountCat('all')"></span></button>
+                <button type="button" :class="{active: ms.cat==='summit'}" @click="msSetCat('summit')">年度峰会 <span class="ms-count-pill" x-text="msCountCat('summit')"></span></button>
+                <button type="button" :class="{active: ms.cat==='city'}" @click="msSetCat('city')">城市会议 <span class="ms-count-pill" x-text="msCountCat('city')"></span></button>
+                <button type="button" :class="{active: ms.cat==='elite'}" @click="msSetCat('elite')">精英六人谈 <span class="ms-count-pill" x-text="msCountCat('elite')"></span></button>
               </div>
-              <label class="full">标题分行（一行一句，前台按这个断句排）<textarea rows="2" :value="linesOf(selected.events.titleLines)" @input="setLines(selected.events, 'titleLines', $event.target.value)" placeholder="智造·韧行&#10;2026 DSG 外企制造业 AI 落地与数字化突围沙龙"></textarea></label>
-              <label>报名按钮文字<input x-model="selected.events.ctaLabel" placeholder="留空=立即报名"></label>
-              <!-- 2026-12-01：转发到微信只认公众号已经发出去的那篇推文，前台不再给本站地址。
-                   这个框空着，前台就不显示「分享至微信」——避免点开是个打不开的按钮。 -->
-              <label class="full">微信推文链接（公众号已发布那篇）<input x-model="selected.events.wechatUrl" placeholder="https://mp.weixin.qq.com/s/…"></label>
-              <label class="full">推文标题（留空=用活动标题）<input x-model="selected.events.wechatTitle"></label>
-              <label class="full">推文封面（转发面板里那张小方图，留空=用卡片KV）<input x-model="selected.events.wechatCover" placeholder="assets/photos/EVT-xxx/kv.webp"><button type="button" class="secondary upload-btn" @click="pickImage('wechat')">上传封面</button></label>
-              <label class="full">现场照片（每行一个路径）<textarea rows="3" :value="joinList(selected.events.gallery)" @input="selected.events.gallery = splitList($event.target.value)" placeholder="assets/photos/EVT-xxx/01.webp"></textarea><button type="button" class="secondary upload-btn" @click="pickImage('gallery')">上传现场照</button></label>
-              <label class="full">活动海报（整张竖版，详情页中栏）<input x-model="selected.events.poster" placeholder="assets/photos/EVT-xxx/poster.webp"><button type="button" class="secondary upload-btn" @click="pickImage('poster')">上传海报</button></label>
-              <label>嘉宾栏标题<input x-model="selected.events.docGuestTitle" placeholder="演讲嘉宾 / 在邀·拟邀嘉宾 / 参会嘉宾"></label>
-              <label class="full">嘉宾名单（每行一条：公司 + 职务）<textarea rows="5" :value="guestText(selected.events)" @input="setGuests(selected.events, $event.target.value)" placeholder="麦肯锡　中国区供应链负责人"></textarea></label>
-              <label class="full">活动流程（每行：时段 | 内容 | 讲者，时段可空）<textarea rows="5" :value="flowText(selected.events)" @input="setFlow(selected.events, $event.target.value)" placeholder="13:30-14:00 | 签到入场&#10;14:00-15:00 | 主旨演讲 | 某某 某公司 CTO"></textarea></label>
-              <label class="full">参会企业 / 职级（每行：公司 | 职级）<textarea rows="4" :value="attendeeText(selected.events)" @input="setAttendees(selected.events, $event.target.value)" placeholder="中国华电集团 | 营销总监"></textarea></label>
-              <label class="full">摘要<textarea x-model="selected.events.summary"></textarea></label>
-              <!-- 2026-11-30 活动回顾：已结束场次的正文档。
-                   结构与公众号推文一一对应（概况 → 章节 → 条目 → 段落/图组 → 总结），
-                   前台 activity.html 的 #recap 直接读这份数据，页面不写死。 -->
-              <div class="full recap-box">
-                <div class="recap-box-head">
-                  <b>活动回顾（已结束场次显示）</b>
-                  <label class="inline"><input type="checkbox" :checked="!!(selected.events.recap && selected.events.recap.enabled !== false)" @change="toggleRecap(selected.events)"> 在详情页显示</label>
-                </div>
-                <p class="recap-tip">照公众号推文填：大会概况 → 章节（每章若干条：编号 / 姓名 / 公司 / 职务 / 分享题目 / 正文 / 配图）→ 大会总结与共识。<b>每行一段</b>，空行会被忽略；配图一行一个路径，可直接点「用本场现场照自动填」。</p>
-
-                <template x-if="selected.events.recap && selected.events.recap.summary">
-                  <div class="recap-inner">
-                    <label class="full">大会概况（每行一段）<textarea rows="9" :value="linesOf(selected.events.recap.lead)" @input="setLines(selected.events.recap, 'lead', $event.target.value)" placeholder="2026年11月13日，上海——由 DSG 数创时代主办的…"></textarea></label>
-
-                    <template x-for="(ch, ci) in (selected.events.recap.chapters || [])" :key="'rch' + ci">
-                      <fieldset class="recap-ch">
-                        <legend>
-                          <span class="recap-legend" x-text="'章节 ' + (ci + 1)"></span>
-                          <button type="button" class="mini" @click="moveInList(selected.events.recap.chapters, ci, -1)" title="上移">↑</button>
-                          <button type="button" class="mini" @click="moveInList(selected.events.recap.chapters, ci, 1)" title="下移">↓</button>
-                          <button type="button" class="mini danger" @click="removeChapter(ci)">删除本章</button>
-                        </legend>
-
-                        <div class="form-grid recap-grid">
-                          <label class="full">章节标题<input x-model="ch.title" placeholder="标杆案例拆解 / AI 实战训练营"></label>
-                          <label class="full">章节导语（每行一段，可空）<textarea rows="3" :value="linesOf(ch.lead)" @input="setLines(ch, 'lead', $event.target.value)" placeholder="茶歇交流过后，本次沙龙特设的「AI 实战训练营」…"></textarea></label>
-                        </div>
-
-                        <template x-for="(it, ii) in (ch.items || [])" :key="'rit' + ci + '-' + ii">
-                          <div class="recap-it">
-                            <div class="recap-it-bar">
-                              <span class="recap-legend" x-text="'第 ' + (ii + 1) + ' 条'"></span>
-                              <button type="button" class="mini" @click="moveInList(ch.items, ii, -1)" title="上移">↑</button>
-                              <button type="button" class="mini" @click="moveInList(ch.items, ii, 1)" title="下移">↓</button>
-                              <button type="button" class="mini danger" @click="removeRecapItem(ch, ii)">删除</button>
-                            </div>
-                            <div class="form-grid recap-grid">
-                              <label>编号<input x-model="it.no" placeholder="01"></label>
-                              <label>姓名<input x-model="it.name" placeholder="戴鹏"></label>
-                              <label>公司<input x-model="it.org" placeholder="佐敦涂料"></label>
-                              <label>职务<input x-model="it.role" placeholder="东北亚区域 IT 总监"></label>
-                              <label class="full">分享题目<input x-model="it.talk" placeholder="《AI 辅助业务决策 - Jotun 粉末涂料排产为例》"></label>
-                              <label class="full">正文（每行一段）<textarea rows="5" :value="linesOf(it.paras)" @input="setLines(it, 'paras', $event.target.value)"></textarea></label>
-                              <label class="full">配图（每行一个路径）<textarea rows="3" :value="linesOf(it.photos)" @input="setLines(it, 'photos', $event.target.value)" placeholder="assets/photos/EVT-xxx/p01.webp"></textarea>
-                                <button type="button" class="secondary upload-btn" @click="useGalleryPhotos(it)">用本场现场照自动填</button>
-                              </label>
-                            </div>
+            </div>
+            <div class="ms-status-row">
+              <div class="ms-status-pills">
+                <button type="button" :class="{active: ms.statusFilter==='all'}" @click="msSetStatus('all')">全部 <span class="ms-status-num" x-text="msCountStatus('all')"></span></button>
+                <button type="button" :class="{active: ms.statusFilter==='published'}" @click="msSetStatus('published')">已发布 <span class="ms-status-num ms-num-green" x-text="msCountStatus('published')"></span></button>
+                <button type="button" :class="{active: ms.statusFilter==='draft'}" @click="msSetStatus('draft')">草稿 <span class="ms-status-num ms-num-amber" x-text="msCountStatus('draft')"></span></button>
+                <button type="button" :class="{active: ms.statusFilter==='review'}" @click="msSetStatus('review')">待审核 <span class="ms-status-num" x-text="msCountStatus('review')"></span></button>
+                <button type="button" :class="{active: ms.statusFilter==='unlisted'}" @click="msSetStatus('unlisted')">已下架 <span class="ms-status-num" x-text="msCountStatus('unlisted')"></span></button>
+              </div>
+            </div>
+            <div class="ms-toolbar-row">
+              <input type="text" class="ms-search-input" x-model="ms.keyword" placeholder="搜索活动标题、城市、场地">
+              <select class="ms-status-select" x-model="ms.statusDrop">
+                <option value="all">全部状态</option>
+                <option value="published">已发布</option>
+                <option value="draft">草稿</option>
+                <option value="review">待审核</option>
+                <option value="unlisted">已下架</option>
+              </select>
+              <button type="button" class="ms-btn" @click="msLoad(true)">刷新</button>
+              <button type="button" class="ms-btn ms-btn-dark" @click="msNewItem()" x-text="ms.cat === 'summit' ? '+ 发布新峰会' : '+ 新增活动'"></button>
+            </div>
+            <div class="ms-feedback" x-show="ms.globalMsg" x-text="ms.globalMsg" x-cloak></div>
+            <div class="ms-table-wrap">
+              <table class="ms-table">
+                <thead>
+                  <tr><th class="ms-th-ev">活动</th><th>类型</th><th>场地</th><th>日期</th><th>状态</th><th class="ms-th-act">操作</th></tr>
+                </thead>
+                <tbody>
+                  <template x-for="ev in msPagedItems" :key="ev.id">
+                    <tr>
+                      <td>
+                        <div class="ms-ev-cell">
+                          <img class="ms-ev-thumb" :src="msCoverSrc(ev)" alt="">
+                          <div class="ms-ev-txt">
+                            <div class="ms-ev-title" x-text="ev.title || '未命名活动'"></div>
+                            <div class="ms-ev-id" x-text="ev.id"></div>
                           </div>
-                        </template>
-
-                        <div class="recap-actions">
-                          <button type="button" class="secondary" @click="addRecapItem(ch)">＋ 加一条</button>
                         </div>
-                        <div class="form-grid recap-grid">
-                          <label class="full">章节收尾句（可空，一段）<textarea rows="2" x-model="ch.note"></textarea></label>
+                      </td>
+                      <td><span class="ms-type-badge" x-text="msTypeLabel(ev)"></span></td>
+                      <td><div class="ms-venue" x-text="ev.city || '-'"></div><div class="ms-venue-sub" x-text="ev.venue || '-'"></div></td>
+                      <td><span class="ms-date" x-text="ev.dateText || ev.date || '-'"></span></td>
+                      <td>
+                        <span class="ms-status-badge" :class="'ms-st-' + msStatusKey(ev)" x-text="msStatusLabel(ev)"></span>
+                        <div class="ms-draft-mini" x-show="msHasDraft(ev)" x-cloak>有未发草稿</div>
+                      </td>
+                      <td class="ms-th-act">
+                        <div class="ms-row-actions">
+                          <button type="button" class="ms-link" @click="msEditRow(ev)">编辑</button>
+                          <button type="button" class="ms-link ms-link-strong" x-show="!msIsInLedger(ev) && msCatOf(ev)!=='summit'" @click="msPublishNonSummit(ev)">发布上线</button>
+                          <button type="button" class="ms-link" x-show="msStatusKey(ev)==='published'" @click="msSetRowStatus(ev, 'unlisted')">下架</button>
+                          <button type="button" class="ms-link" x-show="msStatusKey(ev)==='unlisted' || msStatusKey(ev)==='review'" @click="msSetRowStatus(ev, 'published')">恢复上架</button>
+                          <button type="button" class="ms-link" @click="msPreviewRow(ev)">预览</button>
+                          <button type="button" class="ms-link" @click="msCopyRow(ev)">复制</button>
+                          <button type="button" class="ms-link ms-link-danger" @click="msDeleteRow(ev)">删除</button>
                         </div>
-                      </fieldset>
-                    </template>
-
-                    <div class="recap-actions">
-                      <button type="button" class="secondary" @click="addChapter()">＋ 加一个章节</button>
-                    </div>
-
-                    <fieldset class="recap-ch">
-                      <legend><span class="recap-legend">大会总结</span></legend>
-                      <div class="form-grid recap-grid">
-                        <label class="full">标题<input x-model="selected.events.recap.summary.title" placeholder="大会总结"></label>
-                        <label class="full">总结段落（每行一段）<textarea rows="3" :value="linesOf(selected.events.recap.summary.paras)" @input="setLines(selected.events.recap.summary, 'paras', $event.target.value)"></textarea></label>
-                        <label class="full">共识要点（每行一条）<textarea rows="4" :value="linesOf(selected.events.recap.summary.points)" @input="setLines(selected.events.recap.summary, 'points', $event.target.value)" placeholder="AI 落地的核心瓶颈不在技术本身，而在业务场景的精准适配…"></textarea></label>
-                        <label class="full">总结配图（每行一个路径）<textarea rows="3" :value="linesOf(selected.events.recap.summary.photos)" @input="setLines(selected.events.recap.summary, 'photos', $event.target.value)"></textarea></label>
-                      </div>
-                    </fieldset>
-                  </div>
-                </template>
-              </div>
-              <label class="full">标签，逗号分隔<input :value="joinList(selected.events.tags)" @input="selected.events.tags = splitList($event.target.value)"></label>
-              <label class="full">议程，逗号分隔<input :value="joinList(selected.events.agenda)" @input="selected.events.agenda = splitList($event.target.value)"></label>
+                      </td>
+                    </tr>
+                  </template>
+                  <tr x-show="!msPagedItems.length"><td colspan="6" class="ms-empty">暂无数据</td></tr>
+                </tbody>
+              </table>
             </div>
-            <button class="primary">保存会议草稿</button>
-          </form>
-          </template>
-          <div class="editor-panel empty-panel" x-show="!selected.events">
-            <div>
-              <b>还没选会议</b>
-              <p>从左边点任意一场，右边会列出它的全部字段：时间地点、嘉宾名单、活动流程、参会企业、海报与发布状态。想新建就点左上角「新增会议」。</p>
+            <div class="ms-table-footer">
+              <span class="ms-total" x-text="'共 ' + msFilteredItems.length + ' 条'"></span>
+              <div class="ms-pager">
+                <button type="button" class="ms-page-btn" :disabled="ms.page<=1" @click="msGoPage(ms.page-1)">上一页</button>
+                <span class="ms-page-cur" x-text="ms.page"></span>
+                <button type="button" class="ms-page-btn" :disabled="ms.page>=msTotalPages()" @click="msGoPage(ms.page+1)">下一页</button>
+              </div>
             </div>
           </div>
-        </section>
 
-        <!-- ================= 年度峰会：单独发布与维护（仅后台，不改前台页面） ================= -->
-        <section x-show="activeModule==='summit'" x-cloak class="summit-admin">
-          <div class="events-subtabs">
-            <button type="button" @click="activeModule='events'">活动列表（全部）</button>
-            <button type="button" class="active">年度峰会发布与维护</button>
-          </div>
-
-          <div class="summit-workspace">
-            <!-- 左侧：年度峰会类型活动列表（参照 Tyovent 状态分桶 + DashQ 活动列表） -->
-            <div class="summit-list-panel">
-              <div class="summit-list-head">
-                <h3>年度峰会列表</h3>
-                <button type="button" class="summit-btn-add" @click="createSummit()">+ 发布新峰会</button>
+          <!-- 年度峰会编辑弹窗：分页签承载 8899 原生 6 大功能块 -->
+          <div class="ms-modal-mask" x-show="ms.summitModalOpen" x-cloak @click.self="msCloseSummitModal()" @keydown.escape.window="if(ms.summitModalOpen) msCloseSummitModal()">
+            <div class="ms-modal ms-modal-wide">
+              <div class="ms-modal-head">
+                <div class="ms-head-txt">
+                  <div class="ms-modal-title" x-text="(summit.current && summit.current.title) || '编辑年度峰会'"></div>
+                  <div class="ms-modal-sub" x-text="summit.current ? (summit.current.id + (summitIsInLedger(summit.current) ? ' · 已收录正式台账' : ' · 未发布草稿')) : ''"></div>
+                </div>
+                <button type="button" class="ms-close-btn" @click="msCloseSummitModal()" aria-label="关闭">×</button>
               </div>
-              <div class="summit-list-meta">
-                这里是「年度峰会」这一活动类型（type = summit）的专用管理视图，直接读写会议活动列表的同一批活动记录，共 <b x-text="summitCountByStatus('all')"></b> 场。
+              <div class="ms-tabs-bar">
+                <button type="button" :class="{active: ms.summitTab==='base'}" @click="ms.summitTab='base'">基础信息</button>
+                <button type="button" :class="{active: ms.summitTab==='hero'}" @click="ms.summitTab='hero'">峰会首屏</button>
+                <button type="button" :class="{active: ms.summitTab==='speakers'}" @click="ms.summitTab='speakers'">演讲嘉宾</button>
+                <button type="button" :class="{active: ms.summitTab==='stats'}" @click="ms.summitTab='stats'">数字带</button>
+                <button type="button" :class="{active: ms.summitTab==='logos'}" @click="ms.summitTab='logos'">参会企业</button>
+                <button type="button" :class="{active: ms.summitTab==='history'}" @click="ms.summitTab='history'">历史版本</button>
               </div>
-              <div class="summit-status-buckets">
-                <button type="button" :class="{active: summit.filterStatus==='all'}" @click="summit.filterStatus='all'" x-text="'全部 ' + summitCountByStatus('all')"></button>
-                <button type="button" :class="{active: summit.filterStatus==='published'}" @click="summit.filterStatus='published'" x-text="'已发布 ' + summitCountByStatus('published')"></button>
-                <button type="button" :class="{active: summit.filterStatus==='draft'}" @click="summit.filterStatus='draft'" x-text="'草稿 ' + summitCountByStatus('draft')"></button>
-                <button type="button" :class="{active: summit.filterStatus==='review'}" @click="summit.filterStatus='review'" x-text="'待审核 ' + summitCountByStatus('review')"></button>
-                <button type="button" :class="{active: summit.filterStatus==='unlisted'}" @click="summit.filterStatus='unlisted'" x-text="'已下架 ' + summitCountByStatus('unlisted')"></button>
-              </div>
-              <input type="text" class="summit-list-search" x-model="summit.keyword" placeholder="搜索峰会标题、城市、ID">
-              <div x-show="summit.loading" style="padding:14px;font-size:13px;color:#5d6670;">正在刷新峰会列表…</div>
-              <div class="summit-ev-list">
-                <template x-for="ev in summitFilteredList()" :key="'summit-ev-' + ev.id">
-                  <div class="summit-ev-card" :class="{active: summit.current && summit.current.id===ev.id}" @click="selectSummit(ev.id)">
-                    <div class="summit-ev-title-row">
-                      <div class="summit-ev-title" x-text="ev.title || '未命名峰会'"></div>
-                      <span class="summit-ev-status" :class="'st-' + (ev.publishStatus || 'draft')" x-text="summitStatusLabel(ev.publishStatus || 'draft')"></span>
-                    </div>
-                    <div class="summit-ev-sub" x-text="(ev.dateText || ev.date || '日期待定') + ' · ' + (ev.city || '城市待定') + (ev.venue ? (' · ' + ev.venue) : '')"></div>
-                    <div class="summit-ev-meta-row">
-                      <code x-text="ev.id"></code>
-                      <span x-text="summitDetailTag(ev)"></span>
-                    </div>
-                    <div class="summit-ev-tools">
-                      <button type="button" class="summit-btn-mini" @click.stop="selectSummit(ev.id)">维护</button>
-                      <button type="button" class="summit-btn-mini" @click.stop="createSummit(ev)" title="以此峰会为模板复制一份新峰会">复制新建</button>
-                      <template x-if="summitIsInLedger(ev) && ev.publishStatus !== 'unlisted'">
-                        <button type="button" class="summit-btn-mini" @click.stop="setSummitStatus(ev, 'unlisted')">下架</button>
-                      </template>
-                      <template x-if="summitIsInLedger(ev) && ev.publishStatus === 'unlisted'">
-                        <button type="button" class="summit-btn-mini" @click.stop="setSummitStatus(ev, 'published')">恢复上架</button>
-                      </template>
-                      <template x-if="!summitIsInLedger(ev)">
-                        <button type="button" class="summit-btn-mini danger" @click.stop="deleteSummitDraft(ev)">删除草稿</button>
-                      </template>
-                    </div>
-                  </div>
-                </template>
-              </div>
-              <div x-show="!summitFilteredList().length" style="padding:18px 8px;color:#66707c;font-size:13px;line-height:1.6;">
-                当前筛选条件下没有年度峰会。可切换上方状态分桶，或点击右上角「+ 发布新峰会」创建。
-              </div>
-            </div>
-
-            <!-- 右侧：当前选中峰会的基础信息 + 四区详情 + 版本快照 -->
-            <div>
-              <div class="summit-panel" x-show="!summit.current && !summit.loading">
-                <p style="margin:0 0 14px;color:#5c6672;">尚未选中年度峰会。请从左侧选择一场已发布或草稿峰会进行维护，或发布一场新峰会。</p>
-                <button type="button" class="summit-btn-add" @click="createSummit()">+ 发布新峰会</button>
-              </div>
-
-              <template x-if="summit.current">
-                <div>
-                  <div class="summit-panel">
-                    <div class="summit-head-bar">
-                      <div class="summit-head-left">
-                        <h2>年度峰会 · 发布与维护</h2>
-                        <div class="summit-lock-tags">
-                          <span x-text="'当前峰会：' + (summit.current.title || '未命名')"></span>
-                          <span x-text="'ID：' + summit.current.id"></span>
-                          <span x-text="'台账状态：' + summitStatusLabel(summit.current.publishStatus || 'draft')"></span>
-                        </div>
-                      </div>
-                      <div class="summit-head-actions">
-                        <button type="button" @click="openSummitPreview()" :disabled="summit.busy">预览效果</button>
-                        <button type="button" @click="openRealSummitFrontend()">打开真实前台 ↗</button>
-                        <button type="button" @click="openPublishedSummitInList(summit.current)">在会议活动列表中查看</button>
-                        <button type="button" @click="saveSummitDraft()" :disabled="summit.busy">保存草稿</button>
-                        <button type="button" x-show="summitIsInLedger(summit.current) && summitIsDirty()" @click="discardSummitChanges()" :disabled="summit.busy">恢复已发布</button>
-                        <button type="button" class="primary" @click="publishSummit()" :disabled="summit.busy" x-text="summit.busy ? '处理中…' : '保存并发布'"></button>
-                      </div>
-                    </div>
-                    <div style="margin-top:12px;">
-                      <span class="summit-state-pill" :class="summitStatusBadge().cls" x-text="summitStatusBadge().text"></span>
-                    </div>
-                    <div class="summit-lock-tags" style="margin-top:10px;">
-                      <span>首屏左侧行结构固定</span>
-                      <span>嘉宾字段/排版/对齐固定（配色动效可调）</span>
-                      <span>数字带自由增减 · 居中对称</span>
-                      <span>底部两行 Logo 滚动</span>
-                    </div>
-                    <div class="summit-status-line" x-show="summit.statusText" :class="'summit-status-' + (summit.statusType || 'info')" x-text="summit.statusText"></div>
-                    <div class="summit-meta-times">
-                      <span>正式台账最近写入时间：<b x-text="summit.ledgerUpdated || '—'"></b></span>
-                      <span>共享草稿最近保存：<b x-text="summit.draftSavedAt || '—'"></b></span>
-                    </div>
+              <div class="ms-modal-body">
+                <template x-if="summit.form && summit.current">
+                  <div>
                     <div class="summit-errors" x-show="summit.errors.length" x-ref="summitErrorBox" x-cloak>
                       <strong>发布前请先处理以下问题（草稿保存不受这些限制）：</strong>
                       <ul>
@@ -1107,9 +929,7 @@
                         </template>
                       </ul>
                     </div>
-                  </div>
-
-                  <div class="summit-panel">
+                    <div x-show="ms.summitTab==='base'"><div class="summit-panel">
                     <div class="summit-sec-head">
                       <h3>〇、活动基础信息与发布状态 <span class="summit-fixed-badge">与「会议活动列表」同一条记录、同一批字段</span></h3>
                     </div>
@@ -1117,129 +937,140 @@
                       本面板与左侧上方活动列表读写的是同一个活动对象（ID：<b x-text="summit.current.id"></b>）。在这里改标题、日期、地点、报名开关等，切到「活动列表（全部）」立即在同一条记录上体现；「保存草稿」只写入共享草稿库；「保存并发布」更新正式台账并直接执行上线发布（同步站点文件与数据 → git 推送上线仓库 → 等待线上构建并核验线上数据一致），上线版前台 activity.html 读取这份已发布数据渲染，线上核验通过后刷新上线版即生效；推送或上线失败会直接报错，不报假成功。
                     </div>
                     <div class="summit-grid-3">
-                      <label class="summit-full">峰会标题（活动列表卡片与活动台账标题）<i class="req-star">*</i><input type="text" x-model="summit.current.title" required></label>
-                      <label>活动日期<i class="req-star">*</i><input type="date" x-model="summit.current.date" required></label>
-                      <label>显示日期（如 3.27 或 8.20-8.21）<input type="text" x-model="summit.current.dateText" placeholder="留空则用活动日期"></label>
-                      <label>活动时间<input type="text" x-model="summit.current.time" placeholder="如 09:00-17:00"></label>
-                      <label>所在城市<i class="req-star">*</i><input type="text" x-model="summit.current.city" required placeholder="上海"></label>
-                      <label>眉标（卡片小标签）<input type="text" x-model="summit.current.eyebrow" placeholder="年度峰会"></label>
-                      <label>台账发布状态
-                        <select x-model="summit.current.publishStatus">
+                      <label class="summit-full"><div class="ms-lbl-head">峰会标题（活动列表卡片与活动台账标题）<span class="ms-tag-req">必填</span></div><input type="text" x-model="summit.current.title"></label>
+                      <label><div class="ms-lbl-head">活动日期<span class="ms-tag-req">必填</span></div><input type="date" x-model="summit.current.date"></label>
+                      <label><div class="ms-lbl-head">显示日期（如 3.27 或 8.20-8.21）<span class="ms-tag-opt">选填</span></div><input type="text" x-model="summit.current.dateText" placeholder="留空则用活动日期"></label>
+                      <label><div class="ms-lbl-head">活动时间<span class="ms-tag-opt">选填</span></div><input type="text" x-model="summit.current.time" placeholder="如 09:00-17:00"></label>
+                      <label><div class="ms-lbl-head">所在城市<span class="ms-tag-req">必填</span></div><input type="text" x-model="summit.current.city" placeholder="上海"></label>
+                      <label><div class="ms-lbl-head">眉标（卡片小标签）<span class="ms-tag-opt">选填</span></div><input type="text" x-model="summit.current.eyebrow" placeholder="年度峰会"></label>
+                      <label><div class="ms-lbl-head">台账发布状态
+                        <span class="ms-tag-opt">选填</span></div><select x-model="summit.current.publishStatus">
                           <option value="published">已发布（published）</option>
                           <option value="draft">草稿（draft）</option>
                           <option value="review">待审核（review）</option>
                           <option value="unlisted">已下架（unlisted）</option>
                         </select>
                       </label>
-                      <label class="summit-full">活动场地（会场）<i class="req-star">*</i><input type="text" x-model="summit.current.venue" required placeholder="如：上海·……酒店"></label>
-                      <label>业务线<input type="text" x-model="summit.current.businessLine" placeholder="如：金融峰会"></label>
-                      <label>活动进度文字<input type="text" x-model="summit.current.status" placeholder="如：报名中 / 已结束"></label>
-                      <label>报名开关
-                        <select x-model="summit.current.registrationOpen">
+                      <label class="summit-full"><div class="ms-lbl-head">活动场地（会场）<span class="ms-tag-req">必填</span></div><input type="text" x-model="summit.current.venue" placeholder="如：上海·……酒店"></label>
+                      <label><div class="ms-lbl-head">业务线<span class="ms-tag-opt">选填</span></div><input type="text" x-model="summit.current.businessLine" placeholder="如：金融峰会"></label>
+                      <label><div class="ms-lbl-head">活动进度文字<span class="ms-tag-opt">选填</span></div><input type="text" x-model="summit.current.status" placeholder="如：报名中 / 已结束"></label>
+                      <label><div class="ms-lbl-head">报名开关
+                        <span class="ms-tag-opt">选填</span></div><select x-model="summit.current.registrationOpen">
                           <option :value="true">开放报名</option>
                           <option :value="false">关闭报名</option>
                         </select>
                       </label>
-                      <label>前台主按钮状态
-                        <select x-model="summit.current.ctaMode">
+                      <label><div class="ms-lbl-head">前台主按钮状态
+                        <span class="ms-tag-opt">选填</span></div><select x-model="summit.current.ctaMode">
                           <option value="auto">自动 · 按日期判断</option>
                           <option value="open">立即报名</option>
                           <option value="ended">查看同类活动</option>
                         </select>
                       </label>
-                      <label class="summit-full">卡片主KV（活动列表左侧主图）
+                      <label class="summit-full"><div class="ms-lbl-head">卡片主KV（活动列表左侧主图）
                         <div style="display:flex;gap:8px;align-items:center;margin-top:6px;">
-                          <input type="text" style="margin-top:0;flex:1;" x-model="summit.current.cardImage" placeholder="assets/photos/…">
+                          <span class="ms-tag-opt">选填</span></div><input type="text" style="margin-top:0;flex:1;" x-model="summit.current.cardImage" placeholder="assets/photos/…">
                           <button type="button" class="summit-btn-mini" style="height:40px;" @click="uploadSummitCardImage()" :disabled="summit.busy">上传主KV</button>
                         </div>
                       </label>
-                      <label class="summit-full">活动摘要<textarea rows="3" x-model="summit.current.summary" placeholder="活动一句话摘要，显示在活动卡片与详情介绍中"></textarea></label>
+                      <label class="summit-full"><div class="ms-lbl-head">活动摘要<span class="ms-tag-opt">选填</span></div><textarea rows="3" x-model="summit.current.summary" placeholder="活动一句话摘要，显示在活动卡片与详情介绍中"></textarea></label>
                     </div>
                     <div class="summit-link-row">
                       <button type="button" class="summit-btn-mini" @click="syncHeroFromBase()">将活动标题 / 眉标 / 日期同步到下方首屏固定槽位</button>
                       <button type="button" class="summit-btn-mini" @click="openSummitPreview()">预览本场峰会四区详情页</button>
                     </div>
-                  </div>
-
-              <div class="summit-panel">
+                  </div></div>
+                    <div x-show="ms.summitTab==='hero'"><div class="summit-panel">
                 <div class="summit-sec-head">
                   <h3>一、首屏维护 <span class="summit-fixed-badge">左侧每一行、每个位置的字段结构固定</span></h3>
                 </div>
                 <div class="summit-hero-layout">
                   <div class="summit-hero-rows">
                     <div class="summit-hero-row">
-                      <div class="summit-row-cap"><span>左侧 · 眉标行</span><span class="summit-lock-inline">位置固定</span></div>
+                      <div class="summit-row-cap"><span>左侧 · 眉标行 <span class="ms-tag-opt">选填</span></span><span class="summit-lock-inline">位置固定</span></div>
                       <label><input type="text" x-model="summit.form.hero.eyebrow" placeholder="如：数创时代 · 中国中小银行联盟"></label>
                     </div>
                     <div class="summit-hero-row">
-                      <div class="summit-row-cap"><span>左侧 · 主标题第 1 行<i class="req-star">*</i></span><span class="summit-lock-inline">位置固定</span></div>
-                      <label><input type="text" x-model="summit.form.hero.headline1" required placeholder="如：第四届 DSG 金融领袖峰会"></label>
+                      <div class="summit-row-cap"><span>左侧 · 主标题第 1 行 <span class="ms-tag-req">必填</span></span><span class="summit-lock-inline">位置固定</span></div>
+                      <label><input type="text" x-model="summit.form.hero.headline1" placeholder="如：第四届 DSG 金融领袖峰会"></label>
                     </div>
                     <div class="summit-hero-row">
-                      <div class="summit-row-cap"><span>左侧 · 主标题第 2 行</span><span class="summit-lock-inline">位置固定</span></div>
+                      <div class="summit-row-cap"><span>左侧 · 主标题第 2 行 <span class="ms-tag-opt">选填</span></span><span class="summit-lock-inline">位置固定</span></div>
                       <label><input type="text" x-model="summit.form.hero.headline2" placeholder="如：暨苏州农商行社区金融游学研讨会"></label>
                     </div>
                     <div class="summit-hero-row">
-                      <div class="summit-row-cap"><span>左侧 · 主题行</span><span class="summit-lock-inline">位置固定</span></div>
+                      <div class="summit-row-cap"><span>左侧 · 主题行 <span class="ms-tag-opt">选填</span></span><span class="summit-lock-inline">位置固定</span></div>
                       <label><input type="text" x-model="summit.form.hero.desc" placeholder="如：业务为本 · AI赋能 · 风控筑底"></label>
                     </div>
                     <div class="summit-hero-row">
-                      <div class="summit-row-cap"><span>左侧 · 第一日期行（左：日期 / 右：当日主题）</span><span class="summit-lock-inline">位置固定</span></div>
-                      <div class="summit-hero-pair">
-                        <label>日期<input type="text" x-model="summit.form.hero.date1" placeholder="如：2026年8月20日（周四·上海）"></label>
-                        <label>当日主题<input type="text" x-model="summit.form.hero.theme1" placeholder="如：全天峰会 &amp; 闭门思想会"></label>
+                      <div class="summit-row-cap" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                        <span>首屏日期行（当前 <b x-text="(summit.form.hero.dateRows || []).length"></b> 行，行数不限）<span class="ms-tag-opt">选填</span></span>
+                        <button type="button" class="dq-btn-pill dq-btn-primary" style="padding:4px 12px;font-size:12px;" @click="msAddDateRow()">+ 新增日期行</button>
                       </div>
+                      <div x-show="!(summit.form.hero.dateRows || []).length" style="font-size:12px;color:#8a9096;padding:6px 0;">暂未添加日期行，点击右上角「+ 新增日期行」即可添加；不需要日期行时可删到 0 行。</div>
+                      <template x-for="(dr, di) in summit.form.hero.dateRows" :key="'dr-' + di">
+                        <div class="ms-date-row-item" style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;padding:10px 12px;margin-top:8px;background:#f8f8f5;border:1px solid #ecebe4;border-radius:8px;">
+                          <label style="flex:1;min-width:180px;margin:0;"><div class="ms-lbl-head">日期 <span class="ms-tag-opt">选填</span></div><input type="text" x-model="dr.date" placeholder="如：2026年8月20日（周四·上海）"></label>
+                          <label style="flex:1.4;min-width:220px;margin:0;"><div class="ms-lbl-head">当日主题 <span class="ms-tag-opt">选填</span></div><input type="text" x-model="dr.theme" placeholder="如：全天峰会 &amp; 闭门思想会"></label>
+                          <button type="button" class="ms-btn ms-btn-danger-ghost" style="white-space:nowrap;height:36px;" @click="msRemoveDateRow(di)">删除本行</button>
+                        </div>
+                      </template>
                     </div>
                     <div class="summit-hero-row">
-                      <div class="summit-row-cap"><span>左侧 · 第二日期行（左：日期 / 右：当日主题）</span><span class="summit-lock-inline">位置固定</span></div>
+                      <div class="summit-row-cap"><span>左侧 · 报名按钮行 <span class="ms-tag-opt">选填</span></span><span class="summit-lock-inline">位置固定</span></div>
                       <div class="summit-hero-pair">
-                        <label>日期<input type="text" x-model="summit.form.hero.date2" placeholder="如：8月21日（周五·苏州）"></label>
-                        <label>当日主题<input type="text" x-model="summit.form.hero.theme2" placeholder="如：苏农银行社区金融实地游学"></label>
-                      </div>
-                    </div>
-                    <div class="summit-hero-row">
-                      <div class="summit-row-cap"><span>左侧 · 报名按钮行</span><span class="summit-lock-inline">位置固定</span></div>
-                      <div class="summit-hero-pair">
-                        <label>按钮文字<input type="text" x-model="summit.form.hero.buttonText" placeholder="立即报名"></label>
-                        <label>按钮链接<input type="text" x-model="summit.form.hero.buttonHref" placeholder="# 或 https://..."></label>
+                        <label><div class="ms-lbl-head">按钮文字<span class="ms-tag-opt">选填</span></div><input type="text" x-model="summit.form.hero.buttonText" placeholder="立即报名"></label>
+                        <label><div class="ms-lbl-head">按钮链接<span class="ms-tag-opt">选填</span></div><input type="text" x-model="summit.form.hero.buttonHref" placeholder="# 或 https://..."></label>
                       </div>
                     </div>
                   </div>
                   <div class="summit-video-stack">
                     <div class="summit-hero-row">
-                      <div class="summit-row-cap"><span>背景视频预览</span><span class="summit-lock-inline">16:9 固定铺满</span></div>
+                      <div class="summit-row-cap"><span>背景视频预览 <span class="ms-tag-req">必填</span></span><span class="summit-lock-inline">16:9 固定铺满</span></div>
                       <video class="summit-video-preview" :key="summit.form.hero.videoSrc" :src="logoImgSrc(summit.form.hero.videoSrc)" :poster="logoImgSrc(summit.form.hero.poster)" muted loop autoplay playsinline controls></video>
                       <div style="display:flex;flex-direction:column;gap:12px;">
-                        <label>选择背景视频（内置或已上传）
-                          <select x-model="summit.form.hero.videoSrc">
+                        <label><div class="ms-lbl-head">选择背景视频（内置或已上传）
+                          <span class="ms-tag-req">必填</span></div><select x-model="summit.form.hero.videoSrc">
                             <option :value="summit.form.hero.videoSrc" x-text="summit.form.hero.videoSrc" x-show="!summit.videos.some(v => v.src === summit.form.hero.videoSrc)"></option>
                             <template x-for="v in summit.videos" :key="v.src">
                               <option :value="v.src" x-text="v.label"></option>
                             </template>
                           </select>
                         </label>
-                        <label>视频文件路径<i class="req-star">*</i><input type="text" x-model="summit.form.hero.videoSrc" required></label>
+                        <label><div class="ms-lbl-head">视频文件路径<span class="ms-tag-req">必填</span></div><input type="text" x-model="summit.form.hero.videoSrc"></label>
                         <button type="button" class="summit-btn-mini" @click="uploadSummitVideo()" :disabled="summit.busy">上传新背景视频（MP4 / WebM）</button>
-                        <label>封面图路径<input type="text" x-model="summit.form.hero.poster"></label>
+                        <label><div class="ms-lbl-head">封面图路径<span class="ms-tag-opt">选填</span></div><input type="text" x-model="summit.form.hero.poster"></label>
                         <button type="button" class="summit-btn-mini" @click="uploadSummitPoster()" :disabled="summit.busy">上传视频封面图</button>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-
-              <!-- 2. 嘉宾板块 -->
-
-              <div class="summit-panel">
+              </div></div>
+                    <div x-show="ms.summitTab==='speakers'"><div class="summit-panel">
                 <div class="summit-sec-head">
                   <h3>二、嘉宾板块维护 <span class="summit-fixed-badge">自由新增/删除嘉宾 · 分页浏览不拉长页面 · 字段位置与卡片排版固定</span></h3>
                   <button type="button" class="summit-btn-add" @click="openSpeakerModalNew()">+ 新增嘉宾</button>
                 </div>
                 <div class="summit-grid-2" style="margin-bottom:18px;">
-                  <label>嘉宾板块主标题<i class="req-star">*</i><input type="text" x-model="summit.form.section.heading" required></label>
-                  <label>橙色条带副标题<i class="req-star">*</i><input type="text" x-model="summit.form.section.subheading" required></label>
-                  <label class="summit-full">下方概述文字 · 第 1 段<textarea rows="3" x-model="summit.form.section.overview1" placeholder="支持 <strong>加粗文字</strong> 标签"></textarea></label>
-                  <label class="summit-full">下方概述文字 · 第 2 段<textarea rows="3" x-model="summit.form.section.overview2" placeholder="支持 <strong>加粗文字</strong> 标签"></textarea></label>
+                  <label><div class="ms-lbl-head">嘉宾板块主标题<span class="ms-tag-req">必填</span></div><input type="text" x-model="summit.form.section.heading"></label>
+                  <label><div class="ms-lbl-head">橙色条带副标题<span class="ms-tag-req">必填</span></div><input type="text" x-model="summit.form.section.subheading"></label>
+                  <div class="summit-full ms-overview-list-wrap" style="grid-column:1 / -1;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+                      <span style="font-size:13px;font-weight:600;color:#2b3036;">下方概述文字（当前 <b x-text="(summit.form.section.overviewList || []).length"></b> 段，段数不限，1 段或多段均可）<span class="ms-tag-opt">选填</span></span>
+                      <button type="button" class="summit-btn-add" @click="msAddOverview()">+ 新增一段概述文字</button>
+                    </div>
+                    <div x-show="!(summit.form.section.overviewList || []).length" style="font-size:12px;color:#8a9096;padding:2px 0 8px;">暂未添加概述段落，点击右上角「+ 新增一段概述文字」即可添加。</div>
+                    <template x-for="(ov, oi) in summit.form.section.overviewList" :key="'ov-' + oi">
+                      <div class="ms-ov-item" style="margin-bottom:10px;padding:10px 12px;background:#f8f8f5;border:1px solid #ecebe4;border-radius:8px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                          <span style="font-size:12.5px;color:#3d4248;font-weight:500;">第 <b x-text="oi + 1"></b> 段 <span class="ms-tag-opt">选填</span></span>
+                          <button type="button" class="ms-btn ms-btn-danger-ghost" style="height:28px;padding:0 10px;font-size:12px;" @click="msRemoveOverview(oi)">删除本段</button>
+                        </div>
+                        <textarea rows="3" style="width:100%;box-sizing:border-box;" x-model="summit.form.section.overviewList[oi]" placeholder="输入概述文字，支持 <strong>加粗文字</strong> 标签"></textarea>
+                      </div>
+                    </template>
+                  </div>
+                  
                 </div>
 
                 <div class="dq-root">
@@ -1346,10 +1177,8 @@
                     </div>
                   </div>
                 </div>
-              </div>
-
-              <!-- 3. 数字带 -->
-              <div class="summit-panel">
+              </div></div>
+                    <div x-show="ms.summitTab==='stats'"><div class="summit-panel">
                 <div class="summit-sec-head">
                   <h3>三、数字带维护 <span class="summit-fixed-badge">数量自由增减（当前 <span x-text="summit.form.stats.items.length"></span> 个）· 自动居中对称 · 原版字号与滚动计数动效固定</span></h3>
                   <div style="display:flex;gap:8px;">
@@ -1383,25 +1212,23 @@
                           <button type="button" class="summit-btn-mini danger" @click="removeSummitStat(si)" title="删除此数字">×</button>
                         </div>
                       </div>
-                      <label>上方数字<i class="req-star">*</i><input type="text" :value="it.value" @input="onSummitStatInput(it, $event)" placeholder="如 95"></label>
+                      <label><div class="ms-lbl-head">上方数字<span class="ms-tag-req">必填</span></div><input type="text" :value="it.value" @input="onSummitStatInput(it, $event)" placeholder="如 95"></label>
                       <div class="summit-stat-2col">
-                        <label>后缀（可空）<input type="text" x-model="it.suffix" placeholder="如 + / % / 万+"></label>
-                        <label>对应指标文字<i class="req-star">*</i><input type="text" x-model="it.label" placeholder="如：参会嘉宾"></label>
+                        <label><div class="ms-lbl-head">后缀（可空）<span class="ms-tag-opt">选填</span></div><input type="text" x-model="it.suffix" placeholder="如 + / % / 万+"></label>
+                        <label><div class="ms-lbl-head">对应指标文字<span class="ms-tag-req">必填</span></div><input type="text" x-model="it.label" placeholder="如：参会嘉宾"></label>
                       </div>
                     </div>
                   </template>
                   <button type="button" class="summit-stat-add-tile" @click="addSummitStat()">+ 新增数字</button>
                 </div>
-              </div>
-
-              <!-- 4. 参会企业 + Logo 库 -->
-              <div class="summit-panel">
+              </div></div>
+                    <div x-show="ms.summitTab==='logos'"><div class="summit-panel">
                 <div class="summit-sec-head">
                   <h3>四、参会企业维护 <span class="summit-fixed-badge">固定两行滚动（一行正向、二行反向）· 每行放谁、放几个全由你定 · Logo 统一 350×150</span></h3>
                 </div>
                 <div class="summit-grid-2" style="margin-bottom:20px;">
-                  <label>参会企业标题<i class="req-star">*</i><input type="text" x-model="summit.form.logos.heading" required placeholder="参会企业"></label>
-                  <label>橙色条带标题<i class="req-star">*</i><input type="text" x-model="summit.form.logos.subheading" required placeholder="金融科技的引领者"></label>
+                  <label><div class="ms-lbl-head">参会企业标题<span class="ms-tag-req">必填</span></div><input type="text" x-model="summit.form.logos.heading" placeholder="参会企业"></label>
+                  <label><div class="ms-lbl-head">橙色条带标题<span class="ms-tag-req">必填</span></div><input type="text" x-model="summit.form.logos.subheading" placeholder="金融科技的引领者"></label>
                 </div>
 
                 <!-- 一、两行 Logo 编排区（置顶显示，不再被 Logo 库网格挤到屏外） -->
@@ -1480,9 +1307,9 @@
                   </div>
 
                   <div class="summit-logo-custom-box" x-show="summit.logoShowCustom" x-cloak style="margin-bottom:16px;">
-                    <label>公司全称<input type="text" x-model="summit.logoCustom.fullName" placeholder="如：某某银行股份有限公司"></label>
-                    <label>公司简称<input type="text" x-model="summit.logoCustom.shortName" placeholder="如：某某银行"></label>
-                    <label>其他别名（逗号分隔）<input type="text" x-model="summit.logoCustom.aliases" placeholder="英文简称、股票简称等"></label>
+                    <label><div class="ms-lbl-head">公司全称<span class="ms-tag-opt">选填</span></div><input type="text" x-model="summit.logoCustom.fullName" placeholder="如：某某银行股份有限公司"></label>
+                    <label><div class="ms-lbl-head">公司简称<span class="ms-tag-opt">选填</span></div><input type="text" x-model="summit.logoCustom.shortName" placeholder="如：某某银行"></label>
+                    <label><div class="ms-lbl-head">其他别名（逗号分隔）<span class="ms-tag-opt">选填</span></div><input type="text" x-model="summit.logoCustom.aliases" placeholder="英文简称、股票简称等"></label>
                     <div style="display:flex;align-items:end;gap:10px;">
                       <button type="button" class="summit-btn-mini" @click="chooseLogoFile()" style="min-height:38px;">选择 Logo 图片</button>
                       <span style="font-size:12.5px;color:#5c6672;word-break:break-all;" x-text="summit.logoCustom.fileName || '未选择文件'"></span>
@@ -1506,7 +1333,7 @@
                       <h5 x-text="'全网搜索结果：' + (summit.logoOnlineQuery || summit.logoQuery) + '（' + summit.logoOnlineResults.length + ' 个候选，点图片可放大核对清晰度）'"></h5>
                     </div>
                     <div class="summit-logo-grid">
-                      <template x-for="lg in summit.logoOnlineResults" :key="'ol-' + lg.id">
+                      <template x-for="(lg, oli) in summit.logoOnlineResults" :key="'ol-' + oli + '-' + (lg.src || '')">
                         <div class="summit-logo-card">
                           <div class="summit-logo-src-row">
                             <span class="summit-logo-origin" :class="lg.originType === 'official' ? 'is-official' : 'is-web'" x-text="lg.originLabel"></span>
@@ -1530,7 +1357,7 @@
                       <h5 x-text="'本地已入库 Logo（' + (summit.logoQuery ? '关键词「' + summit.logoQuery + '」匹配 ' : '全部 ') + summit.logoResults.length + ' 个）'"></h5>
                     </div>
                     <div class="summit-logo-grid">
-                      <template x-for="lg in logoLocalPageItems()" :key="'loc-' + lg.id">
+                      <template x-for="(lg, lli) in logoLocalPageItems()" :key="'loc-' + lli + '-' + (lg.src || '')">
                         <div class="summit-logo-card">
                           <div class="summit-logo-thumb-wrap is-clickable" @click="openLogoPreview(lg)" title="点击放大核对 Logo"><img class="summit-logo-thumb" :src="logoImgSrc(lg.src)" :alt="lg.name" loading="lazy"></div>
                           <div class="summit-logo-card-name" x-text="lg.shortName || lg.name"></div>
@@ -1558,11 +1385,8 @@
                     </div>
                   </div>
                 </div>
-              </div>
-
-              <!-- 5. 后台配置版本历史 -->
-
-                  <div class="summit-panel">
+              </div></div>
+                    <div x-show="ms.summitTab==='history'"><div class="summit-panel">
                     <div class="summit-sec-head">
                       <h3>五、该峰会历史发布版本 <span class="summit-fixed-badge">按活动 ID 独立留存与回退，互不影响其他峰会</span></h3>
                     </div>
@@ -1575,15 +1399,221 @@
                         </div>
                       </template>
                     </div>
+                  </div></div>
                   </div>
-                </div>
-              </template>
+                </template>
+                <div x-show="!summit.form || !summit.current" class="ms-empty">正在加载峰会数据…</div>
+              </div>
+              <div class="ms-modal-foot">
+                <div class="ms-foot-status" :class="'ms-foot-' + (summit.statusType || 'info')" x-text="summit.statusText || ''" :title="summit.statusText"></div>
+                <ul class="ms-action-list">
+                  <li><button type="button" class="ms-btn" @click="msSetRowStatus(summit.current, 'unlisted')" x-show="summit.current && msStatusKey(summit.current)==='published'">下架</button></li>
+                  <li><button type="button" class="ms-btn" @click="msSetRowStatus(summit.current, 'published')" x-show="summit.current && msStatusKey(summit.current)!=='published'">恢复上架</button></li>
+                  <li><button type="button" class="ms-btn" @click="openSummitPreview()">预览效果</button></li>
+                  <li><button type="button" class="ms-btn" @click="openRealSummitFrontend()">打开前台 ↗</button></li>
+                  <li><button type="button" class="ms-btn" x-show="summit.current && summitIsInLedger(summit.current)" @click="discardSummitChanges()">恢复已发布</button></li>
+                  <li><button type="button" class="ms-btn" :disabled="summit.busy" @click="saveSummitDraft()">保存草稿</button></li>
+                  <li><button type="button" class="ms-btn ms-btn-dark" :disabled="summit.busy" @click="publishSummit()">发布上线</button></li>
+                </ul>
+              </div>
             </div>
           </div>
-        </section>
 
-        <!-- 年度峰会后台内实时预览弹窗（iframe srcdoc 内存渲染，不改动前台文件） -->
-        <div x-show="summit.previewOpen" x-cloak class="summit-preview-mask" @keydown.escape.window="if(summit.previewOpen) closeSummitPreview()">
+          <!-- 城市会议 / 精英六人谈编辑弹窗：承载 8899 全部字段 -->
+          <div class="ms-modal-mask" x-show="ms.editModalOpen" x-cloak @click.self="msCloseEditModal()" @keydown.escape.window="if(ms.editModalOpen) msCloseEditModal()">
+            <div class="ms-modal ms-modal-edit">
+              <div class="ms-modal-head">
+                <div class="ms-head-txt">
+                  <div class="ms-modal-title" x-text="(selected.events && selected.events.title) || '编辑活动'"></div>
+                  <div class="ms-modal-sub" x-text="selected.events ? (selected.events.id + (msIsInLedger(selected.events) ? ' · 已收录正式台账' : ' · 未发布草稿')) : ''"></div>
+                </div>
+                <button type="button" class="ms-close-btn" @click="msCloseEditModal()" aria-label="关闭">×</button>
+              </div>
+              <div class="ms-tabs-bar">
+                <button type="button" :class="{active: ms.editTab==='base'}" @click="ms.editTab='base'">基础信息</button>
+<button type="button" :class="{active: ms.editTab==='media'}" @click="ms.editTab='media'">报名与图片</button>
+<button type="button" :class="{active: ms.editTab==='flow'}" @click="ms.editTab='flow'">流程与嘉宾</button>
+<button type="button" :class="{active: ms.editTab==='metrics'}" @click="ms.editTab='metrics'">数字口径</button>
+<button type="button" :class="{active: ms.editTab==='recap'}" @click="ms.editTab='recap'">详情与回顾</button>
+              </div>
+              <form class="ms-edit-form" @submit.prevent="msSaveNonSummitDraft()">
+                <div class="ms-modal-body">
+                  <template x-if="selected.events">
+                    <div>
+                      <div class="ms-error-box" x-show="ms.nonSummitErr" x-text="ms.nonSummitErr" x-cloak></div>
+                      <div x-show="ms.editTab==='base'" class="ms-pane"><div class="ms-form-grid">
+<label><div class="ms-lbl-head">标题<span class="ms-tag-req">必填</span></div><input x-model="selected.events.title"></label>
+<label><div class="ms-lbl-head">类型<span class="ms-tag-opt">选填</span></div><select x-model="selected.events.type" @change="syncEventType(selected.events)"><option value="summit">年度峰会</option><option value="city">城市沙龙</option><option value="elite">精英六人谈</option></select></label>
+<label><div class="ms-lbl-head">分类标签<span class="ms-tag-opt">选填</span></div><input x-model="selected.events.categoryLabel" placeholder="显示在活动卡片上的小标签，默认同类型"></label>
+<label><div class="ms-lbl-head">日期<span class="ms-tag-req">必填</span></div><input type="date" x-model="selected.events.date"></label>
+<label><div class="ms-lbl-head">显示日期<span class="ms-tag-opt">选填</span></div><input x-model="selected.events.dateText" placeholder="如 3.21-22"></label>
+<label><div class="ms-lbl-head">时间<span class="ms-tag-opt">选填</span></div><input x-model="selected.events.time"></label>
+<label><div class="ms-lbl-head">城市<span class="ms-tag-req">必填</span></div><input x-model="selected.events.city"></label>
+<label><div class="ms-lbl-head">地点<span class="ms-tag-req">必填</span></div><input x-model="selected.events.venue"></label>
+<label><div class="ms-lbl-head">状态<span class="ms-tag-opt">选填</span></div><input x-model="selected.events.status"></label>
+<label class="full"><div class="ms-lbl-head">摘要<span class="ms-tag-opt">选填</span></div><textarea x-model="selected.events.summary"></textarea></label>
+<label class="full"><div class="ms-lbl-head">标签，逗号分隔<span class="ms-tag-opt">选填</span></div><input :value="joinList(selected.events.tags)" @input="selected.events.tags = splitList($event.target.value)"></label>
+<label class="full"><div class="ms-lbl-head">议程，逗号分隔<span class="ms-tag-opt">选填</span></div><input :value="joinList(selected.events.agenda)" @input="selected.events.agenda = splitList($event.target.value)"></label>
+</div></div><div x-show="ms.editTab==='media'" class="ms-pane"><div class="ms-form-grid">
+<label><div class="ms-lbl-head">报名开关<span class="ms-tag-opt">选填</span></div><select x-model="selected.events.registrationOpen"><option :value="true">开放报名</option><option :value="false">关闭报名</option></select></label>
+<label><div class="ms-lbl-head">发布状态<span class="ms-tag-opt">选填</span></div><select x-model="selected.events.publishStatus"><option value="published">已发布（前台可见）</option><option value="review">待审核</option><option value="draft">草稿</option><option value="unlisted">已下架</option></select></label>
+<label class="full"><div class="ms-lbl-head">上线状态（前台那颗按钮）
+                <span class="ms-tag-opt">选填</span></div><select x-model="selected.events.ctaMode">
+                  <option value="auto">自动 · 按活动日期判断</option>
+                  <option value="open">立即报名 · 金色，点击弹出报名表</option>
+                  <option value="ended">查看同类活动 · 点击进这一类的活动列表</option>
+                </select>
+                <small class="field-tip">同时决定活动条目和详情页右栏：选「立即报名」不管日期过没过都显示金色报名按钮，点击弹出报名表；选「查看同类活动」则该场不再接受报名，按钮改为进入同类活动列表。留「自动」则按日期走。</small>
+              </label>
+<label><div class="ms-lbl-head">定向邀约 VIP（位）<span class="ms-tag-opt">选填</span></div><input type="number" x-model.number="selected.events.vipCount" placeholder="如 50，留空则不显示"></label>
+<label class="full"><div class="ms-lbl-head">主图（16:9 横图，详情页用）<span class="ms-tag-opt">选填</span></div><input x-model="selected.events.image" placeholder="assets/photos/…"><button type="button" class="secondary upload-btn" @click="pickImage('hero')">上传主图</button></label>
+<label class="full"><div class="ms-lbl-head">卡片主KV（活动条目左侧那张，建议 16:9）<span class="ms-tag-opt">选填</span></div><input x-model="selected.events.cardImage" placeholder="assets/photos/EVT-xxx/kv.webp"><button type="button" class="secondary upload-btn" @click="pickImage('card')">上传KV</button></label>
+<div class="ms-field-wide"><div class="full kv-shot">
+                <div class="kv-frame" :class="{ 'is-empty': !selected.events.cardImage }">
+                  <template x-if="selected.events.cardImage">
+                    <img :src="selected.events.cardImage" alt="卡片主KV预览">
+                  </template>
+                  <template x-if="!selected.events.cardImage">
+                    <img src="assets/optimized/logo_full.webp" alt="DSG 数创时代">
+                  </template>
+                </div>
+              </div></div>
+<label class="full"><div class="ms-lbl-head">标题分行（一行一句，前台按这个断句排）<span class="ms-tag-opt">选填</span></div><textarea rows="2" :value="linesOf(selected.events.titleLines)" @input="setLines(selected.events, 'titleLines', $event.target.value)" placeholder="智造·韧行&#10;2026 DSG 外企制造业 AI 落地与数字化突围沙龙"></textarea></label>
+<label><div class="ms-lbl-head">报名按钮文字<span class="ms-tag-opt">选填</span></div><input x-model="selected.events.ctaLabel" placeholder="留空=立即报名"></label>
+<label class="full"><div class="ms-lbl-head">微信推文链接（公众号已发布那篇）<span class="ms-tag-opt">选填</span></div><input x-model="selected.events.wechatUrl" placeholder="https://mp.weixin.qq.com/s/…"></label>
+<label class="full"><div class="ms-lbl-head">推文标题（留空=用活动标题）<span class="ms-tag-opt">选填</span></div><input x-model="selected.events.wechatTitle"></label>
+<label class="full"><div class="ms-lbl-head">推文封面（转发面板里那张小方图，留空=用卡片KV）<span class="ms-tag-opt">选填</span></div><input x-model="selected.events.wechatCover" placeholder="assets/photos/EVT-xxx/kv.webp"><button type="button" class="secondary upload-btn" @click="pickImage('wechat')">上传封面</button></label>
+<label class="full"><div class="ms-lbl-head">现场照片（每行一个路径）<span class="ms-tag-opt">选填</span></div><textarea rows="3" :value="joinList(selected.events.gallery)" @input="selected.events.gallery = splitList($event.target.value)" placeholder="assets/photos/EVT-xxx/01.webp"></textarea><button type="button" class="secondary upload-btn" @click="pickImage('gallery')">上传现场照</button></label>
+<label class="full"><div class="ms-lbl-head">活动海报（整张竖版，详情页中栏）<span class="ms-tag-opt">选填</span></div><input x-model="selected.events.poster" placeholder="assets/photos/EVT-xxx/poster.webp"><button type="button" class="secondary upload-btn" @click="pickImage('poster')">上传海报</button></label>
+</div></div><div x-show="ms.editTab==='flow'" class="ms-pane"><div class="ms-form-grid">
+<label class="full"><div class="ms-lbl-head">参与人群（每行一条，行业 / 职级各占一行）<span class="ms-tag-opt">选填</span></div><textarea rows="2" :value="linesOf(selected.events.audienceTags)" @input="setLines(selected.events, 'audienceTags', $event.target.value)" placeholder="行业：制造业 · 科技互联网&#10;职级：CIO / CDO · 业务一号位"></textarea></label>
+<label class="full"><div class="ms-lbl-head">参与企业（每行一家；只写名字就沿用已有 logo，写「名字|assets/logos/xxx.png」可指定）<span class="ms-tag-opt">选填</span></div><textarea rows="4" :value="linesOf(selected.events.attendeeCompanies)" @input="setLines(selected.events, 'attendeeCompanies', $event.target.value)" placeholder="佐敦涂料&#10;博世&#10;合合信息|assets/logos/intsig.png"></textarea></label>
+<label><div class="ms-lbl-head">嘉宾栏标题<span class="ms-tag-opt">选填</span></div><input x-model="selected.events.docGuestTitle" placeholder="演讲嘉宾 / 在邀·拟邀嘉宾 / 参会嘉宾"></label>
+<label class="full"><div class="ms-lbl-head">嘉宾名单（每行一条：公司 + 职务）<span class="ms-tag-opt">选填</span></div><textarea rows="5" :value="guestText(selected.events)" @input="setGuests(selected.events, $event.target.value)" placeholder="麦肯锡　中国区供应链负责人"></textarea></label>
+<label class="full"><div class="ms-lbl-head">活动流程（每行：时段 | 内容 | 讲者，时段可空）<span class="ms-tag-opt">选填</span></div><textarea rows="5" :value="flowText(selected.events)" @input="setFlow(selected.events, $event.target.value)" placeholder="13:30-14:00 | 签到入场&#10;14:00-15:00 | 主旨演讲 | 某某 某公司 CTO"></textarea></label>
+<label class="full"><div class="ms-lbl-head">参会企业 / 职级（每行：公司 | 职级）<span class="ms-tag-opt">选填</span></div><textarea rows="4" :value="attendeeText(selected.events)" @input="setAttendees(selected.events, $event.target.value)" placeholder="中国华电集团 | 营销总监"></textarea></label>
+</div></div><div x-show="ms.editTab==='metrics'" class="ms-pane"><div class="ms-form-grid">
+<label><div class="ms-lbl-head">预计人数<span class="ms-tag-opt">选填</span></div><input type="number" :value="msPathGet(selected.events, 'scale.expected.value')" @input="msPathSet(selected.events, 'scale.expected.value', $el.value === '' ? null : Number($el.value))"></label>
+<label><div class="ms-lbl-head">报名人数<span class="ms-tag-opt">选填</span></div><input type="number" :value="msPathGet(selected.events, 'scale.registered.value')" @input="msPathSet(selected.events, 'scale.registered.value', $el.value === '' ? null : Number($el.value))"></label>
+<label><div class="ms-lbl-head">签到人数<span class="ms-tag-opt">选填</span></div><input type="number" :value="msPathGet(selected.events, 'scale.checkedIn.value')" @input="msPathSet(selected.events, 'scale.checkedIn.value', $el.value === '' ? null : Number($el.value))"></label>
+<label><div class="ms-lbl-head">线上观看<span class="ms-tag-opt">选填</span></div><input type="number" :value="msPathGet(selected.events, 'scale.onlineViews.value')" @input="msPathSet(selected.events, 'scale.onlineViews.value', $el.value === '' ? null : Number($el.value))"></label>
+<label><div class="ms-lbl-head">宣传触达<span class="ms-tag-opt">选填</span></div><input type="number" :value="msPathGet(selected.events, 'scale.reach.value')" @input="msPathSet(selected.events, 'scale.reach.value', $el.value === '' ? null : Number($el.value))"></label>
+<label class="full"><div class="ms-lbl-head">数字口径说明<span class="ms-tag-opt">选填</span></div><input :value="msPathGet(selected.events, 'scale.expected.note')" @input="msPathSet(selected.events, 'scale.expected.note', $el.value)" placeholder="如：来自签到系统导出，核对人 XXX"></label>
+<label><div class="ms-lbl-head">来源文件<span class="ms-tag-opt">选填</span></div><input :value="msPathGet(selected.events, 'scale.expected.provenance.sourceFile')" @input="msPathSet(selected.events, 'scale.expected.provenance.sourceFile', $el.value)"></label>
+<label><div class="ms-lbl-head">核对人<span class="ms-tag-opt">选填</span></div><input :value="msPathGet(selected.events, 'scale.expected.provenance.verifiedBy')" @input="msPathSet(selected.events, 'scale.expected.provenance.verifiedBy', $el.value)"></label>
+<label><div class="ms-lbl-head">核对日期<span class="ms-tag-opt">选填</span></div><input type="date" :value="msPathGet(selected.events, 'scale.expected.provenance.verifiedOn')" @input="msPathSet(selected.events, 'scale.expected.provenance.verifiedOn', $el.value)"></label>
+<label><div class="ms-lbl-head">批准人<span class="ms-tag-opt">选填</span></div><input x-model="selected.events.approvedBy"></label>
+</div></div><div x-show="ms.editTab==='recap'" class="ms-pane"><div class="ms-form-grid">
+<div class="ms-field-wide"><div class="full recap-box">
+                <div class="recap-box-head">
+                  <b>活动回顾（已结束场次显示）</b>
+                  <label class="inline"><input type="checkbox" :checked="!!(selected.events.recap && selected.events.recap.enabled !== false)" @change="toggleRecap(selected.events)"> 在详情页显示</label>
+                </div>
+                <p class="recap-tip">照公众号推文填：大会概况 → 章节（每章若干条：编号 / 姓名 / 公司 / 职务 / 分享题目 / 正文 / 配图）→ 大会总结与共识。<b>每行一段</b>，空行会被忽略；配图一行一个路径，可直接点「用本场现场照自动填」。</p>
+
+                <template x-if="selected.events.recap && selected.events.recap.summary">
+                  <div class="recap-inner">
+                    <label class="full"><div class="ms-lbl-head">大会概况（每行一段）<span class="ms-tag-opt">选填</span></div><textarea rows="9" :value="linesOf(selected.events.recap.lead)" @input="setLines(selected.events.recap, 'lead', $event.target.value)" placeholder="2026年11月13日，上海——由 DSG 数创时代主办的…"></textarea></label>
+
+                    <template x-for="(ch, ci) in (selected.events.recap.chapters || [])" :key="'rch' + ci">
+                      <fieldset class="recap-ch">
+                        <legend>
+                          <span class="recap-legend" x-text="'章节 ' + (ci + 1)"></span>
+                          <button type="button" class="mini" @click="moveInList(selected.events.recap.chapters, ci, -1)" title="上移">↑</button>
+                          <button type="button" class="mini" @click="moveInList(selected.events.recap.chapters, ci, 1)" title="下移">↓</button>
+                          <button type="button" class="mini danger" @click="removeChapter(ci)">删除本章</button>
+                        </legend>
+
+                        <div class="form-grid recap-grid">
+                          <label class="full"><div class="ms-lbl-head">章节标题<span class="ms-tag-opt">选填</span></div><input x-model="ch.title" placeholder="标杆案例拆解 / AI 实战训练营"></label>
+                          <label class="full"><div class="ms-lbl-head">章节导语（每行一段，可空）<span class="ms-tag-opt">选填</span></div><textarea rows="3" :value="linesOf(ch.lead)" @input="setLines(ch, 'lead', $event.target.value)" placeholder="茶歇交流过后，本次沙龙特设的「AI 实战训练营」…"></textarea></label>
+                        </div>
+
+                        <template x-for="(it, ii) in (ch.items || [])" :key="'rit' + ci + '-' + ii">
+                          <div class="recap-it">
+                            <div class="recap-it-bar">
+                              <span class="recap-legend" x-text="'第 ' + (ii + 1) + ' 条'"></span>
+                              <button type="button" class="mini" @click="moveInList(ch.items, ii, -1)" title="上移">↑</button>
+                              <button type="button" class="mini" @click="moveInList(ch.items, ii, 1)" title="下移">↓</button>
+                              <button type="button" class="mini danger" @click="removeRecapItem(ch, ii)">删除</button>
+                            </div>
+                            <div class="form-grid recap-grid">
+                              <label><div class="ms-lbl-head">编号<span class="ms-tag-opt">选填</span></div><input x-model="it.no" placeholder="01"></label>
+                              <label><div class="ms-lbl-head">姓名<span class="ms-tag-opt">选填</span></div><input x-model="it.name" placeholder="戴鹏"></label>
+                              <label><div class="ms-lbl-head">公司<span class="ms-tag-opt">选填</span></div><input x-model="it.org" placeholder="佐敦涂料"></label>
+                              <label><div class="ms-lbl-head">职务<span class="ms-tag-opt">选填</span></div><input x-model="it.role" placeholder="东北亚区域 IT 总监"></label>
+                              <label class="full"><div class="ms-lbl-head">分享题目<span class="ms-tag-opt">选填</span></div><input x-model="it.talk" placeholder="《AI 辅助业务决策 - Jotun 粉末涂料排产为例》"></label>
+                              <label class="full"><div class="ms-lbl-head">正文（每行一段）<span class="ms-tag-opt">选填</span></div><textarea rows="5" :value="linesOf(it.paras)" @input="setLines(it, 'paras', $event.target.value)"></textarea></label>
+                              <label class="full"><div class="ms-lbl-head">配图（每行一个路径）<span class="ms-tag-opt">选填</span></div><textarea rows="3" :value="linesOf(it.photos)" @input="setLines(it, 'photos', $event.target.value)" placeholder="assets/photos/EVT-xxx/p01.webp"></textarea>
+                                <button type="button" class="secondary upload-btn" @click="useGalleryPhotos(it)">用本场现场照自动填</button>
+                              </label>
+                            </div>
+                          </div>
+                        </template>
+
+                        <div class="recap-actions">
+                          <button type="button" class="secondary" @click="addRecapItem(ch)">＋ 加一条</button>
+                        </div>
+                        <div class="form-grid recap-grid">
+                          <label class="full"><div class="ms-lbl-head">章节收尾句（可空，一段）<span class="ms-tag-opt">选填</span></div><textarea rows="2" x-model="ch.note"></textarea></label>
+                        </div>
+                      </fieldset>
+                    </template>
+
+                    <div class="recap-actions">
+                      <button type="button" class="secondary" @click="addChapter()">＋ 加一个章节</button>
+                    </div>
+
+                    <fieldset class="recap-ch">
+                      <legend><span class="recap-legend">大会总结</span></legend>
+                      <div class="form-grid recap-grid">
+                        <label class="full"><div class="ms-lbl-head">标题<span class="ms-tag-opt">选填</span></div><input :value="msPathGet(selected.events, 'recap.summary.title')" @input="msPathSet(selected.events, 'recap.summary.title', $el.value)" placeholder="大会总结"></label>
+                        <label class="full"><div class="ms-lbl-head">总结段落（每行一段）<span class="ms-tag-opt">选填</span></div><textarea rows="3" :value="linesOf(selected.events.recap.summary.paras)" @input="setLines(selected.events.recap.summary, 'paras', $event.target.value)"></textarea></label>
+                        <label class="full"><div class="ms-lbl-head">共识要点（每行一条）<span class="ms-tag-opt">选填</span></div><textarea rows="4" :value="linesOf(selected.events.recap.summary.points)" @input="setLines(selected.events.recap.summary, 'points', $event.target.value)" placeholder="AI 落地的核心瓶颈不在技术本身，而在业务场景的精准适配…"></textarea></label>
+                        <label class="full"><div class="ms-lbl-head">总结配图（每行一个路径）<span class="ms-tag-opt">选填</span></div><textarea rows="3" :value="linesOf(selected.events.recap.summary.photos)" @input="setLines(selected.events.recap.summary, 'photos', $event.target.value)"></textarea></label>
+                      </div>
+                    </fieldset>
+                  </div>
+                </template>
+              </div></div>
+</div></div>
+                    </div>
+                  </template>
+                </div>
+                <div class="ms-modal-foot">
+                  <div class="ms-foot-status" :class="{'ms-foot-ok': !ms.nonSummitErr && ms.nonSummitMsg, 'ms-foot-error': ms.nonSummitErr}">
+                    <button type="button" class="ms-btn ms-btn-danger-ghost" x-show="selected.events && !msIsInLedger(selected.events)" @click="msDeleteRow(selected.events)">删除草稿</button>
+                    <span x-text="ms.nonSummitErr || ms.nonSummitMsg || ''" x-show="ms.nonSummitErr || ms.nonSummitMsg"></span>
+                  </div>
+                  <ul class="ms-action-list">
+                    <li><button type="button" class="ms-btn" x-show="selected.events" @click="msPreviewRow(selected.events)">预览前台</button></li>
+                    <li><button type="button" class="ms-btn" @click="msCloseEditModal()">取消</button></li>
+                    <li><button type="button" class="ms-btn" @click="msSaveNonSummitDraft()">保存草稿</button></li>
+                    <li><button type="button" class="ms-btn ms-btn-dark" @click="msPublishNonSummit()">发布上线</button></li>
+                  </ul>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- 前台页面实时预览弹窗（直接加载当前端口前台的 activity.html） -->
+          <div class="ms-modal-mask ms-preview-front-mask" x-show="ms.previewOpen" x-cloak @click.self="ms.previewOpen=false" @keydown.escape.window="if(ms.previewOpen) ms.previewOpen=false">
+            <div class="ms-modal ms-modal-wide">
+              <div class="ms-modal-head">
+                <div class="ms-head-txt"><div class="ms-modal-title" x-text="ms.previewTitle || '前台预览'"></div></div>
+                <div class="ms-head-right">
+                  <a class="ms-btn ms-btn-link" :href="ms.previewUrl" target="_blank">在新窗口打开前台 ↗</a>
+                  <button type="button" class="ms-close-btn" @click="ms.previewOpen=false">×</button>
+                </div>
+              </div>
+              <div class="ms-preview-body">
+                <iframe class="ms-preview-frame" :src="ms.previewUrl"></iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8899 原生 3 个峰会子弹窗：详情预览 / 嘉宾编辑 / Logo 放大 -->
+          <div x-show="summit.previewOpen" x-cloak class="summit-preview-mask" @keydown.escape.window="if(summit.previewOpen) closeSummitPreview()">
           <div class="summit-preview-dialog">
             <div class="summit-preview-top">
               <strong x-text="'年度峰会详情页预览：' + (summit.current ? (summit.current.title + '（' + summit.current.id + '）') : '') + ' · 后台内渲染，未改前台页面'">年度峰会详情页预览</strong>
@@ -1608,9 +1638,7 @@
             </div>
           </div>
         </div>
-
-        <!-- 嘉宾新增/编辑弹窗：复刻 DashQ Create_event_Modal DOM 结构与交互（保存草稿态、确认后写入列表） -->
-        <div class="dq-root dq-modal-backdrop" x-show="summit.speakerEditorOpen" x-cloak @click.self="closeSpeakerModal()" @keydown.escape.window="if(summit.speakerEditorOpen) closeSpeakerModal()">
+<div class="dq-root dq-modal-backdrop" x-show="summit.speakerEditorOpen" x-cloak @click.self="closeSpeakerModal()" @keydown.escape.window="if(summit.speakerEditorOpen) closeSpeakerModal()">
           <div class="modal-dialog modal-dialog-centered modal-xl" role="dialog" aria-modal="true">
             <div class="modal-content rounded-5 border-0 shadow">
               <template x-if="summit.speakerDraft">
@@ -1631,7 +1659,7 @@
                           <img :src="logoImgSrc(summit.speakerDraft.photo)" alt="嘉宾头像" class="dq-modal-avatar img-fluid rounded-4 mb-3">
                           <button type="button" class="btn btn-light btn-sm rounded-pill dq-up-btn" @click="uploadSummitSpeakerPhoto(summit.speakerDraft)" :disabled="summit.busy">上传头像图片</button>
                           <p class="small text-muted mt-2 mb-3">Recommended: 200×200</p>
-                          <label>头像路径<i class="req-star">*</i><input type="text" x-model="summit.speakerDraft.photo" placeholder="图片路径"></label>
+                          <label><div class="ms-lbl-head">头像路径<span class="ms-tag-req">必填</span></div><input type="text" x-model="summit.speakerDraft.photo" placeholder="图片路径"></label>
                           <label style="margin-top:10px;">选用内置头像库
                             <select @change="if($event.target.value){ summit.speakerDraft.photo = $event.target.value; $event.target.value=''; }">
                               <option value="">选择已有头像…</option>
@@ -1645,21 +1673,21 @@
                       <!-- Right: speaker fields（DashQ form 两列网格复刻） -->
                       <div class="col-lg-8 dq-modal-col-right">
                         <div class="row g-3 dq-fields-grid">
-                          <label>姓名<i class="req-star">*</i><input type="text" x-model="summit.speakerDraft.name" placeholder="嘉宾姓名"></label>
-                          <label>职务<i class="req-star">*</i><input type="text" x-model="summit.speakerDraft.role" placeholder="如：创始人 / 部门总经理"></label>
-                          <label>公司 / 机构（可空）<input type="text" x-model="summit.speakerDraft.company" placeholder="如：DSG数创时代；可留空"></label>
-                          <label>标签文字<input type="text" x-model="summit.speakerDraft.tag" placeholder="留空则默认使用公司名"></label>
-                          <label>简介引导语<input type="text" x-model="summit.speakerDraft.question" placeholder="留空默认：› 谁是姓名？"></label>
-                          <label>场次标签（可空）<input type="text" x-model="summit.speakerDraft.session" placeholder="如：主论坛 / 专题闭门会"></label>
-                          <label class="dq-col-full">个人简介（第 1 段）<textarea rows="2" x-model="summit.speakerDraft.intro" placeholder="简介正文，支持换行"></textarea></label>
-                          <label class="dq-col-full">演讲主题 / 第 2 段简介（可空）<textarea rows="2" x-model="summit.speakerDraft.topic" placeholder="如：演讲主题：《……》；留空则不显示该槽位"></textarea></label>
+                          <label><div class="ms-lbl-head">姓名<span class="ms-tag-req">必填</span></div><input type="text" x-model="summit.speakerDraft.name" placeholder="嘉宾姓名"></label>
+                          <label><div class="ms-lbl-head">职务<span class="ms-tag-req">必填</span></div><input type="text" x-model="summit.speakerDraft.role" placeholder="如：创始人 / 部门总经理"></label>
+                          <label><div class="ms-lbl-head">公司 / 机构（可空）<span class="ms-tag-opt">选填</span></div><input type="text" x-model="summit.speakerDraft.company" placeholder="如：DSG数创时代；可留空"></label>
+                          <label><div class="ms-lbl-head">标签文字<span class="ms-tag-opt">选填</span></div><input type="text" x-model="summit.speakerDraft.tag" placeholder="留空则默认使用公司名"></label>
+                          <label><div class="ms-lbl-head">简介引导语<span class="ms-tag-opt">选填</span></div><input type="text" x-model="summit.speakerDraft.question" placeholder="留空默认：› 谁是姓名？"></label>
+                          <label><div class="ms-lbl-head">场次标签（可空）<span class="ms-tag-opt">选填</span></div><input type="text" x-model="summit.speakerDraft.session" placeholder="如：主论坛 / 专题闭门会"></label>
+                          <label class="dq-col-full"><div class="ms-lbl-head">个人简介（第 1 段）<span class="ms-tag-opt">选填</span></div><textarea rows="2" x-model="summit.speakerDraft.intro" placeholder="简介正文，支持换行"></textarea></label>
+                          <label class="dq-col-full"><div class="ms-lbl-head">演讲主题 / 第 2 段简介（可空）<span class="ms-tag-opt">选填</span></div><textarea rows="2" x-model="summit.speakerDraft.topic" placeholder="如：演讲主题：《……》；留空则不显示该槽位"></textarea></label>
 
                           <div class="dq-col-full summit-style-row">
                             <div class="summit-color-ctrl"><span>高亮色</span><input type="color" x-model="summit.speakerDraft.colorAccent"></div>
                             <div class="summit-color-ctrl"><span>标签底色</span><input type="color" x-model="summit.speakerDraft.colorTagBg"></div>
                             <div class="summit-color-ctrl"><span>简介底色</span><input type="color" x-model="summit.speakerDraft.colorBioBg"></div>
-                            <label class="dq-anim-select-label" style="flex-direction:row;align-items:center;gap:8px;margin-left:auto;"><span class="dq-nowrap">动效</span>
-                              <select x-model="summit.speakerDraft.anim">
+                            <label class="dq-anim-select-label" style="flex-direction:row;align-items:center;gap:8px;margin-left:auto;"><div class="ms-lbl-head"><span class="dq-nowrap">动效</span>
+                              <span class="ms-tag-opt">选填</span></div><select x-model="summit.speakerDraft.anim">
                                 <option value="default">原版动效（悬停缩圆头像 + 打字机简介）</option>
                                 <option value="fade-up">入场淡入上浮 + 原版悬停动效</option>
                                 <option value="zoom">入场缩放浮现 + 原版悬停动效</option>
@@ -1685,9 +1713,7 @@
             </div>
           </div>
         </div>
-
-        <!-- Logo 放大核对弹窗（看清清晰度后再决定加入哪一行） -->
-        <div class="dq-root dq-logo-preview-mask" x-show="summit.logoPreviewOpen" x-cloak @click.self="closeLogoPreview()" @keydown.escape.window="if(summit.logoPreviewOpen) closeLogoPreview()">
+<div class="dq-root dq-logo-preview-mask" x-show="summit.logoPreviewOpen" x-cloak @click.self="closeLogoPreview()" @keydown.escape.window="if(summit.logoPreviewOpen) closeLogoPreview()">
           <div class="dq-logo-preview-box">
             <template x-if="summit.logoPreviewItem">
               <div>
@@ -1706,6 +1732,58 @@
             </template>
           </div>
         </div>
+
+        
+        <!-- 发布前信息核对与确认弹窗（必填留空不拦截，核对确认后即可发布） -->
+        <div class="ms-pub-confirm-mask" x-show="msPubConfirm.open" style="display:none;" @click.self="msCancelPublishConfirm()" @keydown.escape.window="if(msPubConfirm.open){ msCancelPublishConfirm(); }">
+          <div class="ms-pub-confirm-card" role="dialog" aria-modal="true">
+            <div class="ms-pub-confirm-head">
+              <div>
+                <h3>发布前确认 · 核对信息</h3>
+                <p>请核对以下活动信息。即使存在必填项留空，核对确认后也可正常发布。</p>
+              </div>
+              <button type="button" class="ms-close-btn" @click="msCancelPublishConfirm()" aria-label="关闭">×</button>
+            </div>
+            <div class="ms-pub-confirm-body">
+              <div class="ms-pub-info-grid">
+                <div class="ms-pub-info-item"><span class="ms-pub-k">活动名称</span><b x-text="msPubConfirm.title || '（未填写）'"></b></div>
+                <div class="ms-pub-info-item"><span class="ms-pub-k">活动日期</span><b x-text="msPubConfirm.date || '（未填写）'"></b></div>
+                <div class="ms-pub-info-item"><span class="ms-pub-k">所在城市</span><b x-text="msPubConfirm.city || '（未填写）'"></b></div>
+                <div class="ms-pub-info-item"><span class="ms-pub-k">活动场地</span><b x-text="msPubConfirm.venue || '（未填写）'"></b></div>
+              </div>
+              <div class="ms-pub-scope" x-show="msPubConfirm.isLocalPort">
+                发布范围：<b>本地私域前台</b>（仅写入本机正式台账，不推送公网）
+              </div>
+              <div class="ms-pub-scope" x-show="!msPubConfirm.isLocalPort">
+                发布范围：<b>上线版公网前台</b>（写入正式台账并执行上线发布流水线）
+              </div>
+
+              <div class="ms-pub-missing-box" x-show="msPubConfirm.missing.length">
+                <div class="ms-pub-missing-title">
+                  当前有 <b x-text="msPubConfirm.missing.length"></b> 项原必填项未填或格式不符（仍可直接发布）：
+                </div>
+                <ul class="ms-pub-missing-list">
+                  <template x-for="(m, mi) in msPubConfirm.missing" :key="mi">
+                    <li x-text="m"></li>
+                  </template>
+                </ul>
+                <div class="ms-pub-missing-note">提示：确认发布后，留空项会按当前状态写入正式数据，前台对应位置可能显示为空或沿用模板默认占位，您之后可随时再次编辑补齐并重新发布。</div>
+              </div>
+              <div class="ms-pub-ok-box" x-show="!msPubConfirm.missing.length">
+                原必填项检查：<b>均已填写</b>。确认以上信息无误后即可发布上线。
+              </div>
+            </div>
+            <div class="ms-pub-confirm-foot">
+              <button type="button" class="ms-btn" @click="msCancelPublishConfirm()">返回修改</button>
+              <button type="button" class="ms-btn ms-btn-dark ms-pub-go-btn" @click="msConfirmPublishNow()" x-text="msPubConfirm.missing.length ? '已核对，确定发布' : '确定发布'">确定发布</button>
+            </div>
+          </div>
+        </div>
+
+</section>
+        <!-- DSG_MEETINGS_SUITE_END -->
+
+        
 
         <section x-show="activeModule==='ai'" class="manager-layout">
           <div class="tool-panel">
