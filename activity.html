@@ -2020,7 +2020,7 @@ html.is-session, body.is-session { overflow: hidden; }
   #speakerZone .dsg-main-heading-2 h2{color:#fff;font-size:4vw;font-weight:600;text-transform:uppercase;line-height:.95;margin-bottom:1vw;padding-bottom:0.55vw}
   #speakerZone.dsg-tech-world .dsg-main-heading-2 h2{font-size:3vw;}
   #speakerZone .dsg-main-heading-2 span{color:#fff;font-size:2vw;line-height:1.5;position:relative;font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;}
-  #speakerZone .dsg-main-heading-2 color{color:#fff;background:#f85601;font-size:2vw;padding:.1vw 1vw .4vw 1vw;line-height:normal;border-radius:13px;-webkit-transform:rotate(-4deg) scale(1);-ms-transform:rotate(-4deg) scale(1);transform:rotate(-4deg) scale(1);display:inline-block;-webkit-transform-origin:center;-ms-transform-origin:center;transform-origin:center;-moz-transform:rotate(-4deg) scale(1);-o-transform:rotate(-4deg) scale(1)}
+  #speakerZone .dsg-main-heading-2 color{color:#fff;background:#f85601;font-size:2vw;padding:.1vw 1vw .4vw 1vw;line-height:normal;border-radius:13px;-webkit-transform:rotate(0deg) scale(1);-ms-transform:rotate(0deg) scale(1);transform:rotate(0deg) scale(1);display:inline-block;-webkit-transform-origin:center;-ms-transform-origin:center;transform-origin:center;-moz-transform:rotate(0deg) scale(1);-o-transform:rotate(0deg) scale(1)}
   /* uk-animation-slide-bottom 动画 */
 #speakerZone [class*=uk-animation-],.dsg-worlds-biggest [class*=uk-animation-]{animation:.5s ease-out both}
 #speakerZone .uk-animation-slide-bottom,.dsg-worlds-biggest .uk-animation-slide-bottom{animation-name:uk-fade,uk-slide-bottom}
@@ -2065,13 +2065,13 @@ html.is-session, body.is-session { overflow: hidden; }
 
       100% {
           opacity: 1;
-          -webkit-transform: rotate(-4deg) scale(1);
-          transform: rotate(-4deg) scale(1);
+          -webkit-transform: rotate(0deg) scale(1);
+          transform: rotate(0deg) scale(1);
           -webkit-filter: blur(0);
           filter: blur(0);
-          -moz-transform: rotate(-4deg) scale(1);
-          -ms-transform: rotate(-4deg) scale(1);
-          -o-transform: rotate(-4deg) scale(1)
+          -moz-transform: rotate(0deg) scale(1);
+          -ms-transform: rotate(0deg) scale(1);
+          -o-transform: rotate(0deg) scale(1)
       }
   }
 
@@ -2108,13 +2108,13 @@ html.is-session, body.is-session { overflow: hidden; }
 
       100% {
           opacity: 1;
-          -webkit-transform: rotate(-4deg) scale(1);
-          transform: rotate(-4deg) scale(1);
+          -webkit-transform: rotate(0deg) scale(1);
+          transform: rotate(0deg) scale(1);
           -webkit-filter: blur(0);
           filter: blur(0);
-          -moz-transform: rotate(-4deg) scale(1);
-          -ms-transform: rotate(-4deg) scale(1);
-          -o-transform: rotate(-4deg) scale(1)
+          -moz-transform: rotate(0deg) scale(1);
+          -ms-transform: rotate(0deg) scale(1);
+          -o-transform: rotate(0deg) scale(1)
       }
   }
 
@@ -2147,6 +2147,10 @@ html.is-session, body.is-session { overflow: hidden; }
   #speakerZone .gx-stage.text-center{text-align:center}
   #speakerZone .gx-stage-text p{color:#000;font-size:1.3vw;margin:0 0 1rem}
   #speakerZone .gx-stage-text strong{font-weight:700}
+  /* 2026-12-28：橙条在标题与概览之间上下居中（上留空 + 概览上内边距等量回退） */
+  #speakerZone .dsg-main-heading-2 color{margin-top:1.25vw}
+  #speakerZone .gx-stages{padding-top:calc(3% - 1.25vw)}
+  @media (max-width: 767px){#speakerZone .dsg-main-heading-2 color{margin-top:calc(1.25vw + 4.8px)}#speakerZone .gx-stages{padding-top:calc(3% - 1.25vw - 4.8px)}}
   /* 数字统计模块样式 */
   .dsg-stats-block .auto-container{position:relative;z-index:1;width:82%;margin:0 auto}
   .dsg-stats-block .justify-content-center{justify-content:center!important}
@@ -2228,16 +2232,20 @@ html.is-session, body.is-session { overflow: hidden; }
   #dsgEditor .ed-status{padding:0 24px 24px;font-size:12px;color:rgba(255,255,255,.7);min-height:18px}
 
   /* 参会企业板块 */
-  section.dsg-worlds-biggest{padding:4% 0 3% 0}
+  section.dsg-worlds-biggest{padding:4% 0 22% 0}
   .dsg-worlds-biggest .auto-container{position:relative;width:82%;margin:0 auto}
   .text-black{--bs-black-rgb:0,0,0;color:rgba(var(--bs-black-rgb),1)!important}
   .text-center{text-align:center!important}
   .dsg-main-heading-3 h2{font-size:4vw;line-height:5vw;color:#000}
   .dsg-main-heading-2 span{color:#fff;font-size:2vw;position:relative;font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif}
-  .dsg-main-heading-2 color{color:#fff;background:#f85601;font-size:2vw;padding:.1vw 1vw .4vw 1vw;line-height:normal;border-radius:13px;-webkit-transform:rotate(-4deg) scale(1);-ms-transform:rotate(-4deg) scale(1);transform:rotate(-4deg) scale(1);display:inline-block;-webkit-transform-origin:center;-ms-transform-origin:center;transform-origin:center;-moz-transform:rotate(-4deg) scale(1);-o-transform:rotate(-4deg) scale(1)}
+  .dsg-main-heading-2 color{color:#fff;background:#f85601;font-size:2vw;padding:.1vw 1vw .4vw 1vw;line-height:normal;border-radius:13px;-webkit-transform:rotate(0deg) scale(1);-ms-transform:rotate(0deg) scale(1);transform:rotate(0deg) scale(1);display:inline-block;-webkit-transform-origin:center;-ms-transform-origin:center;transform-origin:center;-moz-transform:rotate(0deg) scale(1);-o-transform:rotate(0deg) scale(1)}
   .dsg-main-heading-2.dsg-main-heading-3 span{margin-top:-3%;display:block;-webkit-transform:rotate(3deg);-ms-transform:rotate(3deg);transform:rotate(3deg);-moz-transform:rotate(3deg);-o-transform:rotate(3deg)}
 .dsg-main-heading-3 p{font-weight:300;font-size:2vw;margin-top:.4%;font-family:"Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif}
 .dsg-logos-carousel{margin:2% 0 2% 0}
+  /* 2026-12-28：Logo 画框统一 7:3，配合一行 6 个等比放大（与发布渲染注入样式一致） */
+  .dsg-logos-carousel .dsg-logo-box{display:block;width:100%;aspect-ratio:7/3;position:relative}
+  .dsg-logos-carousel .dsg-logo-box a{display:block;width:100%;height:100%;line-height:0}
+  .dsg-logos-carousel .dsg-logo-box img{width:100%!important;height:100%!important;max-width:100%;object-fit:contain;display:block}
 /* 中文标题行高填满，橙条下移使其完整可读 */
 .dsg-worlds-biggest .dsg-main-heading-2.dsg-main-heading-3 h2{margin-bottom:24px}
 .dsg-worlds-biggest .dsg-main-heading-2.dsg-main-heading-3 span{margin-top:0;-webkit-transform:none;-ms-transform:none;transform:none;-moz-transform:none;-o-transform:none}
@@ -2255,6 +2263,27 @@ footer.dsg-footer .footer-inner{max-width:1400px;margin:0 auto;display:grid;grid
 footer.dsg-footer a{color:#fff;margin-left:18px;text-decoration:none}
 footer.dsg-footer .footer-legal{color:rgba(255,255,255,.55);font-size:13px}
 @media(max-width:767px){footer.dsg-footer .footer-inner{grid-template-columns:1fr}footer.dsg-footer a{margin:0 18px 0 0}}
+  /* 2026-12-28：新增“谁应参会”板块，置于演讲嘉宾区与参会企业区之间；两列职位清单结构参照 详情页-参会人群模板（Gartner Who should attend），配色/字号按本页，不另加底色、与整页背景一致 */
+  .dsg-who-attend{position:relative;padding:4.4% 0 4.8% 0}
+  .dsg-who-attend .dsg-wa-inner{width:82%;margin:0 auto}
+  .dsg-who-attend .dsg-wa-title{margin:0 0 24px 0;padding:0;font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;font-size:4vw;font-weight:900;line-height:5vw;color:#000;text-align:center}
+  .dsg-who-attend .dsg-wa-intro{margin:0 0 3vw 0;max-width:56em;font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;font-size:clamp(14px,1.3vw,25px);line-height:1.75;color:#000;word-break:keep-all;overflow-wrap:anywhere}
+  .dsg-who-attend .dsg-wa-intro strong{font-weight:700;color:inherit}
+  .dsg-who-attend .dsg-wa-cols{display:flex;margin:0 -15px}
+  .dsg-who-attend .dsg-wa-col{flex:0 0 50%;max-width:50%;padding:0 15px;box-sizing:border-box}
+  .dsg-who-attend .dsg-wa-col ul{list-style:disc;margin:0;padding:0 0 0 1.1em;color:#000}
+  .dsg-who-attend .dsg-wa-col li{display:list-item;margin:0 0 .95vw 0;padding:0;border:0;background:none;color:#000}
+  .dsg-who-attend .dsg-wa-col h4{margin:0;padding:0;font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;font-size:clamp(16px,1.45vw,28px);font-weight:600;line-height:1.4;color:#000;word-break:keep-all;overflow-wrap:anywhere}
+  @media (max-width: 767px){
+    .dsg-who-attend{padding:34px 0 36px 0}
+    .dsg-who-attend .dsg-wa-inner{width:90%}
+    .dsg-who-attend .dsg-wa-title{margin-bottom:24px;font-size:8.6vw;line-height:normal;text-align:center}
+    .dsg-who-attend .dsg-wa-intro{margin-bottom:20px;font-size:14px;line-height:1.7}
+    .dsg-who-attend .dsg-wa-cols{display:block;margin:0}
+    .dsg-who-attend .dsg-wa-col{max-width:none;width:auto;padding:0}
+    .dsg-who-attend .dsg-wa-col li{margin-bottom:9px}
+    .dsg-who-attend .dsg-wa-col h4{font-size:16px;line-height:1.45}
+  }
 </style>
 <style id="dsgHeroInlineNeutralize">
 body.mk-body > .hero,
@@ -2335,45 +2364,28 @@ body.mk-body{background:#f7f6f1}
 </div>
 </div>
 </section>
-<section class="dsg-stats-block">
-<div class="dsg-bg-title"> 参会对象 </div>
-<div class="auto-container position-relative">
-<div class="StastMainContianer">
-<div class="row justify-content-center gy-3">
-<div class="col-md-2">
-<div class="dsg-stat-item">
-<h2> <span class="dsg-counter odometer odometer-auto-theme" data-count="95"><div class="odometer-inside"><span class="odometer-digit"><span class="odometer-digit-spacer">8</span><span class="odometer-digit-inner"><span class="odometer-ribbon"><span class="odometer-ribbon-inner"><span class="odometer-value">0</span></span></span></span></span></div></span><span class="dsg-plus">+</span>
-</h2>
-<p>参会嘉宾</p>
+<section class="dsg-who-attend">
+<div class="dsg-wa-inner">
+<h3 class="dsg-wa-title">参会对象</h3>
+<p class="dsg-wa-intro"><span class="dsg-wa-lead">本届峰会参会规模 <strong>300+ 人</strong>，覆盖<strong>银行、保险、证券、基金</strong>等金融机构。</span><br><span class="dsg-wa-tail">与会者可与同业决策者及行业专家面对面交流，共话“业务为本 · AI赋能 · 风控筑底”的落地实践。</span></p>
+<div class="dsg-wa-cols">
+<div class="dsg-wa-col">
+<ul>
+<li><h4>银行总行及分支机构管理层（行长助理 / 副行长）</h4></li>
+<li><h4>信息科技与金融科技部门负责人（含首席信息官）</h4></li>
+<li><h4>数据管理、人工智能与大数据团队负责人</h4></li>
+<li><h4>架构、研发、运维与安全骨干</h4></li>
+<li><h4>数字化转型与流程体验部门负责人及骨干</h4></li>
+</ul>
 </div>
-</div>
-<div class="col-md-2">
-<div class="dsg-stat-item">
-<h2> <span class="dsg-counter odometer odometer-auto-theme" data-count="57"><div class="odometer-inside"><span class="odometer-digit"><span class="odometer-digit-spacer">8</span><span class="odometer-digit-inner"><span class="odometer-ribbon"><span class="odometer-ribbon-inner"><span class="odometer-value">0</span></span></span></span></span></div></span><span class="dsg-plus">+</span>
-</h2>
-<p>金融机构</p>
-</div>
-</div>
-<div class="col-md-2">
-<div class="dsg-stat-item">
-<h2> <span class="dsg-counter odometer odometer-auto-theme" data-count="31"><div class="odometer-inside"><span class="odometer-digit"><span class="odometer-digit-spacer">8</span><span class="odometer-digit-inner"><span class="odometer-ribbon"><span class="odometer-ribbon-inner"><span class="odometer-value">0</span></span></span></span></span></div></span><span class="dsg-plus">+</span>
-</h2>
-<p>银行</p>
-</div>
-</div>
-<div class="col-md-2">
-<div class="dsg-stat-item">
-<h2> <span class="dsg-counter odometer odometer-auto-theme" data-count="65"><div class="odometer-inside"><span class="odometer-digit"><span class="odometer-digit-spacer">8</span><span class="odometer-digit-inner"><span class="odometer-ribbon"><span class="odometer-ribbon-inner"><span class="odometer-value">0</span></span></span></span></span></div></span><span class="dsg-plus">+</span>
-</h2>
-<p>科技/数字化岗位</p>
-</div>
-</div>
-<div class="col-md-3">
-<div class="dsg-stat-item">
-<h2> <span class="dsg-counter odometer odometer-auto-theme" data-count="39"><div class="odometer-inside"><span class="odometer-digit"><span class="odometer-digit-spacer">8</span><span class="odometer-digit-inner"><span class="odometer-ribbon"><span class="odometer-ribbon-inner"><span class="odometer-value">0</span></span></span></span></span></div></span><span class="dsg-plus">+</span> </h2>
-<p>高管层</p>
-</div>
-</div>
+<div class="dsg-wa-col">
+<ul>
+<li><h4>零售金融、个人金融与渠道网络部门负责人及骨干</h4></li>
+<li><h4>公司业务、普惠小微与战略客户部门负责人</h4></li>
+<li><h4>风险管理、信贷与内审合规部门负责人</h4></li>
+<li><h4>证券、基金、期货公司信息技术与业务负责人及骨干</h4></li>
+<li><h4>保险机构科技、数据与业务负责人及骨干</h4></li>
+</ul>
 </div>
 </div>
 </div>
@@ -2382,9 +2394,6 @@ body.mk-body{background:#f7f6f1}
 <div class="auto-container">
 <div class="dsg-main-heading-2 dsg-main-heading-3 text-center">
 <h2 class="dsg-scale-heading text-black" uk-scrollspy="cls: uk-animation-slide-bottom; delay: 300; repeat: true" style="opacity: 0;"> 参会企业 </h2>
-<span>
-<color class="dsg-anim-highlight">金融科技的引领者</color>
-</span>
 </div>
 <div class="owl-carousel FiveLogoCarousel dsg-logos-carousel"><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="中原银行" src="dsg-assets/enterprise-logos/中原银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="浙商银行" src="dsg-assets/enterprise-logos/浙商银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="厦门国际银行" src="dsg-assets/enterprise-logos/厦门国际银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="渤海银行" src="dsg-assets/enterprise-logos/渤海银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="华侨银行" src="dsg-assets/enterprise-logos/华侨银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="华宝证券" src="dsg-assets/enterprise-logos/华宝证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="光大证券" src="dsg-assets/enterprise-logos/光大证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="上海银行" src="dsg-assets/enterprise-logos/上海银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="平安银行" src="dsg-assets/enterprise-logos/平安银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="国金证券" src="dsg-assets/enterprise-logos/国金证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="中泰证券" src="dsg-assets/enterprise-logos/中泰证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="北大方正人寿" src="dsg-assets/enterprise-logos/北大方正人寿.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="东方证券" src="dsg-assets/enterprise-logos/东方证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="首都银行" src="dsg-assets/enterprise-logos/首都银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="东吴证券" src="dsg-assets/enterprise-logos/东吴证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="渣打银行" src="dsg-assets/enterprise-logos/渣打银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="BEA东亚银行" src="dsg-assets/enterprise-logos/BEA东亚银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="泸州银行" src="dsg-assets/enterprise-logos/泸州银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="天津银行" src="dsg-assets/enterprise-logos/天津银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="恒丰银行" src="dsg-assets/enterprise-logos/恒丰银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="潍坊银行" src="dsg-assets/enterprise-logos/潍坊银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="华鑫证券" src="dsg-assets/enterprise-logos/华鑫证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="珠海华润银行" src="dsg-assets/enterprise-logos/珠海华润银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="永诚财产保险" src="dsg-assets/enterprise-logos/永诚财产保险.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="廊坊银行" src="dsg-assets/enterprise-logos/廊坊银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="汇丰银行" src="dsg-assets/enterprise-logos/汇丰银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="长江证券" src="dsg-assets/enterprise-logos/长江证券.png" class="img-fluid" loading="lazy"></a></div></div></div>
 <div class="owl-carousel FiveLogoCarousel_II dsg-logos-carousel mb-0 owl-rtl"><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="日照银行" src="dsg-assets/enterprise-logos/日照银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="浙江泰隆商业银行" src="dsg-assets/enterprise-logos/浙江泰隆商业银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="杭州银行" src="dsg-assets/enterprise-logos/杭州银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="上海农商银行" src="dsg-assets/enterprise-logos/上海农商银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="上海中期期货" src="dsg-assets/enterprise-logos/上海中期期货.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="鑫元基金" src="dsg-assets/enterprise-logos/鑫元基金.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="申银万国期货" src="dsg-assets/enterprise-logos/申银万国期货.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="江苏常熟农村商业银行" src="dsg-assets/enterprise-logos/江苏常熟农村商业银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="肥东农商银行" src="dsg-assets/enterprise-logos/肥东农商银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="沧州银行" src="dsg-assets/enterprise-logos/沧州银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="上海证券" src="dsg-assets/enterprise-logos/上海证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="中远海运财产保险" src="dsg-assets/enterprise-logos/中远海运财产保险.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="德邦证券" src="dsg-assets/enterprise-logos/德邦证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="工银安盛人寿" src="dsg-assets/enterprise-logos/工银安盛人寿.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="宁波银行" src="dsg-assets/enterprise-logos/宁波银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="大地保险" src="dsg-assets/enterprise-logos/大地保险.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="上银理财" src="dsg-assets/enterprise-logos/上银理财.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="永丰银行" src="dsg-assets/enterprise-logos/永丰银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="友邦人寿" src="dsg-assets/enterprise-logos/友邦人寿.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="摩根士丹利证券" src="dsg-assets/enterprise-logos/摩根士丹利证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="国泰海通证券" src="dsg-assets/enterprise-logos/国泰海通证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="野村东方国际证券" src="dsg-assets/enterprise-logos/野村东方国际证券.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="富邦华一银行" src="dsg-assets/enterprise-logos/富邦华一银行.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="中国人寿" src="dsg-assets/enterprise-logos/中国人寿.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="太平洋保险" src="dsg-assets/enterprise-logos/太平洋保险.png" class="img-fluid" loading="lazy"></a></div></div><div class="item"><div class="dsg-logo-box dsg-logo-exhib"><a><img alt="上海海能证券投资顾问" src="dsg-assets/enterprise-logos/上海海能证券投资顾问.png" class="img-fluid" loading="lazy"></a></div></div></div>
@@ -2408,7 +2417,7 @@ body.mk-body{background:#f7f6f1}
 
 <script>
 /* DSG 全站内容数据源：结构/排版固定，内容由此对象驱动；改这里即可换内容，接后台时替换此对象来源 */
-window.DSG_DATA = {"hero":{"eyebrow":"数创时代 · 中国中小银行联盟","headline1":"第四届 DSG 金融领袖峰会","headline2":"暨苏州农商行社区金融游学研讨会","desc":"业务为本 · AI赋能 · 风控筑底","date1":"2026年8月20日（周四·上海）","theme1":"全天峰会 & 闭门思想会","date2":"8月21日（周五·苏州）","theme2":"苏农银行社区金融与“场景普惠”实地游学","videoSrc":"dsg-summit-hero-web-audio.mp4","poster":"dsg-summit-hero-poster.jpg","buttonText":"立即报名","buttonHref":"#"},"section":{"banner":"SpeakerBanner_warm.png","heading":"第四届 DSG 金融领袖峰会","subheading":"FINANCIAL LEADERSHIP SUMMIT","overview1":"当前区域银行及各类金融机构正面临净息差持续收窄、优质信贷资产稀缺与存量博弈的三重压力。在这一关键转折期，金融机构亟需<strong>业务为本、回归本土经营根基</strong>，通过升级智能化风控与精准信贷能力，并借助 AI Agent、大模型等前沿数智工具重塑零售与对公全流程经营体系。","overview2":"本届峰会创新采用<strong>“上海闭门深度研讨 + 银行场景金融实地游学”</strong>的联动模式，汇聚银行、证券、保险及外资金融机构领导，共同探讨“AI+场景+风控”的差异化突围路径。"},"speakers":[{"city":"上海","photo":"dsg-speaker-portraits/speaker-10.png","alt":"郭强","name":"郭强","role":"创始人","company":"DSG数创时代","tag":"DSG数创时代","questions":["› 谁是郭强？"],"descriptions":["数创时代DSG创始人"],"tagsHtml":"<span></span><span>DSG数创时代</span>"},{"city":"上海","photo":"dsg-speaker-portraits/speaker-03.png","alt":"查晓隽","name":"查晓隽","role":"金融科技部副总经理兼研发测试中心副总经理","company":"上海农村商业银行","tag":"上海农村商业银行","questions":["› 谁是查晓隽？","主论坛"],"descriptions":["上海农村商业银行\n金融科技部副总经理\n研发测试中心副总经理","演讲主题：《农村金融机构敏捷化智能化研发管理体系》"],"tagsHtml":"<span></span><span>上海农村商业银行</span>"},{"city":"北京","photo":"dsg-speaker-portraits/speaker-08.png","alt":"杨超庆","name":"杨超庆","role":"副总裁&amp;CIO","company":"北京久胜云数科技有限公司","tag":"北京久胜云数科技有限公司","questions":["› 谁是杨超庆？","主论坛"],"descriptions":["北京久胜云数科技有限公司\n副总裁&CIO","演讲主题：《AI Native时代IT系统新范式》"],"tagsHtml":"<span></span><span>北京久胜云数科技有限公司</span>"},{"city":"上海","photo":"dsg-speaker-portraits/speaker-09.png","alt":"陈敏","name":"陈敏","role":"智能解决方案事业部 银行业解决方案负责人","company":"合合信息","tag":"合合信息","questions":["› 谁是陈敏？","主论坛"],"descriptions":["合合信息智能解决方案事业部\n银行业解决方案负责人","演讲主题：《构建可信AI业务底座：从复杂文档理解到场景智能体落地》"],"tagsHtml":"<span></span><span>合合信息</span>"},{"city":"厦门","photo":"dsg-speaker-portraits/speaker-05.png","alt":"林炳贤","name":"林炳贤","role":"科技发展部副总经理","company":"厦门国际银行","tag":"厦门国际银行","questions":["› 谁是林炳贤？","主论坛"],"descriptions":["厦门国际银行\n总行科技管理部助理总经理\n数字化转型与创新中心主任","演讲主题：《业技深度融合—场景金融提质增效》"],"tagsHtml":"<span></span><span>厦门国际银行</span>"},{"city":"","photo":"dsg-speaker-portraits/speaker-12.png","alt":"田清明","name":"田清明","role":"资深银行业数字化转型专家","company":"&nbsp;","tag":"","questions":["› 谁是田清明？","主论坛"],"descriptions":["资深银行业数字化转型专家\n《区域性银行数字化转型》\n两本畅销书作者","·演讲主题：《中小银行业务转型的关键：产业金融与AI》\n·亮点：产业金融思维框架、AI落地方式、五个AI应用节点、生态整合角色"],"tagsHtml":"<span></span><span></span>"},{"city":"上海","photo":"dsg-speaker-portraits/speaker-01.png","alt":"任荣","name":"任荣","role":"数据管理应用部总经理助理","company":"国泰海通","tag":"国泰海通","questions":["› 谁是任荣？","证券&保险科技专场"],"descriptions":["国泰海通\n数据管理应用部\n总经理助理","圆桌讨论：《2026 金融IT与数据演进：研发效能、信创国产化与合规的“既要又要”》"],"tagsHtml":"<span></span><span>国泰海通</span>"},{"city":"上海","photo":"dsg-speaker-portraits/speaker-04.png","alt":"赵岩","name":"赵岩","role":"副总经理","company":"国华人寿","tag":"国华人寿","questions":["› 谁是赵岩？","证券&保险科技专场"],"descriptions":["特邀演讲嘉宾\n国华人寿\n副总经理","圆桌讨论：《AI从试点走向规模化：证券、资管与保险的场景选择、数据治理与ROI》"],"tagsHtml":"<span></span><span>国华人寿</span>"},{"city":"上海","photo":"dsg-speaker-portraits/speaker-02.png","alt":"朱才才","name":"朱才才","role":"数据团队负责人","company":"光大证券","tag":"光大证券","questions":["› 谁是朱才才？","证券&保险科技专场"],"descriptions":["光大证券\n数据负责人","圆桌讨论：《2026 金融IT与数据演进：研发效能、信创国产化与合规的“既要又要”》"],"tagsHtml":"<span></span><span>光大证券</span>"},{"city":"杭州","photo":"dsg-speaker-portraits/speaker-07.png","alt":"韩泽原","name":"韩泽原","role":"品牌中心总经理","company":"e签宝","tag":"e签宝","questions":["› 谁是韩泽原？","证券&保险科技专场"],"descriptions":["e签宝\n品牌中心总经理","演讲主题：《坚守本体权责，构建金融智能合约合规新范式》"],"tagsHtml":"<span></span><span>e签宝</span>"},{"city":"杭州","photo":"dsg-speaker-portraits/speaker-06.png","alt":"曹刚","name":"曹刚","role":"行业解决方案总监","company":"网易智企","tag":"网易智企","questions":["› 谁是曹刚？","证券&保险科技专场"],"descriptions":["网易智企\n行业解决方案总监","演讲主题：《别急着造第101个Agent——多Agent 时代：与其多造一个，不如先管好已有的一百个》"],"tagsHtml":"<span></span><span>网易智企</span>"},{"city":"上海","photo":"dsg-speaker-portraits/speaker-13.png","alt":"何秉卫","name":"何秉卫","role":"数据架构师","company":"太保科技","tag":"太保科技","questions":["› 谁是何秉卫？","证券&保险科技专场"],"descriptions":["太保科技\n数据库架构师","演讲主题：《金融核心系统国产数据库改造与“指南针”评估落地实战》"],"tagsHtml":"<span></span><span>太保科技</span>"},{"city":"苏州","photo":"dsg-speaker-portraits/speaker-11.png","alt":"蔡家洋","name":"蔡家洋","role":"副总经理","company":"苏州旺惠邻科技","tag":"苏州旺惠邻科技","questions":["› 谁是蔡家洋？","AI专题闭门会"],"descriptions":["苏州珏惠邻科技\n副总经理","演讲主题：《以金融温度筑就邻里幸福生态》"],"tagsHtml":"<span></span><span>苏州旺惠邻科技</span>"}]};
+window.DSG_DATA = {"hero":{"eyebrow":"数创时代 · 中国中小银行联盟","headline1":"第四届 DSG 金融领袖峰会","headline2":"暨苏州农商行社区金融游学研讨会","desc":"业务为本 · AI赋能 · 风控筑底","date1":"2026年8月20日（周四·上海）","theme1":"全天峰会 & 闭门思想会","date2":"8月21日（周五·苏州）","theme2":"苏农银行社区金融与“场景普惠”实地游学","videoSrc":"dsg-summit-hero-web-audio.mp4","poster":"dsg-summit-hero-poster.jpg","buttonText":"立即报名","buttonHref":"#"},"section":{"banner":"SpeakerBanner_warm.png","heading":"第四届 DSG 金融领袖峰会","subheading":"FINANCIAL LEADERSHIP SUMMIT","overview1":"当前区域银行及各类金融机构正面临净息差持续收窄、优质信贷资产稀缺与存量博弈的三重压力。在这一关键转折期，金融机构亟需<strong>业务为本、回归本土经营根基</strong>，通过升级智能化风控与精准信贷能力，并借助 AI Agent、大模型等前沿数智工具重塑零售与对公全流程经营体系。","overview2":"本届峰会创新采用<strong>“上海闭门深度研讨 + 银行场景金融实地游学”</strong>的联动模式，汇聚银行、证券、保险及外资金融机构领导，共同探讨“AI+场景+风控”的差异化突围路径。"},"speakers":[{"city":"上海","photo":"dsg-speaker-portraits/speaker-10.png","alt":"郭强","name":"郭强","role":"创始人","company":"DSG数创时代","tag":"DSG数创时代","questions":["› 谁是郭强？"],"descriptions":["数创时代DSG创始人"],"tagsHtml":"<span></span><span>DSG数创时代</span>"},{"city":"上海","photo":"dsg-speaker-portraits/speaker-03.png","alt":"查晓隽","name":"查晓隽","role":"金融科技部副总经理兼研发测试中心副总经理","company":"上海农村商业银行","tag":"上海农村商业银行","questions":["› 谁是查晓隽？","主论坛"],"descriptions":["上海农村商业银行\n金融科技部副总经理\n研发测试中心副总经理","演讲主题：《农村金融机构敏捷化智能化研发管理体系》"],"tagsHtml":"<span></span><span>上海农村商业银行</span>"},{"city":"北京","photo":"dsg-speaker-portraits/speaker-08.png","alt":"杨超庆","name":"杨超庆","role":"副总裁&amp;CIO","company":"北京久胜云数科技有限公司","tag":"北京久胜云数科技有限公司","questions":["› 谁是杨超庆？","主论坛"],"descriptions":["北京久胜云数科技有限公司\n副总裁&CIO","演讲主题：《AI Native时代IT系统新范式》"],"tagsHtml":"<span></span><span>北京久胜云数科技有限公司</span>"},{"city":"上海","photo":"dsg-speaker-portraits/speaker-09.png","alt":"陈敏","name":"陈敏","role":"智能解决方案事业部 银行业解决方案负责人","company":"合合信息","tag":"合合信息","questions":["› 谁是陈敏？","主论坛"],"descriptions":["合合信息智能解决方案事业部\n银行业解决方案负责人","演讲主题：《构建可信AI业务底座：从复杂文档理解到场景智能体落地》"],"tagsHtml":"<span></span><span>合合信息</span>"},{"city":"厦门","photo":"dsg-speaker-portraits/speaker-05.png","alt":"林炳贤","name":"林炳贤","role":"科技发展部副总经理","company":"厦门国际银行","tag":"厦门国际银行","questions":["› 谁是林炳贤？","主论坛"],"descriptions":["厦门国际银行\n总行科技管理部助理总经理\n数字化转型与创新中心主任","演讲主题：《业技深度融合—场景金融提质增效》"],"tagsHtml":"<span></span><span>厦门国际银行</span>"},{"city":"","photo":"dsg-speaker-portraits/speaker-12.png","alt":"田清明","name":"田清明","role":"资深银行业数字化转型专家","company":"&nbsp;","tag":"","questions":["› 谁是田清明？","主论坛"],"descriptions":["资深银行业数字化转型专家\n《区域性银行数字化转型》\n两本畅销书作者","·演讲主题：《中小银行业务转型的关键：产业金融与AI》\n·亮点：产业金融思维框架、AI落地方式、五个AI应用节点、生态整合角色"],"tagsHtml":"<span></span><span></span>"},{"city":"上海","photo":"dsg-speaker-portraits/speaker-01.png","alt":"任荣","name":"任荣","role":"数据管理应用部总经理助理","company":"国泰海通","tag":"国泰海通","questions":["› 谁是任荣？","证券&保险科技专场"],"descriptions":["国泰海通\n数据管理应用部\n总经理助理","圆桌讨论：《2026 金融IT与数据演进：研发效能、信创国产化与合规的“既要又要”》"],"tagsHtml":"<span></span><span>国泰海通</span>"},{"city":"上海","photo":"dsg-speaker-portraits/speaker-04.png","alt":"赵岩","name":"赵岩","role":"副总经理","company":"国华人寿","tag":"国华人寿","questions":["› 谁是赵岩？","证券&保险科技专场"],"descriptions":["特邀演讲嘉宾\n国华人寿\n副总经理","圆桌讨论：《AI从试点走向规模化：证券、资管与保险的场景选择、数据治理与ROI》"],"tagsHtml":"<span></span><span>国华人寿</span>"},{"city":"上海","photo":"dsg-speaker-portraits/speaker-02.png","alt":"朱才才","name":"朱才才","role":"数据团队负责人","company":"光大证券","tag":"光大证券","questions":["› 谁是朱才才？","证券&保险科技专场"],"descriptions":["光大证券\n数据负责人","圆桌讨论：《2026 金融IT与数据演进：研发效能、信创国产化与合规的“既要又要”》"],"tagsHtml":"<span></span><span>光大证券</span>"},{"city":"杭州","photo":"dsg-speaker-portraits/speaker-07.png","alt":"韩泽原","name":"韩泽原","role":"品牌中心总经理","company":"e签宝","tag":"e签宝","questions":["› 谁是韩泽原？","证券&保险科技专场"],"descriptions":["e签宝\n品牌中心总经理","演讲主题：《坚守本体权责，构建金融智能合约合规新范式》"],"tagsHtml":"<span></span><span>e签宝</span>"},{"city":"杭州","photo":"dsg-speaker-portraits/speaker-06.png","alt":"曹刚","name":"曹刚","role":"行业解决方案总监","company":"网易智企","tag":"网易智企","questions":["› 谁是曹刚？","证券&保险科技专场"],"descriptions":["网易智企\n行业解决方案总监","演讲主题：《别急着造第101个Agent——多Agent 时代：与其多造一个，不如先管好已有的一百个》"],"tagsHtml":"<span></span><span>网易智企</span>"},{"city":"上海","photo":"dsg-speaker-portraits/speaker-13.png","alt":"何秉卫","name":"何秉卫","role":"数据架构师","company":"太保科技","tag":"太保科技","questions":["› 谁是何秉卫？","证券&保险科技专场"],"descriptions":["太保科技\n数据库架构师","演讲主题：《金融核心系统国产数据库改造与“指南针”评估落地实战》"],"tagsHtml":"<span></span><span>太保科技</span>"},{"city":"苏州","photo":"dsg-speaker-portraits/speaker-11.png","alt":"蔡家洋","name":"蔡家洋","role":"副总经理","company":"苏州旺惠邻科技","tag":"苏州旺惠邻科技","questions":["› 谁是蔡家洋？","AI专题闭门会"],"descriptions":["苏州珏惠邻科技\n副总经理","演讲主题：《以金融温度筑就邻里幸福生态》"],"tagsHtml":"<span></span><span>苏州旺惠邻科技</span>"}],"attendees":{"title":"参会对象","intro1":"本届峰会参会规模 <strong>300+ 人</strong>，覆盖<strong>银行、保险、证券、基金</strong>等金融机构。","intro2":"与会者可与同业决策者及行业专家面对面交流，共话“业务为本 · AI赋能 · 风控筑底”的落地实践。","groups":[["银行总行及分支机构管理层（行长助理 / 副行长）","信息科技与金融科技部门负责人（含首席信息官）","数据管理、人工智能与大数据团队负责人","架构、研发、运维与安全骨干","数字化转型与流程体验部门负责人及骨干"],["零售金融、个人金融与渠道网络部门负责人及骨干","公司业务、普惠小微与战略客户部门负责人","风险管理、信贷与内审合规部门负责人","证券、基金、期货公司信息技术与业务负责人及骨干","保险机构科技、数据与业务负责人及骨干"]]}};
 @@DSG_CLOSE_SCRIPT@@>
 <script>
 /* DSG 内容数据源绑定：所有文字、图片、视频、Logo、数字均由 window.DSG_DATA 驱动 */
@@ -2503,6 +2512,24 @@ function readLogos(box){ return qa('.item img',box).map(function(im){return {alt
 function writeLogos(box,arr){ if(!box||!arr)return; qa('.item img',box).forEach(function(im,i){ if(arr[i]){ setAttr(im,'alt',arr[i].alt); setAttr(im,'src',arr[i].src); } }); }
 D.logos.row1=D.logos.row1||readLogos(rc1); writeLogos(rc1,D.logos.row1);
 D.logos.row2=D.logos.row2||readLogos(rc2); writeLogos(rc2,D.logos.row2);
+var waWrap=q('.dsg-who-attend'), waTitle=q('.dsg-who-attend .dsg-wa-title'), waLead=q('.dsg-who-attend .dsg-wa-lead'), waTail=q('.dsg-who-attend .dsg-wa-tail');
+if(waWrap){
+D.attendees=D.attendees||{};
+D.attendees.title=pick(D.attendees.title,waTitle&&waTitle.textContent.trim()); setText(waTitle,D.attendees.title);
+D.attendees.intro1=pick(D.attendees.intro1,waLead&&waLead.innerHTML); setHTML(waLead,D.attendees.intro1);
+D.attendees.intro2=pick(D.attendees.intro2,waTail&&waTail.textContent.trim()); setText(waTail,D.attendees.intro2);
+var waCols=qa('.dsg-wa-col',waWrap);
+D.attendees.groups=D.attendees.groups||waCols.map(function(col){return qa('li h4',col).map(function(h){return h.textContent.trim();});});
+D.attendees.groups.forEach(function(arr,gi){
+var col=waCols[gi]; if(!col||!Array.isArray(arr)) return;
+var ul=q('ul',col); if(!ul) return;
+var lis=qa('li',ul);
+if(!lis.length){ var li0=document.createElement('li'); li0.appendChild(document.createElement('h4')); ul.appendChild(li0); lis=qa('li',ul); }
+while(lis.length<arr.length){ ul.appendChild(lis[0].cloneNode(true)); lis=qa('li',ul); }
+while(lis.length>arr.length){ ul.removeChild(lis[lis.length-1]); lis=qa('li',ul); }
+arr.forEach(function(t,i){ var h=q('h4',lis[i]); if(h) setText(h,t); else setText(lis[i],t); });
+});
+}
 
 var ft=q('footer.dsg-footer');
 if(ft){
@@ -2889,9 +2916,9 @@ document.addEventListener("DOMContentLoaded", function () {
       responsive: {
         0: { items: 3 },
         600: { items: 5 },
-        800: { items: 6 },
-        1024: { items: 6 },
-        1240: { items: 8 }
+        800: { items: 5 },
+        1024: { items: 5 },
+        1240: { items: 5 }
       }
     });
   });
@@ -2932,7 +2959,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </body>
 </html>
 </script>
-<script src="assets/summit-detail-render.js?v=20261227c"></script>
+<script src="assets/summit-detail-render.js?v=20261228a"></script>
 <script>
 (function () {
   var q = new URLSearchParams(location.search || "");
@@ -2954,7 +2981,10 @@ document.addEventListener("DOMContentLoaded", function () {
     f.srcdoc = html;
     document.body.appendChild(f);
   }
-  if (window.DSGSummitRender) {
+  // 金融领袖峰会以定稿模板（私域 file:// 打开时的原生渲染分支）为准，不被台账中未同步的 summitDetail 占位数据覆盖
+  if (String(evId || '').toUpperCase() === 'EVT-2026-FIN') {
+    mount(null);
+  } else if (window.DSGSummitRender) {
     window.DSGSummitRender.fetchPublishedDetail(evId).then(function (found) { mount(found && found.detail ? found.detail : null); }).catch(function () { mount(null); });
   } else {
     mount(null);

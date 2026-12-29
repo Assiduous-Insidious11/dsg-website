@@ -53,7 +53,8 @@
       section: Object.assign({}, origD.section || {}, f.section || {}),
       speakers: speakers,
       stats: { backgroundTitle: (f.stats && f.stats.backgroundTitle) || "参会对象", items: statsItems },
-      logos: logosObj
+      logos: logosObj,
+      attendees: Object.assign({}, origD.attendees || {}, f.attendees || {})
     });
 
     var rawHero = f.hero || {};
